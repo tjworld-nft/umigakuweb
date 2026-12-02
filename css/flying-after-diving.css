@@ -5,8 +5,8 @@
 .fa-fig { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 1rem .8rem .9rem; }
 .fad-svg { display: block; width: 100%; height: auto; font-family: var(--ff-body); }
 .fad-svg .fa-h { font-size: 15px; font-weight: 700; fill: var(--ink); }
-.fad-svg .fa-s { font-size: 13px; fill: #4A6573; }
-.fad-svg .fa-n { font-size: 13px; font-weight: 700; fill: var(--ink); font-family: var(--ff-accent); }
+.fad-svg .fa-s { font-size: 14px; fill: #4A6573; }
+.fad-svg .fa-n { font-size: 14px; font-weight: 700; fill: var(--ink); font-family: var(--ff-accent); }
 .fad-svg .fa-b { font-size: 15px; font-weight: 700; fill: #fff; }
 .fad-svg .fa-k { font-size: 14px; font-weight: 700; fill: #D12F6A; }
 .fad-svg text { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
@@ -64,3 +64,12 @@
 /* 体調がおかしいときの写真＋説明 */
 .fa-photo { margin-top: 1.6rem; }
 .fa-pc__t { font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.55; margin-bottom: .5rem; }
+
+/* 2026-12-03 「三浦で潜る方へ」の文字リンクを押しやすく（高さ44px前後） */
+#miura .sec-foot { gap: .2rem 1.4rem; }
+#miura .sec-foot .link-arrow { min-height: 44px; padding: .35rem 0; }
+@media (max-width: 640px) {
+  #miura .sec-foot { flex-direction: column; align-items: flex-start; }
+  #miura .sec-foot .link-arrow { display: block; padding: .55rem 0; }
+  #miura .sec-foot .link-arrow::after { display: inline-block; margin-left: .35rem; }
+}
