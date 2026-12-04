@@ -445,6 +445,8 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
 - **ウミウシを色と形で探す `/sea-life/umiushi/`（2026-12-04 新設）**：図鑑の写真19種（ウミウシ18＋アメフラシ）を色と形で並べたまとめのページ。組み立て元は `.agents/subpages-2026-09/pages/umiushi.html`＋`umiushi.ld.json`（`python3 tools/build.py umiushi` → `python3 tools/check.py sea-life/umiushi/`）、見た目は `css/umiushi.css`（クラスは `um-`）。カードの写真は `image/fish/thumbs/`（軽い clone には無いので check.py が「画像なし」18件を出す＝本番と元フォルダにはある）。
   **`creatures.json` に id `umiushi` を作らない**（同じフォルダになる。`build_sealife.py` の `NOT_SPECIES` で消さないように守ってある）。分類ウミウシの種とアメフラシ（`UMIUSHI_FINDER_EXTRA`）のページには `build_sealife.py` が「ウミウシを色と形で探す」の1行を出す。一覧 `/sea-life/` の凡例の下にも手書きの入口が1行（静的な索引の印の外）。
   **ウミウシを図鑑に足したり、写真や説明を直したりしたら、このページのカード（色の節・文・alt）も見直す**（事実は json だけ・写真と説明が合わない種は入れていない）。
+- **毒のある生き物・ない生き物 `/sea-life/doku/`（2026-12-05 新設）**：図鑑の10種を「毒のとげ・触手／体に毒をためる／毒はない・弱い」で並べたまとめのページ。組み立て元は `pages/doku.html`＋`doku.ld.json`（`python3 tools/build.py doku` → `python3 tools/check.py sea-life/doku/`）、見た目は `css/sea-life-doku.css`（クラスは `dk-`）。**`creatures.json` に id `doku` を作らない**（`build_sealife.py` の `NOT_SPECIES`）。載せた種（`DOKU_IDS`）のページには `build_sealife.py` が入口の1行を出す。
+  毒のある場所は json の文と、公的な資料（葉山町・海上保安庁・日本大学の博物館）に書かれていることだけ。**医療の言い切りをしない・「安全」「猛毒」と書かない**。毒やとげのある種を図鑑に足したら、このページと `DOKU_IDS` も見直す。セミホウボウは毒の有無を確かめられず載せていない。
 - **フッターの2つの行**（全ページ共通・インライン指定なので `style.css?v=` は上げなくてよい）：
   - 「エリア・ポイントから探す」（東京・横浜・神奈川・横須賀・梶の浜・宮川湾）＝ `build.py` の `FOOTER_AREA`
   - 「ダイビングの基礎知識」（`/padi/`・`/c-card/`・`/sea-conditions/`・`/glossary/`。知識のページを足したらここにも足す）＝ `build.py` の `FOOTER_KNOW`
