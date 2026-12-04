@@ -1,0 +1,55 @@
+/* ウミウシを、色と形で探す（/sea-life/umiushi/）だけの見た目。
+   page.css と sea-life.css の部品（.sl-head・.sl-cards・.card・.next-step）の上に足すだけ。クラス名は um- で始める（.fa- は使わない）。 */
+
+/* 見出しの下の一行（h1 の small） */
+.sl-head h1 .um-sub { display: block; margin-top: .35rem; font-size: .95rem; font-weight: 700; letter-spacing: .02em; color: #CFF3FF; word-break: auto-phrase; }
+
+/* 最初の答え：問いの一行 */
+.um-q { margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.6; }
+.sl-head__lead a { color: var(--teal-ink); }
+
+/* 色の目次（チップ）。スマホでは横に流して折り返す */
+.um-chips { width: 100%; max-width: var(--page-max); margin: .4rem auto 0; padding: 0 1.25rem; }
+.um-chips ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.um-chips a {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 1rem;
+  border: 1px solid var(--border); border-radius: 999px; background: #fff;
+  font-size: .9rem; font-weight: 700; color: var(--ink); text-decoration: none;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.um-chips a:hover { border-color: #BFE6E2; box-shadow: 0 8px 20px rgba(6, 58, 87, .08); }
+
+/* 色の丸（飾り・aria-hidden） */
+.um-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; border: 1px solid rgba(0, 0, 0, .12); }
+.um-dot--usagi { background: #F3EEE6; }
+.um-dot--ao { background: #2563C9; }
+.um-dot--midori { background: #3E9A3A; }
+.um-dot--shiro { background: #FFFFFF; }
+.um-dot--kiiro { background: #F2A51F; }
+.um-dot--pink { background: #E8789C; }
+.um-dot--kuro { background: #1F2428; }
+.um-dot--katachi { background: linear-gradient(135deg, #2563C9 0 50%, #F2A51F 50% 100%); }
+
+/* カードの色の札（文字は読める濃さ・12px以上） */
+.um-cards .card p { margin: .45rem 0 0; font-size: .9rem; line-height: 1.75; }
+.um-tag { border: 1px solid transparent; }
+.um-tag--ao { color: #1D4F9E; background: #E7EFFB; }
+.um-tag--midori { color: #2F6E2C; background: #E8F4E6; }
+.um-tag--shiro { color: #42525C; background: #F1F4F6; border-color: #DCE3E8; }
+.um-tag--kiiro { color: #8A5200; background: #FDF1DC; }
+.um-tag--pink { color: #A3335A; background: #FBE8EF; }
+.um-tag--kuro { color: #FFFFFF; background: #2A3036; }
+.um-tag--usagi, .um-tag--katachi { color: var(--teal-ink); background: #E6F3F1; }
+.sec--soft .um-tag--ao { background: #E7EFFB; }
+.sec--soft .um-tag--midori { background: #E8F4E6; }
+.sec--soft .um-tag--shiro { background: #F1F4F6; }
+.sec--soft .um-tag--kiiro { background: #FDF1DC; }
+.sec--soft .um-tag--pink { background: #FBE8EF; }
+.sec--soft .um-tag--kuro { background: #2A3036; }
+
+/* 形で探す：ほかの節のカードへの名前のリンク（同じ写真を2回出さない） */
+.um-links { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.um-links li { padding: .8rem 1rem; border-radius: 14px; background: #fff; border: 1px solid var(--border); font-size: .95rem; line-height: 1.7; }
+.um-links b { color: var(--ink); margin-right: .25rem; }
+
+.um-note { margin: 1.4rem 0 0; font-size: .85rem; line-height: 1.75; color: var(--text-sub); }

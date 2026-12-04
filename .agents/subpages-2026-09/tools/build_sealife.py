@@ -38,6 +38,10 @@ MAX_BLOG = 8   # 見せるのは最初の SHOW_BLOG 本、残りは「ほかに�
 SHOW_BLOG = 3
 # 写真の同定が確かめられていない種は、吉田さんの確認までページを作らない（一覧の索引・mentions にも出さない。JS の図鑑はそのまま）
 EXCLUDE = ['murasakiisoginchaku']
+# 図鑑の中にあるが、build.py が作るまとめのページ（種ではない）。消さない・この id を creatures.json に作らない
+NOT_SPECIES = ['umiushi']
+# 「ウミウシを色と形で探す」(/sea-life/umiushi/) へのリンクを出す種（分類ウミウシ＋このページに載せたアメフラシ）
+UMIUSHI_FINDER_EXTRA = ['amefurashi']
 # 「この海で潜るには」の3枚目（/sea-conditions/ は 2026-11-07 本番公開・200 を確認）
 CONDITIONS = ('三浦の海の水温（月別）', '/sea-conditions/', '水温・透明度・着るものを、月ごとに')
 
@@ -394,6 +398,9 @@ def build_one(c, all_c, posts):
 {chr(10).join(fill_cards)}
         </div>
 '''
+    if c['category'] == 'ウミウシ' or c['id'] in UMIUSHI_FINDER_EXTRA:
+        body += '''        <p class="sl-back"><a class="link-arrow" href="/sea-life/umiushi/">ウミウシを色と形で探す</a></p>
+'''
     body += f'''        <p class="sl-back"><a class="link-arrow" href="/sea-life/#sealife-index">図鑑の{len(all_c)}種の名前の一覧へ</a></p>
       </div>
     </section>
@@ -505,7 +512,7 @@ def main():
         root = os.path.join(SITE, 'sea-life')
         for d in sorted(os.listdir(root)):
             f = os.path.join(root, d, 'index.html')
-            if os.path.isdir(os.path.join(root, d)) and d not in live and os.path.exists(f) \
+            if os.path.isdir(os.path.join(root, d)) and d not in live and d not in NOT_SPECIES and os.path.exists(f) \
                     and 'build_sealife.py が作る' in open(f, encoding='utf-8').read():
                 os.remove(f)
                 if not os.listdir(os.path.join(root, d)):

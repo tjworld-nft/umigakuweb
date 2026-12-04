@@ -165,9 +165,16 @@
 
     <url>
         <loc>https://miura-diving.com/sea-life/</loc>
-        <lastmod>2026-11-14</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://miura-diving.com/sea-life/umiushi/</loc>
+        <lastmod>2026-12-04</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
     </url>
 
     <url>
