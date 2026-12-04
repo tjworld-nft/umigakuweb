@@ -1,0 +1,78 @@
+/* 三浦の海の、毒のある生き物・ない生き物（/sea-life/doku/）だけの見た目。
+   page.css と sea-life.css の部品（.sl-head・.sl-cards・.card・.next-step・.split・.reads）の上に足すだけ。クラス名は dk- で始める（.fa- は使わない）。 */
+
+/* 見出しの下の一行（h1 の small） */
+.sl-head h1 .dk-sub { display: block; margin-top: .35rem; font-size: .95rem; font-weight: 700; letter-spacing: .02em; color: #CFF3FF; word-break: auto-phrase; }
+
+/* 最初の答え：問いの一行 */
+.dk-q { margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.6; }
+.sl-head__lead a { color: var(--teal-ink); }
+
+/* 目次（チップ） */
+.dk-chips { width: 100%; max-width: var(--page-max); margin: .4rem auto 0; padding: 0 1.25rem; }
+.dk-chips ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.dk-chips a {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 1rem;
+  border: 1px solid var(--border); border-radius: 999px; background: #fff;
+  font-size: .9rem; font-weight: 700; color: var(--ink); text-decoration: none;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.dk-chips a:hover { border-color: #BFE6E2; box-shadow: 0 8px 20px rgba(6, 58, 87, .08); }
+.dk-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.dk-dot--doku { background: #D9822B; }
+.dk-dot--nai { background: #2E8FC0; }
+.dk-dot--mamoru { background: #0F766E; }
+.dk-dot--moshi { background: #6B7A86; }
+
+/* カード：名前の下に「毒のある所」と「いる所」 */
+.dk-cards .card p { margin: .45rem 0 0; font-size: .9rem; line-height: 1.75; }
+.dk-cards .card__img img { width: 100%; height: 100%; object-fit: cover; }
+.dk-facts { margin: .55rem 0 0; display: grid; gap: .3rem; }
+.dk-facts div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: .4rem; font-size: .85rem; line-height: 1.6; }
+.dk-facts dt { font-weight: 700; color: var(--text-sub); }
+.dk-facts dd { margin: 0; color: var(--text-dark); overflow-wrap: anywhere; word-break: auto-phrase; }
+/* スマホの2列カードでは、見出しの下に答えを置く（1文字ずつ折れないように） */
+@media (max-width: 640px) {
+  .dk-facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dk-facts dt { font-size: .78rem; }
+  .dk-cards .card p { font-size: .86rem; line-height: 1.7; }
+}
+.dk-tag { border: 1px solid transparent; }
+.dk-cards .card .dk-tag--doku, .sec--soft .dk-cards .card .dk-tag--doku { color: #8A4A00; background: #FDF0DF; }
+.dk-cards .card .dk-tag--tame, .sec--soft .dk-cards .card .dk-tag--tame { color: #6A3E8F; background: #F2EAF8; }
+.dk-cards .card .dk-tag--nai, .sec--soft .dk-cards .card .dk-tag--nai { color: #1D5C86; background: #E6F1F9; }
+.dk-cards .card .dk-tag--yowai, .sec--soft .dk-cards .card .dk-tag--yowai { color: #5C5A1E; background: #F5F3DA; }
+
+/* 守ること：4つの約束 */
+.dk-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dk-rules li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: .8rem; align-items: start; padding: 1rem 1.1rem; background: #fff; border: 1px solid var(--border); border-radius: 18px; }
+.dk-rules svg { width: 48px; height: 48px; }
+.dk-rules b { display: block; font-size: 1rem; color: var(--ink); line-height: 1.5; }
+.dk-rules span { display: block; margin-top: .25rem; font-size: .9rem; line-height: 1.7; color: var(--text-dark); }
+@media (max-width: 640px) { .dk-rules { grid-template-columns: 1fr; } }
+
+/* もし刺されたら：3つの順番 */
+.dk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; counter-reset: dk; }
+.dk-steps li { counter-increment: dk; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: .8rem; align-items: center; padding: .9rem 1rem; background: #fff; border: 1px solid var(--border); border-radius: 16px; font-size: .98rem; line-height: 1.6; color: var(--text-dark); }
+.dk-steps li::before { content: counter(dk); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--teal-ink); color: #fff; font-weight: 700; }
+.dk-steps b { color: var(--ink); }
+
+/* 公的な資料に書かれていること（出どころつき） */
+.dk-src { margin-top: 1.2rem; display: grid; gap: .6rem; }
+.dk-src p { margin: 0; padding: .9rem 1rem; border-left: 4px solid #BFD8E4; background: #F4F9FB; border-radius: 0 12px 12px 0; font-size: .92rem; line-height: 1.75; color: var(--text-dark); }
+.dk-src cite { display: block; margin-top: .25rem; font-style: normal; font-size: .82rem; color: var(--text-sub); }
+.dk-src cite a { color: var(--teal-ink); }
+
+/* 図鑑にはまだ無いが、気をつけたい生き物（名前だけ） */
+.dk-other { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dk-other li { padding: .8rem 1rem; border-radius: 14px; background: #fff; border: 1px solid var(--border); font-size: .92rem; line-height: 1.7; }
+.dk-other b { display: block; color: var(--ink); }
+@media (max-width: 640px) { .dk-other { grid-template-columns: 1fr; } }
+
+.dk-note { margin: 1.2rem 0 0; font-size: .85rem; line-height: 1.75; color: var(--text-sub); }
+.dk-note a { color: var(--teal-ink); }
+
+/* 次に読む */
+.dk-reads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .dk-reads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dk-reads { grid-template-columns: 1fr; } }

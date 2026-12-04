@@ -39,9 +39,11 @@ SHOW_BLOG = 3
 # 写真の同定が確かめられていない種は、吉田さんの確認までページを作らない（一覧の索引・mentions にも出さない。JS の図鑑はそのまま）
 EXCLUDE = ['murasakiisoginchaku']
 # 図鑑の中にあるが、build.py が作るまとめのページ（種ではない）。消さない・この id を creatures.json に作らない
-NOT_SPECIES = ['umiushi']
+NOT_SPECIES = ['umiushi', 'doku']
 # 「ウミウシを色と形で探す」(/sea-life/umiushi/) へのリンクを出す種（分類ウミウシ＋このページに載せたアメフラシ）
 UMIUSHI_FINDER_EXTRA = ['amefurashi']
+# 「毒のある生き物・ない生き物」(/sea-life/doku/) に載せた種（そのページへのリンクを出す）
+DOKU_IDS = ['minokasago', 'oniokoze', 'gonzui', 'akaei', 'hirataei', 'yuureikurage', 'koibo-umiushi', 'hotateumihebi', 'utsubo', 'nekozame']
 # 「この海で潜るには」の3枚目（/sea-conditions/ は 2026-11-07 本番公開・200 を確認）
 CONDITIONS = ('三浦の海の水温（月別）', '/sea-conditions/', '水温・透明度・着るものを、月ごとに')
 
@@ -400,6 +402,9 @@ def build_one(c, all_c, posts):
 '''
     if c['category'] == 'ウミウシ' or c['id'] in UMIUSHI_FINDER_EXTRA:
         body += '''        <p class="sl-back"><a class="link-arrow" href="/sea-life/umiushi/">ウミウシを色と形で探す</a></p>
+'''
+    if c['id'] in DOKU_IDS:
+        body += '''        <p class="sl-back"><a class="link-arrow" href="/sea-life/doku/">三浦の海の、毒のある生き物・ない生き物</a></p>
 '''
     body += f'''        <p class="sl-back"><a class="link-arrow" href="/sea-life/#sealife-index">図鑑の{len(all_c)}種の名前の一覧へ</a></p>
       </div>
