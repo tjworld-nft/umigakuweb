@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       e.stopPropagation();                      /* page.js / home.js の「コピーしてLINE」は動かさない */
       if (a.closest('.mobile-nav')) closeNav();  /* メニューの中から押したら、メニューは閉じる */
-      var fallback = function () { if (/^https?:\/\/(lin\.ee|line\.me)\//.test(href)) window.umiTap('line'); window.location.href = href; };
+      var fallback = function () { if (/^https?:\/\/(lin\.ee|line\.me|page\.line\.me)\//.test(href)) window.umiTap('line'); window.location.href = href; };
       loadAsk().then(function (api) {
         if (!api.open(ctx)) fallback();
       }, fallback);

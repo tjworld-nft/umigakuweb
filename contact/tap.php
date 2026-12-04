@@ -40,7 +40,8 @@ $source = $_SERVER['HTTP_ORIGIN'] ?? '';
 if ($source === '' || $source === 'null') $source = $_SERVER['HTTP_REFERER'] ?? '';
 $sourceHost = strtolower((string)parse_url($source, PHP_URL_HOST));
 if ($sourceHost === '' || !in_array($sourceHost, $allowedHosts, true)) tap_done(403);
-if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') tap_done(403);
+$sfs = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '';
+if ($sfs !== '' && $sfs !== 'same-origin') tap_done(403);
 
 // 明らかな bot は数えない（UA は判定に使うだけで保存しない）
 $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
@@ -60,7 +61,6 @@ function tap_dir() {
     $env = getenv('UMIGAKU_TAP_DIR'); // ローカル検証用。リクエストからは設定できない。
     if ($env) $candidates[] = $env;
     $candidates[] = dirname(__DIR__, 2) . '/private-data/umigaku-tap';
-    $candidates[] = rtrim(sys_get_temp_dir(), '/') . '/umigaku-tap-' . substr(hash('sha256', __DIR__), 0, 16);
     foreach ($candidates as $dir) {
         if ((is_dir($dir) || @mkdir($dir, 0700, true)) && is_writable($dir)) return $dir;
         if ($env) return null; // 検証中は別の場所へ書かない
@@ -73,6 +73,7 @@ if ($dir === null) tap_done(204);
 
 $now = new DateTime('now', new DateTimeZone('Asia/Tokyo'));
 $file = $dir . '/tap-' . $now->format('Y-m') . '.csv';
+if (is_link($file) || is_link($dir)) tap_done(204);
 $fp = @fopen($file, 'a');
 if (!$fp) tap_done(204);
 @chmod($file, 0600);
