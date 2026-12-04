@@ -5,9 +5,43 @@
      js/main.js?v=YYYYMMDD と、下の ASSET_V（js/ask.js の番号）を上げること。
    ========================================================================== */
 
+/* ==========================================================================
+   相談・予約につながるボタンが押された回数を数える（2026-12-04）
+   --------------------------------------------------------------------------
+   ・送るのは「ボタンの種類」と「ページのパス」だけ（/contact/tap.php）。
+     サーバーは日付と合わせて数えるだけで、IP・Cookie は保存しない。
+   ・sendBeacon が無いブラウザ、Do Not Track・GPC の人には何も送らない。
+   ・リンクの動きは止めない・遅らせない（preventDefault しない）。
+   ・相談シートの中のボタンは js/ask.js が ask_line / ask_form として送る。
+   ========================================================================== */
+window.umiTap = function (k) {
+  try {
+    if (!navigator.sendBeacon || !window.FormData) return;
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    var fd = new FormData();
+    fd.append('k', String(k));
+    fd.append('p', String(location.pathname || '/').slice(0, 80));
+    navigator.sendBeacon('/contact/tap.php', fd);
+  } catch (e) {}
+};
+document.addEventListener('click', function (e) {
+  try {
+    if (e.button) return;
+    var a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a || a.closest('.uask')) return;
+    if (window.__umiAskTrigger && window.__umiAskTrigger(a)) return;   /* 相談シートをひらくボタンは ask.js が ask_open で数える */
+    var h = a.getAttribute('href') || '';
+    var k = /^tel:/i.test(h) ? 'tel'
+      : /^https?:\/\/(lin\.ee|line\.me|page\.line\.me)\//i.test(h) ? 'line'
+      : /^https?:\/\/apps\.apple\.com\//i.test(h) ? 'appstore'
+      : '';
+    if (k) window.umiTap(k);
+  } catch (x) {}
+}, true);
+
 document.addEventListener('DOMContentLoaded', function () {
 
-  var ASSET_V = '2026111901';
+  var ASSET_V = '2026120401';
   var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ==========================================================================
@@ -182,6 +216,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var canAsk = !!(window.HTMLDialogElement && document.createElement('dialog').showModal);
   if (canAsk) {
+    window.__umiAskTrigger = askTrigger;
     document.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest && e.target.closest('a[href]');
@@ -191,9 +226,10 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       e.stopPropagation();                      /* page.js / home.js の「コピーしてLINE」は動かさない */
       if (a.closest('.mobile-nav')) closeNav();  /* メニューの中から押したら、メニューは閉じる */
+      var fallback = function () { if (/^https?:\/\/(lin\.ee|line\.me|page\.line\.me)\//.test(href)) window.umiTap('line'); window.location.href = href; };
       loadAsk().then(function (api) {
-        if (!api.open(ctx)) window.location.href = href;
-      }, function () { window.location.href = href; });
+        if (!api.open(ctx)) fallback();
+      }, fallback);
     }, true);
 
     /* 押す前に用意しておく：触れた瞬間／少し手が空いたとき（通信の節約を選んでいる人は、押してから） */
@@ -268,8 +304,11 @@ document.addEventListener('DOMContentLoaded', function () {
         prefetch: [{
           source: 'document',
           where: { and: [
-            { href_matches: '/*' },
-            { not: { href_matches: ['/contact/send_mail.php*', '/aow-learning/*', '/staff/*', '/games/*', '/video/*', '/image/*', '/*.pdf', '/*.zip'] } },
+            /* 道の決まりを文字のまま書くと、Google が URL とまちがえて拾い 404 になる（2026-11）。つなげて作る */
+            { href_matches: '/' + '*' },
+            { not: { href_matches: ['contact/send_mail.php', 'aow-learning/', 'staff/', 'games/', 'video/', 'image/', '.pdf', '.zip'].map(function (s) {
+              return '/' + (s.charAt(0) === '.' ? '*' + s : s + '*');
+            }) } },
             { not: { selector_matches: '[target=_blank], [download], [rel~=nofollow]' } }
           ] },
           eagerness: 'moderate'

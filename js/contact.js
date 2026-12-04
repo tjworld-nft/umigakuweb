@@ -125,6 +125,7 @@
 
   // 旧フォームからの戻りURLでも、従来の完了・エラー表示を維持する。
   var status = params.get('status');
+  if (status !== 'success' && window.umiTap) window.umiTap('form_open');
   if (status === 'success') {
     showSuccess();
     return;
@@ -201,6 +202,7 @@
         clearTimeout(timeout);
       }
       if (response.ok && data.success === true) {
+        if (window.umiTap) window.umiTap('form_sent');
         form.reset();
         showSuccess();
       } else {

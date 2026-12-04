@@ -92,6 +92,10 @@
   軽い clone で `check.py` を回すと `/image/fish/thumbs/…` が「画像なし」と出るが、リポジトリにはある（見かけの NG）。
 - 撮影で確かめるとき：Chrome は高さ 16,384px を超える画像を折り返すので、6,000px ずつに分けて撮る。トップは `?opening=off&ocean=off` で。
 
+- **ボタンが押された回数を数える（2026-12-04）**：`js/main.js` の `window.umiTap(k)` が `navigator.sendBeacon('/contact/tap.php')` で「種類・ページのパス」だけを送る。サーバーは `日付(JST),種類,パス` を公開フォルダの外 `/miura-diving.com/private-data/umigaku-tap/tap-YYYY-MM.csv` に1行足すだけ（IP・UA・Cookie は保存しない・bot と DNT/GPC は数えない・1か月5MBまで・失敗しても204）。
+  種類は `line`（lin.ee/line.me のリンク）・`tel`・`appstore`・`form_open`（/contact/ を開いた）・`form_sent`（送信できた）・`ask_open`／`ask_line`／`ask_form`（相談シート）。相談シートをひらく LINE ボタンは `line` ではなく `ask_open` で数える（二重に数えない）。種類を足すときは `tap.php` の `TAP_KINDS` と `.agents/seo/tools/tap_report.py`（git 外・読むだけの表）をそろえる。テスト `python3 .agents/tests/test_tap.py`。プライバシーポリシー 7章に1段落。
+  ブログは本体の ask.js を借りるが main.js を読まないので、`umiTap` が無い＝ブログからは送られない（入れるならブログの BaseLayout に同じ関数を足す）。
+
 ## お客様目線の見え方点検（2026-10-09・ブランチ fix/customer-view-2026-10）
 
 - 公開36ページ×5幅（375/430/768/1024/1440）をヘッドレスChromeで撮影・計測。横スクロール・画像切れ・下部固定バーがフッターを隠す問題は無し。
