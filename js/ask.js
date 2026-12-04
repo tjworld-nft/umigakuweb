@@ -434,11 +434,13 @@
 
     /* LINE：文面をコピーして、そのままリンクを開く（リンク自体は止めない） */
     function onLine() {
+      if (window.umiTap) window.umiTap('ask_line');
       var text = message();
       copy(text).then(function () { done(true); }, function () { done(false); });
     }
     $('[data-uask-line]').addEventListener('click', onLine);
     $('[data-uask-line2]').addEventListener('click', function () { copy(message()).catch(function () {}); });
+    $('[data-uask-form]').addEventListener('click', function () { if (window.umiTap) window.umiTap('ask_form'); });
 
     /* 頭をつまんで下へ引くと閉じる（スマホ） */
     (function drag() {
@@ -634,6 +636,7 @@
     lock();
     var px = window.pageXOffset, py = window.pageYOffset;
     dlg.showModal();
+    if (window.umiTap) window.umiTap('ask_open');
     var body = $('.uask__body'); if (body) body.scrollTop = 0;
     /* 開いた直後は、閉じるボタンではなくシートそのものに（スマホでキーボードを出さない） */
     try { $('.uask__sheet').setAttribute('tabindex', '-1'); $('.uask__sheet').focus({ preventScroll: true }); } catch (e) {}
