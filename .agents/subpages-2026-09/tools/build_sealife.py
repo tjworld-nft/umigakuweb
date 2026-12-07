@@ -27,7 +27,7 @@ from PIL import Image, ImageOps  # noqa: E402
 SITE = B.SITE
 BASE = B.BASE
 LINE = B.LINE
-MODIFIED = '2026-11-07'
+MODIFIED = '2026-12-08'
 SL_CSS_V = '20261114'
 FISH = os.path.join(SITE, 'image', 'fish')
 WEB = os.path.join(FISH, 'web')
@@ -129,6 +129,28 @@ def is_binomial(s):
 def area_of(c):
     # 題名の地名。旧拠点で撮った写真が混じる可能性があるので「城ヶ島」は入れない（2026-11-07 ディレクター）
     return '三浦・宮川湾の海' if '宮川湾' in c['spot'] else '三浦の海'
+
+
+def one_line(c):
+    # ひとことで答える1行（2026-12-08 SEO毎日の1手）。「〇〇 大きさ」などの小さな疑問に、図鑑の記録だけで答える。
+    name, size = c['name_ja'], c['size']
+    if size.startswith('卵嚢:'):
+        size_txt = f'ひとかたまり（卵嚢）が{size.split(":", 1)[1].strip()}'
+    else:
+        if name.endswith('（幼魚）'):
+            size = size.replace('（幼魚）', '')
+        note = ''
+        m = re.match(r'(.+?)（(浅場では.+)）$', size)
+        if m:
+            size, note = m.group(1), f'{m.group(2)}。'
+        size_txt = f'大きさは{size}'
+    place = '宮川湾' if '宮川湾' in c['spot'] else '三浦のビーチ'
+    ss = c['season']
+    when = '一年を通して' if set(ss) >= {'春', '夏', '秋', '冬'} else '・'.join(ss) + 'に'
+    lead = f'{name}は、{size_txt}' if size.startswith('卵嚢:') else f'{name}の{size_txt}'
+    if size.startswith('卵嚢:'):
+        note = ''
+    return f'{lead}。{note}図鑑の記録では、{place}の水深{c["depth"]}で、{when}見られます。'
 
 
 def short_desc(s, n=130):
@@ -283,6 +305,7 @@ def build_one(c, all_c, posts):
       <div class="sl-head__body">
         <figure class="sl-head__photo"><img src="{hero['src']}" alt="{esc(hero['alt'])}" width="{hero['w']}" height="{hero['h']}" fetchpriority="high" decoding="async"></figure>
         <div class="sl-head__text">
+          <p class="sl-head__lead" style="margin-bottom:.6rem"><b>ひとことで：</b>{esc(one_line(c))}</p>
           <p class="sl-head__lead">{esc(c['description'])}</p>
           <a class="sl-head__go" href="#about">図鑑の記録と見つけ方 ↓</a>
         </div>
