@@ -1,0 +1,156 @@
+{
+ "tsubameuoyg": {
+  "q": "ツバメウオは、大人になるとどう変わる？",
+  "young": {
+   "label": "子ども",
+   "size_cm": [
+    3,
+    10
+   ],
+   "text": "ごく小さいうちは茶色っぽく、水面近くをただよう枯れ葉にそっくりです。育つ途中は、背びれや腹びれがとても長くなります。"
+  },
+  "adult": {
+   "label": "大人",
+   "size_cm": 70,
+   "text": "体は丸く、銀色から灰色がかった色になります。目を通る暗い帯があります。大きさは最大で60〜70cmです。",
+   "size_note": "最大"
+  },
+  "why": "写真は、ひれが長くのびた、育つ途中の姿です。長いひれは、育つにつれて、体にくらべて短くなっていきます。",
+  "src": [
+   {
+    "name": "オーストラリア博物館",
+    "url": "https://australian.museum/learn/animals/fishes/roundface-batfish-platax-teira/"
+   },
+   {
+    "name": "Fishes of Australia",
+    "url": "https://fishesofaustralia.net.au/home/species/2210"
+   },
+   {
+    "name": "FishBase",
+    "url": "https://www.fishbase.se/summary/Platax-teira.html"
+   }
+  ],
+  "q_html": "ツバメウオは、<span class=\"nw\">大人になるとどう変わる？</span>"
+ },
+ "korodaiyg": {
+  "q": "コロダイは、大人になるとどう変わる？",
+  "young": {
+   "label": "子ども",
+   "size_cm": [
+    3,
+    8
+   ],
+   "text": "頭から尾へ向かって、太い帯の模様が走ります。浅い岩場で、体をくねらせて踊るように泳ぎます。"
+  },
+  "adult": {
+   "label": "大人",
+   "size_cm": 45,
+   "text": "帯は消え、青みのある灰色の体に、黄色やオレンジの点がたくさん並びます。ふつうは45cmほど、最大で約1mです。",
+   "size_note": "ふつう"
+  },
+  "why": "",
+  "src": [
+   {
+    "name": "国立科学博物館",
+    "url": "https://www.kahaku.go.jp/research/db/zoology/Fishes_of_Libong/data/p043_01b.html"
+   },
+   {
+    "name": "オーストラリア博物館",
+    "url": "https://australian.museum/image/Juvenile-Painted-Sweetlip"
+   }
+  ],
+  "q_html": "コロダイは、<span class=\"nw\">大人になるとどう変わる？</span>"
+ },
+ "aosahagiyg": {
+  "q": "アオサハギは、大人になると何cm？",
+  "young": {
+   "label": "子ども",
+   "size_cm": [
+    1,
+    3
+   ],
+   "text": "1〜3cmほどです。海藻や、木の枝のような形のヤギ（サンゴの仲間）のそばに、ちょこんといることが多い魚です。"
+  },
+  "adult": {
+   "label": "大人",
+   "size_cm": 7.5,
+   "text": "大人になっても小さく、体長は最大で7.5cmほどです。フグのように体をふくらませることができます。",
+   "size_note": "最大"
+  },
+  "why": "オスはメスより大きく育ち、体重は約2倍になるという研究があります。",
+  "src": [
+   {
+    "name": "FishBase",
+    "url": "https://www.fishbase.se/summary/Brachaluteres-ulvarum.html"
+   },
+   {
+    "name": "魚類学雑誌（J-STAGE）",
+    "url": "https://www.jstage.jst.go.jp/article/jji1950/41/4/41_4_397/_article/-char/en"
+   }
+  ],
+  "q_html": "アオサハギは、<span class=\"nw\">大人になると何cm？</span>"
+ },
+ "mitsuboshikurosuzumedai": {
+  "q": "ミツボシクロスズメダイの白い点は、大人で消える？",
+  "young": {
+   "label": "子ども",
+   "size_cm": [
+    1,
+    3
+   ],
+   "text": "黒い体に白い点があります。おでこに1つ、体の左右に1つずつで「三つ星」です。イソギンチャクのまわりで暮らします。"
+  },
+  "adult": {
+   "label": "大人",
+   "size_cm": 14,
+   "text": "おでこの点は消え、体の横の点も小さくなり、見えなくなることもあります。大きさは最大で13〜14cmです。",
+   "size_note": "最大"
+  },
+  "why": "育つとイソギンチャクの中では暮らせなくなり、岩やサンゴのまわりで群れます。",
+  "src": [
+   {
+    "name": "オーストラリア博物館",
+    "url": "https://australian.museum/learn/animals/fishes/three-spot-dascyllus-dascyllus-trimaculatus-ruppell-1829/"
+   },
+   {
+    "name": "Fishes of Australia",
+    "url": "https://fishesofaustralia.net.au/home/species/349"
+   },
+   {
+    "name": "FishBase",
+    "url": "https://www.fishbase.se/summary/Dascyllus-trimaculatus.html"
+   }
+  ],
+  "q_html": "ミツボシクロスズメダイの白い点は、<span class=\"nw\">大人で消える？</span>"
+ },
+ "ishidai": {
+  "q": "イシダイの縞は、大人になると消える？",
+  "young": {
+   "label": "子ども",
+   "size_cm": null,
+   "text": "白と黒の縞がくっきりしています。小さいうちは、流れ藻などの浮いている物について海をただよいます。"
+  },
+  "adult": {
+   "label": "大きく育った大人",
+   "size_cm": 80,
+   "text": "とくにオスは縞がうすれて消えやすく、口のまわりの黒さが目立ちます。大きさは最大で80cmです。",
+   "size_note": "最大"
+  },
+  "why": "縞の消え方には差があり、縞が残っている大人もいます。",
+  "src": [
+   {
+    "name": "三重県水産研究所",
+    "url": "https://www.pref.mie.lg.jp/suigi/hp/87043017677.htm"
+   },
+   {
+    "name": "オレゴンコースト水族館",
+    "url": "https://aquarium.org/animals/banded-knifejaw/"
+   },
+   {
+    "name": "FishBase",
+    "url": "https://www.fishbase.se/summary/Oplegnathus-fasciatus.html"
+   }
+  ],
+  "q_html": "イシダイの縞は、<span class=\"nw\">大人になると消える？</span>"
+ }
+}
