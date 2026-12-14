@@ -29,7 +29,7 @@ SITE = B.SITE
 BASE = B.BASE
 LINE = B.LINE
 MODIFIED = '2026-12-14'
-SL_CSS_V = '20261114'
+SL_CSS_V = '20261215'
 FISH = os.path.join(SITE, 'image', 'fish')
 WEB = os.path.join(FISH, 'web')
 MENTIONS = os.path.join(HERE, 'sealife-mentions.json')  # 種ごとの照合結果だけ（本文なし・リポジトリに入れてよい）
@@ -45,6 +45,10 @@ NOT_SPECIES = ['umiushi', 'doku']
 UMIUSHI_FINDER_EXTRA = ['amefurashi']
 # 「毒のある生き物・ない生き物」(/sea-life/doku/) に載せた種（そのページへのリンクを出す）
 DOKU_IDS = ['minokasago', 'oniokoze', 'gonzui', 'akaei', 'hirataei', 'yuureikurage', 'koibo-umiushi', 'hotateumihebi', 'utsubo', 'nekozame']
+
+# 「大人になると、どう変わる？」の節（2026-12-15）。文と出どころの正本は sealife-grow.json（公の図鑑・博物館で確かめたことだけ）
+GROW = json.load(open(os.path.join(HERE, 'sealife-grow.json'), encoding='utf-8'))
+GROW_MODIFIED = '2026-12-15'
 
 esc = B.esc
 KATA = r'[゠-ヿㇰ-ㇿｦ-ﾟ]'  # カタカナ（長音「ー」と中黒も含む）
@@ -206,6 +210,53 @@ def card(x):
           </a>'''
 
 
+def grow_section(c, all_c):
+    g = GROW.get(c['id'])
+    if not g:
+        return ''
+
+    def top(v):
+        return max(v) if isinstance(v, list) else v
+
+    def label(k):
+        v = k['size_cm']
+        return '〜'.join(str(x) for x in v) + 'cm' if isinstance(v, list) else f'{k.get("size_note", "")}約{v}cm'
+    y, a = g['young'], g['adult']
+    bars = ''
+    if y.get('size_cm') and a.get('size_cm'):
+        big = top(a['size_cm'])
+        row = '\n'.join(
+            f'          <li><b>{esc(k["label"])}</b><span class="sl-bar" aria-hidden="true"><i style="width:{max(2, round(top(k["size_cm"]) / big * 100))}%"></i></span><span>{label(k)}</span></li>'
+            for k in (y, a))
+        bars = f'''        <ul class="sl-bars">
+{row}
+        </ul>
+'''
+    why = f'        <p class="sl-grow__why">{esc(g["why"])}</p>\n' if g.get('why') else ''
+    src = '・'.join(f'<a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["name"])}</a>' for x in g['src'])
+    names = {x['id']: x['name_ja'] for x in all_c}
+    others = ''.join(f'<a href="/sea-life/{i}/#grow">{esc(re.sub("（幼魚）", "", names[i]))}</a>' for i in GROW if i != c['id'])
+    return f'''
+    <!-- ============================================================
+         GROW — 大人になると、どう変わる？（tools/sealife-grow.json）
+         ============================================================ -->
+    <section id="grow" class="sec sec--soft" aria-labelledby="grow-title">
+      <div class="h-wrap">
+        <div class="sec-head">
+          <span class="h-label">Grow up <small>子どもと大人</small></span>
+          <h2 id="grow-title" class="h-title">{g['q_html'] if g.get('q_html') else esc(g['q'])}</h2>
+        </div>
+        <div class="grid grid--2">
+          <div class="card sl-tip"><span class="tag">{esc(y['label'])}</span><p>{esc(y['text'])}</p></div>
+          <div class="card sl-tip"><span class="tag">{esc(a['label'])}</span><p>{esc(a['text'])}</p></div>
+        </div>
+{bars}{why}        <p class="sl-note">大人の姿の出どころ：{src}（2026年12月に確認）</p>
+        <p class="sl-grow__more"><b>ほかの魚の、子どもと大人：</b>{others}</p>
+      </div>
+    </section>
+'''
+
+
 def build_one(c, all_c, posts):
     cid = c['id']
     name = c['name_ja']
@@ -237,7 +288,7 @@ def build_one(c, all_c, posts):
     graph = [
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': desc,
          'isPartOf': {'@id': BASE + '/#website'}, 'inLanguage': 'ja', 'breadcrumb': {'@id': url + '#breadcrumb'},
-         'dateModified': MODIFIED, 'primaryImageOfPage': {'@id': url + '#photo-1'},
+         'dateModified': GROW_MODIFIED if cid in GROW else MODIFIED, 'primaryImageOfPage': {'@id': url + '#photo-1'},
          'image': [{'@id': f'{url}#photo-{i}'} for i in range(1, len(photos) + 1)],
          'about': {'@type': 'Thing', 'name': name, 'alternateName': alt_names if len(alt_names) > 1 else alt_names[0]},
          'publisher': {'@id': BASE + '/#org'}},
@@ -307,12 +358,12 @@ def build_one(c, all_c, posts):
         <div class="sl-head__text">
           <p class="sl-head__lead" style="margin-bottom:.6rem"><b>ひとことで：</b>{esc(one_line(c))}</p>
           <p class="sl-head__lead">{esc(c['description'])}</p>
-          <a class="sl-head__go" href="#about">図鑑の記録と見つけ方 ↓</a>
+{'          <a class="sl-head__go" href="#grow">子どもと大人のちがい ↓</a>' + chr(10) if cid in GROW else ''}          <a class="sl-head__go" href="#about">図鑑の記録と見つけ方 ↓</a>
           <a class="sl-head__go" href="#go">三浦で潜るコースと料金 ↓</a>
         </div>
       </div>
     </section>
-
+{grow_section(c, all_c)}
     <!-- ============================================================
          FACTS — 図鑑の記録（2枚目からの写真）
          ============================================================ -->

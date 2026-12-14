@@ -42,6 +42,17 @@
 .sl-mid { margin-top: 1.4rem; text-align: center; }
 .sl-trial { margin-top: .7rem; text-align: center; font-size: .9rem; color: var(--text-sub); }
 
+/* 大人になると、どう変わる？（大きさの横棒は、その魚の大人を100%とした長さ） */
+.sl-bars { list-style: none; margin: 1.2rem 0 0; padding: 1rem 1.1rem; display: grid; gap: .6rem; border-radius: 16px; background: #fff; border: 1px solid var(--border); }
+.sl-bars li { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) 7em; gap: .7rem; align-items: center; font-size: .9rem; color: var(--ink); }
+.sl-bars li > span:last-child { font-weight: 700; white-space: nowrap; }
+.sl-bar { height: 14px; border-radius: 999px; background: #E9F3F6; overflow: hidden; }
+.sl-bar i { display: block; height: 100%; border-radius: 999px; background: var(--teal-ink); }
+.sl-grow__why { margin-top: 1rem; font-size: .98rem; line-height: 1.85; color: var(--text-dark); }
+.sl-grow__more { display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; margin-top: 1rem; font-size: .9rem; color: var(--text-dark); }
+.sl-grow__more b { flex-basis: 100%; }
+.sl-grow__more a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--teal-ink); font-weight: 700; text-decoration: none; }
+
 /* ブログに出てきた日 */
 .sl-blog { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
 .sl-blog a {
