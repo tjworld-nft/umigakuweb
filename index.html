@@ -38,9 +38,9 @@
   <!-- 最初の表示に要るものを先に。写真はヒーローのLCP候補 -->
   <link rel="preload" as="image" href="image/optimized/home-hero-soft-diving.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css?v=2026111501">
-  <link rel="stylesheet" href="css/home.css?v=2026111903">
+  <link rel="stylesheet" href="css/home.css?v=2026121401">
 
-  <!-- オープニング「水面へ」（来るたびに1回・約6秒・押せばすぐ消える）。
+  <!-- オープニング「水面へ」（等速の全編を映像欄から再生。予約や料金をすぐ見られるよう自動再生はオフ）。
        ここでは「出すかどうか」を決めて、最初の描画から海の絵を敷き、動画を取りに行くだけ。本体は js/opening.js。
        スタイルシートの後ろに置く（前に置くと、遅い回線で動画がCSSと回線を取り合い、最初の表示が0.5秒遅れた＝実測）。
        出さない条件：30分以内に見た（＝同じ訪問の続き。18e5ミリ秒）／動きを減らす設定／省データ・2G・非力な端末／ページ途中へのリンク／サイト内の移動・戻る／裏のタブ／検索エンジンの巡回。
@@ -54,7 +54,7 @@
   </style>
   <script>
   (function(w,d){try{
-    var ON=1,K='umigaku.op',q=location.search,m=w.matchMedia,R=d.documentElement;
+    var ON=0,K='umigaku.op',q=location.search,m=w.matchMedia,R=d.documentElement;
     if(!/[?&]opening=1/.test(q)){
       if(!ON||/[?&]opening=off/.test(q)||location.hash)return;
       if(!m||m('(prefers-reduced-motion: reduce)').matches)return;
@@ -78,7 +78,7 @@
       try{v.removeAttribute('src');v.load();w.dispatchEvent(new Event('umigaku:opening-end'))}catch(e){}},1500);
   }catch(e){}})(window,document);
   </script>
-  <script src="js/opening.js?v=2026101103" async fetchpriority="high"></script>
+  <script src="js/opening.js?v=2026101103" defer></script>
 
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、
        文字の組み替え＝レイアウトのずれを起こさない。2回目以降はキャッシュ済みのZen Maruで出る） -->
@@ -270,8 +270,6 @@
         <a href="https://miura-diving.com/marine-activity/">スノーケリング</a>
         <a href="https://miura-diving.com/sea-life/">海の生き物図鑑</a>
         <a href="https://miura-diving.com/blog/">ブログ</a>
-        <a href="#mydry-campaign" class="nav-campaign" data-expires="2027-01-01">マイドライ割<span class="nav-campaign__date"> 12/31まで</span></a>
-        <a href="#fuyuskill-campaign" class="nav-campaign nav-campaign--fuyu" data-expires="2027-01-01">冬スキル割</a>
         <a href="#contact" class="nav-cta"><svg class="fa-svg" aria-hidden="true"><use href="#i-line"/></svg>予約・相談</a>
       </nav>
 
@@ -294,10 +292,8 @@
       <a href="https://miura-diving.com/instructor/">インストラクター紹介</a>
       <a href="https://miura-diving.com/blog/">ブログ</a>
       <a href="https://miura-diving.com/kaisuken/" class="nav-campaign nav-campaign--kaisuken">海の回数券（ファンダイビング）</a>
-      <a href="#mydry-campaign" class="nav-campaign" data-expires="2027-01-01">マイドライ割 12/31まで</a>
-      <a href="#fuyuskill-campaign" class="nav-campaign nav-campaign--fuyu" data-expires="2027-01-01">冬スキル割 11月から</a>
       <div class="mobile-nav-cta">
-        <a href="https://lin.ee/kK3d5p2" class="btn-line" target="_blank" rel="noopener noreferrer"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
+        <a href="https://lin.ee/kK3d5p2" class="btn-line" target="_blank" rel="noopener noreferrer"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>空き日程を相談</a>
         <a href="/contact/?from=home-nav#form" class="btn btn--coral">予約・お問い合わせフォーム</a>
       </div>
     </div>
@@ -306,58 +302,31 @@
   <!-- ============================================================
        HERO（水面の上）— 写真は差し替えない。水は js/ocean が重ねる
        ============================================================ -->
-  <section class="hero hero--soft" id="top" aria-labelledby="hero-title" data-ocean-hero>
-    <div class="hero-bubble" aria-hidden="true"></div>
-    <div class="hero-bubble" aria-hidden="true"></div>
-    <div class="hero-bubble" aria-hidden="true"></div>
-
-    <div class="hero-bg">
-      <img src="image/optimized/home-hero-soft-diving.webp" alt="明るい三浦の海ではじめてのダイビングを楽しむ様子" width="1800" height="1014" loading="eager" fetchpriority="high" decoding="async">
+  <section class="hero hero--soft" id="top" aria-labelledby="hero-title">
+    <div class="hero-scene" data-ocean-hero>
+      <div class="hero-bg">
+        <img src="image/optimized/home-hero-soft-diving.webp" alt="明るい三浦の海ではじめてのダイビングを楽しむ様子" width="1800" height="1014" loading="eager" fetchpriority="high" decoding="async">
+      </div>
     </div>
 
     <div class="hero-content">
-      <!-- 年末年始のお知らせ1行（お休み 2026-12-28〜2027-01-03）。押すと相談シートがひらく（data-ask）。
-           文は、すぐ下の小さな script が日付（日本時間）で入れかえる。表示の前に走るので、ずれない。
-           2027-01-04 からは script と home.js（data-expires）が外す。1月中に、この a と script を HTML からも消す。
-           日付は js/ask.js の CLOSED・contact/send_mail.php の $closed_periods と同じ（3か所） -->
-      <a href="https://lin.ee/kK3d5p2" class="hero-notice" id="hero-notice" data-ask data-expires="2027-01-04" target="_blank" rel="noopener noreferrer"><span class="hero-notice__flag">年末年始</span><span class="hero-notice__text"><span class="seg">年内は12/27(日)まで</span><span class="seg">12/28〜1/3 お休み・1/4(月)から</span><span class="seg">日にちだけ先にどうぞ</span></span><span class="hero-notice__arrow" aria-hidden="true">›</span></a>
-      <script>
-      (function () {
-        var el = document.getElementById('hero-notice'); if (!el) return;
-        var n = new Date(), j = new Date(n.getTime() + n.getTimezoneOffset() * 60000 + 9 * 3600000);
-        var t = j.getFullYear() + '-' + ('0' + (j.getMonth() + 1)).slice(-2) + '-' + ('0' + j.getDate()).slice(-2);
-        var phases = [
-          ['2026-12-20', ['年内は12/27(日)まで', '12/28〜1/3 お休み・1/4(月)から', '日にちだけ先にどうぞ']],
-          ['2026-12-27', ['年内さいごの週末は12/26・27', '12/28〜1/3 お休み・新年は1/4(月)から']],
-          ['2027-01-03', ['お休み中です（1/3まで）', '1/4(月)から順にお返事します', '初潜りのご相談はどうぞ']]
-        ];
-        for (var i = 0; i < phases.length; i++) {
-          if (t <= phases[i][0]) {
-            el.querySelector('.hero-notice__text').innerHTML = phases[i][1].map(function (x) { return '<span class="seg">' + x + '</span>'; }).join('');
-            return;
-          }
-        }
-        el.parentNode.removeChild(el);
-      })();
-      </script>
-      <!-- マイドライ割・冬スキル割の札は、2026-11-19 にここから外した（吉田さん「ごちゃごちゃしてきた。下にあるからここはいらない」）。
-           特典の枠は、下の水の帯 #mydry-campaign・#fuyuskill-campaign と、メニューの札に残っている。ここに札を足すときは、年末年始の1行と合わせて2つまでにする -->
-      <p class="hero-eyebrow"><span class="nw">神奈川・三浦半島</span><span class="sep" aria-hidden="true">｜</span><span class="nw">城ヶ島・宮川湾のダイビングスクール</span></p>
+      <a href="/contact/?from=home-holiday#form" class="hero-notice" data-ask data-expires="2027-01-04">12/28〜1/3 休業　新年は1/4から <span aria-hidden="true">›</span></a>
+      <p class="hero-eyebrow">神奈川・三浦半島　城ヶ島と宮川湾</p>
       <h1 id="hero-title"><span class="ln">泳げなくても、</span><span class="ln">ひとりでも。</span><br><span class="ln">三浦の海で、</span><span class="ln">ダイビングを。</span></h1>
-      <p class="hero-sub">体験ダイビングからPADIライセンス、ブランク明けまで。インストラクター1名につき最大4名の少人数で、あなたのペースに合わせます。</p>
-      <div class="hero-buttons">
-        <a href="https://lin.ee/kK3d5p2" class="btn-line" target="_blank" rel="noopener noreferrer"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空き日程を聞く</a>
-        <a href="#finder" class="btn btn--ghost">自分に合うコースを探す</a>
+      <div class="hero-fares" aria-label="器材レンタル込みの税込料金">
+        <a href="/trial-diving/"><span>体験ダイビング</span><strong>¥19,800</strong><small>半日・器材込み</small></a>
+        <a href="/license/"><span>PADIライセンス取得</span><strong>¥64,900</strong><small>実技最短2日・器材込み</small></a>
       </div>
+      <p class="hero-sub">料金は税込。京急三崎口駅から無料送迎（要予約）</p>
+      <div class="hero-buttons">
+        <a href="#finder" class="hero-compare">コースと料金を見る <span aria-hidden="true">↓</span></a>
+        <a href="/contact/?from=home-hero#form" class="hero-ask" data-ask>空き日程を相談する</a>
+      </div>
+      <p class="hero-help">日程が未定でも、LINE・フォームで相談できます。</p>
       <button type="button" class="hero-play" data-film="pv">
         <span class="ring"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
-        98秒の映像で見る<small>1:38</small>
+        三浦の海を映像で見る<small>1:38</small>
       </button>
-    </div>
-
-    <div class="scroll-hint" aria-hidden="true">
-      <span>SCROLL</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
     </div>
   </section>
 
@@ -373,31 +342,97 @@
       </ul>
     </section>
 
-    <!-- 海の回数券（2026-11-19〜・常設）。新しい目玉なので、最初の画面のすぐ下に、券の形の帯で置く（吉田さんの希望）。
-         ヒーロー（最初の画面）には足さない（小さいスマホで LINE のボタンが最初の画面から出てしまうため）。
-         値段・券の種類・払い方を変えたら、ここ・#courses の .course__deal と .perk--kaisuken も直す（正本 .agents/kaisuken-campaign.md） -->
-    <section id="kaisuken-band" class="kband" aria-labelledby="kband-title">
-      <a class="kband__ticket" href="https://miura-diving.com/kaisuken/">
-        <div class="kband__main">
-          <p class="kband__flag"><span>新しく始めました</span>ファンダイビングの回数券</p>
-          <h2 class="kband__title" id="kband-title"><span class="nw">次の海を、</span><span class="nw">先に持っておく。</span></h2>
-          <p class="kband__lead"><span class="nw">「海の回数券」は、</span><span class="nw">ファンダイビング</span><span class="nw">（城ヶ島のビーチ2本）を、</span><span class="nw">先にまとめて買う券です。</span><span class="nw">Cカードをお持ちの方向け。</span><span class="nw">期限は買った日から1年で、</span><span class="nw">月に何回でも使えます。</span></p>
+    <section id="finder" class="finder" aria-labelledby="finder-title">
+      <div class="h-wrap" id="courses">
+        <p id="mydry-campaign" class="path-legacy"><a href="/mydry/#terms">以前のご案内をお持ちの方へ。ご注文特典の適用条件と受講期限を見る →</a></p>
+        <div class="h-center">
+          <span class="h-label">Courses</span>
+          <h2 id="finder-title" class="h-title">コースと料金</h2>
+          <p class="h-lead">お一人分の税込料金です。<br class="sp-only">冬のドライスーツもレンタルに含まれます。</p>
         </div>
-        <div class="kband__stub">
-          <ul class="kband__prices" role="list">
-            <li><b>3回券</b><span>¥36,000</span></li>
-            <li><b>6回券</b><span>¥69,000</span></li>
-            <li><b>12回券</b><span>¥138,000</span></li>
-          </ul>
-          <p class="kband__note">税込。通常は1回 ¥13,200。お支払いは、カード・振込・現金から。</p>
-          <span class="kband__go">海の回数券を見る</span>
+        <div class="paths">
+          <article class="path" id="finder-first">
+            <a class="path-main" href="/trial-diving/">
+              <img src="image/optimized/enjoy-shallow-peace.webp" width="800" height="534" alt="浅瀬でピースする体験ダイビングの参加者" loading="lazy" decoding="async">
+              <div class="path-body">
+                <p class="path-lead">一度潜ってみたい</p>
+                <h3>体験ダイビング</h3>
+                <p class="path-price">¥19,800</p>
+                <p class="path-inc">半日・1ダイブ<br>レンタル器材込み</p>
+                <p class="path-note">10歳から。ライセンス不要。</p>
+                <span class="path-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="path-ask" data-ask="trial" href="/contact/?from=home-trial&amp;category=体験ダイビング#form" aria-label="体験ダイビングの空きを聞く">空きを聞く</a>
+          </article>
+          <article class="path" id="finder-license">
+            <a class="path-main" href="/license/">
+              <img src="image/optimized/pooldive.webp" width="1600" height="1200" alt="プールでインストラクターと練習する様子" loading="lazy" decoding="async">
+              <div class="path-body">
+                <p class="path-lead">資格を取りたい</p>
+                <h3>ライセンス取得</h3>
+                <p class="path-price">¥64,900</p>
+                <p class="path-inc">実技2日の総額<br>レンタル器材込み</p>
+                <p class="path-note">PADIの入門コース。<br>学科は自宅で。</p>
+                <span class="path-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="path-ask" data-ask="license" href="/contact/?from=home-license&amp;category=OWDライセンス#form" aria-label="ライセンス取得の空きを聞く">空きを聞く</a>
+          </article>
+          <article class="path" id="finder-blank">
+            <a class="path-main" href="/refresh/">
+              <img src="image/optimized/dive.webp" width="1200" height="900" alt="水中でOKサインを出すダイバー" loading="lazy" decoding="async">
+              <div class="path-body">
+                <p class="path-lead">久しぶりに潜りたい</p>
+                <h3>リフレッシュ</h3>
+                <p class="path-price">¥25,300</p>
+                <p class="path-inc">復習＋海で1ダイブ<br>レンタル器材込み</p>
+                <p class="path-note">器材持参なら¥19,800。</p>
+                <span class="path-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="path-ask" data-ask="refresh" href="/contact/?from=home-refresh&amp;category=リフレッシュ#form" aria-label="リフレッシュの空きを聞く">空きを聞く</a>
+          </article>
+          <article class="path" id="finder-fun">
+            <a class="path-main" href="/fun-diving/">
+              <img src="image/sub/fun-hero-800.webp" width="800" height="600" alt="宮川湾の海中を泳ぐダイバー" loading="lazy" decoding="async">
+              <div class="path-body">
+                <p class="path-lead">Cカードを持っている</p>
+                <h3>ファンダイビング</h3>
+                <p class="path-price">¥18,700</p>
+                <p class="path-inc">城ヶ島ビーチ2本<br>レンタル器材込み</p>
+                <p class="path-note">器材持参なら¥13,200。<br>ボートも選べます。</p>
+                <span class="path-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="path-ask" data-ask="fun" href="/contact/?from=home-fun&amp;category=ファンダイビング#form" aria-label="ファンダイビングの空きを聞く">空きを聞く</a>
+          </article>
         </div>
-      </a>
+        <p class="path-fine">ライセンス講習は冬も実技2日が基本です。3日目が必要な場合は、追加の器材レンタル代¥5,500のみかかります。</p>
+        <div class="path-links">
+          <a href="/advanced/">アドバンス講習 <b>¥70,800〜</b></a>
+          <a href="/specialty/">スペシャルティ講習</a>
+          <a href="/marine-activity/">スノーケリング <b>大人 ¥7,700</b></a>
+        </div>
+        <div class="path-help">
+          <p><b>どれにするか迷ったら</b><br>泳ぎのことも、最後に潜った日のことも、気軽に聞かせてください。</p>
+          <a class="link-arrow" data-ask="unsure" href="/contact/?from=home-unsure&amp;category=その他#form">コース選びを相談する</a>
+        </div>
+        <details class="path-info">
+          <summary>日程変更・キャンセルと器材レンタル</summary>
+          <p>空きがあれば日程変更は無料です。キャンセルは開催日前日の17時まで無料。海況不良で当校が中止した場合もキャンセル料はかかりません。</p>
+          <p>フルセットのレンタルは1日¥5,500。マスクなどの単品もあります。<a href="/fun-diving/#rental">器材のレンタル料金</a>・<a href="/gear/">器材の選び方</a></p>
+          <p>オープンウォーターとアドバンスをまとめて受講すると講習費が¥5,000引きになります。<a href="/padi/">PADIのコースの順番</a>・<a href="/c-card/">Cカードとは</a></p>
+        </details>
+        <nav class="path-perks" aria-label="回数券と特典">
+          <a href="/kaisuken/" id="kaisuken-band">海の回数券</a>
+          <a href="/buddy/">お友達紹介のバディ割</a>
+          <a href="/tsuzukeru/">次回予約のつづける割</a>
+          <a href="/fuyu-skill/" id="fuyuskill-campaign" data-expires="2027-01-01">冬スキル割（年内の開催は12/27まで）</a>
+        </nav>
+      </div>
     </section>
 
-    <!-- ============================================================
-         FILM — 水面を抜けて、水の中へ（WebGPUの水はこの帯に載る）
-         ============================================================ -->
     <section id="film" class="dive-band" aria-labelledby="film-title" data-ocean-panel>
       <div class="sc-waterline" data-ocean-waterline aria-hidden="true"></div>
 
@@ -405,7 +440,7 @@
         <span class="h-label">Brand Film <small>プロモーション映像</small></span>
         <h2 id="film-title">98秒で、三浦の海へ潜る。</h2>
         <p>ひと粒の光が、波になり、海になる。<br class="sp-only">はじめての人も、ライセンスを取りたい人も、ブランクがある人も、潜る場所を探している人も。</p>
-        <!-- サイトを開いたときのオープニング（js/opening.js）を、音ありでもう一度。押した人にだけ流れる -->
+        <!-- オープニングはここから音ありで再生 -->
         <button type="button" class="op-replay" data-opening="sound">
           <svg aria-hidden="true"><use href="#i-sound-on"/></svg>オープニングを音ありで見る<small>7秒</small>
         </button>
@@ -427,7 +462,7 @@
           <li><button type="button" data-film="pv" data-t="27.3">はじめての人へ <time>0:27</time></button></li>
           <li><button type="button" data-film="pv" data-t="32.7">ライセンスを取りたい人へ <time>0:32</time></button></li>
           <li><button type="button" data-film="pv" data-t="38.0">ブランクがある人へ <time>0:38</time></button></li>
-          <li><button type="button" data-film="pv" data-t="43.3">“迷子ダイバー”へ <time>0:43</time></button></li>
+          <li><button type="button" data-film="pv" data-t="43.3">ファンダイビングへ <time>0:43</time></button></li>
           <li><button type="button" data-film="pv" data-t="48.7">少人数制 <time>0:48</time></button></li>
           <li><button type="button" data-film="pv" data-t="54.0">PADIコースディレクター <time>0:54</time></button></li>
           <li><button type="button" data-film="pv" data-t="64.7">城ヶ島・宮川湾 <time>1:04</time></button></li>
@@ -464,101 +499,6 @@
         </div>
       </div>
 
-      <!-- マイドライ割（2026/10/1〜12/31の注文）。2027/1/1になるとJSが自動で外す。
-           期間が終わったら、この div・ナビのピル2つを HTML からも削除する（ヒーローの札は 2026-11-19 に外した） -->
-      <div id="mydry-campaign" class="sc" data-expires="2027-01-01">
-        <div class="sc-head">
-          <span class="sc-label">My Dry Campaign</span>
-          <h2>マイドライ割は<span class="sc-hl">12月31日まで</span></h2>
-          <p class="sc-lead">ドライスーツを作ると、<strong>ドライスーツ・ダイバーSP講習が半額</strong>。<br class="sp-only">届いた自分の一着で、着方と浮力の取り方から練習できます。</p>
-          <p class="sc-count" data-deadline-days="2026-12-31">ご注文の受付は<span class="days">12月31日まで</span></p>
-        </div>
-        <!-- スマホでは、題・期限・入口だけを見せて、中身はたたんでおく（js/home.js。メニューの札から来たときは開く） -->
-        <div class="sc-fold">
-          <button type="button" class="sc-toggle" aria-expanded="false" aria-controls="mydry-more"><span class="sc-toggle__t">内容を見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <a class="sc-jump" href="/mydry/">くわしいページへ <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="sc-more" id="mydry-more">
-        <div class="sc-grid">
-          <a class="sc-card" href="/mydry/">
-            <span class="sc-card__tag">Cカードをお持ちの方</span>
-            <h3>ドライスーツ・ダイバーSP講習が半額</h3>
-            <div class="sc-card__price">
-              <span class="sc-card__price-label">ドライSP講習（税込）</span>
-              <span class="sc-card__price-now">¥13,750</span>
-              <span class="sc-card__price-was">通常 ¥27,500</span>
-            </div>
-            <ul class="sc-card__points">
-              <li>体を測って作るオーダーの一着（MOBBY'S）</li>
-              <li>ご注文から届くまで約3週間</li>
-              <li>講習は届いてから、2027年3月31日まで</li>
-            </ul>
-            <span class="sc-card__go">マイドライ割をくわしく見る <span aria-hidden="true">→</span></span>
-          </a>
-          <a class="sc-card sc-card--aow" href="/mydry/">
-            <span class="sc-card__tag">これからライセンスを取る方</span>
-            <h3>オープンウォーター講習のレンタル器材代が無料</h3>
-            <div class="sc-card__price">
-              <span class="sc-card__price-label">OWD講習の総額（税込）</span>
-              <span class="sc-card__price-now">¥53,900</span>
-              <span class="sc-card__price-was">通常 ¥64,900</span>
-            </div>
-            <ul class="sc-card__points">
-              <li>レンタル器材2日分（¥11,000）が無料</li>
-              <li>ドライSP講習の半額も合わせて使えます</li>
-              <li>注文は講習の最終日から2週間以内でOK</li>
-            </ul>
-            <span class="sc-card__go">条件をくわしく見る <span aria-hidden="true">→</span></span>
-          </a>
-        </div>
-        <p class="sc-note">
-          ※特典は、2026年12月31日までに三浦 海の学校でドライスーツをお申し込みの方が対象です。ドライスーツの価格はモデルで変わるため、<strong>お見積もりは公式LINEで</strong>お出しします。お支払いは先払い、オーダー品のためご注文後のキャンセルはできません。「つづける割」とは併用でき、「バディ割」とはどちらか一方です。
-        </p>
-        <div class="sc-cta">
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="マイドライ割の見積もりを知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで見積もりを聞く</a>
-          <p class="sc-cta__note">友だち追加後、「<strong>マイドライ割</strong>」と一言送るだけでOKです。見積もりだけでも大丈夫です。</p>
-        </div>
-        </div>
-      </div>
-
-      <!-- 冬スキル割（2026/11〜・はじめるのは12/31まで）。2027/1/1になるとJSが自動で外す。
-           期間が終わったら、この div・ナビのピル2つ（PCとスマホのメニュー）を HTML からも削除する（ヒーローの札は 2026-11-19 に外した）。
-           日程はリクエスト制（決まった開催日は書かない）。
-           組み方・金額・条件はページ（/fuyu-skill/）に置き、ここは特典の一文と入口だけにする -->
-      <div id="fuyuskill-campaign" class="sc" data-expires="2027-01-01">
-        <div class="sc-head">
-          <span class="sc-label">Winter Skill Campaign</span>
-          <h2>冬スキル割、<span class="sc-hl">はじめるのは12月31日まで</span></h2>
-          <p class="sc-lead">2026年11月から、スペシャルティを5つ受けたら、<strong>6つ目の講習料から最大¥27,500引き</strong>（税込・¥27,500のコースは無料・<span style="display:inline-block">レンタル器材は別）。</span><br class="sp-only">お支払いは1つずつ。休みにまとめても、<span style="display:inline-block">月に1コースずつでも。</span></p>
-          <p class="sc-count" data-deadline-days="2026-12-31">1つ目の期限は、<span class="days">12月31日まで</span></p>
-          <p class="sc-closed" data-expires="2027-01-01">※ 12/28〜1/3 はお休みのため、年内に1つ目を受けられるのは 12/27(日) までです。</p>
-        </div>
-        <div class="sc-fold">
-          <button type="button" class="sc-toggle" aria-expanded="false" aria-controls="fuyuskill-more"><span class="sc-toggle__t">内容を見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <a class="sc-jump" href="/fuyu-skill/">くわしいページへ <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="sc-more" id="fuyuskill-more">
-        <a class="sc-feature" href="/fuyu-skill/">
-          <img class="sc-feature__img" src="image/fuyu-skill/season-01.webp" alt="ドライスーツで冬の三浦の海を泳ぐクラゲ帽子の女の子のイラスト" width="800" height="600" loading="lazy" decoding="async">
-          <span class="sc-feature__body">
-            <span class="sc-card__tag">Cカードをお持ちの方</span>
-            <span class="sc-feature__title"><span class="nw">スペシャルティを5つ受けたら、</span><span class="nw">6つ目の講習料から</span><span class="nw">最大¥27,500引き</span></span>
-            <span class="sc-card__points" role="list">
-              <span role="listitem">お支払いは1コースずつ。途中でやめても違約金はありません</span>
-              <span role="listitem">日程はご希望の日で。平日も週末も1名から（ボートも）</span>
-              <span role="listitem">オープンウォーターの方は9コース、アドバンスの方は11コースから選べます</span>
-              <span role="listitem">1つ目は12月31日までに。5つの認定は2027年6月30日まで</span>
-            </span>
-            <span class="sc-card__go">冬スキル割をくわしく見る <span aria-hidden="true">→</span></span>
-          </span>
-        </a>
-        <div class="sc-cta sg-cta" style="justify-content:center">
-          <a class="wf-more" href="/fuyu-skill/#ways">組み方と金額を見る <span aria-hidden="true">→</span></a>
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="冬スキル割について相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで相談する</a>
-        </div>
-        </div>
-      </div>
-
       <!-- 20秒の紹介映像「SEA GLASS」（常設）。カードでは文字なし・無音のループを見えている間だけ流し、
            押すとシアターで音あり版。サイトで流すのは最後の誘導が「このサイトから、公式LINEへ」の版だけ -->
       <div id="sea-glass" class="wf wf--sg">
@@ -583,120 +523,10 @@
             <p class="wf-lead">品川から京急で<b>約70分</b>。はじめてでも、ブランクがあっても。三浦の海を、20秒の映像で。</p>
             <div class="sg-cta">
               <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="20秒の映像のカードから連絡しました。自分に合うコースを相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで相談する</a>
-              <a class="sg-more" href="#finder">自分に合うコースを探す <span aria-hidden="true">↓</span></a>
+              <a class="sg-more" href="#finder">コースと料金を見る <span aria-hidden="true">↑</span></a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         FINDER — いまのあなたに合うのは？（PVの4つの章と同じ入口）
-         ============================================================ -->
-    <section id="finder" class="finder" aria-labelledby="finder-title">
-      <div class="h-wrap">
-        <div class="h-center">
-          <span class="h-label reveal">Find your course <small>コース選び</small></span>
-          <h2 id="finder-title" class="h-title reveal">いまのあなたに合うのは、<span class="nw">どのコース？</span></h2>
-          <p class="h-lead reveal">4つの入口から、おすすめのコースと税込の総額が分かります。どれか迷ったら、そのままLINEで聞いてください。</p>
-        </div>
-
-        <div class="finder-tabs" role="tablist" aria-label="あなたに近いもの">
-          <button type="button" class="finder-tab" role="tab" id="tab-first" aria-controls="panel-first" aria-selected="true"><span class="no">01</span><b>はじめての人</b><small>まず海の中を見てみたい</small></button>
-          <button type="button" class="finder-tab" role="tab" id="tab-license" aria-controls="panel-license" aria-selected="false"><span class="no">02</span><b>ライセンスを取りたい人</b><small>趣味として続けたい</small></button>
-          <button type="button" class="finder-tab" role="tab" id="tab-blank" aria-controls="panel-blank" aria-selected="false"><span class="no">03</span><b>ブランクがある人</b><small>久しぶりで、少し不安</small></button>
-          <button type="button" class="finder-tab" role="tab" id="tab-fun" aria-controls="panel-fun" aria-selected="false"><span class="no">04</span><b>潜る場所を探している人</b><small>“迷子ダイバー”のあなたへ</small></button>
-        </div>
-
-        <div class="finder-panel lift" role="tabpanel" id="panel-first" aria-labelledby="tab-first">
-          <figure class="finder-media">
-            <img src="image/optimized/enjoy-shallow-peace.webp" alt="城ヶ島の浅瀬で笑顔でピースする体験ダイビングの参加者" width="800" height="534" loading="lazy" decoding="async">
-            <figcaption>ライセンス不要</figcaption>
-          </figure>
-          <div class="finder-body">
-            <p class="finder-kicker">あなたへのおすすめ</p>
-            <h3>体験ダイビング<small>まずは一度、海の中へ</small></h3>
-            <p class="finder-price"><span class="yen">¥19,800<small>税込</small></span><span class="sub">レンタル器材込み・当日の追加費用なし</span></p>
-            <ul class="finder-list">
-              <li>半日（約4〜5時間）・1ダイブ。泳げなくても大丈夫です</li>
-              <li>インストラクターがずっと横について、城ヶ島の穏やかな海で</li>
-              <li>10歳から、年齢の上限はありません</li>
-            </ul>
-            <div class="finder-cta">
-              <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="体験ダイビングの空き日程を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
-              <a class="link-arrow" href="https://miura-diving.com/trial-diving/">当日の流れと持ち物</a>
-            </div>
-            <p class="finder-hint">ボタンを押すと<q>体験ダイビングの空き日程を知りたいです。</q>がコピーされます。LINEに貼り付けて送るだけ。</p>
-          </div>
-        </div>
-
-        <div class="finder-panel lift" role="tabpanel" id="panel-license" aria-labelledby="tab-license">
-          <figure class="finder-media">
-            <img src="image/optimized/pooldive.webp" alt="インストラクターと一緒にプールで基本スキルを練習するライセンス講習の様子" width="1600" height="1200" loading="lazy" decoding="async">
-            <figcaption>PADI Cカード取得</figcaption>
-          </figure>
-          <div class="finder-body">
-            <p class="finder-kicker">あなたへのおすすめ</p>
-            <h3>オープンウォーター講習<small>PADIのダイビングライセンス（Cカード）</small></h3>
-            <p class="finder-price"><span class="yen">¥64,900<small>税込・総額</small></span><span class="sub">講習費¥53,900＋レンタル器材2日分¥11,000</span></p>
-            <ul class="finder-list">
-              <li>学科は自宅でeラーニング、実技は最短2日</li>
-              <li>泳ぎが苦手でも、分からないまま先へ進みません</li>
-              <li>10歳から・年齢上限なし。アドバンスとまとめて受講で講習費¥5,000引き</li>
-            </ul>
-            <div class="finder-cta">
-              <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="ライセンス講習（オープンウォーター）の日程を相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで日程を相談</a>
-              <a class="link-arrow" href="https://miura-diving.com/license/">講習の流れと料金</a>
-            </div>
-            <p class="finder-hint">ボタンを押すと<q>ライセンス講習（オープンウォーター）の日程を相談したいです。</q>がコピーされます。</p>
-          </div>
-        </div>
-
-        <div class="finder-panel lift" role="tabpanel" id="panel-blank" aria-labelledby="tab-blank">
-          <figure class="finder-media">
-            <img src="image/optimized/dive.webp" alt="青い海の中でOKサインを出すダイバー" width="1200" height="900" loading="lazy" decoding="async">
-            <figcaption>感覚を取り戻す</figcaption>
-          </figure>
-          <div class="finder-body">
-            <p class="finder-kicker">あなたへのおすすめ</p>
-            <h3>リフレッシュダイビング<small>ブランク明けの、いちばん安心な一歩</small></h3>
-            <p class="finder-price"><span class="yen">¥19,800<small>税込</small></span><span class="sub">ガイド・タンク・ウエイト・施設使用料込み／レンタル器材別（¥5,500/日）</span></p>
-            <ul class="finder-list">
-              <li>基本スキルを一緒に復習してから、1ダイブ</li>
-              <li>半年以上ブランクがある方におすすめです</li>
-              <li>遠浅の城ヶ島ビーチなら、ゆるやかに深くなる海で練習できます</li>
-            </ul>
-            <div class="finder-cta">
-              <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="しばらく潜っていないので、リフレッシュダイビングを相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで相談する</a>
-              <a class="link-arrow" href="https://miura-diving.com/refresh/">リフレッシュの内容</a>
-            </div>
-            <p class="finder-hint">ボタンを押すと<q>しばらく潜っていないので、リフレッシュダイビングを相談したいです。</q>がコピーされます。</p>
-          </div>
-        </div>
-
-        <div class="finder-panel lift" role="tabpanel" id="panel-fun" aria-labelledby="tab-fun">
-          <figure class="finder-media">
-            <img src="image/optimized/fun-diving-hero.webp" alt="三浦の磯でタンクを背負って笑顔を見せるファンダイビングの参加者" width="1600" height="900" loading="lazy" decoding="async">
-            <figcaption>Cカードをお持ちの方</figcaption>
-          </figure>
-          <div class="finder-body">
-            <p class="finder-kicker">あなたへのおすすめ</p>
-            <h3>ファンダイビング<small>ライセンスを取ったあと、一緒に潜る場所に</small></h3>
-            <p class="finder-price"><span class="yen"><span style="font-size:.5em;font-family:var(--ff-body);color:var(--text-sub)">ビーチ2本</span> ¥13,200</span><span class="sub">ボート2本 ¥19,800〜（城ヶ島は¥23,300）／ガイド・タンク・ウエイト込み（レンタル別）</span></p>
-            <ul class="finder-list">
-              <li>城ヶ島・宮川湾から、その日いちばんの海へ</li>
-              <li>最大4名の少人数。一人参加でも大丈夫です</li>
-              <li>潜った当日に次回の日付を決めると、次回が¥800引き（つづける割）</li>
-            </ul>
-            <div class="finder-cta">
-              <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="ファンダイビングの空き日程を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
-              <a class="link-arrow" href="https://miura-diving.com/fun-diving/">プランと料金</a>
-            </div>
-            <p class="finder-hint">ステップアップしたい方は<a href="https://miura-diving.com/advanced/">アドバンス講習（総額¥70,800〜）</a>や<a href="https://miura-diving.com/specialty/">スペシャルティ講習</a>もどうぞ。</p>
-          </div>
-        </div>
-
-        <p class="finder-also">ダイビング以外なら、<a class="link-arrow" href="https://miura-diving.com/marine-activity/">スノーケリング（大人¥7,700・器材込み）</a></p>
       </div>
     </section>
 
@@ -762,93 +592,6 @@
               <ul class="facts"><li>ディープダイビング</li><li>地形</li></ul>
             </li>
           </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         COURSES — コースと料金（税込・総額で表示）
-         ============================================================ -->
-    <section id="courses" class="courses" aria-labelledby="courses-title">
-      <div class="h-wrap">
-        <div class="h-center">
-          <span class="h-label reveal">Courses &amp; Prices <small>コースと料金</small></span>
-          <h2 id="courses-title" class="h-title reveal">コースと料金<span class="nw">（税込）</span></h2>
-          <p class="h-lead reveal">レンタル器材が必要なコースは、器材代まで入れた<b>総額</b>で表示しています。当日になって増える費用はありません。</p>
-        </div>
-
-        <div class="course-grid">
-          <a class="course reveal" href="https://miura-diving.com/trial-diving/">
-            <span class="course__tag">ライセンス不要</span>
-            <h3>体験ダイビング<small>まずは一度、海の中へ</small></h3>
-            <p class="course__price">¥19,800</p>
-            <p class="course__inc">レンタル器材込み。追加の1ダイブは¥6,600。</p>
-            <ul class="course__meta"><li>半日</li><li>1ダイブ</li><li>10歳から</li></ul>
-            <span class="course__go">体験ダイビングを見る</span>
-          </a>
-          <a class="course reveal" data-delay="1" href="https://miura-diving.com/license/">
-            <span class="course__tag">ライセンス取得</span>
-            <h3>オープンウォーター<small>PADIのCカード（最大水深18m）</small></h3>
-            <p class="course__price"><span class="from">総額</span>¥64,900</p>
-            <p class="course__inc">講習費¥53,900（eラーニング・実習費・申請料込み）＋レンタル器材2日分。</p>
-            <ul class="course__meta"><li>実技 最短2日</li><li>10歳から</li></ul>
-            <span class="course__go">講習の流れを見る</span>
-          </a>
-          <a class="course reveal" data-delay="2" href="https://miura-diving.com/advanced/">
-            <span class="course__tag">ステップアップ</span>
-            <h3>アドバンス（AOW）<small>最大30mまで・浮力もナビも</small></h3>
-            <p class="course__price"><span class="from">総額</span>¥70,800〜</p>
-            <p class="course__inc">講習費¥59,800（ボート2本の乗船料込み）＋レンタル器材2日分。城ヶ島のボートは＋¥3,500。</p>
-            <ul class="course__meta"><li>2日・5ダイブ</li><li>12歳から</li></ul>
-            <span class="course__go">アドバンスを見る</span>
-          </a>
-          <a class="course reveal" href="https://miura-diving.com/refresh/">
-            <span class="course__tag">ブランクがある方</span>
-            <h3>リフレッシュ<small>基本スキルの復習＋1ダイブ</small></h3>
-            <p class="course__price">¥19,800</p>
-            <p class="course__inc">ガイド・タンク・ウエイト・施設使用料込み。レンタル器材別。</p>
-            <ul class="course__meta"><li>半年以上ブランクの方に</li></ul>
-            <span class="course__go">リフレッシュを見る</span>
-          </a>
-          <!-- このカードだけ、中にリンクが2つ（カード全体＝ファンダイビング／黄色の行＝海の回数券）。a の中に a は置けないので、
-               外わくは div にして、見出しのリンクをカード全体に広げている（css/home.css の .course--links） -->
-          <div class="course course--links reveal" data-delay="1">
-            <span class="course__tag">Cカードをお持ちの方</span>
-            <h3><a class="course__main" href="https://miura-diving.com/fun-diving/">ファンダイビング<small>城ヶ島・宮川湾</small></a></h3>
-            <p class="course__price"><span class="from">ビーチ2本</span>¥13,200</p>
-            <p class="course__price2">ボート2本 ¥19,800〜（城ヶ島は¥23,300）</p>
-            <p class="course__inc">ガイド・タンク・ウエイト・施設使用料込み。レンタル器材別。</p>
-            <a class="course__deal" href="https://miura-diving.com/kaisuken/">回数券なら 1回 ¥12,000〜</a>
-            <span class="course__go" aria-hidden="true">プランと料金を見る</span>
-          </div>
-          <a class="course reveal" data-delay="2" href="https://miura-diving.com/marine-activity/">
-            <span class="course__tag">ダイビング以外</span>
-            <h3>スノーケリング<small>親子でも、はじめてでも</small></h3>
-            <p class="course__price"><span class="from">大人</span>¥7,700</p>
-            <p class="course__price2">子ども（小〜中学生）¥5,500</p>
-            <p class="course__inc">器材・ライフジャケット込み。</p>
-            <span class="course__go">スノーケリングを見る</span>
-          </a>
-        </div>
-
-        <div class="courses-note">
-          <p><b>レンタル器材</b>はフルセット1日¥5,500。マスクなどの単品レンタルもあります。自分の器材をそろえたい方は<a href="https://miura-diving.com/gear/" style="color:var(--teal-ink);text-decoration:underline;text-underline-offset:2px">ダイビング器材</a>へ。</p>
-          <p><b>キャンセル</b>は開催日の前日17時まで無料。海況不良で当方が中止した場合はいただきません。</p>
-          <p><b>日程変更</b>は空きがあれば無料。OWDとAOWをまとめて受講すると講習費¥5,000引き。</p>
-          <p><b>コースの順番</b>は<a href="https://miura-diving.com/padi/" style="color:var(--teal-ink);text-decoration:underline;text-underline-offset:2px">PADIとは（コースの順番の図）</a>、ライセンスそのものの疑問は<a href="https://miura-diving.com/c-card/" style="color:var(--teal-ink);text-decoration:underline;text-underline-offset:2px">Cカード（ダイビングライセンス）とは</a>へ。</p>
-        </div>
-
-        <div class="perks">
-          <a class="perk perk--kaisuken reveal" href="https://miura-diving.com/kaisuken/">
-            <span class="big">3回<small>¥36,000〜</small></span>
-            <b>海の回数券</b>
-            <span>ファンダイビング（ビーチ2本）を、先にまとめて買う券。<span class="nw">3回・6回・12回の3種類で、</span><span class="nw">1回あたり ¥12,000〜。</span></span>
-          </a>
-          <a class="perk perk--buddy reveal" data-delay="1" href="https://miura-diving.com/buddy/">
-            <span class="big">2人<small>ともおトク</small></span>
-            <b>お友達紹介「バディ割」</b>
-            <span>受講するお友達は器材レンタル1日分無料。紹介した方は付き添いダイビングが¥6,600引き。</span>
-          </a>
         </div>
       </div>
     </section>
@@ -920,114 +663,6 @@
           <figure class="v-card reveal"><blockquote><p>泳ぎに自信がなく、最初は水中で呼吸するのも緊張しました。急がずに何度も説明してもらえたので、最後は落ち着いて海を楽しめました。</p></blockquote><figcaption>Y.Sさん（20代女性）<small>オープンウォーター講習</small></figcaption></figure>
           <figure class="v-card reveal" data-delay="1"><blockquote><p>60歳を過ぎてからの挑戦でしたが、自分のペースに合わせてもらえて楽しめました。今ではファンダイビングにも通っています。</p></blockquote><figcaption>60代男性<small>オープンウォーター講習</small></figcaption></figure>
           <figure class="v-card reveal" data-delay="2"><blockquote><p>10年ぶりのダイビングでしたが、丁寧なブリーフィングで安心して潜れました。三浦の海は想像以上にきれいで、また来たいです！</p></blockquote><figcaption>T.Hさん（40代男性）<small>ファンダイビング</small></figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         まんが（/manga/ への導線）— manga-publish が最新3話をここに差し替える。
-         .home-manga と .home-manga__card の書式は preflight.py が照合するので変えない
-         ============================================================ -->
-    <section class="home-manga" aria-labelledby="home-manga-title">
-      <div class="container text-center">
-        <span class="section-label reveal">Comics</span>
-        <h2 id="home-manga-title" class="section-title reveal">読むだけで分かる、<br class="sp-only">まんがのダイビング入門</h2>
-        <p class="section-lead reveal">
-          「気になってはいるけど、調べるほどでもない」——そのくらいの温度でも読めるように、いちばん伝えたいことをまんがにしました。<br>1話3分ほど、スマホで縦に読めます。もちろん無料です。</p>
-
-        <div class="home-manga__grid">
-          <a class="home-manga__card reveal" data-delay="1" href="https://miura-diving.com/manga/fuyu-skill/">
-            <img src="image/manga/fuyu-skill/cover.webp" alt="まんが第24話「冬は、ひとつずつ上手くなる。」" width="560" height="750"
-              loading="lazy">
-            <span>
-              <span class="home-manga__ep">EP.24・全12ページ</span>
-              <b>冬は、ひとつずつ上手くなる。</b>
-              <span class="t">寒くなったらお休み？——冬の海は、ひとつのテーマを深く学ぶスペシャルティで、ひとつずつ上手くなる季節。最初のライセンスから始められます。</span>
-            </span>
-          </a>
-          <a class="home-manga__card reveal" data-delay="1" href="https://miura-diving.com/manga/mydry-wari/">
-            <img src="image/manga/mydry-wari/cover.webp" alt="まんが第23話「冬の海を、自分の一着で。」" width="560" height="750"
-              loading="lazy">
-            <span>
-              <span class="home-manga__ep">EP.23・全12ページ</span>
-              <b>冬の海を、自分の一着で。</b>
-              <span class="t">ドライスーツは買う？借りる？——借りても潜れる。それでも、合う一着を作って、その一着で練習するのがいちばんの近道。</span>
-            </span>
-          </a>
-          <a class="home-manga__card reveal" data-delay="1" href="https://miura-diving.com/manga/solo-diving/">
-            <img src="image/manga/solo-diving/cover.webp" alt="まんが第22話「ひとりで来ていいの？」" width="560" height="750"
-              loading="lazy">
-            <span>
-              <span class="home-manga__ep">EP.22・全12ページ</span>
-              <b>ひとりで来ていいの？</b>
-              <span class="t">一人で来る人が多い店だから、一人で来ていい。当日はインストラクターがそばにつき、少人数で進み、駅からは無料送迎——一人参加の不安に、店の実際の運用で答えます。</span>
-            </span>
-          </a>
-        </div>
-
-        <div class="home-manga__more reveal">
-          <a href="https://miura-diving.com/manga/" class="btn"
-            style="background:var(--white);color:var(--teal-ink);font-weight:700;">まんが一覧を見る</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         MORE — アプリと本
-         ============================================================ -->
-    <section class="more" aria-label="アプリと書籍">
-      <div class="h-wrap">
-        <div class="more-grid">
-          <article id="umigaku-app" class="more-card more-card--app more-card--umigaku reveal" aria-labelledby="umigaku-app-title">
-            <a class="umigaku-icon-link" href="umigaku-app/" aria-label="公式アプリ海学の紹介を見る"><img class="icon" src="image/umigaku-app/launch-20260930/icon-192.webp" srcset="image/umigaku-app/launch-20260930/icon-192.webp 192w, image/umigaku-app/launch-20260930/icon-512.webp 512w" sizes="(max-width: 560px) 88px, 128px" alt="海学のアプリアイコン。クラゲ帽子の海のなかま" width="128" height="128" loading="lazy" decoding="async"></a>
-            <div>
-              <span class="tag">iPhone・無料・登録なし</span>
-              <h2 id="umigaku-app-title"><span class="nw">三浦 海の学校</span> <span class="nw">公式アプリ「海学」</span></h2>
-              <p class="umigaku-headline"><span class="nw">海に行かない日も、</span><span class="nw">海となかよく。</span></p>
-              <p>毎日の一歩を楽しむ歩数計、<span class="nw">1日1枚の海のタロット（占い）、</span><span class="nw">ガチャで出会う海のなかま図鑑。</span><span class="nw">相棒になったなかまが、</span>あなたの日常にもやってきます。</p>
-              <div class="row">
-                <a class="umigaku-store-link" href="https://apps.apple.com/jp/app/id6810276864" target="_blank" rel="noopener noreferrer"><img src="image/bluelogbook/app-store-badge-ja.svg" alt="App Store から海学をダウンロード" width="152" height="56" loading="lazy"></a>
-                <a href="umigaku-app/">入れ方・できることを見る →</a>
-              </div>
-            </div>
-          </article>
-          <div class="more-card more-card--app lift reveal">
-            <img class="icon" src="image/home/bluelogbook-icon-192.webp" alt="Blue Logbook のアプリアイコン" width="76" height="76" loading="lazy" decoding="async">
-            <div>
-              <span class="tag">iPhone / iPad・無料・登録なし</span>
-              <h2>ログブックアプリ「Blue Logbook」</h2>
-              <p>潜った日の記録・写真・出会った生き物・Cカード・器材を、ぜんぶ手のひらに。海の学校がつくりました。</p>
-              <div class="row">
-                <a href="https://apps.apple.com/jp/app/id6806158093" target="_blank" rel="noopener noreferrer"><img src="image/bluelogbook/app-store-badge-ja.svg" alt="App Store からダウンロード" width="122" height="42" loading="lazy"></a>
-                <a href="bluelogbook/">入れ方・使い方</a>
-              </div>
-            </div>
-          </div>
-          <div class="more-card more-card--app lift reveal">
-            <img class="icon" src="image/home/kakurenbo-dive-icon-192.webp" alt="かくれんぼダイブのアプリアイコン" width="76" height="76" loading="lazy" decoding="async">
-            <div>
-              <span class="tag">iPhone・無料・広告なし</span>
-              <h2><span class="nw">海のさがしものゲーム</span><span class="nw">「かくれんぼダイブ」</span></h2>
-              <p>岩や海藻の色をまねて かくれる海のいきものを見つけて、パシャ。36しゅるいの図鑑とアルバムを集めよう。オフラインで遊べます。海の学校がつくりました。</p>
-              <div class="row">
-                <a href="https://apps.apple.com/jp/app/id6835076333" target="_blank" rel="noopener noreferrer"><img src="image/bluelogbook/app-store-badge-ja.svg" alt="App Store からかくれんぼダイブをダウンロード" width="122" height="42" loading="lazy"></a>
-                <a href="kakurenbo-dive/support/">あそび方・よくある質問</a>
-              </div>
-            </div>
-          </div>
-          <div class="more-card more-card--books reveal" data-delay="1">
-            <div>
-              <h2>代表・吉田の本（著書12冊以上）</h2>
-              <p>ダイビングのはじめ方、セルフダイビング、60代からの入門、ブランクからの復活まで。</p>
-            </div>
-            <div class="books">
-              <a href="https://amzn.to/42PdQMh" target="_blank" rel="noopener noreferrer"><img src="image/home/book-start-diving.webp" alt="「私にはムリ・・」から「潜りたい」に変わるダイビングのはじめ方（Amazon）" width="420" height="300" loading="lazy" decoding="async"></a>
-              <a href="https://amzn.to/3GbkUu1" target="_blank" rel="noopener noreferrer"><img src="image/home/book-self-diving.webp" alt="はじめてのセルフ（バディ）ダイビング（Amazon）" width="420" height="300" loading="lazy" decoding="async"></a>
-              <a href="https://amzn.to/42S6WG6" target="_blank" rel="noopener noreferrer"><img src="image/home/book-senior-diver.webp" alt="海に一歩、人生にひと花：60代のためのダイビング入門（Amazon）" width="420" height="300" loading="lazy" decoding="async"></a>
-              <a href="https://amzn.to/4kec8Ke" target="_blank" rel="noopener noreferrer"><img src="image/home/book-brank-diver.webp" alt="ブランクダイバー復活ガイド（Amazon）" width="420" height="300" loading="lazy" decoding="async"></a>
-            </div>
-            <a class="all" href="https://www.amazon.co.jp/s?k=%E5%90%89%E7%94%B0%E5%93%B2%E5%8F%B8" target="_blank" rel="noopener noreferrer">Amazonで全部の本を見る →</a>
-          </div>
         </div>
       </div>
     </section>
@@ -1113,8 +748,8 @@
     <section id="contact" class="ask" aria-labelledby="ask-title">
       <div class="h-wrap">
         <span class="h-label reveal">Contact <small>予約・相談</small></span>
-        <h2 id="ask-title" class="reveal">まずは、LINEで<span class="nw">聞いてみる。</span></h2>
-        <p class="h-lead reveal">空き日程、コース選び、泳げない不安、持ち物——質問だけでも大丈夫です。</p>
+        <h2 id="ask-title" class="reveal">予約・お問い合わせ</h2>
+        <p class="h-lead reveal">希望日が決まっていなくても大丈夫です。空き状況を確認してお返事します。</p>
 
         <div class="ask-grid">
           <div class="ask-card ask-card--line reveal">
@@ -1141,6 +776,113 @@
           <span><svg aria-hidden="true"><use href="#i-pin"/></svg>開催場所・集合場所はご予約時にご案内</span>
           <span><svg aria-hidden="true"><use href="#i-cal"/></svg>キャンセルは前日17時まで無料</span>
         </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         まんが（/manga/ への導線）— manga-publish が最新3話をここに差し替える。
+         .home-manga と .home-manga__card の書式は preflight.py が照合するので変えない
+         ============================================================ -->
+    <section class="home-manga" aria-labelledby="home-manga-title">
+      <div class="container text-center">
+        <span class="section-label reveal">Comics</span>
+        <h2 id="home-manga-title" class="section-title reveal">読むだけで分かる、<br class="sp-only">まんがのダイビング入門</h2>
+        <p class="section-lead reveal">
+          1話3分ほど、スマホで縦に読めます。もちろん無料です。</p>
+
+        <div class="home-manga__grid">
+          <a class="home-manga__card reveal" data-delay="1" href="https://miura-diving.com/manga/fuyu-skill/">
+            <img src="image/manga/fuyu-skill/cover.webp" alt="まんが第24話「冬は、ひとつずつ上手くなる。」" width="560" height="750"
+              loading="lazy">
+            <span>
+              <span class="home-manga__ep">EP.24・全12ページ</span>
+              <b>冬は、ひとつずつ上手くなる。</b>
+              <span class="t">寒くなったらお休み？——冬の海は、ひとつのテーマを深く学ぶスペシャルティで、ひとつずつ上手くなる季節。最初のライセンスから始められます。</span>
+            </span>
+          </a>
+          <a class="home-manga__card reveal" data-delay="1" href="https://miura-diving.com/manga/trial-diving/">
+            <img src="image/manga/trial-diving/cover.webp" alt="まんが第4話「決めるのは、潜ってからでいい」" width="560" height="750" loading="lazy" decoding="async">
+            <span>
+              <span class="home-manga__ep">EP.04・全10ページ</span>
+              <b>決めるのは、潜ってからでいい</b>
+              <span class="t">体験ダイビングってどんな感じ？　初めて城ヶ島で潜る一日をクララが案内します。</span>
+            </span>
+          </a>
+          <a class="home-manga__card reveal" data-delay="1" href="https://miura-diving.com/manga/solo-diving/">
+            <img src="image/manga/solo-diving/cover.webp" alt="まんが第22話「ひとりで来ていいの？」" width="560" height="750"
+              loading="lazy">
+            <span>
+              <span class="home-manga__ep">EP.22・全12ページ</span>
+              <b>ひとりで来ていいの？</b>
+              <span class="t">一人で来る人が多い店だから、一人で来ていい。当日はインストラクターがそばにつき、少人数で進み、駅からは無料送迎——一人参加の不安に、店の実際の運用で答えます。</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="home-manga__more reveal">
+          <a href="https://miura-diving.com/manga/" class="btn"
+            style="background:var(--white);color:var(--teal-ink);font-weight:700;">まんが一覧を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MORE — アプリと本
+         ============================================================ -->
+    <section class="more" aria-label="アプリと書籍">
+      <div class="h-wrap">
+        <div class="more-grid">
+          <article id="umigaku-app" class="more-card more-card--app more-card--umigaku reveal" aria-labelledby="umigaku-app-title">
+            <a class="umigaku-icon-link" href="umigaku-app/" aria-label="公式アプリ海学の紹介を見る"><img class="icon" src="image/umigaku-app/launch-20260930/icon-192.webp" srcset="image/umigaku-app/launch-20260930/icon-192.webp 192w, image/umigaku-app/launch-20260930/icon-512.webp 512w" sizes="(max-width: 560px) 88px, 128px" alt="海学のアプリアイコン。クラゲ帽子の海のなかま" width="128" height="128" loading="lazy" decoding="async"></a>
+            <div>
+              <span class="tag">iPhone・無料・登録なし</span>
+              <h2 id="umigaku-app-title"><span class="nw">三浦 海の学校</span> <span class="nw">公式アプリ「海学」</span></h2>
+              <p class="umigaku-headline"><span class="nw">海に行かない日も、</span><span class="nw">海となかよく。</span></p>
+              <p>毎日の一歩を楽しむ歩数計、<span class="nw">1日1枚の海のタロット（占い）、</span><span class="nw">ガチャで出会う海のなかま図鑑。</span><span class="nw">相棒になったなかまが、</span>あなたの日常にもやってきます。</p>
+              <div class="row">
+                <a class="umigaku-store-link" href="https://apps.apple.com/jp/app/id6810276864" target="_blank" rel="noopener noreferrer"><img src="image/bluelogbook/app-store-badge-ja.svg" alt="App Store から海学をダウンロード" width="152" height="56" loading="lazy"></a>
+                <a href="umigaku-app/">入れ方・できることを見る →</a>
+              </div>
+            </div>
+          </article>
+          <div class="more-card more-card--app lift reveal">
+            <img class="icon" src="image/home/bluelogbook-icon-192.webp" alt="Blue Logbook のアプリアイコン" width="76" height="76" loading="lazy" decoding="async">
+            <div>
+              <span class="tag">iPhone / iPad・無料・登録なし</span>
+              <h2>ログブックアプリ「Blue Logbook」</h2>
+              <p>潜った日の記録・写真・出会った生き物・Cカード・器材を、ぜんぶ手のひらに。海の学校がつくりました。</p>
+              <div class="row">
+                <a href="https://apps.apple.com/jp/app/id6806158093" target="_blank" rel="noopener noreferrer"><img src="image/bluelogbook/app-store-badge-ja.svg" alt="App Store からダウンロード" width="122" height="42" loading="lazy"></a>
+                <a href="bluelogbook/">入れ方・使い方</a>
+              </div>
+            </div>
+          </div>
+          <div class="more-card more-card--app lift reveal">
+            <img class="icon" src="image/home/kakurenbo-dive-icon-192.webp" alt="かくれんぼダイブのアプリアイコン" width="76" height="76" loading="lazy" decoding="async">
+            <div>
+              <span class="tag">iPhone・無料・広告なし</span>
+              <h2><span class="nw">海のさがしものゲーム</span><span class="nw">「かくれんぼダイブ」</span></h2>
+              <p>岩や海藻の色をまねて かくれる海のいきものを見つけて、パシャ。36しゅるいの図鑑とアルバムを集めよう。オフラインで遊べます。海の学校がつくりました。</p>
+              <div class="row">
+                <a href="https://apps.apple.com/jp/app/id6835076333" target="_blank" rel="noopener noreferrer"><img src="image/bluelogbook/app-store-badge-ja.svg" alt="App Store からかくれんぼダイブをダウンロード" width="122" height="42" loading="lazy"></a>
+                <a href="kakurenbo-dive/support/">あそび方・よくある質問</a>
+              </div>
+            </div>
+          </div>
+          <div class="more-card more-card--books reveal" data-delay="1">
+            <div>
+              <h2>代表・吉田の本（著書12冊以上）</h2>
+              <p>ダイビングのはじめ方、セルフダイビング、60代からの入門、ブランクからの復活まで。</p>
+            </div>
+            <div class="books">
+              <a href="https://amzn.to/42PdQMh" target="_blank" rel="noopener noreferrer"><img src="image/home/book-start-diving.webp" alt="「私にはムリ・・」から「潜りたい」に変わるダイビングのはじめ方（Amazon）" width="420" height="300" loading="lazy" decoding="async"></a>
+              <a href="https://amzn.to/3GbkUu1" target="_blank" rel="noopener noreferrer"><img src="image/home/book-self-diving.webp" alt="はじめてのセルフ（バディ）ダイビング（Amazon）" width="420" height="300" loading="lazy" decoding="async"></a>
+              <a href="https://amzn.to/42S6WG6" target="_blank" rel="noopener noreferrer"><img src="image/home/book-senior-diver.webp" alt="海に一歩、人生にひと花：60代のためのダイビング入門（Amazon）" width="420" height="300" loading="lazy" decoding="async"></a>
+              <a href="https://amzn.to/4kec8Ke" target="_blank" rel="noopener noreferrer"><img src="image/home/book-brank-diver.webp" alt="ブランクダイバー復活ガイド（Amazon）" width="420" height="300" loading="lazy" decoding="async"></a>
+            </div>
+            <a class="all" href="https://www.amazon.co.jp/s?k=%E5%90%89%E7%94%B0%E5%93%B2%E5%8F%B8" target="_blank" rel="noopener noreferrer">Amazonで全部の本を見る →</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1205,10 +947,9 @@
     <span class="depth__read" aria-hidden="true">DEPTH <b data-depth>0.0</b>m</span>
     <ol>
       <li><a href="#top"><span>水面</span></a></li>
+      <li><a href="#finder"><span>コースと料金</span></a></li>
       <li><a href="#film"><span>映像</span></a></li>
-      <li><a href="#finder"><span>コース選び</span></a></li>
       <li><a href="#sea"><span>ポイント</span></a></li>
-      <li><a href="#courses"><span>料金</span></a></li>
       <li><a href="#instructor"><span>インストラクター</span></a></li>
       <li><a href="#voice"><span>お客様の声</span></a></li>
       <li><a href="#condition"><span>海況</span></a></li>
@@ -1322,12 +1063,12 @@
 
   <!-- スマホ下部の固定ボタン（ヒーローを過ぎると出る） -->
   <div class="mobile-cta-bar" role="navigation" aria-label="予約・お問い合わせ">
-    <a class="cta-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-line"/></svg>LINEで空きを聞く</a>
+    <a class="cta-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-line"/></svg>空き日程を相談</a>
     <a class="cta-form" href="/contact/?from=home-bar#form"><svg aria-hidden="true"><use href="#i-mail"/></svg>予約フォーム</a>
   </div>
 
   <script src="js/main.js?v=2026120401" defer></script>
-  <script src="js/home.js?v=2026111401" defer></script>
+  <script src="js/home.js?v=2026121401" defer></script>
   <!-- サイト全体に敷く水。端末を見て、描ける環境にだけ本体を取りに行く -->
   <!-- ⚠ js/ocean/* はサーバが7日キャッシュする（max-age=604800）。
        ocean-src を作り直したら、必ずこの ?v= を上げること。

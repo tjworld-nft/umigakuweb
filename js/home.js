@@ -1,7 +1,7 @@
 /* ==========================================================================
    三浦 海の学校 — トップページの動き（2026-09 リニューアル）
    --------------------------------------------------------------------------
-   ・JSが無くてもページは完成している（映像はポスター、コースは全部並んで見える）。
+   ・JSが無くてもページは完成している（映像はポスター、コースと料金は通常のリンク）。
      ここに書くのは「あると気持ちいい」拡張だけ。
    ・動きを減らす設定／データ節約モードでは、自動再生の映像を一切読み込まない。
    ========================================================================== */
@@ -45,40 +45,6 @@
       var slot = $('.days', w);
       if (slot) slot.textContent = days === 0 ? '本日まで' : 'あと' + days + '日';
     });
-  })();
-
-  /* ==========================================================================
-     1.5 特典の枠（マイドライ割・冬スキル割）：スマホでは、題・期限・入口だけを見せて
-         中身はたたんでおく（はじめての人が、コース選びまで早く着けるように）。
-         ヒーローの札やメニューから来たとき（#mydry-campaign など）は、開いてから見せる。
-         パソコンでは、いままでどおり全部見せる（CSS がスマホ幅のときだけたたむ）。
-     ========================================================================== */
-  (function fold() {
-    var blocks = $$('.sc').filter(function (b) { return $('.sc-more', b) && $('.sc-toggle', b); });
-    if (!blocks.length) return;
-    function set(b, open) {
-      b.classList.toggle('is-open', open);
-      var t = $('.sc-toggle', b);
-      t.setAttribute('aria-expanded', open ? 'true' : 'false');
-      $('.sc-toggle__t', t).textContent = open ? 'たたむ' : t.getAttribute('data-label');
-    }
-    blocks.forEach(function (b) {
-      b.classList.add('is-foldable');
-      var t = $('.sc-toggle', b);
-      t.setAttribute('data-label', $('.sc-toggle__t', t).textContent);
-      t.addEventListener('click', function () { set(b, !b.classList.contains('is-open')); });
-    });
-    function openByHash(hash) {
-      if (!hash || hash.length < 2) return;
-      var el = null;
-      try { el = document.querySelector(hash); } catch (e) { return; }
-      if (el && el.classList.contains('is-foldable')) set(el, true);
-    }
-    openByHash(window.location.hash);
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#"]');
-      if (a) openByHash(a.getAttribute('href'));
-    }, true);
   })();
 
   /* ==========================================================================
@@ -379,47 +345,6 @@
   }
   /* 帯の中のループは複数ある（PV・SEA GLASS）。1本ずつ見張る */
   $$('.film-teaser').forEach(function (v) { lazyLoop(v, 0.3); });
-
-  /* ==========================================================================
-     6. コース選び（タブ）— JSが無いときは4つとも並んで見える
-     ========================================================================== */
-  (function finder() {
-    var tabs = $$('.finder-tab');
-    if (!tabs.length) return;
-    var wrap = $('#finder');
-    wrap.classList.add('js-tabs');
-    function select(tab, focus, fromUser) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        var panel = document.getElementById(t.getAttribute('aria-controls'));
-        if (!panel) return;
-        panel.hidden = !on;
-        if (on) { panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in'); }
-      });
-      if (focus) tab.focus();
-      if (fromUser && window.innerWidth < 900) {
-        var panel = document.getElementById(tab.getAttribute('aria-controls'));
-        var r = panel.getBoundingClientRect();
-        if (r.top > window.innerHeight * 0.75) panel.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
-      }
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t, false, true); });
-      t.addEventListener('keydown', function (e) {
-        var k = e.key, n = tabs.length, j = -1;
-        if (k === 'ArrowRight' || k === 'ArrowDown') j = (i + 1) % n;
-        else if (k === 'ArrowLeft' || k === 'ArrowUp') j = (i - 1 + n) % n;
-        else if (k === 'Home') j = 0;
-        else if (k === 'End') j = n - 1;
-        if (j >= 0) { e.preventDefault(); select(tabs[j], true, false); }
-      });
-    });
-    /* #finder-license のようなリンクで、その入口を開いた状態にできる */
-    var m = /^#finder-(first|license|blank|fun)$/.exec(location.hash);
-    select(m ? $('#tab-' + m[1]) : tabs[0], false, false);
-  })();
 
   /* ==========================================================================
      7. 城ヶ島と宮川湾：スクロールで、空からの映像の章が切り替わる

@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>3D海洋迷路ゲーム｜三浦海の学校 特別割引キャンペーン</title>
+    <link rel="canonical" href="https://miura-diving.com/games/3d-maze/">
     
     <!-- SEO & OGP -->
     <meta name="description" content="10章の3D海洋迷路を攻略して海学マスターになろう！クリアすると2ビーチダイビング5%OFF特典がもらえる！">
     <meta property="og:title" content="3D海洋迷路ゲーム｜三浦海の学校 特別割引キャンペーン">
     <meta property="og:description" content="10章の3D海洋迷路を攻略して海学マスターになろう！クリアすると2ビーチダイビング5%OFF特典がもらえる！">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/img/game-img/meiro.png">
+    <meta property="og:image" content="https://miura-diving.com/assets/img/game-img/meiro.png">
     <meta name="twitter:card" content="summary_large_image">
     
     <!-- Google Fonts -->
@@ -324,6 +325,7 @@
             box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
         }
         
+        h1.game-title-overlay { margin: 0; }
         .game-title-overlay {
             position: fixed;
             top: 80px;
@@ -383,9 +385,9 @@
     </header>
     
     <!-- Game Title Overlay -->
-    <div class="game-title-overlay" id="gameTitleOverlay">
+    <h1 class="game-title-overlay" id="gameTitleOverlay">
         🏴‍☠️ 3D海洋迷路ゲーム - 海学マスターへの道 🏴‍☠️
-    </div>
+    </h1>
     <div class="hud" style="
         position: absolute !important;
         top: 120px !important;
@@ -491,7 +493,6 @@
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.skypack.dev/gsap@3.12.2"></script>
     <script>
         class SimpleMaze3D {
             constructor() {

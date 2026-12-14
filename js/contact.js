@@ -24,6 +24,30 @@
     }
   }
 
+  /* コースが決まっている人には選択済みの1行を見せる。元のラジオと送信値はそのまま。 */
+  var chosen = form.querySelector('input[name="category"]:checked');
+  if (chosen && cat === chosen.value) {
+    var list = chosen.closest('.chips-pick');
+    var change = document.createElement('button');
+    change.type = 'button';
+    change.className = 'btn-ink';
+    var label = chosen.nextElementSibling.cloneNode(true);
+    var detail = label.querySelector('small');
+    if (detail) detail.remove();
+    change.textContent = label.textContent + '　変更する';
+    list.style.display = 'none';
+    list.parentNode.insertBefore(change, list);
+    function expandCourses() {
+      list.style.removeProperty('display');
+      change.remove();
+    }
+    change.addEventListener('click', function () { expandCourses(); chosen.focus(); });
+    form.addEventListener('reset', expandCourses);
+    form.addEventListener('invalid', function (e) {
+      if (e.target.name === 'category') expandCourses();
+    }, true);
+  }
+
   var date = document.getElementById('date');
   if (date) {
     /* 過去の日付は選べないように（日本時間の今日から） */
@@ -32,6 +56,17 @@
     date.min = j.getFullYear() + '-' + pad(j.getMonth() + 1) + '-' + pad(j.getDate());
     var d = params.get('date') || '';
     if (/^\d{4}-\d{2}-\d{2}$/.test(d)) date.value = d;
+    // 休業日の問い合わせ自体は受け付け、別日や日程未定も選べることを伝える。
+    var notice = document.getElementById('dateNotice');
+    if (notice) {
+      function showClosure() {
+        notice.hidden = !(date.value >= notice.dataset.closedFrom && date.value <= notice.dataset.closedTo);
+      }
+      date.addEventListener('input', showClosure);
+      date.addEventListener('change', showClosure);
+      form.addEventListener('reset', function () { notice.hidden = true; });
+      showClosure();
+    }
   }
 
   /* 人数と内容の事前入力（相談シートから） */
@@ -45,11 +80,11 @@
   var msgField = document.getElementById('message');
   var pm = (params.get('msg') || '').replace(/\r\n?/g, '\n').slice(0, 600);
   if (msgField && pm && !msgField.value) msgField.value = pm;
-  if (pm && form.firstElementChild) {
+  if (pm && chosen) {
     var pre = document.createElement('p');
     pre.className = 'cform__pre';
     pre.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8z"/></svg>' +
-      '<span>えらんだ内容を入れてあります。<span class="nw">お名前とメールアドレスを入れて、</span><span class="nw">送信してください。</span></span>';
+      '<span>相談内容を入力済みです。内容を確認し、お名前とメールアドレスをご入力ください。</span>';
     var firstGroup = form.querySelector('.cform__group');
     if (firstGroup) form.insertBefore(pre, firstGroup);
   }
@@ -67,10 +102,18 @@
   var WD = ['日', '月', '火', '水', '木', '金', '土'];
   var lastDraft = '';
   var draftHint = document.getElementById('draftHint');
+  var originalHint = draftHint && draftHint.textContent;
   function draft() {
     if (!msgField) return;
     var cur = msgField.value;
-    if (cur && cur !== lastDraft) return;
+    if (cur && cur !== lastDraft) {
+      if (draftHint) {
+        draftHint.textContent = '入力済みの文章はそのままです。コース・希望日・人数が今の選択と合っているかご確認ください。';
+        draftHint.hidden = false;
+      }
+      return;
+    }
+    if (draftHint) draftHint.textContent = originalHint;
     var c = form.querySelector('input[name="category"]:checked');
     var base = c && DRAFT[c.value];
     if (!base) {
