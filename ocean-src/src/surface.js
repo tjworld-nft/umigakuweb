@@ -14,7 +14,7 @@ import {
 } from 'three/webgpu';
 import {
   Fn, float, vec2, vec3, vec4, uniform, uv, texture,
-  dot, pow, mix, clamp, smoothstep,
+  dot, pow, mix, clamp,
 } from 'three/tsl';
 
 /* 水面の傾きとコースティクス。どの層も同じ水を見ているので共通にする */
@@ -93,8 +93,8 @@ export function createHeroPhoto({ shared, ripple, photo, seaMask }) {
   const tools = waterTools({ shared, ripple });
 
   const uRefract = uniform(0.022);      // 海がどれだけ歪むか
-  const uSeaCaustic = uniform(0.95);    // 海面のきらめき（明るさの余白ぶんだけ効く）
-  const uGlint = uniform(0.55);         // 光の反射（同上）
+  const uSeaCaustic = uniform(0.52);    // 海面のきらめき（明るさの余白ぶんだけ効く）
+  const uGlint = uniform(0.34);         // 光の反射（同上）
   const uSeaShade = uniform(0.13);      // 光が散った側の沈み
   /* ヒーローが画面のどこにいるか（x, y, w, h ／ 0〜1・下が0）。
      水面は画面全体で1枚なので、板の中のUVを画面座標に直すのに使う。 */
@@ -103,7 +103,6 @@ export function createHeroPhoto({ shared, ripple, photo, seaMask }) {
   const uCrop = uniform(new Vector4(0, 1, 0, 1));
 
   const cSun = uniform(colors.sun.clone());
-  const cScrim = uniform(colors.scrim.clone());
 
   const material = new MeshBasicNodeMaterial({
     transparent: true, depthWrite: false, depthTest: false,
@@ -136,10 +135,9 @@ export function createHeroPhoto({ shared, ripple, photo, seaMask }) {
        リニア空間のまま混ぜると同じ数字でも眠い絵になる（実際に文字が読みにくくなった）。 */
     const srgb = pow(clamp(raw, 0, 1), float(1 / 2.2));
 
-    /* 元のCSS（brightness 1.1 / saturate 1.08）と同じ見え方に揃える */
-    const bright = srgb.mul(1.1);
-    const lum = dot(bright, vec3(0.2126, 0.7152, 0.0722));
-    const shot = mix(vec3(lum), bright, 1.08);
+    /* トップのCSS（saturate 1.10）と同じ見え方に揃える */
+    const lum = dot(srgb, vec3(0.2126, 0.7152, 0.0722));
+    const shot = mix(vec3(lum), srgb, 1.10);
 
     /* 海面のきらめきと、傾いた面が空を返す反射。
        ここは足し算なので、そのまま足すと**もともと明るい浅瀬が白に張り付く**。
@@ -159,21 +157,8 @@ export function createHeroPhoto({ shared, ripple, photo, seaMask }) {
       .add(cSun.mul(caustic.mul(uSeaCaustic).mul(head).mul(sea)))
       .add(cSun.mul(glint.mul(uGlint).mul(head).mul(sea)));
 
-    /* 文字を読ませるための落とし。元の .hero-bg::after と同じ配合。
-       t は板の中の「上からの割合」なので、ヒーローの高さに自動で追随する。 */
-    const t = float(1).sub(local.y);
-    const band = mix(
-      mix(float(0.36), float(0.30), smoothstep(0, 0.42, t)),
-      float(0.50),
-      smoothstep(0.42, 1.0, t)
-    );
-    const rd = vec2(local.x.sub(0.5).mul(uAspect), t.sub(0.45)).length();
-    const scrim = band.add(float(0.22).mul(float(1).sub(smoothstep(0, 0.55, rd))));
-
-    /* 落としもsRGB空間で重ねてから、リニアに戻して出力する */
-    const scrimSrgb = pow(clamp(cScrim, 0, 1), float(1 / 2.2));
-    const out = mix(lit, scrimSrgb, clamp(scrim, 0, 1));
-    return vec4(pow(clamp(out, 0, 1), float(2.2)), uFade);
+    /* 文字の背景はCSSに集約。人物と空は暗くせず、光と屈折は海のマスク内だけ。 */
+    return vec4(pow(clamp(lit, 0, 1), float(2.2)), uFade);
   })();
 
   const geometry = new PlaneGeometry(1, 1);
@@ -191,8 +176,9 @@ export function createHeroPhoto({ shared, ripple, photo, seaMask }) {
      * @param {number} vh      ビューポートの大きさ
      * @param {number} iw
      * @param {number} ih      写真の元寸
+     * @param {number} focusX  object-position の横位置（0〜1）
      */
-    setBox(r, vw, vh, iw, ih) {
+    setBox(r, vw, vh, iw, ih, focusX = 0.5) {
       /* --- 板を矩形にぴったり重ねる（正射影の ±0.5 空間） --- */
       mesh.position.set(
         (r.left + r.width / 2) / vw - 0.5,
@@ -205,7 +191,7 @@ export function createHeroPhoto({ shared, ripple, photo, seaMask }) {
       const s = Math.max(r.width / iw, r.height / ih);
       const uSpan = r.width / (iw * s);
       const vSpan = r.height / (ih * s);
-      uCrop.value.set((1 - uSpan) / 2, uSpan, (1 - vSpan) / 2, vSpan);   // center center
+      uCrop.value.set((1 - uSpan) * focusX, uSpan, (1 - vSpan) / 2, vSpan);
 
       /* --- 水面を引くための画面座標（下が0） --- */
       uBox.value.set(r.left / vw, 1 - (r.top + r.height) / vh, r.width / vw, r.height / vh);

@@ -2,7 +2,7 @@
    三浦 海の学校 — 予約・お問い合わせフォーム（contact/）
    ・?from= … 流入元を hidden の ref に（英数字・ハイフン・下線のみ・32字まで）
    ・?category=体験ダイビング&date=2026-10-04 … 種別と希望日を事前入力
-   ・?people=2名&msg=… … 人数と内容も事前入力（相談シート js/ask.js から来たとき）
+   ・?people=2名&msg=… … 人数と定型文を事前入力。自由記入は ?draft= とタブ内の一時保存で引き継ぐ。
    ・種別・希望日・人数をえらぶと、内容の欄に下書きを入れる（自分で書いた文には触らない）
    ・送信前にサーバー発行のトークンを取得。入力内容を保ったままエラーを表示する。
    項目名 name/kana/email/phone/category/date/people/message/ref は変えない。
@@ -12,6 +12,15 @@
   var params = new URLSearchParams(window.location.search);
   var form = document.getElementById('contactForm');
   if (!form) return;
+
+  // 入力欄の上にもう一つ「予約フォーム」を重ねない。
+  var bar = document.querySelector('.mobile-cta-bar');
+  var section = document.getElementById('form');
+  if (bar && section && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      bar.hidden = entries[entries.length - 1].isIntersecting;
+    }).observe(section);
+  }
 
   var from = (params.get('from') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
   if (from) document.getElementById('refSource').value = from;
@@ -24,6 +33,33 @@
     }
   }
 
+  /* コースが決まっている人には選択済みの1行を見せる。元のラジオと送信値はそのまま。 */
+  var chosen = form.querySelector('input[name="category"]:checked');
+  if (chosen && cat === chosen.value) {
+    var list = chosen.closest('.chips-pick');
+    var change = document.createElement('button');
+    change.type = 'button';
+    change.className = 'cform__change';
+    var label = chosen.nextElementSibling.cloneNode(true);
+    var detail = label.querySelector('small');
+    if (detail) detail.remove();
+    change.textContent = label.textContent;
+    var action = document.createElement('span');
+    action.textContent = '変更する';
+    change.appendChild(action);
+    list.style.display = 'none';
+    list.parentNode.insertBefore(change, list);
+    function expandCourses() {
+      list.style.removeProperty('display');
+      change.remove();
+    }
+    change.addEventListener('click', function () { expandCourses(); chosen.focus(); });
+    form.addEventListener('reset', expandCourses);
+    form.addEventListener('invalid', function (e) {
+      if (e.target.name === 'category') expandCourses();
+    }, true);
+  }
+
   var date = document.getElementById('date');
   if (date) {
     /* 過去の日付は選べないように（日本時間の今日から） */
@@ -32,6 +68,17 @@
     date.min = j.getFullYear() + '-' + pad(j.getMonth() + 1) + '-' + pad(j.getDate());
     var d = params.get('date') || '';
     if (/^\d{4}-\d{2}-\d{2}$/.test(d)) date.value = d;
+    // 休業日の問い合わせ自体は受け付け、別日や日程未定も選べることを伝える。
+    var notice = document.getElementById('dateNotice');
+    if (notice) {
+      function showClosure() {
+        notice.hidden = !(date.value >= notice.dataset.closedFrom && date.value <= notice.dataset.closedTo);
+      }
+      date.addEventListener('input', showClosure);
+      date.addEventListener('change', showClosure);
+      form.addEventListener('reset', function () { notice.hidden = true; });
+      showClosure();
+    }
   }
 
   /* 人数と内容の事前入力（相談シートから） */
@@ -44,12 +91,30 @@
   }
   var msgField = document.getElementById('message');
   var pm = (params.get('msg') || '').replace(/\r\n?/g, '\n').slice(0, 600);
+  var draftId = params.get('draft');
+  var missingNote = !!draftId;
+  if (draftId) {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem('umi-ask-draft'));
+      if (saved && saved.id === draftId) {
+        sessionStorage.removeItem('umi-ask-draft');
+        if (saved.expires > Date.now() && typeof saved.text === 'string') {
+          pm = saved.text.slice(0, 600);
+          missingNote = false;
+        }
+      }
+    } catch (e) { /* タブの保存領域を使えなければ定型文を生かす */ }
+  }
   if (msgField && pm && !msgField.value) msgField.value = pm;
-  if (pm && form.firstElementChild) {
+  if ((pm && chosen) || missingNote) {
     var pre = document.createElement('p');
     pre.className = 'cform__pre';
     pre.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8z"/></svg>' +
-      '<span>えらんだ内容を入れてあります。<span class="nw">お名前とメールアドレスを入れて、</span><span class="nw">送信してください。</span></span>';
+      '<span>相談内容を引き継ぎました。お名前とメールアドレスをご入力ください。</span>';
+    if (missingNote) {
+      pre.textContent = '「ひとこと」を引き継げませんでした。下のお問い合わせ内容に追記してください。';
+      pre.setAttribute('role', 'alert');
+    }
     var firstGroup = form.querySelector('.cform__group');
     if (firstGroup) form.insertBefore(pre, firstGroup);
   }
@@ -61,16 +126,24 @@
     'OWDライセンス': 'ライセンス講習（オープンウォーター）の日程を相談したいです。',
     'AOWライセンス': 'アドバンス・スペシャルティ講習の日程を相談したいです。',
     'ファンダイビング': 'ファンダイビングの空き日程を知りたいです。',
-    'リフレッシュ': 'しばらく潜っていないので、リフレッシュダイビングを相談したいです。',
+    'リフレッシュ': 'リフレッシュダイビングの内容と日程を相談したいです。',
     'マリンアクティビティ': 'スノーケリングの空き日程を知りたいです。'
   };
   var WD = ['日', '月', '火', '水', '木', '金', '土'];
   var lastDraft = '';
   var draftHint = document.getElementById('draftHint');
+  var originalHint = draftHint && draftHint.textContent;
   function draft() {
     if (!msgField) return;
     var cur = msgField.value;
-    if (cur && cur !== lastDraft) return;
+    if (cur && cur !== lastDraft) {
+      if (draftHint) {
+        draftHint.textContent = '入力済みの文章はそのままです。コース・希望日・人数が今の選択と合っているかご確認ください。';
+        draftHint.hidden = false;
+      }
+      return;
+    }
+    if (draftHint) draftHint.textContent = originalHint;
     var c = form.querySelector('input[name="category"]:checked');
     var base = c && DRAFT[c.value];
     if (!base) {

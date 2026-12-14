@@ -36,7 +36,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" as="image" href="/image/sub/beginner-hero-800.webp" imagesrcset="/image/sub/beginner-hero-800.webp 800w, /image/sub/beginner-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
-  <link rel="stylesheet" href="/css/page.css?v=2026111402">
+  <link rel="stylesheet" href="/css/page.css?v=2026121403">
 
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/beginner-guide/#breadcrumb"
         },
-        "dateModified": "2026-11-19",
+        "dateModified": "2026-12-14",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-beginner-guide.jpg"
@@ -295,8 +295,8 @@
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
         <a href="/beginner-guide/" aria-current="page">初心者ガイド</a>
-        <a href="/trial-diving/">体験ダイビング</a>
         <a href="/license/">ライセンス取得</a>
+        <a href="/refresh/">リフレッシュ</a>
         <a href="/fun-diving/">ファンダイビング</a>
         <a href="/marine-activity/">スノーケリング</a>
         <a href="/sea-life/">海の生き物図鑑</a>
@@ -314,9 +314,10 @@
     <div class="mobile-nav-panel">
       <a href="/">ホーム</a>
       <a href="/beginner-guide/" aria-current="page">初心者ガイド</a>
+      <a href="/license/">ライセンス取得（OWD）</a>
+      <a href="/refresh/">リフレッシュダイビング</a>
+      <a href="/fun-diving/">ファンダイビング</a>
       <a href="/trial-diving/">体験ダイビング</a>
-      <a href="/license/">ダイビングライセンス</a>
-      <a href="/fun-diving/">ファンダイビング・リフレッシュ</a>
       <a href="/marine-activity/">スノーケリング</a>
       <a href="/sea-life/">海の生き物図鑑</a>
       <a href="/manga/">まんがで読むダイビング</a>
@@ -334,7 +335,7 @@
     <!-- ============================================================
          HERO
          ============================================================ -->
-    <section class="ph" aria-labelledby="page-title" style="--pos: 40% 45%">
+    <section class="ph ph--course" aria-labelledby="page-title" style="--pos: 40% 45%">
       <picture class="ph__bg">
         <img src="/image/sub/beginner-hero-1600.webp" srcset="/image/sub/beginner-hero-800.webp 800w, /image/sub/beginner-hero-1600.webp 1600w" sizes="100vw"
           alt="三浦の浅い海で、マスクとスノーケルを着けてピースサインをするダイバー" width="1600" height="1200" fetchpriority="high" decoding="async">
@@ -345,9 +346,9 @@
         </nav>
         <p class="ph__eyebrow"><span>PADIコースディレクターが解説</span><span aria-hidden="true">｜</span><span>神奈川・三浦</span></p>
         <h1 id="page-title"><span class="ln">はじめてのダイビング、</span><span class="ln">何から始める？</span><small>ダイビング初心者ガイド</small></h1>
-        <p class="ph__lead">「興味はあるけど、怖い」「泳げないけど大丈夫？」「体験とライセンスの違いが分からない」——申し込む前に知りたいことを、違い・費用・日数・持ち物・よくある不安の順にまとめました。</p>
+        <p class="ph__lead">趣味として続けるなら、最初からライセンス講習を受けられます。一度だけ試してみたい方は半日の体験ダイビングへ。費用と、海で何をするかを比べてみてください。</p>
         <div class="ph__cta">
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="ダイビングは初めてです。体験とライセンス、どちらがいいか相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで質問する</a>
+          <a class="btn-line" data-ask="unsure" href="/contact/?from=beginner-guide-hero&amp;category=その他#form">どちらが合うか相談する</a>
           <a class="btn-glass" href="#difference">違いから読む ↓</a>
         </div>
       </div>
@@ -356,8 +357,8 @@
     <!-- 数字の帯（ヒーローの下端に重なる） -->
     <section class="facts" aria-label="ダイビングを始めるときの要点">
       <ul class="facts__card" role="list">
-        <li><span class="facts__num"><span class="pre">体験</span>¥19,800</span><span class="facts__txt">ライセンス不要・半日<br><b>レンタル器材込み</b></span></li>
         <li><span class="facts__num"><span class="pre">総額</span>¥64,900</span><span class="facts__txt">はじめてのライセンス<br><b>レンタル器材まで込み</b></span></li>
+        <li><span class="facts__num"><span class="pre">体験</span>¥19,800</span><span class="facts__txt">ライセンス不要・半日<br><b>レンタル器材込み</b></span></li>
         <li><span class="facts__num">10<em>歳から</em></span><span class="facts__txt">年齢の上限なし<br><b>60代・70代の方も</b></span></li>
         <li><span class="facts__num">最大4<em>名</em></span><span class="facts__txt">インストラクター1名あたり<br><b>一人参加も多いです</b></span></li>
       </ul>
@@ -390,23 +391,10 @@
         <div class="sec-head">
           <span class="h-label">01 Difference <small>体験とライセンスの違い</small></span>
           <h2 id="difference-title" class="h-title">体験ダイビングとライセンス取得、<span class="nw">どっちから？</span></h2>
-          <p class="h-lead">初心者の方が最初に迷うところです。どちらが正解というより、「今回の目的」で選ぶと分かりやすくなります。</p>
+          <p class="h-lead">どちらも器材を借りた場合の税込総額です。ライセンス講習は、実技を2日で終えた場合の料金です。</p>
         </div>
 
         <div class="grid grid--2">
-          <div class="card plan">
-            <span class="card__img"><img src="/image/optimized/enjoy-shallow-peace.webp" alt="城ヶ島の浅瀬で、笑顔でピースをする体験ダイビングの参加者" width="800" height="534" loading="lazy" decoding="async"></span>
-            <span class="tag">ライセンス不要</span>
-            <h3>体験ダイビング<small>半日（約4〜5時間）・海で1ダイブ</small></h3>
-            <p class="price">¥19,800<small>税込・レンタル器材込み</small></p>
-            <p>インストラクターと一緒に、海の中を一度体験します。「まず一度やってみたい」「怖くないか確かめたい」方に向いています。</p>
-            <dl>
-              <div><dt>練習</dt><dd>城ヶ島の穏やかな浅場で練習してから海へ</dd></div>
-              <div><dt>年齢</dt><dd>10歳から・上限なし</dd></div>
-              <div><dt>当日</dt><dd>追加料金なし（もう1ダイブは¥6,600）</dd></div>
-            </dl>
-            <p class="sec-foot" style="margin-top:1rem"><a class="link-arrow" href="/trial-diving/">体験ダイビングを詳しく見る</a></p>
-          </div>
           <div class="card plan">
             <span class="card__img"><img src="/image/optimized/enjoy-uw-group.webp" alt="水中で集合して、インストラクターの合図を待つ講習中のダイバーたち" width="800" height="534" loading="lazy" decoding="async"></span>
             <span class="tag">続けて潜りたい方に</span>
@@ -420,12 +408,25 @@
             </dl>
             <p class="sec-foot" style="margin-top:1rem"><a class="link-arrow" href="/license/">ライセンス取得を詳しく見る</a></p>
           </div>
+          <div class="card plan">
+            <span class="card__img"><img src="/image/optimized/enjoy-shallow-peace.webp" alt="城ヶ島の浅瀬で、笑顔でピースをする体験ダイビングの参加者" width="800" height="534" loading="lazy" decoding="async"></span>
+            <span class="tag">ライセンス不要</span>
+            <h3>体験ダイビング<small>半日（約4〜5時間）・海で1ダイブ</small></h3>
+            <p class="price">¥19,800<small>税込・レンタル器材込み</small></p>
+            <p>インストラクターと一緒に、海の中を一度体験します。「まず一度やってみたい」「怖くないか確かめたい」方に向いています。</p>
+            <dl>
+              <div><dt>練習</dt><dd>城ヶ島の穏やかな浅場で練習してから海へ</dd></div>
+              <div><dt>年齢</dt><dd>10歳から・上限なし</dd></div>
+              <div><dt>当日</dt><dd>追加料金なし（もう1ダイブは¥6,600）</dd></div>
+            </dl>
+            <p class="sec-foot" style="margin-top:1rem"><a class="link-arrow" href="/trial-diving/">体験ダイビングを詳しく見る</a></p>
+          </div>
         </div>
 
         <h3 id="how-to-start" class="h-title mt-2" style="font-size:clamp(1.2rem,2.8vw,1.5rem)">初心者は、どちらを選べばいい？</h3>
         <div class="promises">
-          <div class="promise"><span class="n">まず一度、海の中を見てみたい</span><h3>体験ダイビングから</h3><p>半日で、海で1ダイブ。自分に合うか、怖くないかを確かめてから決められます。</p></div>
           <div class="promise"><span class="n">三浦や旅先の海で、続けて潜りたい</span><h3>ライセンス取得へ</h3><p>取ったあとは、同じレベルのバディと最大18mまで。旅先のダイビングショップでも潜れます。</p></div>
+          <div class="promise"><span class="n">まず一度、海の中を見てみたい</span><h3>体験ダイビングから</h3><p>半日で、海で1ダイブ。自分に合うか、怖くないかを確かめてから決められます。</p></div>
           <div class="promise"><span class="n">泳げない・一人参加が心配</span><h3>決める前に、LINEで相談</h3><p>無理に決めなくて大丈夫です。目的や不安を聞いてから、合うほうを一緒に考えます。</p></div>
         </div>
 
@@ -435,8 +436,8 @@
 
         <div class="sec-foot">
           <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="ダイビングは初めてです。体験とライセンス、どちらがいいか相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>どちらがいいか相談する</a>
-          <a class="link-arrow" href="/trial-diving/">体験ダイビング</a>
           <a class="link-arrow" href="/license/">ライセンス取得</a>
+          <a class="link-arrow" href="/trial-diving/">体験ダイビング</a>
         </div>
       </div>
     </section>
@@ -857,7 +858,7 @@
           <div class="ask-card ask-card--form">
             <h3>フォームで問い合わせ</h3>
             <p>24時間受付。通常1営業日以内にご返信します。希望日やコースもそのまま書けます。</p>
-            <a class="ask-form-btn" href="/contact/?from=guide&amp;category=体験ダイビング#form"><svg class="fa-svg" aria-hidden="true"><use href="#i-mail"/></svg>予約・お問い合わせフォーム</a>
+            <a class="ask-form-btn" href="/contact/?from=guide#form"><svg class="fa-svg" aria-hidden="true"><use href="#i-mail"/></svg>予約・お問い合わせフォーム</a>
           </div>
         </div>
 
@@ -883,12 +884,12 @@
         <div class="footer-nav">
           <h2>メニュー</h2>
           <a href="/beginner-guide/">初心者ガイド</a>
-          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/license/">ダイビングライセンス</a>
+          <a href="/refresh/">リフレッシュダイビング</a>
+          <a href="/fun-diving/">ファンダイビング</a>
+          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/advanced/">アドバンス講習（AOW）</a>
           <a href="/specialty/">スペシャルティ講習</a>
-          <a href="/fun-diving/">ファンダイビング</a>
-          <a href="/refresh/">リフレッシュダイビング</a>
           <a href="/marine-activity/">スノーケリング</a>
           <a href="/winter-diving/">秋冬のダイビング</a>
           <a href="/gear/">ダイビング器材（選び方と相談）</a>
@@ -960,11 +961,11 @@
 
   <div class="mobile-cta-bar" role="navigation" aria-label="予約・お問い合わせ">
     <a class="cta-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-line"/></svg>LINEで空きを聞く</a>
-    <a class="cta-form" href="/contact/?from=guide-bar&amp;category=体験ダイビング#form"><svg aria-hidden="true"><use href="#i-mail"/></svg>予約フォーム</a>
+    <a class="cta-form" href="/contact/?from=guide-bar#form"><svg aria-hidden="true"><use href="#i-mail"/></svg>予約フォーム</a>
   </div>
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/js/main.js?v=2026120401" defer></script>
+  <script src="/js/main.js?v=2026121403" defer></script>
   <script src="/js/page.js?v=2026111401" defer></script>
 
 </body>

@@ -36,7 +36,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" as="image" href="/image/sub/yokohama-hero-800.webp" imagesrcset="/image/sub/yokohama-hero-800.webp 800w, /image/sub/yokohama-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
-  <link rel="stylesheet" href="/css/page.css?v=2026111402">
+  <link rel="stylesheet" href="/css/page.css?v=2026121403">
 
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/yokohama-diving-license/#breadcrumb"
         },
-        "dateModified": "2026-12-03",
+        "dateModified": "2026-12-14",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-yokohama-diving-license.jpg"
@@ -217,8 +217,8 @@
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
         <a href="/beginner-guide/">初心者ガイド</a>
-        <a href="/trial-diving/">体験ダイビング</a>
         <a href="/license/" aria-current="page">ライセンス取得</a>
+        <a href="/refresh/">リフレッシュ</a>
         <a href="/fun-diving/">ファンダイビング</a>
         <a href="/marine-activity/">スノーケリング</a>
         <a href="/sea-life/">海の生き物図鑑</a>
@@ -236,9 +236,10 @@
     <div class="mobile-nav-panel">
       <a href="/">ホーム</a>
       <a href="/beginner-guide/">初心者ガイド</a>
+      <a href="/license/" aria-current="page">ライセンス取得（OWD）</a>
+      <a href="/refresh/">リフレッシュダイビング</a>
+      <a href="/fun-diving/">ファンダイビング</a>
       <a href="/trial-diving/">体験ダイビング</a>
-      <a href="/license/" aria-current="page">ダイビングライセンス</a>
-      <a href="/fun-diving/">ファンダイビング・リフレッシュ</a>
       <a href="/marine-activity/">スノーケリング</a>
       <a href="/sea-life/">海の生き物図鑑</a>
       <a href="/manga/">まんがで読むダイビング</a>
@@ -247,7 +248,7 @@
       <a href="/contact/">予約・お問い合わせ</a>
       <div class="mobile-nav-cta">
         <a href="https://lin.ee/kK3d5p2" class="btn-line" target="_blank" rel="noopener noreferrer"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
-        <a href="/contact/?from=yokohama-nav#form" class="btn btn--coral">予約・お問い合わせフォーム</a>
+        <a href="/contact/?from=yokohama-nav&amp;category=OWDライセンス#form" class="btn btn--coral">予約・お問い合わせフォーム</a>
       </div>
     </div>
   </div>
@@ -256,7 +257,7 @@
     <!-- ============================================================
          HERO
          ============================================================ -->
-    <section class="ph" aria-labelledby="page-title" style="--pos: 50% 35%">
+    <section class="ph ph--course" aria-labelledby="page-title" style="--pos: 50% 35%">
       <picture class="ph__bg">
         <img src="/image/sub/yokohama-hero-1600.webp" srcset="/image/sub/yokohama-hero-800.webp 800w, /image/sub/yokohama-hero-1600.webp 1600w" sizes="100vw"
           alt="三浦の海の中で、並んでポーズをとる3人のダイバー" width="1600" height="1200" fetchpriority="high" decoding="async">
@@ -269,7 +270,7 @@
         <h1 id="page-title"><span class="ln">横浜から京急1本で、</span><br><span class="ln">ダイビングライセンスを</span><span class="ln">取りに行く。</span><small>三浦（城ヶ島・宮川湾）のPADIオープンウォーター講習</small></h1>
         <p class="ph__lead">横浜駅から京急で三崎口駅まで約55分。平日は仕事帰りにスマホでeラーニングを進めて、週末に海へ。取ったあとも「今週末、潜りに行こうかな」と思える近さです。</p>
         <div class="ph__cta">
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="横浜から、ライセンス講習（オープンウォーター）の日程を相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで週末の空きを聞く</a>
+          <a class="btn-line" data-ask="license" href="/contact/?from=yokohama-diving-license-hero&amp;category=OWDライセンス#form">講習日を相談する</a>
           <a class="btn-glass" href="#week">平日と週末の組み方 ↓</a>
         </div>
       </div>
@@ -617,12 +618,12 @@
         <div class="footer-nav">
           <h2>メニュー</h2>
           <a href="/beginner-guide/">初心者ガイド</a>
-          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/license/">ダイビングライセンス</a>
+          <a href="/refresh/">リフレッシュダイビング</a>
+          <a href="/fun-diving/">ファンダイビング</a>
+          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/advanced/">アドバンス講習（AOW）</a>
           <a href="/specialty/">スペシャルティ講習</a>
-          <a href="/fun-diving/">ファンダイビング</a>
-          <a href="/refresh/">リフレッシュダイビング</a>
           <a href="/marine-activity/">スノーケリング</a>
           <a href="/winter-diving/">秋冬のダイビング</a>
           <a href="/gear/">ダイビング器材（選び方と相談）</a>
@@ -698,7 +699,7 @@
   </div>
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/js/main.js?v=2026120401" defer></script>
+  <script src="/js/main.js?v=2026121403" defer></script>
   <script src="/js/page.js?v=2026111401" defer></script>
 
 </body>

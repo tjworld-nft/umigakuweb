@@ -41,7 +41,7 @@ document.addEventListener('click', function (e) {
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  var ASSET_V = '2026120401';
+  var ASSET_V = '2026121403';
   var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ==========================================================================
@@ -185,14 +185,16 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     } catch (e) {}
     var explicit = a.getAttribute('data-ask');
-    if (explicit && explicit !== 'off' && explicit !== '') ctx.course = explicit;
+    // コースを指定したリンクには、別コース用のページ末尾の文面を流用しない。
+    var changedCourse = explicit && explicit !== 'off' && explicit !== ctx.course;
+    if (changedCourse) ctx.course = explicit;
     var own = a.getAttribute('data-line-msg') || '';
     var page = pageLine ? (pageLine.getAttribute('data-line-msg') || '') : '';
     /* 海況カードから（その日を入れてひらく）。文面はシートが作るので、ボタンの文面は使わない */
     var day = a.getAttribute('data-ask-date') || '';
     if (/^\d{4}-\d{2}-\d{2}$/.test(day)) ctx.day = day;
     else if (ASK_RE.test(own)) ctx.msg = own;
-    else if (ASK_RE.test(page)) ctx.msg = page;
+    else if (!changedCourse && ASK_RE.test(page)) ctx.msg = page;
     if (!ctx.from) ctx.from = (window.location.pathname.replace(/^\/|\/$/g, '').split('/')[0] || 'home');
     var where = a.closest('.mobile-cta-bar') ? 'bar' : a.closest('.mobile-nav, .site-header') ? 'nav'
       : a.closest('.cond-action') ? 'cond' : a.closest('.ph, .hero') ? 'hero' : 'btn';

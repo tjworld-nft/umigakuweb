@@ -35,7 +35,7 @@
 
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
-  <link rel="stylesheet" href="/css/page.css?v=2026111402">
+  <link rel="stylesheet" href="/css/page.css?v=2026121403">
   <link rel="stylesheet" href="/css/sea-life.css?v=20261114">
 
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
@@ -117,8 +117,8 @@
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
         <a href="/beginner-guide/">初心者ガイド</a>
-        <a href="/trial-diving/">体験ダイビング</a>
         <a href="/license/">ライセンス取得</a>
+        <a href="/refresh/">リフレッシュ</a>
         <a href="/fun-diving/">ファンダイビング</a>
         <a href="/marine-activity/">スノーケリング</a>
         <a href="/sea-life/" aria-current="page">海の生き物図鑑</a>
@@ -136,9 +136,10 @@
     <div class="mobile-nav-panel">
       <a href="/">ホーム</a>
       <a href="/beginner-guide/">初心者ガイド</a>
+      <a href="/license/">ライセンス取得（OWD）</a>
+      <a href="/refresh/">リフレッシュダイビング</a>
+      <a href="/fun-diving/">ファンダイビング</a>
       <a href="/trial-diving/">体験ダイビング</a>
-      <a href="/license/">ダイビングライセンス</a>
-      <a href="/fun-diving/">ファンダイビング・リフレッシュ</a>
       <a href="/marine-activity/">スノーケリング</a>
       <a href="/sea-life/" aria-current="page">海の生き物図鑑</a>
       <a href="/manga/">まんがで読むダイビング</a>
@@ -385,7 +386,6 @@
         <p class="creature-count" id="creatureCount"></p>
         <p style="text-align:center; font-size:.8rem; color:var(--text-sub); margin-bottom:1.5rem;">※ 掲載する生き物は、ダイビングで出会うたびに少しずつ増やしていきます。お楽しみに！</p>
         <p class="creature-legend"><b>★</b>は、三浦の海でのめずらしさの目安です（<b>★</b>＝よく見る 〜 <b>★★★★★</b>＝めったに会えない）。</p>
-        <p class="creature-legend" style="margin:0 0 1.5rem; font-size:.9rem;"><a class="link-arrow" href="/sea-life/umiushi/">ウミウシは、色と形でも探せます</a>　<a class="link-arrow" href="/sea-life/doku/">毒のある生き物・ない生き物</a></p>
 
         <!-- Grid -->
         <div class="creature-grid" id="creatureGrid"></div>
@@ -437,7 +437,7 @@
             div.className = 'creature-card';
             div.dataset.category = c.category;
             var photoCount = c.photos ? c.photos.length : 0;
-            var badge = photoCount > 1 ? '<span style="position:absolute;top:.5rem;right:.5rem;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;padding:.15rem .45rem;border-radius:50px;">📷 ' + photoCount + '</span>' : '';
+            var badge = photoCount > 1 ? '<span style="position:absolute;top:.5rem;right:.5rem;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;padding:.15rem .45rem;border-radius:50px;">写真 ' + photoCount + '枚</span>' : '';
             div.innerHTML =
                 '<div style="position:relative;">' +
                     '<img class="creature-card-img" src="' + thumbBase + webpName(photo) + '" alt="' + c.name_ja + '" loading="lazy" decoding="async" width="480" height="480">' +
@@ -518,7 +518,7 @@
                     '</div>' +
                     '<div class="modal-section"><h4>シーズン</h4>' + buildSeasonTags(c.season) + '</div>' +
                     '<div class="modal-section"><h4>生態</h4><p>' + c.description + '</p></div>' +
-                    '<div class="modal-section tip-box"><h4>💡 見つけ方のコツ</h4><p>' + c.beginner_tips + '</p></div>' +
+                    '<div class="modal-section tip-box"><h4>見つけ方のコツ</h4><p>' + c.beginner_tips + '</p></div>' +
                     '<div class="modal-section log-box"><h4>📓 ログ付けポイント</h4><p>' + c.log_point + '</p></div>' +
                     (NO_PAGE.indexOf(c.id) === -1 ? '<a class="modal-more" href="/sea-life/' + c.id + '/">' + c.name_ja + 'のページをくわしく見る →</a>' : '') +
                 '</div>';
@@ -614,6 +614,13 @@
           <p class="h-lead">三浦 海の学校のファンダイビングで、実際に水中生物を観察できます。何に会えたかは、潜ったあとに一緒に図鑑で確かめましょう。</p>
         </div>
         <div class="grid grid--3">
+          <a class="card" href="/license/">
+            <span class="card__img"><img src="/image/optimized/enjoy-uw-group.webp" alt="水中でインストラクターの合図を待つ講習中のダイバー" width="800" height="534" loading="lazy" decoding="async"></span>
+            <span class="tag">これから始めたい方</span>
+            <h3>ライセンス取得<small>実技最短2日・総額¥64,900（税込）</small></h3>
+            <p>初日の午前はプール、午後は城ヶ島の海へ。実技2日分の器材レンタルを含みます。</p>
+            <span class="go">講習の流れと料金を見る</span>
+          </a>
           <a class="card" href="/fun-diving/">
             <span class="card__img"><img src="/image/sub/fish-school-960.webp" alt="宮川湾の根のまわりを群れて泳ぐ魚たち" width="960" height="720" loading="lazy" decoding="async"></span>
             <span class="tag">Cカードをお持ちの方</span>
@@ -628,14 +635,8 @@
             <p>エントリー階段、岩盤、砂地、目印ブイ。ビーチで観察しやすい生き物も紹介しています。</p>
             <span class="go">ポイントマップを見る</span>
           </a>
-          <a class="card" href="/trial-diving/">
-            <span class="card__img"><img src="/image/optimized/enjoy-shallow-peace.webp" alt="城ヶ島の浅瀬で笑顔でピースする体験ダイビングの参加者" width="800" height="534" loading="lazy" decoding="async"></span>
-            <span class="tag">ライセンスがなくても</span>
-            <h3>体験ダイビング<small>¥19,800（税込・レンタル器材込み）</small></h3>
-            <p>Cカードがなくても、インストラクターと一緒に三浦の海へ。10歳から、年齢の上限はありません。</p>
-            <span class="go">体験ダイビングを見る</span>
-          </a>
         </div>
+        <p class="sec-foot"><a class="link-arrow" href="/refresh/">基本を復習してから潜りたい方へ</a><a class="link-arrow" href="/trial-diving/">一度試したい方は体験ダイビングへ</a></p>
         <p class="note mt-1">※ 生き物は野生のため、季節や海況によって出会える顔ぶれが変わります。レンタル器材はフルセット1日¥5,500（税込）。</p>
       </div>
     </section>
@@ -806,7 +807,7 @@
           <div class="ask-card ask-card--form">
             <h3>フォームで問い合わせ</h3>
             <p>24時間受付。通常1営業日以内にご返信します。希望日やコースもそのまま書けます。</p>
-            <a class="ask-form-btn" href="/contact/?from=sealife&amp;category=ファンダイビング#form"><svg class="fa-svg" aria-hidden="true"><use href="#i-mail"/></svg>予約・お問い合わせフォーム</a>
+            <a class="ask-form-btn" href="/contact/?from=sealife#form"><svg class="fa-svg" aria-hidden="true"><use href="#i-mail"/></svg>予約・お問い合わせフォーム</a>
           </div>
         </div>
 
@@ -832,12 +833,12 @@
         <div class="footer-nav">
           <h2>メニュー</h2>
           <a href="/beginner-guide/">初心者ガイド</a>
-          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/license/">ダイビングライセンス</a>
+          <a href="/refresh/">リフレッシュダイビング</a>
+          <a href="/fun-diving/">ファンダイビング</a>
+          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/advanced/">アドバンス講習（AOW）</a>
           <a href="/specialty/">スペシャルティ講習</a>
-          <a href="/fun-diving/">ファンダイビング</a>
-          <a href="/refresh/">リフレッシュダイビング</a>
           <a href="/marine-activity/">スノーケリング</a>
           <a href="/winter-diving/">秋冬のダイビング</a>
           <a href="/gear/">ダイビング器材（選び方と相談）</a>
@@ -909,11 +910,11 @@
 
   <div class="mobile-cta-bar" role="navigation" aria-label="予約・お問い合わせ">
     <a class="cta-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-line"/></svg>LINEで空きを聞く</a>
-    <a class="cta-form" href="/contact/?from=sealife-bar&amp;category=ファンダイビング#form"><svg aria-hidden="true"><use href="#i-mail"/></svg>予約フォーム</a>
+    <a class="cta-form" href="/contact/?from=sealife-bar#form"><svg aria-hidden="true"><use href="#i-mail"/></svg>予約フォーム</a>
   </div>
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/js/main.js?v=2026120401" defer></script>
+  <script src="/js/main.js?v=2026121403" defer></script>
   <script src="/js/page.js?v=2026111401" defer></script>
 
 </body>

@@ -20,13 +20,13 @@
   var QR_SRC = '/image/optimized/line-qr.webp';
 
   var COURSES = [
-    { k: 'trial', title: '体験ダイビングの空きを、聞いてみる。',   label: '体験ダイビング',   sub: 'ライセンス不要', cat: '体験ダイビング',       msg: '体験ダイビングの空き日程を知りたいです。' },
-    { k: 'license', title: 'ライセンス講習の日程を、相談する。', label: 'ライセンス講習',   sub: 'オープンウォーター',       cat: 'OWDライセンス',        msg: 'ライセンス講習（オープンウォーター）の日程を相談したいです。' },
-    { k: 'fun', title: 'ファンダイビングの空きを、聞いてみる。',     label: 'ファンダイビング', sub: 'Cカードをお持ちの方',      cat: 'ファンダイビング',     msg: 'ファンダイビングの空き日程を知りたいです。' },
-    { k: 'refresh', title: 'リフレッシュの日程を、相談する。', label: 'リフレッシュ',     sub: 'ブランクがある方',         cat: 'リフレッシュ',         msg: 'しばらく潜っていないので、リフレッシュダイビングを相談したいです。' },
-    { k: 'step', title: 'アドバンス・SPの日程を、相談する。',    label: 'アドバンス・SP',   sub: 'ステップアップ',     cat: 'AOWライセンス',        msg: 'アドバンス・スペシャルティ講習の日程を相談したいです。' },
-    { k: 'snorkel', title: 'スノーケリングの空きを、聞いてみる。', label: 'スノーケリング',   sub: '親子でも',   cat: 'マリンアクティビティ', msg: 'スノーケリングの空き日程を知りたいです。' },
-    { k: 'unsure', title: 'どのコースが合うか、聞いてみる。',  label: 'まだ迷っている',   sub: '相談して決めたい',         cat: 'その他',               msg: 'どのコースが合うか、相談したいです。' }
+    { k: 'license', title: 'ライセンス講習の日程相談', label: 'ライセンス講習',   sub: 'オープンウォーター',       cat: 'OWDライセンス',        msg: 'ライセンス講習（オープンウォーター）の日程を相談したいです。' },
+    { k: 'refresh', title: 'リフレッシュの相談', label: 'リフレッシュ',     sub: '基本から復習',         cat: 'リフレッシュ',         msg: 'リフレッシュダイビングの内容と日程を相談したいです。' },
+    { k: 'fun', title: 'ファンダイビングの相談',     label: 'ファンダイビング', sub: '取得直後の方も',      cat: 'ファンダイビング',     msg: 'ファンダイビングの空き日程を知りたいです。' },
+    { k: 'trial', title: '体験ダイビングの相談',   label: '体験ダイビング',   sub: 'ライセンス不要', cat: '体験ダイビング',       msg: '体験ダイビングの空き日程を知りたいです。' },
+    { k: 'step', title: 'アドバンス・SPの相談',    label: 'アドバンス・SP',   sub: 'ステップアップ',     cat: 'AOWライセンス',        msg: 'アドバンス・スペシャルティ講習の日程を相談したいです。' },
+    { k: 'snorkel', title: 'スノーケリングの相談', label: 'スノーケリング',   sub: '親子でも',   cat: 'マリンアクティビティ', msg: 'スノーケリングの空き日程を知りたいです。' },
+    { k: 'unsure', title: 'コース選びの相談',  label: 'まだ迷っている',   sub: '相談して決めたい',         cat: 'その他',               msg: 'どのコースが合うか、相談したいです。' }
   ];
   var PEOPLE = ['1名', '2名', '3名', '4名', '5名以上'];
   var WD = ['日', '月', '火', '水', '木', '金', '土'];
@@ -126,14 +126,9 @@
     '@keyframes uask-up{from{transform:translateY(102%)}to{transform:translateY(0)}}',
     '@keyframes uask-down{from{transform:translateY(var(--drag,0px))}to{transform:translateY(104%)}}',
     '@keyframes uask-fade{from{opacity:0}to{opacity:1}}',
-    /* 頭：水面の下の色。下の縁が波 */
-    '.uask__head{position:relative;flex:none;padding:1.5rem 3.6rem 2.15rem 1.35rem;color:#fff;background:linear-gradient(160deg,#0F849E 0%,#095574 58%,#063A57 100%);touch-action:none;user-select:none;-webkit-user-select:none}',
-    '.uask__head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;background:#fff;',
-    '-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 120 18\' preserveAspectRatio=\'none\'%3E%3Cpath d=\'M0 9c10-8 20-8 30 0s20 8 30 0 20-8 30 0 20 8 30 0v9H0z\'/%3E%3C/svg%3E") repeat-x 0 0/120px 18px;',
-    'mask:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 120 18\' preserveAspectRatio=\'none\'%3E%3Cpath d=\'M0 9c10-8 20-8 30 0s20 8 30 0 20-8 30 0 20 8 30 0v9H0z\'/%3E%3C/svg%3E") repeat-x 0 0/120px 18px}',
+    /* 相談画面の見出し。日程が未定でも進めることを先に伝える。 */
+    '.uask__head{position:relative;flex:none;padding:1.55rem 3.6rem 1.1rem 1.35rem;color:#fff;background:#073e54;touch-action:none;user-select:none;-webkit-user-select:none}',
     '.uask__grab{position:absolute;left:50%;top:.5rem;width:44px;height:5px;margin-left:-22px;border-radius:5px;background:rgba(255,255,255,.45)}',
-    '.uask__eyebrow{display:inline-flex;align-items:center;gap:.4rem;margin:0 0 .35rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;color:#BFEFF0}',
-    '.uask__eyebrow i{width:7px;height:7px;border-radius:50%;background:#FFE66D;box-shadow:0 0 0 4px rgba(255,230,109,.22)}',
     '.uask__title{margin:0;font-size:1.32rem;line-height:1.4;font-weight:700;letter-spacing:.01em;color:#fff}',
     '.uask__lead{margin:.3rem 0 0;font-size:.86rem;line-height:1.7;color:rgba(255,255,255,.9)}',
     '.uask__close{position:absolute;right:.55rem;top:.75rem;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}',
@@ -149,7 +144,7 @@
     '.uask.uask .uask__btn:focus-visible{border-radius:999px}',
     '.uask__cols{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}',
     /* 本文 */
-    '.uask__body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:.4rem 1.2rem 1rem}',
+    '.uask__body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:1rem 1.2rem 1rem}',
     '.uask__q{border:0;margin:1.15rem 0 0;padding:0;min-width:0}',
     '.uask__q legend{display:flex;align-items:center;gap:.55rem;width:100%;padding:0;margin:0 0 .6rem;font-size:1rem;font-weight:700;color:var(--ink)}',
     '.uask__q legend b{flex:none;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--ff-accent,Montserrat,sans-serif);font-size:.82rem;display:inline-flex;align-items:center;justify-content:center}',
@@ -236,10 +231,10 @@
     '@keyframes uask-in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}',
     '@keyframes uask-out{to{opacity:0;transform:translateY(10px) scale(.985)}}',
     '.uask__grab{display:none}',
-    '.uask__head{padding:1.6rem 4rem 2.3rem 2rem;touch-action:auto}',
+    '.uask__head{padding:1.6rem 4rem 1.3rem 2rem;touch-action:auto}',
     '.uask__title{font-size:1.5rem}',
     '.uask__cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:0;flex:1 1 auto}',
-    '.uask__body{padding:.4rem 1.6rem 1.4rem 2rem}',
+    '.uask__body{padding:1rem 1.6rem 1.4rem 2rem}',
     '.uask__foot{border-top:0;border-left:1px solid #E5EDF2;box-shadow:none;padding:1.3rem 1.8rem 1.5rem 1.6rem;display:flex;flex-direction:column;overflow-y:auto}',
     '.uask__talk--foot{margin-top:0}',
     '.uask__send{margin-top:1rem}',
@@ -265,7 +260,7 @@
     '.uask__title{font-size:1.16rem}.uask__q legend{font-size:.94rem}.uask__q legend small{display:none}.uask__body{padding-left:1rem;padding-right:1rem}.uask__foot{padding-left:1rem;padding-right:1rem}.uask-date{font-size:.86rem}}',
     /* 背の低い画面：頭と足を小さくして、えらぶ所を広く */
     '@media (max-height:740px) and (max-width:859.98px){.uask__lead,.uask__fine{display:none}.uask__head{padding-top:1.3rem;padding-bottom:1.75rem}.uask__title{font-size:1.2rem}.uask__btn{min-height:52px}.uask__btn--form{min-height:46px}}',
-    '@media (max-height:620px) and (max-width:859.98px){.uask__eyebrow{display:none}.uask__head{padding-top:1.1rem;padding-bottom:1.5rem}.uask__title{font-size:1.08rem}.uask__send{grid-template-columns:1.25fr 1fr}.uask__btn{min-height:50px;padding:.4rem .5rem;font-size:.94rem;gap:.4rem}.uask__btn--form{min-height:50px}.uask__btn small{display:none}.uask__btn--line .m{width:1.6rem;height:1.6rem}.uask__btn--line .m svg{width:1.25rem;height:1.25rem}.uask__foot{padding-top:.6rem}}',
+    '@media (max-height:620px) and (max-width:859.98px){.uask__head{padding-top:1.1rem;padding-bottom:1.5rem}.uask__title{font-size:1.08rem}.uask__send{grid-template-columns:1.25fr 1fr}.uask__btn{min-height:50px;padding:.4rem .5rem;font-size:.94rem;gap:.4rem}.uask__btn--form{min-height:50px}.uask__btn small{display:none}.uask__btn--line .m{width:1.6rem;height:1.6rem}.uask__btn--line .m svg{width:1.25rem;height:1.25rem}.uask__foot{padding-top:.6rem}}',
     '@media (prefers-reduced-motion:reduce){.uask[open] .uask__sheet,.uask.is-closing .uask__sheet,.uask[open]::backdrop,.uask.is-closing::backdrop,.uask-chip input:checked+span,.uask__bubble.is-new,.uask__ok i{animation:none}}',
     '@media print{.uask{display:none!important}}'
   ].join('');
@@ -310,9 +305,8 @@
         '<div class="uask__sheet">' +
           '<div class="uask__head" data-uask-drag>' +
             '<span class="uask__grab" aria-hidden="true"></span>' +
-            '<p class="uask__eyebrow"><i aria-hidden="true"></i>えらぶだけ・30秒</p>' +
-            '<h2 class="uask__title" id="uask-title">空き日程を、聞いてみる。</h2>' +
-            '<p class="uask__lead">えらぶと、送る文面ができます。</p>' +
+            '<h2 class="uask__title" id="uask-title">空き日程の相談</h2>' +
+            '<p class="uask__lead">日程は未定でもご相談いただけます。</p>' +
             '<button type="button" class="uask__close" data-uask-close aria-label="閉じる">×</button>' +
           '</div>' +
           '<div class="uask__cols">' +
@@ -344,7 +338,7 @@
               talk('foot') +
               '<div class="uask__send">' +
                 '<a class="uask__btn uask__btn--line" data-uask-line href="' + LINE_URL + '" target="_blank" rel="noopener noreferrer"><span class="m">' + ICON_LINE + '</span><span>LINEで送る<small>文面をコピーして、LINEを開きます</small></span></a>' +
-                '<a class="uask__btn uask__btn--form" data-uask-form href="/contact/">' + ICON_MAIL + '<span>フォームで送る</span></a>' +
+                '<a class="uask__btn uask__btn--form" data-uask-form href="/contact/">' + ICON_MAIL + '<span>フォームへ進む</span></a>' +
               '</div>' +
               '<div class="uask__qr"><img src="' + QR_SRC + '" alt="三浦 海の学校 公式LINEの友だち追加QRコード" width="92" height="92" loading="lazy" decoding="async"><span><b>スマホのLINEで読み取り</b>友だち追加のあと、上の文面を送ってください。</span></div>' +
               '<p class="uask__fine">質問だけでも大丈夫です。キャンセルは前日17時まで無料。</p>' +
@@ -440,7 +434,17 @@
     }
     $('[data-uask-line]').addEventListener('click', onLine);
     $('[data-uask-line2]').addEventListener('click', function () { copy(message()).catch(function () {}); });
-    $('[data-uask-form]').addEventListener('click', function () { if (window.umiTap) window.umiTap('ask_form'); });
+    $('[data-uask-form]').addEventListener('click', function () {
+      // 自由記入をリンクやアクセスログに残さない。フォームで一度だけ読み取る。
+      if (state.draft) {
+        try {
+          sessionStorage.setItem('umi-ask-draft', JSON.stringify({
+            id: state.draft, expires: Date.now() + 10 * 60 * 1000, text: message()
+          }));
+        } catch (e) { /* 保存できない場合はフォームで再入力を案内 */ }
+      }
+      if (window.umiTap) window.umiTap('ask_form');
+    });
 
     /* 頭をつまんで下へ引くと閉じる（スマホ） */
     (function drag() {
@@ -502,7 +506,7 @@
 
   function setTitle() {
     var c = courseOf(state.course);
-    $('#uask-title').textContent = state.title || (c ? c.title : '空き日程を、聞いてみる。');
+    $('#uask-title').textContent = state.title || (c ? c.title : '空き日程の相談');
   }
 
   function courseOf(k) { for (var i = 0; i < COURSES.length; i++) if (COURSES[i].k === k) return COURSES[i]; return null; }
@@ -535,7 +539,7 @@
     return { text: out.join('か、'), none: false, iso: first };
   }
 
-  function message() {
+  function message(omitNote) {
     var c = courseOf(state.course);
     var base = state.baseMsg || (c ? c.msg : '空き日程を知りたいです。');
     var d = dateParts(), p = state.people, tail = '';
@@ -544,7 +548,7 @@
     else if (d.text && p) tail = '希望日は' + d.text + '、人数は' + p + 'です。';
     else if (d.text) tail = '希望日は' + d.text + 'です。';
     else if (p) tail = '人数は' + p + 'です。';
-    var note = ($('#uask-note').value || '').replace(/\s+/g, ' ').trim();
+    var note = omitNote ? '' : ($('#uask-note').value || '').replace(/\s+/g, ' ').trim();
     /* お休み中に作った文面には、返事が明けてからでよいことを1行足す */
     var off = (NOW_CLOSED && NOW_CLOSED.tail) ? '\n' + NOW_CLOSED.tail : '';
     return base + tail + (note ? '\n' + note : '') + off;
@@ -564,7 +568,13 @@
     if (c) q.push('category=' + encodeURIComponent(c.cat));
     if (d.iso) q.push('date=' + d.iso);
     if (state.people) q.push('people=' + encodeURIComponent(state.people));
-    q.push('msg=' + encodeURIComponent(text));
+    q.push('msg=' + encodeURIComponent(message(true)));
+    if ($('#uask-note').value.trim()) {
+      if (!state.draft) state.draft = Array.from(crypto.getRandomValues(new Uint32Array(3))).join('-');
+      q.push('draft=' + state.draft);
+    } else {
+      state.draft = '';
+    }
     $('[data-uask-form]').setAttribute('href', '/contact/?' + q.join('&') + '#form');
   }
 

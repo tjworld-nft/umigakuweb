@@ -36,7 +36,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" as="image" href="/image/sub/yokosuka-hero-800.webp" imagesrcset="/image/sub/yokosuka-hero-800.webp 800w, /image/sub/yokosuka-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
-  <link rel="stylesheet" href="/css/page.css?v=2026111402">
+  <link rel="stylesheet" href="/css/page.css?v=2026121403">
 
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/yokosuka-diving/#breadcrumb"
         },
-        "dateModified": "2026-11-19",
+        "dateModified": "2026-12-14",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-yokosuka-diving.jpg"
@@ -248,8 +248,8 @@
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
         <a href="/beginner-guide/">初心者ガイド</a>
-        <a href="/trial-diving/">体験ダイビング</a>
         <a href="/license/" aria-current="page">ライセンス取得</a>
+        <a href="/refresh/">リフレッシュ</a>
         <a href="/fun-diving/">ファンダイビング</a>
         <a href="/marine-activity/">スノーケリング</a>
         <a href="/sea-life/">海の生き物図鑑</a>
@@ -267,9 +267,10 @@
     <div class="mobile-nav-panel">
       <a href="/">ホーム</a>
       <a href="/beginner-guide/">初心者ガイド</a>
+      <a href="/license/" aria-current="page">ライセンス取得（OWD）</a>
+      <a href="/refresh/">リフレッシュダイビング</a>
+      <a href="/fun-diving/">ファンダイビング</a>
       <a href="/trial-diving/">体験ダイビング</a>
-      <a href="/license/" aria-current="page">ダイビングライセンス</a>
-      <a href="/fun-diving/">ファンダイビング・リフレッシュ</a>
       <a href="/marine-activity/">スノーケリング</a>
       <a href="/sea-life/">海の生き物図鑑</a>
       <a href="/manga/">まんがで読むダイビング</a>
@@ -287,7 +288,7 @@
     <!-- ============================================================
          HERO
          ============================================================ -->
-    <section class="ph" aria-labelledby="page-title" style="--pos: 50% 50%">
+    <section class="ph ph--course" aria-labelledby="page-title" style="--pos: 50% 50%">
       <picture class="ph__bg">
         <img src="/image/sub/yokosuka-hero-1600.webp" srcset="/image/sub/yokosuka-hero-800.webp 800w, /image/sub/yokosuka-hero-1600.webp 1600w" sizes="100vw"
           alt="三浦の海の中を、群れになって泳ぐ魚たち" width="1600" height="1200" fetchpriority="high" decoding="async">
@@ -300,7 +301,7 @@
         <h1 id="page-title"><span class="ln">横須賀のすぐ隣に、</span><br><span class="ln">潜れる海がある。</span><small>横須賀から通う、三浦（城ヶ島・宮川湾）のダイビング</small></h1>
         <p class="ph__lead">京急久里浜駅から三崎口駅まで約11分。駅から開催地までは無料で送迎します（要予約）。はじめての体験ダイビングから、ライセンス、取ったあとのファンダイビングまで。近いから、どれも気軽に始められます。</p>
         <div class="ph__cta">
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="横須賀から、ダイビングの日程を相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
+          <a class="btn-line" data-ask="unsure" href="/contact/?from=yokosuka-diving-hero&amp;category=その他#form">コース選びを相談する</a>
           <a class="btn-glass" href="#menu">3つの潜り方を見る ↓</a>
         </div>
       </div>
@@ -370,23 +371,10 @@
         <div class="sec-head">
           <span class="h-label">3 ways to dive <small>3つの潜り方</small></span>
           <h2 id="menu-title" class="h-title">近いから、<span class="nw">どこからでも始められる。</span></h2>
-          <p class="h-lead">まず一度潜ってみる。ライセンスを取る。取ったあとに、また潜りに来る。料金はすべて税込です。</p>
+          <p class="h-lead">ライセンスを取りたい方、取ったあとも潜りたい方、一度試してみたい方へ。料金はすべて税込です。</p>
         </div>
 
         <div class="grid grid--3">
-          <div class="card plan">
-            <span class="card__img"><img src="/image/optimized/enjoy-shallow-peace.webp" alt="城ヶ島の浅瀬で笑顔でピースする体験ダイビングの参加者" width="800" height="534" loading="lazy" decoding="async"></span>
-            <span class="tag">ライセンス不要・10歳から</span>
-            <h3>体験ダイビング<small>半日（約4〜5時間）・1ダイブ</small></h3>
-            <p class="price">¥19,800<small>税込</small></p>
-            <p>城ヶ島の穏やかな浅場で練習してから、海へ。まず一度、海の中を見てみたい方に。</p>
-            <dl>
-              <div><dt>含むもの</dt><dd>レンタル器材（当日の追加料金なし）</dd></div>
-              <div><dt>追加</dt><dd>もう1ダイブ ¥6,600</dd></div>
-            </dl>
-            <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="横須賀から、体験ダイビングの空き日程を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>体験の空きを聞く</a>
-            <a class="link-arrow mt-1" href="/trial-diving/">体験ダイビングを詳しく</a>
-          </div>
           <div class="card plan">
             <span class="pick">はじめてのライセンス</span>
             <span class="card__img"><img src="/image/sub/owd-skill-960.webp" alt="水中で空気を分け合う練習をする、オープンウォーター講習中の2人" width="960" height="720" loading="lazy" decoding="async"></span>
@@ -406,13 +394,26 @@
             <span class="tag">Cカードをお持ちの方</span>
             <h3>ファンダイビング<small>ビーチ2ダイブ・城ヶ島</small></h3>
             <p class="price">¥13,200<small>税込</small></p>
-            <p>ボート2本は宮川湾¥19,800・城ヶ島¥23,300（乗船料込み）。しばらく潜っていない方は、スキルの復習つきのリフレッシュダイビング（¥19,800）から。</p>
+            <p>ボート2本は宮川湾¥19,800・城ヶ島¥23,300（乗船料込み）。しばらく潜っていない方は、<a href="/refresh/">リフレッシュダイビング</a>も選べます。器材をすべて借りた総額は、ビーチ2本が¥18,700、リフレッシュが¥25,300です。</p>
             <dl>
               <div><dt>含むもの</dt><dd>ガイド・タンク・ウエイト・施設使用料</dd></div>
               <div><dt>別途</dt><dd>レンタル器材 1日¥5,500</dd></div>
             </dl>
             <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="横須賀から、ファンダイビングの空き日程を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>ファンダイブの空きを聞く</a>
             <a class="link-arrow mt-1" href="/fun-diving/">プランと料金を詳しく</a>
+          </div>
+          <div class="card plan">
+            <span class="card__img"><img src="/image/optimized/enjoy-shallow-peace.webp" alt="城ヶ島の浅瀬で笑顔でピースする体験ダイビングの参加者" width="800" height="534" loading="lazy" decoding="async"></span>
+            <span class="tag">ライセンス不要・10歳から</span>
+            <h3>体験ダイビング<small>半日（約4〜5時間）・1ダイブ</small></h3>
+            <p class="price">¥19,800<small>税込</small></p>
+            <p>城ヶ島の穏やかな浅場で練習してから、海へ。まず一度、海の中を見てみたい方に。</p>
+            <dl>
+              <div><dt>含むもの</dt><dd>レンタル器材（当日の追加料金なし）</dd></div>
+              <div><dt>追加</dt><dd>もう1ダイブ ¥6,600</dd></div>
+            </dl>
+            <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="横須賀から、体験ダイビングの空き日程を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>体験の空きを聞く</a>
+            <a class="link-arrow mt-1" href="/trial-diving/">体験ダイビングを詳しく</a>
           </div>
         </div>
         <p class="note mt-1">※ 潜らずに海を楽しむ<a href="/marine-activity/">スノーケリング</a>（半日・大人¥7,700／子ども¥5,500、器材・ライフジャケット込み）もあります。</p>
@@ -605,7 +606,7 @@
           <div class="ask-card ask-card--form">
             <h3>フォームで問い合わせ</h3>
             <p>24時間受付。通常1営業日以内にご返信します。希望日やコースもそのまま書けます。</p>
-            <a class="ask-form-btn" href="/contact/?from=yokosuka&amp;category=OWDライセンス#form"><svg class="fa-svg" aria-hidden="true"><use href="#i-mail"/></svg>予約・お問い合わせフォーム</a>
+            <a class="ask-form-btn" href="/contact/?from=yokosuka#form"><svg class="fa-svg" aria-hidden="true"><use href="#i-mail"/></svg>予約・お問い合わせフォーム</a>
           </div>
         </div>
 
@@ -631,12 +632,12 @@
         <div class="footer-nav">
           <h2>メニュー</h2>
           <a href="/beginner-guide/">初心者ガイド</a>
-          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/license/">ダイビングライセンス</a>
+          <a href="/refresh/">リフレッシュダイビング</a>
+          <a href="/fun-diving/">ファンダイビング</a>
+          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/advanced/">アドバンス講習（AOW）</a>
           <a href="/specialty/">スペシャルティ講習</a>
-          <a href="/fun-diving/">ファンダイビング</a>
-          <a href="/refresh/">リフレッシュダイビング</a>
           <a href="/marine-activity/">スノーケリング</a>
           <a href="/winter-diving/">秋冬のダイビング</a>
           <a href="/gear/">ダイビング器材（選び方と相談）</a>
@@ -708,11 +709,11 @@
 
   <div class="mobile-cta-bar" role="navigation" aria-label="予約・お問い合わせ">
     <a class="cta-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-line"/></svg>LINEで空きを聞く</a>
-    <a class="cta-form" href="/contact/?from=yokosuka-bar&amp;category=OWDライセンス#form"><svg aria-hidden="true"><use href="#i-mail"/></svg>予約フォーム</a>
+    <a class="cta-form" href="/contact/?from=yokosuka-bar#form"><svg aria-hidden="true"><use href="#i-mail"/></svg>予約フォーム</a>
   </div>
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/js/main.js?v=2026120401" defer></script>
+  <script src="/js/main.js?v=2026121403" defer></script>
   <script src="/js/page.js?v=2026111401" defer></script>
 
 </body>

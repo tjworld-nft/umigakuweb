@@ -27,7 +27,7 @@ from PIL import Image, ImageOps  # noqa: E402
 SITE = B.SITE
 BASE = B.BASE
 LINE = B.LINE
-MODIFIED = '2026-12-08'
+MODIFIED = '2026-12-14'
 SL_CSS_V = '20261114'
 FISH = os.path.join(SITE, 'image', 'fish')
 WEB = os.path.join(FISH, 'web')
@@ -44,8 +44,6 @@ NOT_SPECIES = ['umiushi', 'doku']
 UMIUSHI_FINDER_EXTRA = ['amefurashi']
 # 「毒のある生き物・ない生き物」(/sea-life/doku/) に載せた種（そのページへのリンクを出す）
 DOKU_IDS = ['minokasago', 'oniokoze', 'gonzui', 'akaei', 'hirataei', 'yuureikurage', 'koibo-umiushi', 'hotateumihebi', 'utsubo', 'nekozame']
-# 「この海で潜るには」の3枚目（/sea-conditions/ は 2026-11-07 本番公開・200 を確認）
-CONDITIONS = ('三浦の海の水温（月別）', '/sea-conditions/', '水温・透明度・着るものを、月ごとに')
 
 esc = B.esc
 KATA = r'[゠-ヿㇰ-ㇿｦ-ﾟ]'  # カタカナ（長音「ー」と中黒も含む）
@@ -360,7 +358,7 @@ def build_one(c, all_c, posts):
           </div>
         </div>
         <p class="sl-mid"><a class="btn-line" href="{LINE}" target="_blank" rel="noopener noreferrer" data-line-msg="{esc(msg)}"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>会えそうな日をLINEで聞く</a></p>
-        <p class="sl-trial">Cカードがなくても、<a href="/trial-diving/">体験ダイビング</a>で会えることがあります。</p>
+        <p class="sl-trial">三浦で潜るには？　<a href="#go">初めての方・ライセンスをお持ちの方へ</a></p>
       </div>
     </section>
 '''
@@ -441,25 +439,27 @@ def build_one(c, all_c, posts):
         <div class="sec-head">
           <span class="h-label">Diving <small>会いに行く</small></span>
           <h2 id="go-title" class="h-title">この海で、<span class="nw">潜るには？</span></h2>
-          <p class="h-lead">Cカード（ライセンス）をお持ちの方はファンダイビングで、はじめての方は体験ダイビングで、三浦の海に潜れます。</p>
+          <p class="h-lead">見たい生き物がいれば、名前と潜った経験をお知らせください。季節や海況によって、出会える生き物は変わります。</p>
         </div>
         <div class="grid grid--3">
+          <a class="card" href="/license/">
+            <span class="tag">自分で生き物を探せるようになりたい</span>
+            <h3>ライセンス取得<small>実技最短2日・総額¥64,900</small></h3>
+            <span class="go">初日のプールと海の講習を見る</span>
+          </a>
+          <a class="card" href="/refresh/">
+            <span class="tag">久しぶりの海で基本を復習したい</span>
+            <h3>リフレッシュ<small>基本の復習と海で1本・総額¥25,300</small></h3>
+            <span class="go">復習する内容を見る</span>
+          </a>
           <a class="card" href="/fun-diving/">
-            <span class="tag">Cカードをお持ちの方</span>
-            <h3>ファンダイビング<small>ビーチ2本 ¥13,200／ボート2本 ¥19,800〜（税込・レンタル器材別）</small></h3>
-            <span class="go">ファンダイビングの料金と日程を見る</span>
-          </a>
-          <a class="card" href="/trial-diving/">
-            <span class="tag">はじめての方</span>
-            <h3>体験ダイビング<small>¥19,800（税込）</small></h3>
-            <span class="go">体験ダイビングの流れを見る</span>
-          </a>
-          <a class="card" href="{CONDITIONS[1]}">
-            <span class="tag">海の季節</span>
-            <h3>{CONDITIONS[0]}<small>{CONDITIONS[2]}</small></h3>
-            <span class="go">{CONDITIONS[0]}を見る</span>
+            <span class="tag">ライセンスを取ったばかりの方も</span>
+            <h3>ファンダイビング<small>城ヶ島ビーチ2本・総額¥18,700</small></h3>
+            <span class="go">ビーチとボートの違いを見る</span>
           </a>
         </div>
+        <p class="note mt-1">いずれもレンタル器材込みの税込総額です。ライセンス講習は実技2日間の場合です。</p>
+        <p class="sec-foot"><a class="link-arrow" href="/trial-diving/">一度試したい方は半日の体験ダイビングへ</a><a class="link-arrow" href="/sea-conditions/">月別の水温と透明度を見る</a></p>
       </div>
     </section>
 '''

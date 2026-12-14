@@ -15,7 +15,7 @@
     "title": "この生き物たちに、<span class=\"nw\">会いに行こう。</span>",
     "lead": "Cカードをお持ちの方はファンダイビングで、まだの方は体験ダイビングから。空き日程や、見てみたい生き物のことも、LINEで気軽にどうぞ。",
     "msg": "図鑑を見ました。ダイビングの空き日程を知りたいです。",
-    "cat": "ファンダイビング"
+    "cat": ""
   }
 }
 META-->
@@ -305,7 +305,7 @@ META-->
             div.className = 'creature-card';
             div.dataset.category = c.category;
             var photoCount = c.photos ? c.photos.length : 0;
-            var badge = photoCount > 1 ? '<span style="position:absolute;top:.5rem;right:.5rem;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;padding:.15rem .45rem;border-radius:50px;">📷 ' + photoCount + '</span>' : '';
+            var badge = photoCount > 1 ? '<span style="position:absolute;top:.5rem;right:.5rem;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;padding:.15rem .45rem;border-radius:50px;">写真 ' + photoCount + '枚</span>' : '';
             div.innerHTML =
                 '<div style="position:relative;">' +
                     '<img class="creature-card-img" src="' + thumbBase + webpName(photo) + '" alt="' + c.name_ja + '" loading="lazy" decoding="async" width="480" height="480">' +
@@ -386,7 +386,7 @@ META-->
                     '</div>' +
                     '<div class="modal-section"><h4>シーズン</h4>' + buildSeasonTags(c.season) + '</div>' +
                     '<div class="modal-section"><h4>生態</h4><p>' + c.description + '</p></div>' +
-                    '<div class="modal-section tip-box"><h4>💡 見つけ方のコツ</h4><p>' + c.beginner_tips + '</p></div>' +
+                    '<div class="modal-section tip-box"><h4>見つけ方のコツ</h4><p>' + c.beginner_tips + '</p></div>' +
                     '<div class="modal-section log-box"><h4>📓 ログ付けポイント</h4><p>' + c.log_point + '</p></div>' +
                     (NO_PAGE.indexOf(c.id) === -1 ? '<a class="modal-more" href="/sea-life/' + c.id + '/">' + c.name_ja + 'のページをくわしく見る →</a>' : '') +
                 '</div>';
@@ -482,6 +482,13 @@ META-->
           <p class="h-lead">三浦 海の学校のファンダイビングで、実際に水中生物を観察できます。何に会えたかは、潜ったあとに一緒に図鑑で確かめましょう。</p>
         </div>
         <div class="grid grid--3">
+          <a class="card" href="/license/">
+            <span class="card__img"><img src="/image/optimized/enjoy-uw-group.webp" alt="水中でインストラクターの合図を待つ講習中のダイバー" width="800" height="534" loading="lazy" decoding="async"></span>
+            <span class="tag">これから始めたい方</span>
+            <h3>ライセンス取得<small>実技最短2日・総額¥64,900（税込）</small></h3>
+            <p>初日の午前はプール、午後は城ヶ島の海へ。実技2日分の器材レンタルを含みます。</p>
+            <span class="go">講習の流れと料金を見る</span>
+          </a>
           <a class="card" href="/fun-diving/">
             <span class="card__img"><img src="/image/sub/fish-school-960.webp" alt="宮川湾の根のまわりを群れて泳ぐ魚たち" width="960" height="720" loading="lazy" decoding="async"></span>
             <span class="tag">Cカードをお持ちの方</span>
@@ -496,14 +503,8 @@ META-->
             <p>エントリー階段、岩盤、砂地、目印ブイ。ビーチで観察しやすい生き物も紹介しています。</p>
             <span class="go">ポイントマップを見る</span>
           </a>
-          <a class="card" href="/trial-diving/">
-            <span class="card__img"><img src="/image/optimized/enjoy-shallow-peace.webp" alt="城ヶ島の浅瀬で笑顔でピースする体験ダイビングの参加者" width="800" height="534" loading="lazy" decoding="async"></span>
-            <span class="tag">ライセンスがなくても</span>
-            <h3>体験ダイビング<small>¥19,800（税込・レンタル器材込み）</small></h3>
-            <p>Cカードがなくても、インストラクターと一緒に三浦の海へ。10歳から、年齢の上限はありません。</p>
-            <span class="go">体験ダイビングを見る</span>
-          </a>
         </div>
+        <p class="sec-foot"><a class="link-arrow" href="/refresh/">基本を復習してから潜りたい方へ</a><a class="link-arrow" href="/trial-diving/">一度試したい方は体験ダイビングへ</a></p>
         <p class="note mt-1">※ 生き物は野生のため、季節や海況によって出会える顔ぶれが変わります。レンタル器材はフルセット1日¥5,500（税込）。</p>
       </div>
     </section>

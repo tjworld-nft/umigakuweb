@@ -36,7 +36,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" as="image" href="/image/sub/advanced-hero-800.webp" imagesrcset="/image/sub/advanced-hero-800.webp 800w, /image/sub/advanced-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
-  <link rel="stylesheet" href="/css/page.css?v=2026111402">
+  <link rel="stylesheet" href="/css/page.css?v=2026121403">
 
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/advanced/#breadcrumb"
         },
-        "dateModified": "2026-11-19",
+        "dateModified": "2026-12-14",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-advanced.jpg"
@@ -285,8 +285,8 @@
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
         <a href="/beginner-guide/">初心者ガイド</a>
-        <a href="/trial-diving/">体験ダイビング</a>
         <a href="/license/" aria-current="page">ライセンス取得</a>
+        <a href="/refresh/">リフレッシュ</a>
         <a href="/fun-diving/">ファンダイビング</a>
         <a href="/marine-activity/">スノーケリング</a>
         <a href="/sea-life/">海の生き物図鑑</a>
@@ -304,9 +304,10 @@
     <div class="mobile-nav-panel">
       <a href="/">ホーム</a>
       <a href="/beginner-guide/">初心者ガイド</a>
+      <a href="/license/" aria-current="page">ライセンス取得（OWD）</a>
+      <a href="/refresh/">リフレッシュダイビング</a>
+      <a href="/fun-diving/">ファンダイビング</a>
       <a href="/trial-diving/">体験ダイビング</a>
-      <a href="/license/" aria-current="page">ダイビングライセンス</a>
-      <a href="/fun-diving/">ファンダイビング・リフレッシュ</a>
       <a href="/marine-activity/">スノーケリング</a>
       <a href="/sea-life/">海の生き物図鑑</a>
       <a href="/manga/">まんがで読むダイビング</a>
@@ -315,7 +316,7 @@
       <a href="/contact/">予約・お問い合わせ</a>
       <div class="mobile-nav-cta">
         <a href="https://lin.ee/kK3d5p2" class="btn-line" target="_blank" rel="noopener noreferrer"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
-        <a href="/contact/?from=advanced-nav#form" class="btn btn--coral">予約・お問い合わせフォーム</a>
+        <a href="/contact/?from=advanced-nav&amp;category=AOWライセンス#form" class="btn btn--coral">予約・お問い合わせフォーム</a>
       </div>
     </div>
   </div>
@@ -324,7 +325,7 @@
     <!-- ============================================================
          HERO
          ============================================================ -->
-    <section class="ph" aria-labelledby="page-title" style="--pos: 55% 40%">
+    <section class="ph ph--course" aria-labelledby="page-title" style="--pos: 55% 40%">
       <picture class="ph__bg">
         <img src="/image/sub/advanced-hero-1600.webp" srcset="/image/sub/advanced-hero-800.webp 800w, /image/sub/advanced-hero-1600.webp 1600w" sizes="100vw"
           alt="アドバンス講習で、水中コンパスを手に方向を確かめながら泳ぐダイバー" width="1600" height="1200" fetchpriority="high" decoding="async">
@@ -337,7 +338,7 @@
         <h1 id="page-title"><span class="ln">神奈川・三浦で、</span><span class="ln">アドバンスを取る。</span><small>アドバンス講習（AOW）・ステップアップ</small></h1>
         <p class="ph__lead">Cカードを取ったら、次はアドバンス。2日間・5本の海で、深い場所の潜り方と水中ナビゲーションを身につけ、潜れる深さが最大30m（12〜14歳は21m）まで広がります。料金はボートの乗船料とレンタル器材まで入れた<b>総額</b>でお見せします。</p>
         <div class="ph__cta">
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="アドバンス講習（AOW）の日程を相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで日程を相談</a>
+          <a class="btn-line" data-ask="step" href="/contact/?from=step-hero&amp;category=AOWライセンス#form">空き日程を相談する</a>
           <a class="btn-glass" href="#price">総額を見る ↓</a>
         </div>
       </div>
@@ -427,7 +428,6 @@
           ※ ほかのお店の見積もりと比べるときは、ボートの乗船料・申請料・教材費・レンタル器材が入っているかを確かめてみてください。<br>
           ※ 器材を少しずつそろえたい方は、<a href="/gear/">ダイビング器材の選び方と相談</a>へ。</p>
         <p class="note mt-1" data-expires="2027-01-01">※ アドバンスのあとに受けるスペシャルティ（ドリフトを除く）は<a href="/fuyu-skill/">冬スキル割</a>の対象です（アドバンス講習は数えません）。12月31日までに1つ目を受けて、5つ受けると、6つ目の講習料から最大¥27,500引き（税込・¥27,500のコースは無料・レンタル器材は別）。</p>
-        <p class="note mt-1" data-expires="2027-01-01">※ 冬も潜るために自分のドライスーツを作るなら、12月31日までのご注文でドライスーツSPが半額（¥13,750）になる<a href="/mydry/">マイドライ割</a>があります。</p>
 
         <div class="deal">
           <p class="deal__big"><small>まとめて受講で</small><b>−¥5,000</b></p>
@@ -886,12 +886,12 @@
         <div class="footer-nav">
           <h2>メニュー</h2>
           <a href="/beginner-guide/">初心者ガイド</a>
-          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/license/">ダイビングライセンス</a>
+          <a href="/refresh/">リフレッシュダイビング</a>
+          <a href="/fun-diving/">ファンダイビング</a>
+          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/advanced/">アドバンス講習（AOW）</a>
           <a href="/specialty/">スペシャルティ講習</a>
-          <a href="/fun-diving/">ファンダイビング</a>
-          <a href="/refresh/">リフレッシュダイビング</a>
           <a href="/marine-activity/">スノーケリング</a>
           <a href="/winter-diving/">秋冬のダイビング</a>
           <a href="/gear/">ダイビング器材（選び方と相談）</a>
@@ -967,7 +967,7 @@
   </div>
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/js/main.js?v=2026120401" defer></script>
+  <script src="/js/main.js?v=2026121403" defer></script>
   <script src="/js/page.js?v=2026111401" defer></script>
 
 </body>
