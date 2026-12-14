@@ -551,7 +551,7 @@
     var note = omitNote ? '' : ($('#uask-note').value || '').replace(/\s+/g, ' ').trim();
     /* お休み中に作った文面には、返事が明けてからでよいことを1行足す */
     var off = (NOW_CLOSED && NOW_CLOSED.tail) ? '\n' + NOW_CLOSED.tail : '';
-    return base + tail + (note ? '\n' + note : '') + off;
+    return state.topic + base + tail + (note ? '\n' + note : '') + off;
   }
 
   function render(pop) {
@@ -622,7 +622,10 @@
     if (dlg.open) return true;
     lastFocus = document.activeElement;
     var c = courseOf(ctx.course);
+    // 図鑑から来たときは、コースを選び直しても見ていた生き物の名前を残す。
+    var source = document.querySelector('[data-ask-topic]');
     state = {
+      topic: source ? source.getAttribute('data-ask-topic') : '',
       course: c ? c.k : '',
       baseMsg: (c && ctx.msg) ? String(ctx.msg) : '',
       from: String(ctx.from || 'site').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 28) + '-ask',

@@ -745,7 +745,11 @@ a.place:hover { color: #fff; }
   padding: .75rem .9rem; border-radius: 8px; border: 1px solid #adcac9;
   color: var(--ink); background: #fff; text-align: left; font: inherit; font-size: .96rem; cursor: pointer;
 }
-.cform__change span { flex: none; font-size: .86rem; color: var(--teal-ink); text-decoration: underline; text-underline-offset: .24em; }
+.cform__change small { display: block; font-size: .85rem; color: var(--text-sub); }
+.cform.has-summary .cform__no, .cform.has-summary .cform__group[hidden] { display: none; }
+.cform.has-summary .cform__group:first-of-type { margin-bottom: 1rem; }
+.sl-head__text .sl-head__go { margin-right: 1rem; text-underline-offset: .2em; text-decoration: underline; }
+.cform__change > span:last-child { flex: none; font-size: .86rem; color: var(--teal-ink); text-decoration: underline; text-underline-offset: .24em; }
 @media (max-width: 720px) {
   .sub #form.sec { padding-block: 1.5rem; scroll-margin-top: 58px; }
   .sub #form .sec-head { margin-bottom: 1.1rem; }

@@ -13,6 +13,7 @@
 - 何度回しても同じ結果になる（日付は MODIFIED の固定値。今日の日付や乱数を使わない）。
 """
 import html
+from urllib.parse import quote
 import json
 import os
 import re
@@ -222,7 +223,8 @@ def build_one(c, all_c, posts):
     desc = short_desc(c['description'])
     hits = blog_hits(c, posts)
     same, fill = related(c, all_c)
-    msg = f'図鑑の「{name}」を見ました。会えそうな日のダイビングを相談したいです。'
+    topic = f'図鑑の「{name}」を見ました。'
+    msg = topic + '三浦で見られる季節や場所について相談したいです。'
 
     # ---- 構造化データ
     images = []
@@ -289,7 +291,7 @@ def build_one(c, all_c, posts):
     <!-- ============================================================
          HERO（sea-life/creatures.json から build_sealife.py が作る。手で直さない）
          ============================================================ -->
-    <section class="sl-head" aria-labelledby="page-title">
+    <section class="sl-head" aria-labelledby="page-title" data-ask-topic="{esc(topic)}">
       <div class="sl-head__band">
         <div class="sl-head__in">
           <nav class="crumbs" aria-label="パンくずリスト">
@@ -306,6 +308,7 @@ def build_one(c, all_c, posts):
           <p class="sl-head__lead" style="margin-bottom:.6rem"><b>ひとことで：</b>{esc(one_line(c))}</p>
           <p class="sl-head__lead">{esc(c['description'])}</p>
           <a class="sl-head__go" href="#about">図鑑の記録と見つけ方 ↓</a>
+          <a class="sl-head__go" href="#go">三浦で潜るコースと料金 ↓</a>
         </div>
       </div>
     </section>
@@ -467,6 +470,10 @@ def build_one(c, all_c, posts):
     out += B.ask(m)
     out += '\n  </main>\n'
     out += B.footer(m)
+    # 相談シートを介さないフォームでも、図鑑で見ていた種が分かるようにする。
+    for suffix in ('', '-nav', '-bar'):
+        base = '/contact/?from=' + m['from'] + suffix
+        out = out.replace(base + '#form', base + '&amp;msg=' + quote(msg) + '#form')
     dst = os.path.join(SITE, path, 'index.html')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, 'w', encoding='utf-8') as f:

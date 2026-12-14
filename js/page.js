@@ -109,7 +109,8 @@
      ========================================================================== */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a) return;
+    // 予約・相談は main.js が扱う。シート非対応時には #contact への通常移動を残す。
+    if (!a || e.defaultPrevented || (window.__umiAskTrigger && window.__umiAskTrigger(a))) return;
     var id = a.getAttribute('href').slice(1);
     if (!id) return;
     var target = document.getElementById(id);

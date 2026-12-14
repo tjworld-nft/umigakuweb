@@ -35,7 +35,7 @@
 
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
-  <link rel="stylesheet" href="/css/page.css?v=2026121403">
+  <link rel="stylesheet" href="/css/page.css?v=2026121404">
   <link rel="stylesheet" href="/css/sea-life.css?v=20261114">
 
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
@@ -476,11 +476,11 @@
                             (i === 0 ? ' class="active"' : '') + ' onclick="window._galleryTo(' + i + ')">';
                     }).join('') + '</div>';
             }
-            var credit = photos[0].credit ? '<div class="modal-photo-credit">📸 Photo by ' + photos[0].credit + '</div>' : '';
+            var credit = photos[0].credit ? '<div class="modal-photo-credit">Photo by ' + photos[0].credit + '</div>' : '';
             return '<div class="modal-gallery">' +
                 navPrev + navNext +
                 '<img class="modal-img" id="galleryMain" src="' + imgBase + photos[0].file + '" alt="' + name + '" decoding="async">' +
-                '</div>' + thumbs + '<div class="modal-photo-credit" id="galleryCredit">' + (photos[0].credit ? '📸 Photo by ' + photos[0].credit : '') + '</div>';
+                '</div>' + thumbs + '<div class="modal-photo-credit" id="galleryCredit">' + (photos[0].credit ? 'Photo by ' + photos[0].credit : '') + '</div>';
         }
 
         window._galleryTo = function(idx) {
@@ -489,7 +489,7 @@
             var creditEl = document.getElementById('galleryCredit');
             if (!main) return;
             main.src = imgBase + galleryPhotos[idx].file;
-            if (creditEl) creditEl.textContent = galleryPhotos[idx].credit ? '📸 Photo by ' + galleryPhotos[idx].credit : '';
+            if (creditEl) creditEl.textContent = galleryPhotos[idx].credit ? 'Photo by ' + galleryPhotos[idx].credit : '';
             document.querySelectorAll('.modal-thumbs img').forEach(function(t, i) {
                 t.classList.toggle('active', i === idx);
             });
@@ -519,7 +519,7 @@
                     '<div class="modal-section"><h4>シーズン</h4>' + buildSeasonTags(c.season) + '</div>' +
                     '<div class="modal-section"><h4>生態</h4><p>' + c.description + '</p></div>' +
                     '<div class="modal-section tip-box"><h4>見つけ方のコツ</h4><p>' + c.beginner_tips + '</p></div>' +
-                    '<div class="modal-section log-box"><h4>📓 ログ付けポイント</h4><p>' + c.log_point + '</p></div>' +
+                    '<div class="modal-section log-box"><h4>ログ付けポイント</h4><p>' + c.log_point + '</p></div>' +
                     (NO_PAGE.indexOf(c.id) === -1 ? '<a class="modal-more" href="/sea-life/' + c.id + '/">' + c.name_ja + 'のページをくわしく見る →</a>' : '') +
                 '</div>';
             document.getElementById('modal').classList.add('open');
@@ -914,8 +914,8 @@
   </div>
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/js/main.js?v=2026121403" defer></script>
-  <script src="/js/page.js?v=2026111401" defer></script>
+  <script src="/js/main.js?v=2026121404" defer></script>
+  <script src="/js/page.js?v=2026121404" defer></script>
 
 </body>
 
