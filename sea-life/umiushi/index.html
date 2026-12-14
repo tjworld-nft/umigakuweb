@@ -35,7 +35,7 @@
 
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
-  <link rel="stylesheet" href="/css/page.css?v=2026111402">
+  <link rel="stylesheet" href="/css/page.css?v=2026121403">
   <link rel="stylesheet" href="/css/sea-life.css?v=20261114">
   <link rel="stylesheet" href="/css/umiushi.css?v=20261204">
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
@@ -62,7 +62,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/sea-life/umiushi/#breadcrumb"
         },
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-14",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-umiushi.jpg"
@@ -315,8 +315,8 @@
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
         <a href="/beginner-guide/">初心者ガイド</a>
-        <a href="/trial-diving/">体験ダイビング</a>
         <a href="/license/">ライセンス取得</a>
+        <a href="/refresh/">リフレッシュ</a>
         <a href="/fun-diving/">ファンダイビング</a>
         <a href="/marine-activity/">スノーケリング</a>
         <a href="/sea-life/" aria-current="page">海の生き物図鑑</a>
@@ -334,9 +334,10 @@
     <div class="mobile-nav-panel">
       <a href="/">ホーム</a>
       <a href="/beginner-guide/">初心者ガイド</a>
+      <a href="/license/">ライセンス取得（OWD）</a>
+      <a href="/refresh/">リフレッシュダイビング</a>
+      <a href="/fun-diving/">ファンダイビング</a>
       <a href="/trial-diving/">体験ダイビング</a>
-      <a href="/license/">ダイビングライセンス</a>
-      <a href="/fun-diving/">ファンダイビング・リフレッシュ</a>
       <a href="/marine-activity/">スノーケリング</a>
       <a href="/sea-life/" aria-current="page">海の生き物図鑑</a>
       <a href="/manga/">まんがで読むダイビング</a>
@@ -637,20 +638,27 @@
         <div class="sec-head">
           <span class="h-label">Diving <small>会いに行く</small></span>
           <h2 id="go-title" class="h-title">ウミウシに、<span class="nw">会いに行くには？</span></h2>
-          <p class="h-lead">Cカード（ライセンス）をお持ちの方はファンダイビングで。はじめての方は、体験ダイビングで三浦の海に潜れます。</p>
+          <p class="h-lead">ウミウシを探したい方は、最後に潜った時期や経験本数をお知らせください。季節や海況によって、出会える生き物は変わります。</p>
         </div>
-        <div class="grid grid--2">
+        <div class="grid grid--3">
+          <a class="card" href="/license/">
+            <span class="tag">自分で生き物を探せるようになりたい</span>
+            <h3>ライセンス取得<small>実技最短2日・総額¥64,900</small></h3>
+            <span class="go">初日のプールと海の講習を見る</span>
+          </a>
+          <a class="card" href="/refresh/">
+            <span class="tag">久しぶりの海で基本を復習したい</span>
+            <h3>リフレッシュ<small>基本の復習と海で1本・総額¥25,300</small></h3>
+            <span class="go">復習する内容を見る</span>
+          </a>
           <a class="card" href="/fun-diving/">
-            <span class="tag">Cカードをお持ちの方</span>
-            <h3>ファンダイビング<small>ビーチ2本 ¥13,200／ボート2本 ¥19,800〜（税込・レンタル器材別）</small></h3>
-            <span class="go">ファンダイビングの料金と日程を見る</span>
-          </a>
-          <a class="card" href="/trial-diving/">
-            <span class="tag">はじめての方</span>
-            <h3>体験ダイビング<small>¥19,800（税込・レンタル器材込み）</small></h3>
-            <span class="go">体験ダイビングの流れを見る</span>
+            <span class="tag">ライセンスを取ったばかりの方も</span>
+            <h3>ファンダイビング<small>城ヶ島ビーチ2本・総額¥18,700</small></h3>
+            <span class="go">ビーチとボートの違いを見る</span>
           </a>
         </div>
+        <p class="note mt-1">いずれもレンタル器材込みの税込総額です。ライセンス講習は実技2日間の場合です。</p>
+        <p class="sec-foot"><a class="link-arrow" href="/trial-diving/">一度試したい方は半日の体験ダイビングへ</a><a class="link-arrow" href="/sea-conditions/">月別の水温と透明度を見る</a></p>
       </div>
     </section>
 
@@ -721,7 +729,7 @@
           <div class="ask-card ask-card--form">
             <h3>フォームで問い合わせ</h3>
             <p>24時間受付。通常1営業日以内にご返信します。希望日やコースもそのまま書けます。</p>
-            <a class="ask-form-btn" href="/contact/?from=sea-life-umiushi&amp;category=ファンダイビング#form"><svg class="fa-svg" aria-hidden="true"><use href="#i-mail"/></svg>予約・お問い合わせフォーム</a>
+            <a class="ask-form-btn" href="/contact/?from=sea-life-umiushi#form"><svg class="fa-svg" aria-hidden="true"><use href="#i-mail"/></svg>予約・お問い合わせフォーム</a>
           </div>
         </div>
 
@@ -747,12 +755,12 @@
         <div class="footer-nav">
           <h2>メニュー</h2>
           <a href="/beginner-guide/">初心者ガイド</a>
-          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/license/">ダイビングライセンス</a>
+          <a href="/refresh/">リフレッシュダイビング</a>
+          <a href="/fun-diving/">ファンダイビング</a>
+          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/advanced/">アドバンス講習（AOW）</a>
           <a href="/specialty/">スペシャルティ講習</a>
-          <a href="/fun-diving/">ファンダイビング</a>
-          <a href="/refresh/">リフレッシュダイビング</a>
           <a href="/marine-activity/">スノーケリング</a>
           <a href="/winter-diving/">秋冬のダイビング</a>
           <a href="/gear/">ダイビング器材（選び方と相談）</a>
@@ -824,11 +832,11 @@
 
   <div class="mobile-cta-bar" role="navigation" aria-label="予約・お問い合わせ">
     <a class="cta-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-line"/></svg>LINEで空きを聞く</a>
-    <a class="cta-form" href="/contact/?from=sea-life-umiushi-bar&amp;category=ファンダイビング#form"><svg aria-hidden="true"><use href="#i-mail"/></svg>予約フォーム</a>
+    <a class="cta-form" href="/contact/?from=sea-life-umiushi-bar#form"><svg aria-hidden="true"><use href="#i-mail"/></svg>予約フォーム</a>
   </div>
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/js/main.js?v=2026120401" defer></script>
+  <script src="/js/main.js?v=2026121403" defer></script>
   <script src="/js/page.js?v=2026111401" defer></script>
 
 </body>

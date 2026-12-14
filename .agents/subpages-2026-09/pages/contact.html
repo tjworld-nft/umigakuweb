@@ -16,7 +16,7 @@
   "ogAlt": "水中でピースサインをするダイバーと「まずは、LINEで聞いてみる。」の文字",
   "hero": {"800": "/image/sub/contact-hero-800.webp", "1600": "/image/sub/contact-hero-1600.webp"},
   "crumbs": [["予約・お問い合わせ", "/contact/"]],
-  "extraScripts": "  <script src=\"/js/contact.js?v=2026121401\" defer></script>"
+  "extraScripts": "  <script src=\"/js/contact.js?v=2026121403\" defer></script>"
 }
 META-->
   <main id="main">
@@ -60,11 +60,11 @@ META-->
             <h2 id="line-title" class="h-title" style="font-size:clamp(1.4rem,3.4vw,1.9rem)">送る文面を選んで、<span class="nw">LINEに貼るだけ。</span></h2>
             <p style="font-size:.92rem;line-height:1.85;color:var(--text-sub);margin-bottom:.8rem">下のボタンを押すと、その文面がコピーされてLINEが開きます。友だち追加のあと、トークに貼り付けて送ってください。</p>
             <div class="linechips">
-              <a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="体験ダイビングの空き日程を知りたいです。">体験ダイビングの空き</a>
               <a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="ライセンス講習（オープンウォーター）の日程を相談したいです。">ライセンス講習の日程</a>
-              <a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="アドバンス講習（AOW）の日程を相談したいです。">アドバンスの日程</a>
+              <a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="リフレッシュダイビングの内容と日程を相談したいです。">リフレッシュの相談</a>
               <a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="ファンダイビングの空き日程を知りたいです。">ファンダイビングの空き</a>
-              <a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="しばらく潜っていないので、リフレッシュダイビングを相談したいです。">ブランクの相談</a>
+              <a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="体験ダイビングの空き日程を知りたいです。">体験ダイビングの空き</a>
+              <a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="アドバンス講習（AOW）の日程を相談したいです。">アドバンスの日程</a>
               <a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="スノーケリングの空き日程を知りたいです。">スノーケリングの空き</a>
               <a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="泳ぎに自信がないのですが、参加できますか？">泳げなくても大丈夫？</a>
             </div>
@@ -84,10 +84,9 @@ META-->
     <section id="form" class="sec sec--soft" aria-labelledby="form-title">
       <div class="h-wrap">
         <div class="sec-head h-center">
-          <span class="h-label">Form <small>フォームで送る</small></span>
           <h2 id="form-title" class="h-title">お問い合わせフォーム</h2>
-          <p class="h-lead">日程は未定でも大丈夫です。送信後に確認メールが届き、通常1営業日以内にお返事します。<b>この送信だけで予約は確定しません。</b></p>
-          <p class="note" data-expires="2027-01-04"><b>年末年始のお休み：12/28(月)〜1/3(日)</b>。この間のお問い合わせも受け付けています。お返事は1/4(月)から順にお送りします。</p>
+          <p class="h-lead">日程は未定でも大丈夫です。通常1営業日以内にお返事します。<b>送信時点では予約は確定しません。</b></p>
+          <p class="note" data-expires="2027-01-04"><b>12月28日〜1月3日は休業です。</b><br>休業中のご相談には1月4日から順にお返事します。</p>
         </div>
 
         <div class="cform-msg cform-msg--err" id="formError" role="alert" hidden></div>
@@ -112,13 +111,13 @@ META-->
           </div>
 
           <fieldset class="cform__group">
-            <legend><span class="cform__no">1</span>何についてのお問い合わせですか？<span class="req">必須</span></legend>
+            <legend><span class="cform__no">1</span>ご相談の内容<span class="req">必須</span></legend>
             <div class="chips-pick" role="radiogroup">
-              <label><input type="radio" name="category" value="体験ダイビング" required><span>体験ダイビング<small>¥19,800・ライセンス不要</small></span></label>
-              <label><input type="radio" name="category" value="OWDライセンス"><span>ライセンス取得<small>オープンウォーター</small></span></label>
+              <label><input type="radio" name="category" value="OWDライセンス" required><span>ライセンス取得<small>オープンウォーター</small></span></label>
+              <label><input type="radio" name="category" value="リフレッシュ"><span>リフレッシュ<small>基本を復習したい方</small></span></label>
+              <label><input type="radio" name="category" value="ファンダイビング"><span>ファンダイビング<small>取得直後の方も</small></span></label>
+              <label><input type="radio" name="category" value="体験ダイビング"><span>体験ダイビング<small>¥19,800・ライセンス不要</small></span></label>
               <label><input type="radio" name="category" value="AOWライセンス"><span><b class="nw">アドバンス・</b><b class="nw">その他講習</b><small>AOW・スペシャルティなど</small></span></label>
-              <label><input type="radio" name="category" value="ファンダイビング"><span>ファンダイビング<small>Cカードをお持ちの方</small></span></label>
-              <label><input type="radio" name="category" value="リフレッシュ"><span>リフレッシュ<small>ブランク明けの方</small></span></label>
               <label><input type="radio" name="category" value="マリンアクティビティ"><span>スノーケリング<small>大人¥7,700〜</small></span></label>
               <label><input type="radio" name="category" value="書籍・講座"><span>書籍・講座</span></label>
               <label><input type="radio" name="category" value="その他"><span><b class="nw">その他・</b><b class="nw">質問だけ</b></span></label>

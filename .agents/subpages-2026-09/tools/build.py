@@ -12,10 +12,10 @@ PAGES = os.path.join(os.path.dirname(HERE), 'pages')
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 BASE = 'https://miura-diving.com'
 LINE = 'https://lin.ee/kK3d5p2'
-PAGE_CSS_V = '2026111402'
+PAGE_CSS_V = '2026121403'
 PAGE_JS_V = '2026111401'
 STYLE_V = '2026111501'
-MAIN_JS_V = '2026120401'  # js/main.js（全ページ共通）。直したら、ここと main.js の中の ASSET_V、手書きのページの ?v= も上げる
+MAIN_JS_V = '2026121403'  # js/main.js（全ページ共通）。直したら、ここと main.js の中の ASSET_V、手書きのページの ?v= も上げる
 MODIFIED = '2026-09-27'  # 断片の META に modified があればそちらを使う
 
 SPRITE = '''  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -34,8 +34,8 @@ SPRITE = '''  <svg width="0" height="0" style="position:absolute" aria-hidden="t
 # 表示名, パス, key（aria-current の判定用）
 NAV_DESKTOP = [
     ('初心者ガイド', '/beginner-guide/', 'beginner-guide'),
-    ('体験ダイビング', '/trial-diving/', 'trial-diving'),
     ('ライセンス取得', '/license/', 'license'),
+    ('リフレッシュ', '/refresh/', 'refresh'),
     ('ファンダイビング', '/fun-diving/', 'fun-diving'),
     ('スノーケリング', '/marine-activity/', 'marine-activity'),
     ('海の生き物図鑑', '/sea-life/', 'sea-life'),
@@ -44,9 +44,10 @@ NAV_DESKTOP = [
 NAV_MOBILE = [
     ('ホーム', '/', 'home'),
     ('初心者ガイド', '/beginner-guide/', 'beginner-guide'),
+    ('ライセンス取得（OWD）', '/license/', 'license'),
+    ('リフレッシュダイビング', '/refresh/', 'refresh'),
+    ('ファンダイビング', '/fun-diving/', 'fun-diving'),
     ('体験ダイビング', '/trial-diving/', 'trial-diving'),
-    ('ダイビングライセンス', '/license/', 'license'),
-    ('ファンダイビング・リフレッシュ', '/fun-diving/', 'fun-diving'),
     ('スノーケリング', '/marine-activity/', 'marine-activity'),
     ('海の生き物図鑑', '/sea-life/', 'sea-life'),
     ('まんがで読むダイビング', '/manga/', 'manga'),
@@ -56,12 +57,12 @@ NAV_MOBILE = [
 ]
 FOOTER_NAV = [
     ('初心者ガイド', '/beginner-guide/'),
-    ('体験ダイビング', '/trial-diving/'),
     ('ダイビングライセンス', '/license/'),
+    ('リフレッシュダイビング', '/refresh/'),
+    ('ファンダイビング', '/fun-diving/'),
+    ('体験ダイビング', '/trial-diving/'),
     ('アドバンス講習（AOW）', '/advanced/'),
     ('スペシャルティ講習', '/specialty/'),
-    ('ファンダイビング', '/fun-diving/'),
-    ('リフレッシュダイビング', '/refresh/'),
     ('スノーケリング', '/marine-activity/'),
     ('秋冬のダイビング', '/winter-diving/'),
     ('ダイビング器材（選び方と相談）', '/gear/'),
@@ -392,7 +393,11 @@ def build(name):
     out +='  <a class="skip" href="#main">本文へスキップ</a>\n\n'
     out += '  <!-- アイコン（Font Awesome を読み込まず、使う分だけインラインで持つ） -->\n' + SPRITE + '\n'
     cta = m.get('navCta') or ('/contact/' if m.get('noAsk') else '#contact')
-    out += header(m['current'], cta).replace('{FROM}', m['from'])
+    nav = header(m['current'], cta).replace('{FROM}', m['from'])
+    category = m.get('ask', {}).get('cat')
+    if category and category != 'その他':
+        nav = nav.replace('-nav#form', '-nav&amp;category=' + esc(category) + '#form')
+    out += nav
     out += body.rstrip() + '\n'
     if not m.get('noAsk'):
         out += ask(m)

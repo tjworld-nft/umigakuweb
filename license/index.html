@@ -36,7 +36,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" as="image" href="/image/sub/license-hero-800.webp" imagesrcset="/image/sub/license-hero-800.webp 800w, /image/sub/license-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
-  <link rel="stylesheet" href="/css/page.css?v=2026111402">
+  <link rel="stylesheet" href="/css/page.css?v=2026121403">
 
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,8 +315,8 @@
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
         <a href="/beginner-guide/">初心者ガイド</a>
-        <a href="/trial-diving/">体験ダイビング</a>
         <a href="/license/" aria-current="page">ライセンス取得</a>
+        <a href="/refresh/">リフレッシュ</a>
         <a href="/fun-diving/">ファンダイビング</a>
         <a href="/marine-activity/">スノーケリング</a>
         <a href="/sea-life/">海の生き物図鑑</a>
@@ -334,9 +334,10 @@
     <div class="mobile-nav-panel">
       <a href="/">ホーム</a>
       <a href="/beginner-guide/">初心者ガイド</a>
+      <a href="/license/" aria-current="page">ライセンス取得（OWD）</a>
+      <a href="/refresh/">リフレッシュダイビング</a>
+      <a href="/fun-diving/">ファンダイビング</a>
       <a href="/trial-diving/">体験ダイビング</a>
-      <a href="/license/" aria-current="page">ダイビングライセンス</a>
-      <a href="/fun-diving/">ファンダイビング・リフレッシュ</a>
       <a href="/marine-activity/">スノーケリング</a>
       <a href="/sea-life/">海の生き物図鑑</a>
       <a href="/manga/">まんがで読むダイビング</a>
@@ -345,7 +346,7 @@
       <a href="/contact/">予約・お問い合わせ</a>
       <div class="mobile-nav-cta">
         <a href="https://lin.ee/kK3d5p2" class="btn-line" target="_blank" rel="noopener noreferrer"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
-        <a href="/contact/?from=license-nav#form" class="btn btn--coral">予約・お問い合わせフォーム</a>
+        <a href="/contact/?from=license-nav&amp;category=OWDライセンス#form" class="btn btn--coral">予約・お問い合わせフォーム</a>
       </div>
     </div>
   </div>
@@ -354,7 +355,7 @@
     <!-- ============================================================
          HERO
          ============================================================ -->
-    <section class="ph" aria-labelledby="page-title" style="--pos: 50% 40%">
+    <section class="ph ph--course" aria-labelledby="page-title" style="--pos: 50% 40%">
       <picture class="ph__bg">
         <img src="/image/sub/license-hero-1600.webp" srcset="/image/sub/license-hero-800.webp 800w, /image/sub/license-hero-1600.webp 1600w" sizes="100vw"
           alt="三浦の青い海の中を、並んで泳ぐ3人のダイバー" width="1600" height="1200" fetchpriority="high" decoding="async">
@@ -363,9 +364,9 @@
         <nav class="crumbs" aria-label="パンくずリスト">
           <ol><li><a href="/">ホーム</a></li><li aria-current="page">ダイビングライセンス取得</li></ol>
         </nav>
-        <p class="ph__eyebrow"><span>PADI Cカード取得講習</span><span aria-hidden="true">｜</span><span>城ヶ島・宮川湾</span></p>
-        <h1 id="page-title"><span class="ln">神奈川・三浦で、</span><br><span class="ln">ダイビングライセンスを</span><span class="ln">取る。</span></h1>
-        <p class="ph__lead">ダイビングが初めての方も、オープンウォーター（OWD）から始められます。学科は自宅、実技は最短2日。週末を分けても受講できます。器材レンタル込みで<b>総額¥64,900</b>（税込）です。</p>
+        <p class="ph__eyebrow"><span>PADI オープンウォーター</span></p>
+        <h1 id="page-title"><span class="ln">三浦で取る</span><br><span class="ln">ダイビングライセンス</span></h1>
+        <p class="ph__lead">初めての方も、オープンウォーター（OWD）から始められます。学科は自宅で、実技は最短2日。<b>器材レンタル込みで総額¥64,900</b>。週末を分けて通えます。</p>
         <div class="ph__cta">
           <a class="btn-line" data-ask="license" href="/contact/?from=license-hero&amp;category=OWDライセンス#form">空き日程を相談する</a>
           <a class="btn-glass" href="#price">総額を計算する ↓</a>
@@ -420,7 +421,7 @@
       <div class="h-wrap">
         <div class="sec-head">
           <span class="h-label">Total price <small>総額</small></span>
-          <h2 id="price-title" class="h-title">いくらかかる？<span class="nw">先に、総額でお見せします。</span></h2>
+          <h2 id="price-title" class="h-title">ライセンス取得に<span class="nw">かかる費用</span></h2>
           <p class="h-lead">講習費に入っていないのは、レンタル器材だけ。コースと器材を選ぶと、受講までにかかる金額がそのまま出ます（税込）。</p>
         </div>
 
@@ -1000,12 +1001,12 @@
         <div class="footer-nav">
           <h2>メニュー</h2>
           <a href="/beginner-guide/">初心者ガイド</a>
-          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/license/">ダイビングライセンス</a>
+          <a href="/refresh/">リフレッシュダイビング</a>
+          <a href="/fun-diving/">ファンダイビング</a>
+          <a href="/trial-diving/">体験ダイビング</a>
           <a href="/advanced/">アドバンス講習（AOW）</a>
           <a href="/specialty/">スペシャルティ講習</a>
-          <a href="/fun-diving/">ファンダイビング</a>
-          <a href="/refresh/">リフレッシュダイビング</a>
           <a href="/marine-activity/">スノーケリング</a>
           <a href="/winter-diving/">秋冬のダイビング</a>
           <a href="/gear/">ダイビング器材（選び方と相談）</a>
@@ -1081,7 +1082,7 @@
   </div>
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="/js/main.js?v=2026120401" defer></script>
+  <script src="/js/main.js?v=2026121403" defer></script>
   <script src="/js/page.js?v=2026111401" defer></script>
 
 </body>
