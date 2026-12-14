@@ -128,7 +128,6 @@ export async function start({ host, hero, webgpu, cores, memory }) {
     uPointer: uniform(new Vector2(0.5, 0.5)),
     colors: {
       sun: new Color('#dff6ff'),     // 海面に落ちる光
-      scrim: new Color('#0a2c3a'),   // 文字を読ませるための落とし（元CSSと同色）
       wash: new Color('#8fc7dc'),    // 白い紙の上に落ちる水の影
     },
   };
@@ -168,6 +167,7 @@ export async function start({ host, hero, webgpu, cores, memory }) {
 
   /* 引数で寸法を渡せるようにしてある（開発時に強制するため）。
      resizeイベントやResizeObserverから呼ばれたときは無視される。 */
+  let focusX = 0.5;
   function resize(forceW, forceH) {
     const [w0, h0] = (typeof forceW === 'number' && typeof forceH === 'number')
       ? [forceW, forceH]
@@ -180,12 +180,15 @@ export async function start({ host, hero, webgpu, cores, memory }) {
 
     renderer.setSize(w, h, false);
     shared.uAspect.value = w / h;
+    // CSSの横位置（%）をリサイズ時だけ読む。水面の起動前後で人物の位置を変えない。
+    const posX = getComputedStyle(img).objectPosition.split(' ')[0];
+    focusX = posX.endsWith('%') ? parseFloat(posX) / 100 : 0.5;
     measureHero();
   }
 
   /**
    * ヒーローが画面のどこにいて、写真をどう貼るか。
-   * object-fit:cover / object-position:center center の計算をここで済ませ、
+   * object-fit:cover / object-position:横位置 50% の計算をここで済ませ、
    * シェーダには「画面座標 → 写真のUV」の一次変換だけを渡す。
    */
   let heroVisible = true;
@@ -198,7 +201,7 @@ export async function start({ host, hero, webgpu, cores, memory }) {
     const ok = iw > 0 && ih > 0 && r.width >= 1 && r.height >= 1 && vw >= 8 && vh >= 8;
     heroVisible = ok && r.bottom > 0 && r.top < vh;
     heroPhoto.object.visible = heroVisible;
-    if (heroVisible) heroPhoto.setBox(r, vw, vh, iw, ih);
+    if (heroVisible) heroPhoto.setBox(r, vw, vh, iw, ih, focusX);
   }
 
   /* 帯も同じやり方で毎フレーム測り直す。画面の外にいる間は描かない。 */
