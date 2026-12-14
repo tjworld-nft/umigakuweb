@@ -33,32 +33,7 @@
     }
   }
 
-  /* コースが決まっている人には選択済みの1行を見せる。元のラジオと送信値はそのまま。 */
   var chosen = form.querySelector('input[name="category"]:checked');
-  if (chosen && cat === chosen.value) {
-    var list = chosen.closest('.chips-pick');
-    var change = document.createElement('button');
-    change.type = 'button';
-    change.className = 'cform__change';
-    var label = chosen.nextElementSibling.cloneNode(true);
-    var detail = label.querySelector('small');
-    if (detail) detail.remove();
-    change.textContent = label.textContent;
-    var action = document.createElement('span');
-    action.textContent = '変更する';
-    change.appendChild(action);
-    list.style.display = 'none';
-    list.parentNode.insertBefore(change, list);
-    function expandCourses() {
-      list.style.removeProperty('display');
-      change.remove();
-    }
-    change.addEventListener('click', function () { expandCourses(); chosen.focus(); });
-    form.addEventListener('reset', expandCourses);
-    form.addEventListener('invalid', function (e) {
-      if (e.target.name === 'category') expandCourses();
-    }, true);
-  }
 
   var date = document.getElementById('date');
   if (date) {
@@ -106,17 +81,56 @@
     } catch (e) { /* タブの保存領域を使えなければ定型文を生かす */ }
   }
   if (msgField && pm && !msgField.value) msgField.value = pm;
-  if ((pm && chosen) || missingNote) {
-    var pre = document.createElement('p');
-    pre.className = 'cform__pre';
-    pre.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8z"/></svg>' +
-      '<span>相談内容を引き継ぎました。お名前とメールアドレスをご入力ください。</span>';
-    if (missingNote) {
-      pre.textContent = '「ひとこと」を引き継げませんでした。下のお問い合わせ内容に追記してください。';
-      pre.setAttribute('role', 'alert');
+  // 相談済みの人には選択内容をまとめて表示する。送信項目は元のまま保持。
+  var groups = form.querySelectorAll('.cform__group');
+  if (missingNote) {
+    var warning = document.createElement('p');
+    warning.className = 'cform__pre';
+    warning.textContent = '「ひとこと」を引き継げませんでした。下のお問い合わせ内容に追記してください。';
+    warning.setAttribute('role', 'alert');
+    form.insertBefore(warning, groups[0]);
+    form.addEventListener('reset', function () { warning.remove(); });
+  }
+  if (chosen && cat === chosen.value) {
+    var list = chosen.closest('.chips-pick');
+    var change = document.createElement('button');
+    change.type = 'button';
+    change.className = 'cform__change';
+    var label = chosen.nextElementSibling.cloneNode(true);
+    var detail = label.querySelector('small');
+    if (detail) detail.remove();
+    var summary = document.createElement('span');
+    summary.textContent = label.textContent;
+    change.appendChild(summary);
+    var action = document.createElement('span');
+    action.textContent = '変更する';
+    change.appendChild(action);
+    list.style.display = 'none';
+    list.parentNode.insertBefore(change, list);
+    var compact = pm && /-ask$/.test(from) && date && people && date.validity.valid && (!notice || notice.hidden);
+    if (compact) {
+      var picks = [date.value.replace(/-/g, '/'), people.value].filter(Boolean);
+      var sub = document.createElement('small');
+      sub.textContent = picks.length ? picks.join('　') : '日程・人数は相談';
+      summary.appendChild(sub);
+      change.setAttribute('aria-label', label.textContent + ' ' + sub.textContent + '。コース・日程・人数を変更する');
+      form.classList.add('has-summary');
+      groups[1].hidden = true;
     }
-    var firstGroup = form.querySelector('.cform__group');
-    if (firstGroup) form.insertBefore(pre, firstGroup);
+    function expandCourses() {
+      list.style.removeProperty('display');
+      groups[1].hidden = false;
+      form.classList.remove('has-summary');
+      change.remove();
+    }
+    change.addEventListener('click', function () { expandCourses(); chosen.focus(); });
+    form.addEventListener('reset', expandCourses);
+    form.addEventListener('invalid', function (e) {
+      if (e.target.name === 'category' || e.target === date || e.target === people) expandCourses();
+    }, true);
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted && (chosen.checked === false || date.value !== (params.get('date') || '') || people.value !== pv)) expandCourses();
+    });
   }
 
   /* 内容の下書き：種別・希望日・人数から、送る文を作っておく。
