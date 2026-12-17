@@ -1,0 +1,64 @@
+/* /logbook/ だけの見た目（page.css の部品で足りない所だけ）2026-12-18
+   クラス名は lb- で始める（.fa- は全ページ共通のアイコンの名前なので使わない） */
+
+/* 1日の流れ：潜る → 上がる → 片づける → ログを書く */
+.lb-flow { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; counter-reset: none; }
+.lb-flow li { position: relative; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: .9rem .6rem .8rem; text-align: center; font-weight: 700; color: var(--ink); font-size: 1rem; line-height: 1.45; }
+.lb-flow li + li::before { content: "→"; position: absolute; left: -.62rem; top: 50%; transform: translate(-50%, -50%); color: var(--teal-ink); font-size: .9rem; }
+.lb-flow__no { display: flex; align-items: center; justify-content: center; width: 1.8rem; height: 1.8rem; margin: 0 auto .4rem; border-radius: 50%; background: var(--teal-ink); color: #fff; font-family: var(--ff-accent); font-size: .9rem; }
+.lb-flow li small { display: block; font-weight: 500; font-size: .82rem; color: var(--text-sub); }
+.lb-flow__hl { border-color: var(--coral-ink) !important; box-shadow: 0 0 0 2px rgba(209, 47, 106, .12); }
+.lb-flow__hl .lb-flow__no { background: var(--coral-ink); }
+.lb-points { margin-top: .4rem; }
+
+/* 表（14欄・紙とアプリ）：1列目を少し太く */
+.lb-fields tbody th, .lb-compare tbody th { white-space: normal; min-width: 7.5em; }
+
+/* 記入例：ログ用紙の1本分を絵のように */
+.lb-sheet { position: relative; margin: 0 auto; max-width: 760px; background: #FFFEFA; border: 2px solid var(--teal-ink); border-radius: 18px; padding: 1.1rem 1.1rem .9rem; box-shadow: 0 10px 28px rgba(10, 40, 50, .08); }
+.lb-sheet__tag { position: absolute; top: -.85rem; left: 1rem; background: var(--coral-ink); color: #fff; font-weight: 700; font-size: 1.05rem; letter-spacing: .1em; padding: .25rem .9rem; border-radius: 999px; }
+.lb-sheet__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: .3rem 0 0; }
+.lb-c { border-bottom: 1px solid #C9DCD9; padding: .5rem .45rem .45rem; min-width: 0; }
+.lb-c dt { font-size: .78rem; font-weight: 700; color: var(--text-sub); letter-spacing: .03em; }
+.lb-c dd { margin: .1rem 0 0; font-size: 1.05rem; color: #1D3F8C; font-family: "Klee One", "Hiragino Maru Gothic ProN", var(--ff-body); line-height: 1.5; overflow-wrap: anywhere; }
+.lb-c dd small { font-size: .78rem; color: var(--coral-ink); margin-left: .3rem; }
+.lb-w2 { grid-column: span 2; } .lb-w3 { grid-column: span 3; } .lb-w4 { grid-column: span 4; } .lb-w6 { grid-column: span 6; }
+.lb-sheet figcaption { font-size: .82rem; line-height: 1.7; color: var(--text-sub); margin-top: .7rem; }
+
+/* 役に立つ場面のカード */
+.lb-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.lb-card { position: relative; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem 1.15rem 1.15rem; }
+.lb-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.45; margin: 0 0 .45rem 2.3rem; min-height: 1.9rem; }
+.lb-card p { font-size: .95rem; line-height: 1.8; }
+.lb-card__no { position: absolute; left: 1.05rem; top: 1.05rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--teal-ink); color: #fff; font-family: var(--ff-accent); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: .9rem; }
+.lb-card__go { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .6rem; }
+
+/* ページの途中の小さな案内（diving-depth.css と同じ形） */
+.mid-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1.6rem; background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 1.1rem 1.2rem; }
+.mid-cta p { flex: 1 1 260px; font-size: 1.02rem; line-height: 1.75; color: var(--ink); font-weight: 700; }
+.mid-cta p small { display: block; font-weight: 500; color: var(--text-sub); font-size: .82rem; }
+.mid-cta__btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+.mid-cta__btns a { min-height: 48px; }
+
+/* ダウンロード：見本の絵＋ボタン */
+.lb-dl { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 1.8rem; align-items: center; }
+.lb-dl__img { margin: 0; }
+.lb-dl__img img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 28px rgba(10, 40, 50, .12); background: #fff; }
+.lb-dl__body p { font-size: 1rem; line-height: 1.85; margin-top: .6rem; }
+.lb-dl__btn { margin-top: 1rem !important; }
+.lb-dl__btn a { min-height: 52px; }
+
+@media (max-width: 899px) {
+  .lb-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .lb-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem .9rem; }
+  .lb-flow li:nth-child(3)::before { display: none; }
+  .lb-sheet__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lb-w2, .lb-w3, .lb-w4 { grid-column: span 1; }
+  .lb-w4 { grid-column: span 2; }
+  .lb-w6 { grid-column: span 2; }
+  .lb-dl { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .lb-dl__img { max-width: 240px; margin: 0 auto; }
+  .lb-fields tr, .lb-compare tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

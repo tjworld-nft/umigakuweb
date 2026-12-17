@@ -1,0 +1,31 @@
+[
+  {
+    "@type": "Article",
+    "@id": "https://miura-diving.com/logbook/#article",
+    "headline": "ダイビングのログブック、何を書く？書く欄と記入例・無料で印刷できるログ用紙",
+    "description": "ダイビングのログは、潜ったあとに深さ・時間・水温・残圧・見た生き物を書く記録です。書く欄の一覧と記入例を図で説明し、A4で印刷できるログ用紙のPDFを無料で配っています。",
+    "inLanguage": "ja",
+    "url": "https://miura-diving.com/logbook/",
+    "image": "https://miura-diving.com/image/og-logbook.jpg",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "mainEntityOfPage": {"@id": "https://miura-diving.com/logbook/#webpage"},
+    "author": {"@id": "https://miura-diving.com/instructor/#person"},
+    "publisher": {"@id": "https://miura-diving.com/#org"},
+    "about": [
+      {"@type": "Thing", "name": "ダイビングのログブック"},
+      {"@type": "Thing", "name": "ログ用紙"}
+    ],
+    "associatedMedia": {
+      "@type": "MediaObject",
+      "name": "ダイビングのログ用紙（A4・1枚に2本分）",
+      "contentUrl": "https://miura-diving.com/files/logbook/miura-log-sheet-a4.pdf",
+      "encodingFormat": "application/pdf",
+      "isAccessibleForFree": true
+    },
+    "citation": [
+      "https://www.padi.com/blog/padi-divemaster-requirements",
+      "https://www.padi.com/blog/whats-the-difference-between-padi-master-scuba-diver-and-divemaster"
+    ]
+  }
+]
