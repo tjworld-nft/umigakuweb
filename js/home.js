@@ -128,6 +128,14 @@
       base: ['video/sea-glass/sea-glass-2026-720.mp4?v=1', 'video/mp4'],
       portrait: { src: 'video/sea-glass/sea-glass-2026-vertical-720.mp4?v=1', poster: 'image/sea-glass/sg-poster-vertical-720.jpg?v=1' }
     },
+    newyear: {
+      title: '元日まで、ないしょ。',
+      vertical: true,
+      preview: true,
+      poster: 'image/home/newyear-clara-540.webp?v=1',
+      base: ['video/home/umigaku-newyear-2027.mp4?v=1', 'video/mp4'],
+      track: 'video/home/umigaku-newyear-2027-ja.vtt?v=1'
+    },
     cm: {
       title: '三浦 海の学校の海（28秒）',
       vertical: true,
@@ -190,6 +198,7 @@
     curKey = key; curPortrait = portrait;
     tVideo.muted = false;
     tTitle.textContent = f.title;
+    dlg.classList.toggle('theater--preview', !!f.preview);
     if (tMore && moreDefault) {
       var mo = f.more || moreDefault;
       tMore.setAttribute('href', mo[0]); tMore.textContent = mo[1];
@@ -229,7 +238,7 @@
 
     /* 押した場所から、画面いっぱいへ広がる */
     if (!REDUCE && from && tScreen.animate) {
-      var src = from.closest('.film-stage, .sea-screen, .phone') || from;
+      var src = (f.preview && $('img', from)) || from.closest('.film-stage, .sea-screen, .phone') || from;
       var a = src.getBoundingClientRect(), b = tScreen.getBoundingClientRect();
       if (a.width > 40 && b.width > 0) {
         tScreen.animate([
