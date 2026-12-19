@@ -238,6 +238,9 @@
   letter-spacing: .04em; padding-left: .5em;
 }
 .ny-film strong span { display: inline-block; }
+#newyear-movie[hidden] { display: none; }
+#newyear-movie[data-episode="5"] img { mask-image: linear-gradient(to right, #000 90%, transparent); }
+#newyear-movie[data-episode="6"] img { object-position: 50% 35%; }
 .ny-film__play {
   display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .45rem 1.1rem;
   border-radius: 2rem; font-size: .92rem; font-weight: 700; color: #08243e; background: #fff8e8;
@@ -260,6 +263,8 @@
 }
 @media (max-width: 540px) {
   .ny-film strong span { display: block; }
+  .ny-film strong { font-size: clamp(1.1rem, 5.35vw, 1.5rem); padding-left: 0; }
+  .ny-film__label { font-size: clamp(.68rem, 3.15vw, .78rem); letter-spacing: .035em; }
 }
 
 /* ================================================================

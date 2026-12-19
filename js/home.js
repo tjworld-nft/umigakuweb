@@ -144,6 +144,77 @@
     }
   };
 
+  /* 新春短編。時刻と次の切替までの時間はサーバーが決める。
+     開いているシアターの再生はそのまま、次に開く作品だけを更新する。 */
+  (function newYearFilm() {
+    var card = $('#newyear-movie');
+    if (!card || !window.fetch || !window.AbortController) return;
+    var link = $('.ny-film', card);
+    var endpoint = 'video/home/clara.php';
+    var timer, pending = false, ended = false;
+    // 直リンク用の位置を保ったまま、初回の判定まで第1話の表示を待つ。
+    card.style.visibility = 'hidden';
+
+    function schedule(ms) {
+      clearTimeout(timer);
+      if (ms > 0) timer = setTimeout(refresh, ms);
+    }
+
+    function refresh() {
+      if (pending || ended) return;
+      pending = true;
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 10000);
+      fetch(endpoint, { cache: 'no-store', signal: controller.signal })
+        .then(function (response) {
+          if (!response.ok) throw new Error('film unavailable');
+          return response.json();
+        })
+        .then(function (item) {
+          if (!Number.isInteger(item.number) || item.number < 0 || item.number > 6 ||
+              !Number.isFinite(item.nextMs)) throw new Error('invalid schedule');
+          schedule(item.nextMs);
+          card.style.visibility = '';
+          if (!item.number) {
+            card.hidden = true;
+            ended = item.nextMs === 0;
+            return;
+          }
+          if (card.dataset.episode === String(item.number) && !card.hidden) return;
+
+          var base = endpoint + '?file=' + item.number + '.';
+          var label = item.number === 6 ? '最終話' : '第' + item.number + '話';
+          var title = item.first + item.second;
+          FILMS.newyear = {
+            title: title, vertical: true, preview: true,
+            poster: base + 'webp', base: [base + 'mp4', 'video/mp4'], track: base + 'vtt'
+          };
+          card.dataset.episode = item.number;
+          link.href = base + 'mp4';
+          $('img', link).src = base + 'webp';
+          $('.ny-film__label', link).textContent = 'クララの新春短編　' + label;
+          $('strong', link).firstChild.textContent = item.first;
+          $('strong span', link).textContent = item.second;
+          $('small', link).textContent = item.seconds + '秒';
+          card.hidden = false;
+        })
+        .catch(function () {
+          // 初回の確認に失敗した場合は古い告知を出さない。再生中ならそのまま。
+          if (card.style.visibility === 'hidden') card.hidden = true;
+          schedule(60000);
+        })
+        .finally(function () {
+          clearTimeout(timeout);
+          pending = false;
+        });
+    }
+
+    refresh();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) refresh(); });
+    window.addEventListener('online', refresh);
+  })();
+
   var dlg = $('.theater');
   var tVideo = dlg && $('video', dlg);
   var tScreen = dlg && $('.theater__screen', dlg);
