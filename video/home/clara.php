@@ -59,37 +59,29 @@ $file = $_GET['file'];
 if (!is_string($file) || !preg_match('/\A([1-6])\.(mp4|webp|vtt)\z/', $file, $match)
     || (int)$match[1] > $current || !is_readable($dir . $file)) stopFilm(404);
 
-$stream = fopen($dir . $file, 'rb');
-if (!$stream) stopFilm(404);
-$size = fstat($stream)['size'];
-$start = 0;
-$last = $size - 1;
-// iPhoneの再生開始・シーク用に単一のバイト範囲に対応。
-header('Accept-Ranges: bytes');
-$range = $_SERVER['HTTP_RANGE'] ?? '';
-if ($method === 'GET' && $range !== '') {
-    if (!preg_match('/\Abytes=(\d*)-(\d*)\z/', $range, $parts) || $range === 'bytes=-') {
-        header("Content-Range: bytes */$size");
-        stopFilm(416);
+// XServerではPHPにRangeが届かないため、解禁後の初回だけ固定のMP4を用意し、
+// 以降の範囲取得とシークは静的配信に任せる。転送途中のファイルは公開しない。
+if ($match[2] === 'mp4') {
+    $name = 'clara-2027-' . $match[1] . '.mp4';
+    $target = __DIR__ . '/' . $name;
+    if (!is_file($target)) {
+        $temp = tempnam($dir, 'publishing-');
+        if (!$temp) stopFilm(503);
+        try {
+            if (realpath(dirname($temp)) !== realpath($dir) || !copy($dir . $file, $temp)
+                || filesize($temp) !== filesize($dir . $file) || !chmod($temp, 0644)
+                || !rename($temp, $target)) {
+                throw new RuntimeException('Video unavailable');
+            }
+        } catch (Throwable $e) {
+            if (is_file($temp)) unlink($temp);
+            stopFilm(503);
+        }
     }
-    if ($parts[1] === '') {
-        $start = max(0, $size - (int)$parts[2]);
-    } else {
-        $start = (int)$parts[1];
-        if ($parts[2] !== '') $last = min($last, (int)$parts[2]);
-    }
-    if ($start > $last) {
-        header("Content-Range: bytes */$size");
-        stopFilm(416);
-    }
-    http_response_code(206);
-    header("Content-Range: bytes $start-$last/$size");
+    header('Location: /video/home/' . $name, true, 307);
+    exit;
 }
-$length = $last - $start + 1;
+
 header('Content-Type: ' . $types[$match[2]]);
-header('Content-Length: ' . $length);
 header('Cache-Control: private, max-age=' . min(3600, (int)($end - $now)));
-if ($method === 'GET') {
-    fseek($stream, $start);
-    stream_copy_to_stream($stream, fopen('php://output', 'wb'), $length);
-}
+if ($method === 'GET') readfile($dir . $file);
