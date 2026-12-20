@@ -1,7 +1,7 @@
 <!--META
 {
   "path": "license/",
-  "modified": "2026-12-14",
+  "modified": "2026-12-20",
   "current": "license",
   "from": "license",
   "title": "ダイビングライセンス取得｜神奈川・三浦で総額¥64,900・最短2日｜三浦 海の学校",
@@ -101,7 +101,7 @@ META-->
             <fieldset class="seg seg--3">
               <legend>コース</legend>
               <label><input type="radio" name="est-course" value="owd" checked data-name="オープンウォーター（はじめてのライセンス）" data-fee="53900" data-days="2" data-disc="0" data-deal-days="1" data-line-msg="ライセンス講習（オープンウォーター）の日程を相談したいです。"><span>オープンウォーター<small>はじめてのライセンス</small></span></label>
-              <label><input type="radio" name="est-course" value="aow" data-name="アドバンス（AOW）" data-fee="59800" data-days="2" data-disc="0" data-deal-days="1" data-line-msg="アドバンス講習（AOW）の日程を相談したいです。"><span>アドバンス<small>Cカードをお持ちの方</small></span></label>
+              <label><input type="radio" name="est-course" value="aow" data-default-gear="own" data-name="アドバンス（AOW）" data-fee="59800" data-days="2" data-disc="0" data-deal-days="1" data-line-msg="アドバンス講習（AOW）の日程を相談したいです。"><span>アドバンス<small>Cカードをお持ちの方</small></span></label>
               <label><input type="radio" name="est-course" value="set" data-name="オープンウォーター＋アドバンス（まとめて受講）" data-fee="113700" data-days="4" data-disc="5000" data-deal-days="2" data-line-msg="オープンウォーターとアドバンスをまとめて受講したいです。"><span>OWD＋AOW<small>まとめて受講</small></span></label>
             </fieldset>
             <fieldset class="seg seg--2">
@@ -137,19 +137,19 @@ META-->
 
         <!-- 同じ内容を表でも（JSが無い環境・検索エンジン向けにも、すべての組み合わせを見せる） -->
         <div class="tbl-wrap mt-2">
-          <table class="tbl tbl--stack">
+          <table class="tbl tbl--stack tbl--rates">
             <caption>ライセンス講習の料金（税込）</caption>
             <thead>
-              <tr><th scope="col">コース</th><th scope="col" class="num">講習費</th><th scope="col" class="num">レンタル器材</th><th scope="col" class="num">総額</th></tr>
+              <tr><th scope="col">コース</th><th scope="col" class="num">器材持参</th><th scope="col" class="num">レンタル器材</th><th scope="col" class="num">レンタル込み</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">オープンウォーター（OWD）<small>はじめてのライセンス・実技2日</small></th><td class="num" data-label="講習費">¥53,900</td><td class="num" data-label="レンタル器材">2日 ¥11,000</td><td class="num hl" data-label="総額">¥64,900</td></tr>
-              <tr><th scope="row">アドバンス（AOW）<small>2日・5ダイブ（うちボート2本・乗船料込み）</small></th><td class="num" data-label="講習費">¥59,800</td><td class="num" data-label="レンタル器材">2日 ¥11,000</td><td class="num hl" data-label="総額">¥70,800</td></tr>
-              <tr class="is-sum"><th scope="row">OWD＋AOW まとめて受講<small>講習費から¥5,000引き（別々に受けると¥135,700）</small></th><td class="num" data-label="講習費">¥108,700</td><td class="num" data-label="レンタル器材">4日 ¥22,000</td><td class="num hl" data-label="総額">¥130,700</td></tr>
+              <tr><th scope="row">オープンウォーター（OWD）<small>はじめてのライセンス・実技2日</small></th><td class="num" data-label="器材持参">¥53,900</td><td class="num" data-label="レンタル器材">2日 ¥11,000</td><td class="num hl" data-label="レンタル込み">¥64,900</td></tr>
+              <tr><th scope="row">アドバンス（AOW）<small>2日・5ダイブ（うちボート2本・乗船料込み）</small></th><td class="num hl" data-label="器材持参">¥59,800</td><td class="num" data-label="レンタル器材">2日 ¥11,000</td><td class="num" data-label="レンタル込み">¥70,800</td></tr>
+              <tr class="is-sum"><th scope="row">OWD＋AOW まとめて受講<small>講習費から¥5,000引き（別々に受けると¥135,700）</small></th><td class="num" data-label="器材持参">¥108,700</td><td class="num" data-label="レンタル器材">4日 ¥22,000</td><td class="num hl" data-label="レンタル込み">¥130,700</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note mt-1">※ アドバンスのボート2本を城ヶ島で潜る場合は、宮川湾より¥3,500高くなります（アドバンス¥74,300・まとめて受講¥134,200）。</p>
+        <p class="note mt-1">※ アドバンスのボート2本を城ヶ島で潜る場合は、宮川湾より¥3,500高くなります（アドバンスは器材持参で¥63,300、フルレンタルで¥74,300。まとめて受講はフルレンタルで¥134,200）。</p>
         <details class="fold">
           <summary>総額¥64,900に、入っているもの・別にかかるもの</summary>
           <div class="fold__body">
@@ -277,7 +277,7 @@ META-->
         <div class="split split--rev">
           <figure class="split__media">
             <img src="/image/sub/aow-compass-960.webp" alt="アドバンス講習で、水中コンパスを使ってナビゲーションを練習するダイバー" width="960" height="720" loading="lazy" decoding="async">
-            <p class="split__badge"><b>¥70,800〜</b><span>総額（講習費¥59,800＋レンタル器材2日分。城ヶ島のボートは＋¥3,500）</span></p>
+            <p class="split__badge"><b>¥59,800〜</b><span>器材持参・乗船料込み。フルレンタルなら2日分込みで¥70,800〜。城ヶ島のボートは＋¥3,500</span></p>
           </figure>
           <div class="split__body">
             <span class="h-label">Advanced Open Water <small>ステップアップ</small></span>
@@ -510,7 +510,7 @@ META-->
           </details>
           <details class="faq-item">
             <summary>ダイビングライセンスの費用は、全部でいくらですか？</summary>
-            <div class="faq-answer">オープンウォーターは、レンタル器材まで入れて総額¥64,900（税込・講習費¥53,900＋レンタル器材2日分¥11,000）です。講習費に入っていないのはレンタル器材（フルセット1日¥5,500）だけで、自分の器材をお持ちの方は講習費だけです。京急三崎口駅までの交通費は別ですが、駅から開催地までの送迎は無料です（要予約）。アドバンスは総額¥70,800です。</div>
+            <div class="faq-answer">オープンウォーターは、レンタル器材まで入れて総額¥64,900（税込・講習費¥53,900＋レンタル器材2日分¥11,000）です。講習費に入っていないのはレンタル器材（フルセット1日¥5,500）だけで、自分の器材をお持ちの方は講習費だけです。京急三崎口駅までの交通費は別ですが、駅から開催地までの送迎は無料です（要予約）。アドバンスは器材持参で¥59,800〜、フルレンタルで¥70,800〜（乗船料込み）です。</div>
           </details>
           <details class="faq-item">
             <summary>ダイビングライセンスは何日で取れますか？ 連続で休めなくても大丈夫？</summary>
@@ -603,7 +603,7 @@ META-->
             <span class="card__img"><img src="/image/sub/fish-school-960.webp" alt="三浦の海で群れて泳ぐ魚たち" width="960" height="720" loading="lazy" decoding="async"></span>
             <span class="tag">取ったあとに</span>
             <h3>ファンダイビング</h3>
-            <p>講習後、初めての1本も歓迎。城ヶ島のビーチ2本は器材レンタル込みで¥18,700です。</p>
+            <p>講習後、初めての1本も歓迎。城ヶ島のビーチ2本は器材持参で¥13,200、フルレンタルで¥18,700です。</p>
             <span class="go">プランと料金を見る</span>
           </a>
         </div>

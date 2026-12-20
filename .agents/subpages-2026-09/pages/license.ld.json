@@ -57,10 +57,10 @@
     "coursePrerequisites": "PADIオープンウォーター・ダイバー（または同等の認定）・12歳以上",
     "offers": {
       "@type": "Offer",
-      "price": "70800",
+      "price": "59800",
       "priceCurrency": "JPY",
       "category": "Paid",
-      "description": "総額（講習費¥59,800＋レンタル器材2日分¥11,000・税込）。ボートを城ヶ島で潜る場合は3,500円高い74,300円",
+      "description": "器材持参の講習費は¥59,800（税込・宮川湾のボート2本の乗船料込み）。フルレンタル2日分を含めると¥70,800。城ヶ島のボートはどちらも＋¥3,500。",
       "availability": "https://schema.org/InStock",
       "url": "https://miura-diving.com/advanced/#price"
     },
