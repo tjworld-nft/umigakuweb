@@ -28,7 +28,7 @@ from PIL import Image, ImageOps  # noqa: E402
 SITE = B.SITE
 BASE = B.BASE
 LINE = B.LINE
-MODIFIED = '2026-12-14'
+MODIFIED = '2026-12-20'
 SL_CSS_V = '20261215'
 FISH = os.path.join(SITE, 'image', 'fish')
 WEB = os.path.join(FISH, 'web')
@@ -288,7 +288,7 @@ def build_one(c, all_c, posts):
     graph = [
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': desc,
          'isPartOf': {'@id': BASE + '/#website'}, 'inLanguage': 'ja', 'breadcrumb': {'@id': url + '#breadcrumb'},
-         'dateModified': GROW_MODIFIED if cid in GROW else MODIFIED, 'primaryImageOfPage': {'@id': url + '#photo-1'},
+         'dateModified': max(GROW_MODIFIED, MODIFIED) if cid in GROW else MODIFIED, 'primaryImageOfPage': {'@id': url + '#photo-1'},
          'image': [{'@id': f'{url}#photo-{i}'} for i in range(1, len(photos) + 1)],
          'about': {'@type': 'Thing', 'name': name, 'alternateName': alt_names if len(alt_names) > 1 else alt_names[0]},
          'publisher': {'@id': BASE + '/#org'}},
@@ -503,16 +503,16 @@ def build_one(c, all_c, posts):
           </a>
           <a class="card" href="/refresh/">
             <span class="tag">久しぶりの海で基本を復習したい</span>
-            <h3>リフレッシュ<small>基本の復習と海で1本・総額¥25,300</small></h3>
+            <h3>リフレッシュ<small>基本の復習と海で1本・器材持参¥19,800</small></h3>
             <span class="go">復習する内容を見る</span>
           </a>
           <a class="card" href="/fun-diving/">
             <span class="tag">ライセンスを取ったばかりの方も</span>
-            <h3>ファンダイビング<small>城ヶ島ビーチ2本・総額¥18,700</small></h3>
+            <h3>ファンダイビング<small>城ヶ島ビーチ2本・器材持参¥13,200</small></h3>
             <span class="go">ビーチとボートの違いを見る</span>
           </a>
         </div>
-        <p class="note mt-1">いずれもレンタル器材込みの税込総額です。ライセンス講習は実技2日間の場合です。</p>
+        <p class="note mt-1">料金はすべて税込です。ライセンス講習は実技2日分のレンタル器材込み。フルレンタルの場合、リフレッシュは¥25,300、ビーチ2本は¥18,700です。</p>
         <p class="sec-foot"><a class="link-arrow" href="/trial-diving/">一度試したい方は半日の体験ダイビングへ</a><a class="link-arrow" href="/sea-conditions/">月別の水温と透明度を見る</a></p>
       </div>
     </section>

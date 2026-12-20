@@ -36,7 +36,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" as="image" href="/image/sub/refresh-hero-800.webp" imagesrcset="/image/sub/refresh-hero-800.webp 800w, /image/sub/refresh-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
-  <link rel="stylesheet" href="/css/page.css?v=2026121404">
+  <link rel="stylesheet" href="/css/page.css?v=2026122001">
 
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/refresh/#breadcrumb"
         },
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-20",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-refresh.jpg"
@@ -209,7 +209,7 @@
             "name": "リフレッシュのあと、そのままアドバンスに進めますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "進めます。アドバンス講習（AOW）の受講条件はオープンウォーターと12歳以上であることだけで、経験本数の決まりはありません。総額¥70,800（レンタル器材・ボートの乗船料込み）です。くわしくはアドバンス講習をご覧ください。"
+              "text": "進めます。アドバンス講習（AOW）の受講条件はオープンウォーターと12歳以上であることだけで、経験本数の決まりはありません。宮川湾のボート2本の乗船料を含めて、器材持参で¥59,800、フルレンタルで¥70,800です。城ヶ島のボートはどちらも＋¥3,500です。くわしくはアドバンス講習をご覧ください。"
             }
           },
           {
@@ -309,7 +309,7 @@
         </nav>
         <p class="ph__eyebrow"><span>城ヶ島でリフレッシュダイビング</span></p>
         <h1 id="page-title"><span class="ln">久しぶりの海は、</span><br><span class="ln">復習から。</span></h1>
-        <p class="ph__lead">講習以来でも、何年ぶりでも。城ヶ島で器材の組み立てと基本を復習し、海で1本潜ります。フルレンタルなら<b>総額¥25,300</b>、器材持参なら¥19,800です。</p>
+        <p class="ph__lead">講習以来でも、何年ぶりでも。城ヶ島で器材の組み立てと基本を復習し、海で1本潜ります。器材持参なら<b>¥19,800</b>、フルレンタルなら¥25,300です。</p>
         <div class="ph__cta">
           <a class="btn-line" data-ask="refresh" href="/contact/?from=refresh-hero&amp;category=リフレッシュ#form">復習内容と日程を相談する</a>
           <a class="btn-glass" href="#flow">1日の流れ ↓</a>
@@ -319,7 +319,7 @@
 
     <section class="facts" aria-label="リフレッシュダイビングの要点">
       <ul class="facts__card" role="list">
-        <li><span class="facts__num"><span class="pre">総額</span>¥25,300</span><span class="facts__txt">レンタル器材まで込み<br><b>自分の器材なら¥19,800</b></span></li>
+        <li><span class="facts__num">¥19,800</span><span class="facts__txt">器材持参・税込<br>フルレンタルで<span class="nw">¥25,300</span></span></li>
         <li><span class="facts__num">半年<em>以上</em></span><span class="facts__txt">潜っていない方に<br><b>おすすめしています</b></span></li>
         <li><span class="facts__num">期限<em>なし</em></span><span class="facts__txt">Cカードに<br><b>有効期限はありません</b></span></li>
         <li><span class="facts__num">最大4<em>名</em></span><span class="facts__txt">インストラクター1名あたり<br><b>一人参加も歓迎</b></span></li>
@@ -461,17 +461,16 @@
       <div class="h-wrap">
         <div class="sec-head">
           <span class="h-label">Price <small>料金</small></span>
-          <h2 id="price-title" class="h-title">器材を借りる場合と<span class="nw">持参する場合の料金</span></h2>
+          <h2 id="price-title" class="h-title">器材持参と<span class="nw">フルレンタルの料金</span></h2>
           <p class="h-lead">ガイド・タンク・ウエイト・施設使用料まで入っています。別にかかるのはレンタル器材だけです（税込）。</p>
         </div>
         <div class="tbl-wrap">
-          <table class="tbl tbl--stack">
+          <table class="tbl tbl--stack tbl--rates">
             <caption>リフレッシュダイビングの料金（税込）</caption>
-            <thead><tr><th scope="col">受け方</th><th scope="col" class="num">料金</th><th scope="col" class="num">レンタル器材</th><th scope="col" class="num">合計</th></tr></thead>
+            <thead><tr><th scope="col">プラン</th><th scope="col" class="num">器材持参</th><th scope="col" class="num">レンタル器材</th><th scope="col" class="num">レンタル込み</th></tr></thead>
             <tbody>
-              <tr><th scope="row">リフレッシュダイビング<small>スキルの復習＋1ダイブ・器材をすべてレンタル</small></th><td class="num" data-label="料金">¥19,800</td><td class="num" data-label="レンタル器材">1日 ¥5,500</td><td class="num hl" data-label="合計">¥25,300</td></tr>
-              <tr><th scope="row">リフレッシュダイビング<small>自分の器材を使う</small></th><td class="num" data-label="料金">¥19,800</td><td class="num" data-label="レンタル器材">なし</td><td class="num hl" data-label="合計">¥19,800</td></tr>
-              <tr><th scope="row">続けてもう1本<small>同じ日にビーチでもう1本潜る場合</small></th><td class="num" data-label="料金">＋¥5,500</td><td class="num" data-label="レンタル器材">—</td><td class="num" data-label="合計">—</td></tr>
+              <tr><th scope="row">リフレッシュダイビング<small>スキルの復習＋1ダイブ</small></th><td class="num hl" data-label="器材持参">¥19,800</td><td class="num" data-label="レンタル器材">1日 ¥5,500</td><td class="num" data-label="レンタル込み">¥25,300</td></tr>
+              <tr><th scope="row">続けてもう1本<small>同じ日にビーチでもう1本潜る場合</small></th><td class="num" data-label="料金">＋¥5,500</td><td class="num" data-label="レンタル器材">—</td><td class="num" data-label="レンタル込み">—</td></tr>
             </tbody>
           </table>
         </div>
@@ -603,7 +602,7 @@
             <span class="card__img"><img src="/image/sub/aow-compass-960.webp" alt="水中コンパスでナビゲーションを練習するダイバー" width="960" height="720" loading="lazy" decoding="async"></span>
             <span class="tag">ブランクがあってもOK</span>
             <h3>アドバンス講習（AOW）</h3>
-            <p>2日・5ダイブで最大30mへ。総額¥70,800〜（レンタル器材・乗船料込み）。</p>
+            <p>2日・5ダイブで最大30mへ。器材持参で¥59,800〜、フルレンタルで¥70,800〜（乗船料込み）。</p>
             <span class="go">アドバンスを見る</span>
           </a>
           <a class="card" href="/winter-diving/">
@@ -662,7 +661,7 @@
           </details>
           <details class="faq-item">
             <summary>リフレッシュのあと、そのままアドバンスに進めますか？</summary>
-            <div class="faq-answer">進めます。アドバンス講習（AOW）の受講条件はオープンウォーターと12歳以上であることだけで、経験本数の決まりはありません。総額¥70,800（レンタル器材・ボートの乗船料込み）です。くわしくは<a href="/advanced/">アドバンス講習</a>をご覧ください。</div>
+            <div class="faq-answer">進めます。アドバンス講習（AOW）の受講条件はオープンウォーターと12歳以上であることだけで、経験本数の決まりはありません。宮川湾のボート2本の乗船料を含めて、器材持参で¥59,800、フルレンタルで¥70,800です。城ヶ島のボートはどちらも＋¥3,500です。くわしくは<a href="/advanced/">アドバンス講習</a>をご覧ください。</div>
           </details>
           <details class="faq-item">
             <summary>キャンセル料はかかりますか？</summary>
@@ -819,7 +818,7 @@
   <div class="toast" role="status" aria-live="polite"></div>
 
   <script src="/js/main.js?v=2026121404" defer></script>
-  <script src="/js/page.js?v=2026121404" defer></script>
+  <script src="/js/page.js?v=2026122001" defer></script>
 
 </body>
 

@@ -435,6 +435,9 @@ a.card:hover .card__img img { transform: scale(1.04); }
 .tbl--compact { min-width: 0; }
 .tbl--compact th, .tbl--compact td { padding: .7rem .9rem; }
 
+/* 料金比較はコースごとに主な金額を強調する。 */
+.tbl--rates td.num.hl { font-size: 1.12rem; }
+
 /* ---------- 表をスマホでは縦に積む（.tbl--stack・各セルに data-label） ---------- */
 @media (max-width: 640px) {
   .tbl-wrap:has(.tbl--stack) { overflow: visible; border: 0; background: none; }
@@ -448,6 +451,11 @@ a.card:hover .card__img img { transform: scale(1.04); }
   .tbl--stack td::before { content: attr(data-label); font-family: var(--ff-body); font-size: .75rem; font-weight: 700; color: var(--text-sub); letter-spacing: .04em; }
   .tbl--stack .num { text-align: left; }
   .tbl--stack tr.is-sum th, .tbl--stack tr.is-sum td { background: none; }
+  /* 日数と金額が隣の列に重ならないよう、項目名と金額を1行ずつ並べる。 */
+  .tbl--rates td.num { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: baseline; gap: .5rem; }
+  .tbl--rates td.num.hl { order: -1; }
+  .tbl--rates td[data-label="本数"] { order: -2; }
+  .tbl--rates tbody th { order: -3; }
 }
 
 /* ================================================================

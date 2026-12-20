@@ -36,7 +36,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" as="image" href="/image/fuyu-skill/fuyu-skill-hero-800.webp" imagesrcset="/image/fuyu-skill/fuyu-skill-hero-800.webp 800w, /image/fuyu-skill/fuyu-skill-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
-  <link rel="stylesheet" href="/css/page.css?v=2026121404">
+  <link rel="stylesheet" href="/css/page.css?v=2026122001">
 
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/fuyu-skill/#breadcrumb"
         },
-        "dateModified": "2026-11-19",
+        "dateModified": "2026-12-20",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-fuyu-skill.jpg"
@@ -470,9 +470,9 @@
               <text x="36" y="342" font-size="15" font-weight="700" fill="#8A5A00">6つ目は、差額のあるコースから</text>
             </svg>
             <div style="padding:0 .4rem">
-              <p class="price mt-1">¥150,150<small style="display:block;margin:.3rem 0 0;line-height:1.6">総額：<span class="nw">講習料¥133,650</span>＋<span class="nw">レンタル3日¥16,500</span>・税込</small></p>
-              <p class="note">予定どおり受けられれば3日（海況で中止した日は振り替え）。自分の器材なら、レンタル代なし。</p>
-              <p class="note">6つ目をデジタルフォト（差額¥5,500）にすると、その日のレンタル¥5,500を足して6つで¥161,150。</p>
+              <p class="price mt-1">¥133,650<small>器材持参・税込</small><small style="display:block;margin:.3rem 0 0;line-height:1.6">フルレンタル3日分（¥16,500）を含めると<span class="nw">¥150,150</span></small></p>
+              <p class="note">予定どおり受けられれば3日（海況で中止した日は振り替え）。</p>
+              <p class="note">6つ目をデジタルフォト（差額¥5,500）にすると、6つで¥139,150。4日分のフルレンタル込みなら¥161,150です。</p>
             </div>
           </div>
 
@@ -490,9 +490,8 @@
               <text x="98" y="276" font-size="16" font-weight="700" fill="#8A5A00">値引きで、もう1つ</text>
             </svg>
             <div style="padding:0 .4rem">
-              <p class="price mt-1">¥170,500<small style="display:block;margin:.3rem 0 0;line-height:1.6">総額：<span class="nw">講習料¥143,000</span>＋<span class="nw">レンタル5日¥27,500</span>・税込</small></p>
-              <p class="note">自分の器材なら、レンタル代なし。</p>
-              <p class="note">6つ目をエンリッチド・エア（海で潜らない形・12歳から）にすると、講習料もレンタル代もかからず、6つでも¥170,500。</p>
+              <p class="price mt-1">¥143,000<small>器材持参・税込</small><small style="display:block;margin:.3rem 0 0;line-height:1.6">フルレンタル5日分（¥27,500）を含めると<span class="nw">¥170,500</span></small></p>
+              <p class="note">6つ目をエンリッチド・エア（海で潜らない形・12歳から）にすると、追加料金はかかりません。6つで¥143,000、フルレンタル込みなら¥170,500です。</p>
             </div>
           </div>
         </div>
@@ -511,19 +510,19 @@
                 </fieldset>
                 <fieldset class="seg seg--2">
                   <legend>器材</legend>
-                  <label><input type="radio" name="est-gear" value="rent" checked><span>レンタル<small>フルセット1日¥5,500</small></span></label>
-                  <label><input type="radio" name="est-gear" value="own"><span>自分の器材<small>レンタル代なし</small></span></label>
+                  <label><input type="radio" name="est-gear" value="own" checked><span>自分の器材<small>レンタル代なし</small></span></label>
+                  <label><input type="radio" name="est-gear" value="rent"><span>レンタル<small>フルセット1日¥5,500</small></span></label>
                 </fieldset>
               </div>
 
               <div class="est__out" aria-live="polite">
                 <p class="est__label">あなたの総額（税込）</p>
                 <p class="est__name" data-est-name>月に1コース＋6つ目にエンリッチド・エア（海で潜らない形・12歳から）</p>
-                <p class="est__total"><span data-est-total>¥170,500</span><small>税込</small></p>
-                <div class="est__bar" aria-hidden="true"><i class="a" style="--w:85.84%"></i><i class="b" style="--w:14.16%"></i></div>
+                <p class="est__total"><span data-est-total>¥143,000</span><small>税込</small></p>
+                <div class="est__bar" aria-hidden="true"><i class="a" style="--w:100%"></i><i class="b" style="--w:0%"></i></div>
                 <dl class="est__rows">
                   <div class="r-a"><dt>講習料</dt><dd data-est-fee style="white-space:nowrap">¥166,650</dd></div>
-                  <div class="r-b" data-est-rent-row><dt data-est-rent-label>レンタル器材（5日 × ¥5,500）</dt><dd data-est-rent style="white-space:nowrap">¥27,500</dd></div>
+                  <div class="r-b" data-est-rent-row><dt data-est-rent-label>レンタル器材（自分の器材を使う）</dt><dd data-est-rent style="white-space:nowrap">¥0</dd></div>
                   <div class="r-c" data-est-disc-row><dt>6つ目の講習料から（冬スキル割）</dt><dd data-est-disc style="white-space:nowrap">−¥23,650</dd></div>
                 </dl>
                 <p class="est__deal">教材・申請料は講習料に込み。レンタルは冬もドライスーツ込みです。</p>
@@ -535,19 +534,19 @@
 
             <!-- 同じ内容を表でも（JSが無い環境・検索エンジン向け） -->
             <div class="tbl-wrap mt-2">
-              <table class="tbl tbl--compact tbl--stack">
+              <table class="tbl tbl--compact tbl--stack tbl--rates">
                 <caption>組み方の例：総額（税込）</caption>
                 <thead>
-                  <tr><th scope="col">組み方</th><th scope="col" class="num">講習料</th><th scope="col" class="num">レンタル器材</th><th scope="col" class="num">6つ目から</th><th scope="col" class="num">総額</th></tr>
+                  <tr><th scope="col">組み方</th><th scope="col" class="num">講習料</th><th scope="col" class="num">6つ目から</th><th scope="col" class="num">器材持参</th><th scope="col" class="num">レンタル込み</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">3日で5つ＋6つ目（12歳から）<small>ドライ・エンリッチド・エア（海で潜らない形）・中性浮力・ナチュラリスト・魚の見分け方、6つ目にデジタルフォト</small></th><td class="num" data-label="講習料">¥166,650</td><td class="num" data-label="レンタル器材"><span>4日</span> <span>¥22,000</span></td><td class="num" data-label="6つ目から">−¥27,500</td><td class="num hl" data-label="総額">¥161,150</td></tr>
-                  <tr><th scope="row">月に1コース＋6つ目<small>ドライ→中性浮力→ナチュラリスト→魚の見分け方→デジタルフォト、6つ目にエンリッチド・エア（海で潜らない形・12歳から）</small></th><td class="num" data-label="講習料">¥166,650</td><td class="num" data-label="レンタル器材"><span>5日</span> <span>¥27,500</span></td><td class="num" data-label="6つ目から">−¥23,650</td><td class="num hl" data-label="総額">¥170,500</td></tr>
-                  <tr><th scope="row">まず1つ<small>ドライスーツSP</small></th><td class="num" data-label="講習料">¥27,500</td><td class="num" data-label="レンタル器材"><span>1日</span> <span>¥5,500</span></td><td class="num" data-label="6つ目から">—</td><td class="num hl" data-label="総額">¥33,000</td></tr>
+                  <tr><th scope="row">3日で5つ＋6つ目（12歳から）<small>ドライ・エンリッチド・エア（海で潜らない形）・中性浮力・ナチュラリスト・魚の見分け方、6つ目にデジタルフォト</small></th><td class="num" data-label="講習料">¥166,650</td><td class="num" data-label="6つ目から">−¥27,500</td><td class="num hl" data-label="器材持参">¥139,150</td><td class="num" data-label="レンタル込み">¥161,150</td></tr>
+                  <tr><th scope="row">月に1コース＋6つ目<small>ドライ→中性浮力→ナチュラリスト→魚の見分け方→デジタルフォト、6つ目にエンリッチド・エア（海で潜らない形・12歳から）</small></th><td class="num" data-label="講習料">¥166,650</td><td class="num" data-label="6つ目から">−¥23,650</td><td class="num hl" data-label="器材持参">¥143,000</td><td class="num" data-label="レンタル込み">¥170,500</td></tr>
+                  <tr><th scope="row">まず1つ<small>ドライスーツSP</small></th><td class="num" data-label="講習料">¥27,500</td><td class="num" data-label="6つ目から">—</td><td class="num hl" data-label="器材持参">¥27,500</td><td class="num" data-label="レンタル込み">¥33,000</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="note mt-1">※ 自分の器材をお持ちの方は、レンタル器材の分がかかりません。</p>
+            <p class="note mt-1">※ フルレンタルは1日¥5,500。6つ目までの例では「3日で5つ」は4日分、「月に1コース」は5日分、「まず1つ」は1日分です。</p>
 
             <h3 class="mt-2" style="font-size:1.05rem;color:var(--ink);margin-bottom:.3rem">アドバンスの方の例（月に1コース）</h3>
             <p>アドバンスの方・自分の器材・ドライの経験がある方の例です。</p>
@@ -942,7 +941,7 @@
   <div class="toast" role="status" aria-live="polite"></div>
 
   <script src="/js/main.js?v=2026121404" defer></script>
-  <script src="/js/page.js?v=2026121404" defer></script>
+  <script src="/js/page.js?v=2026122001" defer></script>
 
 </body>
 

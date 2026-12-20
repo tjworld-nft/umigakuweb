@@ -231,6 +231,21 @@
       }
       if (out.line) out.line.setAttribute('data-line-msg', c.getAttribute('data-line-msg') || out.line.getAttribute('data-line-msg'));
     }
+    // コースを切り替えたら、初期設定かそのコースで選び直した器材に戻す。
+    if ($('[data-default-gear]', box)) {
+      var gearByCourse = new Map();
+      var gears = $$('input[name="est-gear"]', box);
+      var initialGear = gears.find(function (g) { return g.defaultChecked; });
+      box.addEventListener('change', function (event) {
+        var course = $('input[name="est-course"]:checked', box);
+        if (!course) return;
+        if (event.target.name === 'est-gear') gearByCourse.set(course, event.target);
+        if (event.target !== course) return;
+        var preferred = gears.find(function (g) { return g.value === course.dataset.defaultGear; });
+        var gear = gearByCourse.get(course) || preferred || initialGear;
+        if (gear) gear.checked = true;
+      });
+    }
     box.addEventListener('change', calc);
     calc();
   });
