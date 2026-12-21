@@ -37,7 +37,7 @@
   <link rel="preload" as="image" href="/image/sub/fun-hero-800.webp" imagesrcset="/image/sub/fun-hero-800.webp 800w, /image/sub/fun-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
   <link rel="stylesheet" href="/css/page.css?v=2026122001">
-  <link rel="stylesheet" href="/css/diving-depth.css?v=20261114b">
+  <link rel="stylesheet" href="/css/diving-depth.css?v=20261222">
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/diving-depth/#breadcrumb"
         },
-        "dateModified": "2026-12-20",
+        "dateModified": "2026-12-22",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-diving-depth.jpg"
@@ -106,7 +106,7 @@
         "inLanguage": "ja",
         "url": "https://miura-diving.com/diving-depth/",
         "image": "https://miura-diving.com/image/og-diving-depth.jpg",
-        "dateModified": "2026-11-14",
+        "dateModified": "2026-12-22",
         "datePublished": "2026-11-14",
         "mainEntityOfPage": {
           "@id": "https://miura-diving.com/diving-depth/#webpage"
@@ -136,7 +136,8 @@
           "https://www.padi.com/courses/deep-diver",
           "https://www.padi.co.jp/scuba-diving/padi-courses/course-catalog/junior/",
           "https://www.padi.co.jp/scuba-diving/padi-courses/course-catalog/discover-scuba-diving/",
-          "https://blog.padi.com/the-golden-rules-of-scuba-diving/"
+          "https://blog.padi.com/the-golden-rules-of-scuba-diving/",
+          "https://www.kotoku-in.jp/characteristic.html"
         ]
       },
       {
@@ -157,6 +158,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "PADIの基準で、はじめてのカードのオープンウォーターは最大18mです。10〜11歳のジュニアは12mまでです。カードを持たない体験ダイビングは、PADIの基準では最大12mです。上限まで毎回潜るわけではなく、実際の深さはその日の海と経験で決めます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ライセンス（Cカード）なしだと、何メートルまで潜れますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cカードがなくても、インストラクターと一緒の体験ダイビングなら潜れます。PADIの基準では、浅い所（最大6m）でスキルを練習してから、最大12mまで潜れます。三浦 海の学校の体験ダイビングは、城ヶ島の足の着く浅場から始めます。くわしくは体験ダイビングへ。"
             }
           },
           {
@@ -309,6 +318,7 @@
       <div class="lnav__in">
         <ul class="lnav__list">
           <li><a href="#ruler">深さの物差し</a></li>
+          <li><a href="#scale">深さのくらべ</a></li>
           <li><a href="#body">体と空気</a></li>
           <li><a href="#cards">資格ごとの深さ</a></li>
           <li><a href="#miura">三浦の海の深さ</a></li>
@@ -421,6 +431,87 @@
     </section>
 
     <!-- ============================================================
+         SCALE — 18mって、どのくらい？
+         ============================================================ -->
+    <section id="scale" class="sec" aria-labelledby="scale-title">
+      <div class="h-wrap">
+        <div class="sec-head">
+          <span class="h-label">How deep <small>深さのくらべ</small></span>
+          <h2 id="scale-title" class="h-title">18mって、<span class="nw">どのくらい？</span></h2>
+          <p class="h-lead">海の深さは、目で見てくらべにくい長さです。身近な大仏と、建物の高さに置きかえてみます。</p>
+        </div>
+
+        <div class="dp-scale">
+          <figure class="dp-fig dp-fig--scale">
+            <svg class="dp-scale-svg" viewBox="0 0 360 248" role="img" aria-labelledby="scale-svg-t scale-svg-d" xmlns="http://www.w3.org/2000/svg">
+            <title id="scale-svg-t">10m・18m・30m・40mの深さのくらべ</title>
+            <desc id="scale-svg-d">同じ縮尺の横の棒で、10m・18m・30m・40mをくらべた図。白い区切りは建物の1階（約3m）。10mは約2気圧で、鎌倉の大仏（仏身の高さ 約11m）とほぼ同じ。18mは約2.8気圧で、東大寺の大仏（台座を含めた高さ 約18m）とほぼ同じ。30mは約4気圧、40mは約5気圧。</desc>
+            <defs>
+            <linearGradient id="dpS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FD3E6"/><stop offset=".5" stop-color="#1B8FB0"/><stop offset="1" stop-color="#0B5C7D"/></linearGradient>
+            </defs>
+            <text x="56" y="18" class="dp-sh" text-anchor="end">深さ</text>
+            <text x="64" y="18" class="dp-sh">水圧（海水の目安）</text>
+            <text x="56" y="50" class="dp-sd" text-anchor="end">10m</text>
+            <rect x="64" y="34" width="70" height="22" rx="4" fill="url(#dpS)"/>
+            <line x1="85" y1="37" x2="85" y2="53" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="106" y1="37" x2="106" y2="53" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="127" y1="37" x2="127" y2="53" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <text x="149" y="50" class="dp-sp">約2気圧</text>
+            <line x1="141" y1="31" x2="141" y2="62" stroke="#D12F6A" stroke-width="2"/>
+            <text x="64" y="78" class="dp-sm"><tspan fill="#D12F6A">｜</tspan>鎌倉の大仏 約11m</text>
+            <text x="56" y="108" class="dp-sd" text-anchor="end">18m</text>
+            <rect x="64" y="92" width="126" height="22" rx="4" fill="url(#dpS)"/>
+            <line x1="85" y1="95" x2="85" y2="111" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="106" y1="95" x2="106" y2="111" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="127" y1="95" x2="127" y2="111" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="148" y1="95" x2="148" y2="111" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="169" y1="95" x2="169" y2="111" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <text x="196" y="108" class="dp-sp">約2.8気圧</text>
+            <line x1="190" y1="89" x2="190" y2="120" stroke="#D12F6A" stroke-width="2"/>
+            <text x="64" y="136" class="dp-sm"><tspan fill="#D12F6A">｜</tspan>東大寺の大仏 約18m</text>
+            <text x="56" y="166" class="dp-sd" text-anchor="end">30m</text>
+            <rect x="64" y="150" width="210" height="22" rx="4" fill="url(#dpS)"/>
+            <line x1="85" y1="153" x2="85" y2="169" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="106" y1="153" x2="106" y2="169" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="127" y1="153" x2="127" y2="169" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="148" y1="153" x2="148" y2="169" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="169" y1="153" x2="169" y2="169" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="190" y1="153" x2="190" y2="169" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="211" y1="153" x2="211" y2="169" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="232" y1="153" x2="232" y2="169" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="253" y1="153" x2="253" y2="169" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <text x="268" y="166" class="dp-sp dp-sp--in" text-anchor="end">約4気圧</text>
+            <text x="56" y="224" class="dp-sd" text-anchor="end">40m</text>
+            <rect x="64" y="208" width="280" height="22" rx="4" fill="url(#dpS)"/>
+            <line x1="85" y1="211" x2="85" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="106" y1="211" x2="106" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="127" y1="211" x2="127" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="148" y1="211" x2="148" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="169" y1="211" x2="169" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="190" y1="211" x2="190" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="211" y1="211" x2="211" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="232" y1="211" x2="232" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="253" y1="211" x2="253" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="274" y1="211" x2="274" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="295" y1="211" x2="295" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="316" y1="211" x2="316" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <line x1="337" y1="211" x2="337" y2="227" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <text x="338" y="224" class="dp-sp dp-sp--in" text-anchor="end">約5気圧</text>
+            </svg>
+            <figcaption>棒の長さは同じ縮尺。白い区切りは、建物の1階を約3mとした目安です（建物によってちがいます）。大仏の高さは高徳院の公式サイトの数字（2026年12月に確認）。</figcaption>
+          </figure>
+          <ul class="dp-cmp">
+            <li><b>10m</b><span class="dp-cmp__p">約2気圧</span><p>鎌倉の大仏（仏身の高さ 約11m）と、ほぼ同じ。建物なら、およそ3階ぶん。</p></li>
+            <li><b>18m</b><span class="dp-cmp__p">約2.8気圧</span><p>奈良・東大寺の大仏（台座を含めた高さ 約18m）と、ほぼ同じ。およそ6階ぶん。オープンウォーターで潜れる深さの上限です。</p></li>
+            <li><b>30m</b><span class="dp-cmp__p">約4気圧</span><p>およそ10階ぶん。アドバンスで潜れる深さの上限です。</p></li>
+            <li><b>40m</b><span class="dp-cmp__p">約5気圧</span><p>およそ13階ぶん。趣味のダイビングの上限です。</p></li>
+          </ul>
+        </div>
+        <p class="note mt-1">※ 上限は「そこまで潜ってよい深さ」で、毎回そこまで潜るという意味ではありません。三浦 海の学校のボートダイビングのメイン、宮川湾は最大水深が約18mです。</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
          BODY — 深くなると、体と空気に何が起きる？
          ============================================================ -->
     <section id="body" class="sec" aria-labelledby="body-title">
@@ -515,7 +606,10 @@
             </tbody>
           </table>
         </div>
-        <p class="note mt-1">※ 体験ダイビングは、PADIの基準では浅い所（最大6m）でスキルを練習し、そのうえで最大12mまで潜れます。三浦 海の学校の体験ダイビングは、城ヶ島の足の着く浅場から始めます。料金は三浦 海の学校の税込です。</p>
+        <div class="dp-nolic">
+          <h3>ライセンスなしで、<span class="nw">何メートル？</span></h3>
+          <p class="note">※ Cカードなしで潜る体験ダイビングは、PADIの基準では浅い所（最大6m）でスキルを練習し、そのうえで最大12mまで潜れます。三浦 海の学校の体験ダイビングは、城ヶ島の足の着く浅場から始めます。料金は三浦 海の学校の税込です。</p>
+        </div>
       </div>
     </section>
 
@@ -586,6 +680,10 @@
           <details class="faq-item">
             <summary>初心者は、何メートルまで潜れますか？</summary>
             <div class="faq-answer">PADIの基準で、はじめてのカードのオープンウォーターは最大18mです。10〜11歳のジュニアは12mまでです。カードを持たない体験ダイビングは、PADIの基準では最大12mです。上限まで毎回潜るわけではなく、実際の深さはその日の海と経験で決めます。</div>
+          </details>
+          <details class="faq-item">
+            <summary>ライセンス（Cカード）なしだと、何メートルまで潜れますか？</summary>
+            <div class="faq-answer">Cカードがなくても、インストラクターと一緒の体験ダイビングなら潜れます。PADIの基準では、浅い所（最大6m）でスキルを練習してから、最大12mまで潜れます。三浦 海の学校の体験ダイビングは、城ヶ島の足の着く浅場から始めます。くわしくは<a href="/trial-diving/">体験ダイビング</a>へ。</div>
           </details>
           <details class="faq-item">
             <summary>深く潜ると、耳が痛いのはなぜですか？</summary>

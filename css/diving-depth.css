@@ -75,3 +75,25 @@
 
 /* 図の文字は線の上でも読めるよう、白いふちを付ける */
 .dp-ruler text { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+
+/* 18mって、どのくらい？：同じ縮尺の横の棒＋くらべの一覧（2026-12-22） */
+.dp-scale { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+.dp-scale-svg { display: block; width: 100%; height: auto; font-family: var(--ff-body); }
+.dp-scale-svg .dp-sh { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.dp-scale-svg .dp-sd { font-size: 16px; font-weight: 700; fill: var(--ink); font-family: var(--ff-accent); }
+.dp-scale-svg .dp-sp { font-size: 14px; font-weight: 700; fill: #0F766E; }
+.dp-scale-svg .dp-sp--in { fill: #fff; }
+.dp-scale-svg .dp-sm { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.dp-cmp { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.dp-cmp li { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; align-items: baseline; background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--teal-ink); border-radius: 16px; padding: .9rem 1.1rem; }
+.dp-cmp b { font-family: var(--ff-accent); font-size: 1.35rem; color: var(--coral-ink); line-height: 1.2; }
+.dp-cmp__p { font-weight: 700; color: var(--teal-ink); font-size: .95rem; }
+.dp-cmp p { grid-column: 1 / -1; font-size: .95rem; line-height: 1.8; }
+
+/* 資格の表の下：ライセンスなしの小見出し */
+.dp-nolic { margin-top: 1.2rem; }
+.dp-nolic h3 { font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: .3rem; }
+
+@media (max-width: 999px) {
+  .dp-scale { grid-template-columns: 1fr; }
+}
