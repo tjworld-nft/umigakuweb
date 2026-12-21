@@ -7,7 +7,7 @@
     "inLanguage": "ja",
     "url": "https://miura-diving.com/diving-depth/",
     "image": "https://miura-diving.com/image/og-diving-depth.jpg",
-    "dateModified": "2026-11-14",
+    "dateModified": "2026-12-22",
     "datePublished": "2026-11-14",
     "mainEntityOfPage": {"@id": "https://miura-diving.com/diving-depth/#webpage"},
     "author": {"@id": "https://miura-diving.com/instructor/#person"},
@@ -23,7 +23,9 @@
       "https://www.padi.com/courses/deep-diver",
       "https://www.padi.co.jp/scuba-diving/padi-courses/course-catalog/junior/",
       "https://www.padi.co.jp/scuba-diving/padi-courses/course-catalog/discover-scuba-diving/",
-      "https://blog.padi.com/the-golden-rules-of-scuba-diving/"
+      "https://blog.padi.com/the-golden-rules-of-scuba-diving/",
+      "https://www.kotoku-in.jp/characteristic.html",
+      "https://www.todaiji.or.jp/information/daibutsuden/"
     ]
   }
 ]
