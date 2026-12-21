@@ -3,7 +3,7 @@
   <!-- メインページ -->
   <url>
     <loc>https://miura-diving.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -129,7 +129,7 @@
   </url>
   <url>
     <loc>https://miura-diving.com/fuyu-skill/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
