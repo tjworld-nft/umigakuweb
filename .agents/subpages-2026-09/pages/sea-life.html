@@ -1,13 +1,14 @@
 <!--META
 {
   "path": "sea-life/",
+  "modified": "2026-12-22",
   "current": "sea-life",
   "from": "sealife",
   "pageType": "CollectionPage",
   "title": "三浦の海の生き物図鑑｜城ヶ島・宮川湾で出会える水中生物｜三浦 海の学校",
-  "desc": "神奈川・三浦半島の城ヶ島と宮川湾で、三浦 海の学校のダイビング中に出会える生き物を写真で紹介。ウミウシ・魚・エビやカニの仲間を名前で検索、分類で絞り込み。見つけ方のコツとログ付けのポイントつきで、初心者ダイバーのログ付けにも。",
+  "desc": "三浦の海で見た魚やウミウシの名前が分からないときは、「青 黄色」「砂地 エイ」など、色や模様、場所で水中写真を探せます。三浦 海の学校の図鑑で、大きさや水深、見られる季節を確認して、ダイビングのログ付けにも。",
   "ogTitle": "三浦の海の生き物図鑑｜城ヶ島・宮川湾で出会える生き物",
-  "ogDesc": "ウミウシ・魚・エビ・カニ——三浦の海で出会える生き物を写真で。見つけ方のコツとログ付けのポイントつき。",
+  "ogDesc": "三浦の海で見た魚やウミウシの名前が分からないときは、「青 黄色」「砂地 エイ」など、色や模様、場所で水中写真を探せます。三浦 海の学校の図鑑で、大きさや水深、見られる季節を確認して、ダイビングのログ付けにも。",
   "og": "/image/og-sea-life.jpg",
   "ogAlt": "岩の上で触角を広げる、ピンクと白のウミウシと「三浦の海の生き物図鑑」の文字",
   "crumbs": [["海の生き物図鑑", "/sea-life/"]],
@@ -36,7 +37,7 @@ META-->
         </nav>
         <p class="ph__eyebrow"><span>城ヶ島・宮川湾で出会える生き物</span></p>
         <h1 id="page-title"><span class="ln">三浦の海の</span><span class="ln">生き物図鑑</span><small>神奈川・三浦半島で出会える水中生物</small></h1>
-        <p class="ph__lead">三浦 海の学校のダイビングで出会える水中生物たち。初心者ダイバーにも分かりやすく、見つけ方のコツやログ付けに役立つ観察ポイントを紹介します。</p>
+        <p class="ph__lead">名前を知らなくても、覚えている色や模様から探せます。三浦で撮った水中写真と見比べて、ダイビングのログに残してみませんか。</p>
         <div class="ph__cta">
           <a class="btn-glass" href="#zukan">図鑑をひらく ↓</a>
           <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="図鑑を見ました。ファンダイビングの空き日程を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
@@ -48,7 +49,7 @@ META-->
       <ul class="facts__card" role="list">
         <li><span class="facts__num">80<em>種以上</em></span><span class="facts__txt">ウミウシ・魚・<br><b>エビやカニの仲間</b></span></li>
         <li><span class="facts__num">2<em>エリア</em></span><span class="facts__txt">城ヶ島のビーチと<br><b>宮川湾のボート</b></span></li>
-        <li><span class="facts__num">名前<em>で</em>検索</span><span class="facts__txt">分類でも絞り込める<br><b>写真をタップで詳しく</b></span></li>
+        <li><span class="facts__num">色<em>で</em>検索</span><span class="facts__txt">分類でも絞り込める<br><b>写真をタップで詳しく</b></span></li>
         <li><span class="facts__num">4<em>季節</em></span><span class="facts__txt">季節ごとの見ごろと<br><b>見つけ方のコツつき</b></span></li>
       </ul>
     </section>
@@ -56,8 +57,9 @@ META-->
     <nav class="lnav" aria-label="このページの目次" data-depth="18">
       <div class="lnav__in">
         <ul class="lnav__list">
-          <li><a href="#zukan">図鑑</a></li>
+          <li><a href="#zukan">写真で探す</a></li>
           <li><a href="#go">会いに行く</a></li>
+          <li><a href="#sealife-index">名前の一覧</a></li>
           <li><a href="#contact">予約・相談</a></li>
         </ul>
         <span class="lnav__depth" aria-hidden="true">このページの水深 <b>0.0m</b></span>
@@ -66,7 +68,7 @@ META-->
     </nav>
 
     <!-- ============================================================
-         ZUKAN — 図鑑（creatures.json を読んで一覧を描く。検索・絞り込み・モーダルの仕組みは旧ページのまま）
+         ZUKAN — 図鑑（creatures.json を読んで一覧を描く。名前・特徴・場所・季節の検索と分類の絞り込み）
          ============================================================ -->
 
     <style>
@@ -237,38 +239,45 @@ META-->
       <div class="h-wrap">
         <div class="sec-head h-center">
           <span class="h-label">Sea life index <small>図鑑</small></span>
-          <h2 id="zukan-title" class="h-title">名前で探して、<span class="nw">写真で出会う。</span></h2>
+          <h2 id="zukan-title" class="h-title">あの魚、<span class="nw">なんて名前？</span></h2>
         </div>
-        <p class="sealife-intro">三浦半島の海には、カラフルなウミウシから迫力あるエイまで、四季折々のさまざまな生き物が暮らしています。<br>ダイビングで実際に出会える生き物たちを、見つけ方のコツや豆知識と一緒にご紹介します。</p>
+        <p class="sealife-intro">色や模様、季節、場所をスペースで区切ってみてください。名前はひらがなでも探せます。</p>
 
         <!-- Search -->
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="生き物の名前で検索..." autocomplete="off" aria-label="生き物の名前で検索">
+            <input type="search" id="searchInput" placeholder="例　黄色 黒 縞" autocomplete="off" aria-label="名前、色や模様、季節、場所で検索" aria-controls="creatureGrid">
+        </div>
+        <div class="sl-examples" id="examples" aria-label="検索例">
+          <button type="button">青 黄色</button>
+          <button type="button">砂地 エイ</button>
+          <button type="button">冬 宮川湾</button>
+          <button type="button">幼魚</button>
+          <button type="button" data-clear>条件をクリア</button>
         </div>
 
         <!-- Filter -->
-        <div class="filter-bar" id="filterBar">
-            <button class="filter-btn active" data-filter="all">すべて</button>
+        <div class="filter-bar" id="filterBar" role="group" aria-label="分類">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">すべて</button>
         </div>
 
-        <p class="creature-count" id="creatureCount"></p>
-        <p style="text-align:center; font-size:.8rem; color:var(--text-sub); margin-bottom:1.5rem;">※ 掲載する生き物は、ダイビングで出会うたびに少しずつ増やしていきます。お楽しみに！</p>
-        <p class="creature-legend"><b>★</b>は、三浦の海でのめずらしさの目安です（<b>★</b>＝よく見る 〜 <b>★★★★★</b>＝めったに会えない）。</p>
+        <p class="creature-count" id="creatureCount" role="status"></p>
+        <p class="creature-legend">三浦でのめずらしさ　<b>★</b> よく見る 〜 <b>★★★★★</b> まれ</p>
+
 
         <!-- Grid -->
         <div class="creature-grid" id="creatureGrid"></div>
-        <noscript><p class="no-results">図鑑の一覧はJavaScriptで表示しています。ブラウザの設定でJavaScriptをオンにしてご覧ください。</p></noscript>
+        <p class="sl-guides"><a href="/sea-life/umiushi/">ウミウシを色と形で探す</a><a href="/sea-life/doku/">毒のある生き物・ない生き物</a></p>
+        <noscript><p class="no-results"><a href="#sealife-index">名前と見どころの一覧から写真を見る</a></p></noscript>
       </div>
     </section>
 
     <!-- Modal（図鑑の詳細） -->
-    <div class="modal-overlay" id="modal">
+    <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="生き物の写真と記録">
         <div class="modal-content" id="modalContent"></div>
     </div>
 
     <script>
     (function() {
-        var pageDir = document.querySelector('script[src*="main.js"]') ? '../' : '/';
         var jsonUrl = (window.location.pathname.indexOf('/sea-life/') !== -1) ? 'creatures.json' : '/sea-life/creatures.json';
         var imgBase = (window.location.pathname.indexOf('/sea-life/') !== -1) ? '../image/fish/' : '/image/fish/';
         var thumbBase = imgBase + 'thumbs/';
@@ -276,7 +285,8 @@ META-->
         var currentSeason = MONTH_TO_SEASON[new Date().getMonth()];
         var creatures = [];
         var currentFilter = 'all';
-        var currentSearch = '';
+        var currentSearch = [];
+        var searchInput = document.getElementById('searchInput');
         var galleryIndex = 0;
         var galleryPhotos = [];
         var NO_PAGE = ["murasakiisoginchaku"]; // sealife:nopage（1種1ページを作っていない種。build_sealife.py の EXCLUDE が書き換える）
@@ -289,14 +299,15 @@ META-->
             return file.replace(/\.[^.]+$/, '.webp');
         }
 
-        function matchesSearch(c, q) {
-            if (!q) return true;
-            q = q.toLowerCase();
-            return c.name_ja.toLowerCase().indexOf(q) !== -1 ||
-                   c.name_en.toLowerCase().indexOf(q) !== -1 ||
-                   c.name_sci.toLowerCase().indexOf(q) !== -1 ||
-                   c.family.toLowerCase().indexOf(q) !== -1 ||
-                   c.category.toLowerCase().indexOf(q) !== -1;
+        function normalizeTerm(value) {
+            return value.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g, function(ch) {
+                return String.fromCharCode(ch.charCodeAt(0) + 96);
+            }).replace(/シマ模様|縞模様|ストライプ/g, '縞').replace(/水玉|斑点/g, '斑点')
+              .replace(/オレンジ/g, '橙').replace(/イエロー/g, '黄').replace(/ブルー/g, '青');
+        }
+
+        function matchesSearch(c, terms) {
+            return terms.every(function(term) { return c.searchText.includes(term); });
         }
 
         function buildCard(c) {
@@ -319,7 +330,22 @@ META-->
                         renderStars(c.rarity) +
                     '</div>' +
                 '</div>';
+            if (c.cue) {
+                var note = document.createElement('p');
+                note.className = 'sl-cue';
+                note.textContent = c.cue;
+                div.querySelector('.sci-name').after(note);
+            }
+            div.tabIndex = 0;
+            div.setAttribute('role', 'button');
+            div.setAttribute('aria-label', c.name_ja + 'の写真と記録を開く');
             div.addEventListener('click', function() { openModal(c); });
+            div.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModal(c);
+                }
+            });
             return div;
         }
 
@@ -370,7 +396,10 @@ META-->
             window._galleryTo(newIdx);
         };
 
+        var lastCard;
         function openModal(c) {
+            lastCard = document.activeElement;
+            document.getElementById('modal').setAttribute('aria-label', c.name_ja + 'の写真と記録');
             var gallery = buildGallery(c.photos, c.name_ja);
             document.getElementById('modalContent').innerHTML =
                 '<button class="modal-close" aria-label="閉じる">&times;</button>' +
@@ -393,19 +422,32 @@ META-->
             document.getElementById('modal').classList.add('open');
             document.body.style.overflow = 'hidden';
             document.querySelector('.modal-close').addEventListener('click', closeModal);
+            document.querySelector('.modal-content').scrollTop = 0;
+            document.querySelector('.modal-close').focus({preventScroll: true});
         }
 
         function closeModal() {
             document.getElementById('modal').classList.remove('open');
             document.body.style.overflow = '';
+            if (lastCard) lastCard.focus({preventScroll: true});
+            lastCard = null;
         }
 
         document.getElementById('modal').addEventListener('click', function(e) {
             if (e.target === this) closeModal();
         });
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeModal();
-            if (document.getElementById('modal').classList.contains('open')) {
+            var modal = document.getElementById('modal');
+            if (modal.classList.contains('open')) {
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'Tab') {
+                    var items = modal.querySelectorAll('a[href], button');
+                    var first = items[0], last = items[items.length - 1];
+                    if (document.activeElement === (e.shiftKey ? first : last)) {
+                        e.preventDefault();
+                        (e.shiftKey ? last : first).focus();
+                    }
+                }
                 if (e.key === 'ArrowLeft') window._gallery(-1);
                 if (e.key === 'ArrowRight') window._gallery(1);
             }
@@ -415,7 +457,12 @@ META-->
             var grid = document.getElementById('creatureGrid');
             grid.innerHTML = '';
             var count = 0;
-            creatures.forEach(function(c) {
+            // 名前で1種を指定した時、説明文の中でその種に触れただけの別種を混ぜない。
+            var phrase = currentSearch.join(' ');
+            var exact = creatures.filter(function(c) {
+                return c.searchNames.includes(phrase);
+            });
+            (exact.length ? exact : creatures).forEach(function(c) {
                 if ((currentFilter === 'all' || c.category === currentFilter) && matchesSearch(c, currentSearch)) {
                     grid.appendChild(buildCard(c));
                     count++;
@@ -423,7 +470,7 @@ META-->
             });
             document.getElementById('creatureCount').textContent = count + '種の生き物';
             if (count === 0) {
-                grid.innerHTML = '<p class="no-results">該当する生き物が見つかりませんでした。</p>';
+                grid.innerHTML = '<p class="no-results">該当する生き物が見つかりません。言葉を減らすか、分類を「すべて」にしてみてください。</p>';
             }
         }
 
@@ -437,13 +484,17 @@ META-->
                 var btn = document.createElement('button');
                 btn.className = 'filter-btn';
                 btn.dataset.filter = cat;
+                btn.setAttribute('aria-pressed', 'false');
                 btn.textContent = cat;
                 bar.appendChild(btn);
             });
 
             bar.addEventListener('click', function(e) {
                 if (!e.target.classList.contains('filter-btn')) return;
-                bar.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+                bar.querySelectorAll('.filter-btn').forEach(function(b) {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', String(b === e.target));
+                });
                 e.target.classList.add('active');
                 currentFilter = e.target.dataset.filter;
                 renderGrid();
@@ -452,22 +503,50 @@ META-->
 
         // Search
         var searchTimer;
-        document.getElementById('searchInput').addEventListener('input', function(e) {
+        function updateSearch() {
+            currentSearch = normalizeTerm(searchInput.value.trim()).split(/\s+/).filter(Boolean);
+        }
+        document.getElementById('examples').addEventListener('click', function(e) {
+            var button = e.target.closest('button');
+            if (!button) return;
+            clearTimeout(searchTimer);
+            searchInput.value = button.hasAttribute('data-clear') ? '' : button.textContent;
+            updateSearch();
+            document.querySelector('#filterBar [data-filter="all"]').click();
+        });
+        searchInput.addEventListener('input', function() {
             clearTimeout(searchTimer);
             searchTimer = setTimeout(function() {
-                currentSearch = e.target.value.trim();
+                updateSearch();
                 renderGrid();
             }, 200);
         });
 
-        // Load data
-        fetch(jsonUrl)
-            .then(function(r) { return r.json(); })
-            .then(function(data) {
-                creatures = data;
-                buildFilters();
-                renderGrid();
-            });
+        // 図鑑の索引はこのスクリプトより後にある。HTMLを読み終えてから照合する。
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch(jsonUrl)
+                .then(function(r) { if (!r.ok) throw new Error('図鑑の読み込み失敗'); return r.json(); })
+                .then(function(data) {
+                    // 静的な索引の見どころを再利用し、写真と言葉の対応を一か所で管理する。
+                    var cues = new Map();
+                    document.querySelectorAll('#sealife-index a small').forEach(function(el) {
+                        cues.set(el.parentElement.pathname, el.textContent);
+                    });
+                    creatures = data;
+                    creatures.forEach(function(c) {
+                        c.cue = cues.get('/sea-life/' + c.id + '/') || '';
+                        c.searchNames = [c.name_ja, c.name_en, c.name_sci].filter(Boolean).map(normalizeTerm);
+                        c.searchText = normalizeTerm([c.name_ja, c.name_en, c.name_sci, c.family, c.category,
+                            c.spot, c.spot.includes('宮川湾') ? 'ボート' : '', c.season.join(' '), c.cue, c.description].join(' '));
+                    });
+                    buildFilters();
+                    updateSearch();
+                    renderGrid();
+                }).catch(function() {
+                    document.getElementById('creatureGrid').innerHTML =
+                        '<p class="no-results">写真一覧を読み込めませんでした。<a href="#sealife-index">名前と見どころから探す</a></p>';
+                });
+        });
     })();
     </script>
 
@@ -513,7 +592,7 @@ META-->
     <section class="about" aria-labelledby="about-title">
       <div class="h-wrap">
         <h2 id="about-title">三浦半島の海の生き物を、写真で調べる</h2>
-        <p>三浦の海の生き物図鑑は、三浦半島・三浦 海の学校のダイビングで出会える水中生物の図鑑です。神奈川県三浦市の城ヶ島のビーチと、宮川湾のボートポイントで出会える生き物を、初心者ダイバー向けに生態や見つけ方と一緒に紹介しています。ウミウシ、魚、エビやカニの仲間などを名前で検索したり、分類で絞り込んだりでき、写真をタップすると大きさ・水深・シーズン・生態、見つけ方のコツ、ログ付けのポイントが読めます。</p>
+        <p>三浦の海の生き物図鑑は、三浦半島・三浦 海の学校のダイビングで出会える水中生物の図鑑です。神奈川県三浦市の城ヶ島のビーチと、宮川湾のボートポイントで出会える生き物を、初心者ダイバー向けに生態や見つけ方と一緒に紹介しています。ウミウシ、魚、エビやカニの仲間などを色や模様、季節で検索したり、分類で絞り込んだりでき、写真をタップすると大きさ・水深・シーズン・生態、見つけ方のコツ、ログ付けのポイントが読めます。</p>
         <p>掲載する生き物は、ダイビングで出会うたびに少しずつ増やしています。潜ったあとのログ付けや、次に潜る日の楽しみ探しにどうぞ。ファンダイビングはビーチ2本¥13,200、ボート2本は宮川湾¥19,800・城ヶ島¥23,300（いずれも税込・レンタル器材別）。京急「三崎口駅」から開催地までは無料で送迎します（要予約）。</p>
       </div>
     </section>

@@ -1,0 +1,544 @@
+{
+  "ao-umiushi": {
+    "focus": "青い背中と黄色い縁取り",
+    "photos": {
+      "ao-umiushi.JPG": "赤い背景に浮かぶアオウミウシの青い背と淡い線",
+      "aoumiushi2.JPG": "岩のくぼみに沿って体を伸ばすアオウミウシ"
+    }
+  },
+  "sarasa-umiushi": {
+    "focus": "赤い網目模様と黄色い縁",
+    "photos": {
+      "sarasa-umiushi.JPG": "海藻の上で背中の網目が際立つサラサウミウシ",
+      "sarasaumiushi2.JPG": "黄色い縁の内側に赤い網目が広がるサラサウミウシ",
+      "sarasaumiushi3.JPG": "サラサウミウシの赤みのある触角と背中の網目の接写"
+    }
+  },
+  "shiro-umiushi": {
+    "focus": "白地に黒い水玉、黄色い縁",
+    "photos": {
+      "shiro-umiushi.JPG": "黒い斑点のある白い体を横に伸ばしたシロウミウシ",
+      "shiroumiushi2.JPG": "赤い海藻の先で体を曲げたシロウミウシ"
+    }
+  },
+  "shirayuki-umiushi": {
+    "focus": "透き通る白い体と触角",
+    "photos": {
+      "shirayuki-umiushi.JPG": "暗い岩の隙間に白い体が浮かび上がるシラユキウミウシ",
+      "shirayukiumiushi2.JPG": "茶色の海藻に乗り、触角を伸ばすシラユキウミウシ"
+    }
+  },
+  "komon-umiushi": {
+    "focus": "白い背中と縁の斑点",
+    "photos": {
+      "komon-umiushi.JPG": "赤い海藻の間で紫色の斑点が縁に並ぶコモンウミウシ",
+      "komonumiushi2.JPG": "背中の黄色い点と赤紫の触角が見えるコモンウミウシ"
+    }
+  },
+  "hiramirumidorigai": {
+    "focus": "緑の海藻に溶け込む姿",
+    "photos": {
+      "hiramirumidorigai.JPG": "濃い緑色の海藻に重なるヒラミルミドリガイ",
+      "hiramirumidorigai2.JPG": "明るい緑の枝に沿って体を伸ばすヒラミルミドリガイ"
+    }
+  },
+  "konohamidorigai": {
+    "focus": "葉のように波打つ体の縁",
+    "photos": {
+      "konohamidorigai.JPG": "小さな黒い点が並び、縁がひらひらと波打つコノハミドリガイ"
+    }
+  },
+  "kuroheriamefurashi": {
+    "focus": "細長い体と黒い縁取り",
+    "photos": {
+      "kuroheri.JPG": "岩の上で白い点のある褐色の体を伸ばしたクロヘリアメフラシ"
+    }
+  },
+  "hirataei": {
+    "focus": "砂地に広がる平たい体",
+    "photos": {
+      "hirataei.JPG": "砂の上で左側に尾を伸ばすヒラタエイ",
+      "hirataei2.JPG": "砂をかぶったヒラタエイ。目の周りと体の縁が見える"
+    }
+  },
+  "tatunoitoko": {
+    "focus": "細長い姿と管のような口",
+    "photos": {
+      "tatunoitoko.JPG": "海藻の間で細い口を斜め上に向けたタツノイトコ"
+    }
+  },
+  "tatsunootoshigo": {
+    "focus": "巻いた尾と馬に似た顔",
+    "photos": {
+      "tatsunootoshigo.JPG": "黄色い尾を枝に巻きつけるタツノオトシゴ"
+    }
+  },
+  "yuureikurage": {
+    "focus": "傘の大きさと三浦で見られる季節",
+    "photos": {
+      "yuureikurage.JPG": "緑がかった水中に橙色の傘の輪郭がぼんやりと見えるユウレイクラゲ"
+    }
+  },
+  "kiankou": {
+    "focus": "海底に隠れる大きな口",
+    "photos": {
+      "kiankou.JPG": "海底で大きな口を少し開けたまだら模様のキアンコウ"
+    }
+  },
+  "houbou": {
+    "focus": "胸びれの色と海底での姿",
+    "photos": {
+      "houbou.JPG": "海底で赤い体の両脇に青い胸びれがのぞくホウボウ"
+    }
+  },
+  "samejimaotomeumiushi": {
+    "focus": "背中の細い縦縞と触角",
+    "photos": {
+      "samejimaotomeumiushi.JPG": "砂粒の間で青みのある背に縦線が走るサメジマオトメウミウシ"
+    }
+  },
+  "otohimeebi": {
+    "focus": "紅白の縞と長いひげ",
+    "photos": {
+      "otohimeebi.JPG": "岩陰から白いひげを放射状に伸ばすオトヒメエビ"
+    }
+  },
+  "ibobekkoutamagai": {
+    "focus": "表面の細かな網目模様",
+    "photos": {
+      "ibobekkoutamagai.JPG": "岩の上にあるイボベッコウタマガイ。褐色の表面を細い線が覆う"
+    }
+  },
+  "minokasago": {
+    "focus": "扇のように広がるひれ",
+    "photos": {
+      "minokasago.JPG": "岩壁のそばで縞模様の長いひれを広げたミノカサゴ"
+    }
+  },
+  "bobusanumiushi": {
+    "focus": "背中の丸い斑紋と触角",
+    "photos": {
+      "bobusanumiushi.JPG": "黄色い体に丸い斑紋が並ぶボブサンウミウシを上から見たところ"
+    }
+  },
+  "utsubo": {
+    "focus": "まだら模様と口の開き方",
+    "photos": {
+      "utsubo.JPG": "海底から頭を上げて口を開いた茶色いまだら模様のウツボ"
+    }
+  },
+  "tsubameuoyg": {
+    "focus": "長いひれと成長による変化",
+    "photos": {
+      "tsubameuoyg.JPG": "青い網を背景に上下に長いひれを伸ばすツバメウオ（幼魚）"
+    }
+  },
+  "tunodashi": {
+    "focus": "白黒と黄色の縞、長い背びれ",
+    "photos": {
+      "tunodashi.JPG": "岩の間で白く長い背びれを上に伸ばすツノダシ"
+    }
+  },
+  "akaei": {
+    "focus": "砂地に潜む姿と長い尾",
+    "photos": {
+      "akaei.JPG": "砂地を横切るように長い尾を伸ばすアカエイ",
+      "akaei2.JPG": "薄く砂をかぶり、体の縁が波打って見えるアカエイ"
+    }
+  },
+  "takanohadai": {
+    "focus": "斜めの縞と尾びれの白い点",
+    "photos": {
+      "takanohadai.JPG": "岩棚に沿って泳ぐタカノハダイ。横腹に斜めの帯が見える"
+    }
+  },
+  "murehatatatedai": {
+    "focus": "群れで泳ぐ姿と長い背びれ",
+    "photos": {
+      "murehatatatedai.JPG": "白い背びれをなびかせて海底の上を泳ぐムレハタタテダイの群れ"
+    }
+  },
+  "hosotenrokukebori": {
+    "focus": "小さな体に黒い水玉",
+    "photos": {
+      "hosotenrokukebori.JPG": "白い花のような突起の間に黒い斑点が見えるホソテンロクケボリ"
+    }
+  },
+  "sesujiminoumiushi": {
+    "focus": "背中に並ぶ細長い突起",
+    "photos": {
+      "sesujiminoumiushi.JPG": "岩の上で紫がかったピンクの突起を立てたセスジミノウミウシ"
+    }
+  },
+  "kingyohanadai": {
+    "focus": "岩場を泳ぐ鮮やかな体色",
+    "photos": {
+      "kingyohanadai.JPG": "暗い岩肌を背景に赤い尾を広げて泳ぐキンギョハナダイ"
+    }
+  },
+  "semihoubou": {
+    "focus": "翼のような胸びれと青い縁",
+    "photos": {
+      "semihoubou.JPG": "砂地で大きな胸びれを左右に広げたセミホウボウ"
+    }
+  },
+  "tsubakuroei": {
+    "focus": "体の幅と砂地での見つけ方",
+    "photos": {
+      "tsubakuroei.JPG": "砂に紛れたツバクロエイ。平たい背に丸い模様が点在する"
+    }
+  },
+  "hanaanago": {
+    "focus": "砂からのぞく顔と目",
+    "photos": {
+      "hanaanago.JPG": "粗い砂から頭を出したハナアナゴ",
+      "hanaanago2.JPG": "目の周りの橙色がよく見えるハナアナゴの顔"
+    }
+  },
+  "korodaiyg": {
+    "focus": "泳ぎ方と大人との違い",
+    "photos": {
+      "korodaiyg.JPG": "岩のそばで帯模様の体をくねらせるコロダイ（幼魚）"
+    }
+  },
+  "ishidai": {
+    "focus": "太い縞模様は成長でどう変わる？",
+    "photos": {
+      "ishidai.JPG": "海藻の上を泳ぐイシダイの横腹に並ぶ太い帯"
+    }
+  },
+  "nokogiriyouji": {
+    "focus": "細長い体と尾の模様",
+    "photos": {
+      "nokogiriyouji.JPG": "岩の下で長い体の先に丸い模様が見えるノコギリヨウジ"
+    }
+  },
+  "hotateumihebi": {
+    "focus": "砂から顔を出す魚の見つけ方",
+    "photos": {
+      "hotateumihebi.JPG": "砂粒の間に顔だけがのぞいているホタテウミヘビ"
+    }
+  },
+  "sakishimaminoumiushi": {
+    "focus": "背中に並ぶ半透明の突起",
+    "photos": {
+      "sakishimaminoumiushi.JPG": "枝のような白い突起の先が黄色いサキシマミノウミウシ"
+    }
+  },
+  "iboisobanagani": {
+    "focus": "枝にまぎれる小さなカニ",
+    "photos": {
+      "iboisobanagani.JPG": "細い枝にぴったり沿っているイボイソバナガニ"
+    }
+  },
+  "akahoshikakureebi": {
+    "focus": "透き通る体と赤い斑点",
+    "photos": {
+      "akahoshikakureebi.JPG": "透けた体の赤い模様と紫の脚が見えるアカホシカクレエビ"
+    }
+  },
+  "monhanashako": {
+    "focus": "体の色と大きな目",
+    "photos": {
+      "monhanasyako.JPG": "砂地で緑色の体から目を突き出したモンハナシャコ"
+    }
+  },
+  "zebragani": {
+    "focus": "縞模様の小さなカニの探し方",
+    "photos": {
+      "zeburagani.JPG": "丸い模様の上で脚を広げた縞模様のゼブラガニ"
+    }
+  },
+  "aosahagiyg": {
+    "focus": "枝の間に隠れる姿と成長の変化",
+    "photos": {
+      "aosahagiyg.JPG": "橙色の枝の間に身を寄せる小さなアオサハギ（幼魚）"
+    }
+  },
+  "hanaotomeumiushi": {
+    "focus": "白い体とオレンジ色の縁",
+    "photos": {
+      "hanaotomeumiushi.JPG": "ピンクの岩肌で白い体の縁に橙色が見えるハナオトメウミウシ"
+    }
+  },
+  "tentouumiushi": {
+    "focus": "丸い背中と粒状の突起",
+    "photos": {
+      "tentouumiushi.JPG": "丸い黒い体に黄色い点が並ぶテントウウミウシ"
+    }
+  },
+  "koibo-umiushi": {
+    "focus": "背中を覆う丸い突起",
+    "photos": {
+      "koiboumiushi.JPG": "白っぽい突起の間を黒い網目が走るコイボウミウシ"
+    }
+  },
+  "yubinouhanagasa-umiushi": {
+    "focus": "白い枝のような突起",
+    "photos": {
+      "ubinouhanagasaumiushi.JPG": "半透明の体に細かく枝分かれした突起が並ぶユビノウハナガサウミウシ"
+    }
+  },
+  "jiboga-umiushi": {
+    "focus": "波打つ白い縁と背中のひだ",
+    "photos": {
+      "jibogaumiushi.JPG": "岩肌で白い縁が際立つジボガウミウシを上から見たところ"
+    }
+  },
+  "arimo-umiushi": {
+    "focus": "小さな体と細い触角",
+    "photos": {
+      "arimoumiushi.JPG": "海藻の上で黒い体から細い触角を伸ばすアリモウミウシ"
+    }
+  },
+  "hiro-umiushi": {
+    "focus": "ピンク色の体と白い先端",
+    "photos": {
+      "hiroumiushi.jpeg": "ピンクの突起の先が白く見えるヒロウミウシ"
+    }
+  },
+  "mukademino-umiushi": {
+    "focus": "細長い体に並ぶミノ",
+    "photos": {
+      "mukademinoumiushi.JPG": "赤い岩の隙間で青紫色の突起を広げるムカデミノウミウシ"
+    }
+  },
+  "midoriamamo-umiushi": {
+    "focus": "海藻の上での見つけ方",
+    "photos": {
+      "midoriamamoumiushi.JPG": "緑の海藻の先に付いた小さなミドリアマモウミウシ"
+    }
+  },
+  "ebisu-umiushi": {
+    "focus": "小さな体と背中の突起",
+    "photos": {
+      "ebisuumiushi.JPG": "海藻の陰で橙色の体に白い小さな点が見えるエビスウミウシ"
+    }
+  },
+  "nishikitsubamegai": {
+    "focus": "黒地に青とオレンジの線",
+    "photos": {
+      "nishikitsubamegai.JPG": "黒い背に青い線とオレンジ色の線が走るニシキツバメガイ"
+    }
+  },
+  "kuromo-umiushi": {
+    "focus": "黒っぽい体と背中の突起",
+    "photos": {
+      "kuromoumiushi.JPG": "緑の海藻の上に小さな黒い姿が浮かぶクロモウミウシ"
+    }
+  },
+  "hanamidorigai": {
+    "focus": "緑色の体に並ぶ白い点",
+    "photos": {
+      "hanamidorigai.JPG": "岩に沿って緑と白のまだら模様の体を伸ばすハナミドリガイ"
+    }
+  },
+  "setoiroumiushi": {
+    "focus": "背中を囲む紫色の斑点",
+    "photos": {
+      "setoiroumiushi.JPG": "赤い海藻の上で白い背の縁に紫の点が並ぶセトイロウミウシ"
+    }
+  },
+  "miyako-umiushi": {
+    "focus": "背中に散らばる青い斑点",
+    "photos": {
+      "miyakoumiushi.JPG": "海藻の上にいるミヤコウミウシ。淡い青色の丸い突起が見える",
+      "mityakoumiushi2.JPG": "青白い突起を横から捉えたミヤコウミウシの接写"
+    }
+  },
+  "gonzui": {
+    "focus": "黄色い線と群れの形",
+    "photos": {
+      "gonzui.JPG": "黄色い線が重なるように泳ぐゴンズイの群れ"
+    }
+  },
+  "suzumedai": {
+    "focus": "岩礁の上を泳ぐ群れ",
+    "photos": {
+      "suzumedai.JPG": "薄暗い水中に散らばって泳ぐスズメダイ",
+      "suzumedai2.JPG": "岩礁の上で銀色に光るスズメダイの群れ"
+    }
+  },
+  "kagokakidai": {
+    "focus": "黄色と黒の縞模様",
+    "photos": {
+      "kagokakidai.JPG": "赤い海藻の上を泳ぐ黄色と黒のカゴカキダイの群れ"
+    }
+  },
+  "hanahaze": {
+    "focus": "淡い青色と糸のような尾びれ",
+    "photos": {
+      "hanahaze.JPG": "岩陰のそばで長い尾びれを引いて泳ぐ水色のハナハゼ"
+    }
+  },
+  "shimaushinoshita": {
+    "focus": "砂地に溶け込む縞模様",
+    "photos": {
+      "shimaushinoshita.JPG": "平たい背に細い縞が並び、砂の上に伏せるシマウシノシタ"
+    }
+  },
+  "nijiginpo": {
+    "focus": "海藻の間での見つけ方",
+    "photos": {
+      "nijiginpo.JPG": "海藻の間で頭を上に向けた細長いニジギンポ"
+    }
+  },
+  "umisuzume": {
+    "focus": "箱のような体と目の上の角",
+    "photos": {
+      "umisuzume.JPG": "岩陰で目の上の角と体の斑点が見えるウミスズメ"
+    }
+  },
+  "budai": {
+    "focus": "岩陰での姿と食べ物",
+    "photos": {
+      "bidai.JPG": "岩の下で大きな胸びれを広げているブダイ"
+    }
+  },
+  "mebaru": {
+    "focus": "大きな目と群れで泳ぐ姿",
+    "photos": {
+      "mebaru.JPG": "岩場のそばに集まった大きな目のメバル"
+    }
+  },
+  "datehaze": {
+    "focus": "砂地の巣穴とテッポウエビ",
+    "photos": {
+      "datehaze.JPG": "砂地で赤褐色の帯が見えるダテハゼ"
+    }
+  },
+  "mitsuboshikurosuzumedai": {
+    "focus": "白い点と成長による変化",
+    "photos": {
+      "mituboshikurosuzumedaiyg.JPG": "イソギンチャクの間に集まる黒地に白い点のミツボシクロスズメダイ（幼魚）"
+    }
+  },
+  "migimagi": {
+    "focus": "斜めの太い縞と泳ぐ姿",
+    "photos": {
+      "migimagi.JPG": "岩のそばで白と黒の縞模様が際立つミギマキ"
+    }
+  },
+  "garasuhaze": {
+    "focus": "枝に沿う透明な小さな魚",
+    "photos": {
+      "garasuhaze.JPG": "細い枝の中央に体を重ねた半透明のガラスハゼ"
+    }
+  },
+  "kokeginpo": {
+    "focus": "岩穴からのぞく顔と頭の飾り",
+    "photos": {
+      "kokeginpo.JPG": "岩に開いた小さな穴から顔を出すコケギンポ",
+      "kokeginpo2.JPG": "岩穴から顔を出すコケギンポの両目と頭の上の房"
+    }
+  },
+  "nagasakisuzumedai": {
+    "focus": "岩陰で目立つ青い体",
+    "photos": {
+      "nagasakisuzumedai.JPG": "赤い岩の間を泳ぐ鮮やかな青色のナガサキスズメダイ"
+    }
+  },
+  "koganeaji": {
+    "focus": "黄金色の体と泳ぐ姿",
+    "photos": {
+      "koganeaji.JPG": "ダイバーの黄色いベルトのすぐ上を泳ぐ小さなコガネアジ"
+    }
+  },
+  "otomehaze": {
+    "focus": "砂地を泳ぐ姿と体の模様",
+    "photos": {
+      "otomehaze.JPG": "砂の上で白っぽい体に橙色の点が見えるオトメハゼ"
+    }
+  },
+  "hoshihaze": {
+    "focus": "岩場での見つけ方と体の斑点",
+    "photos": {
+      "hoshihaze.JPG": "ピンクの岩に沿って横たわる小さなホシハゼ"
+    }
+  },
+  "kaeruankou": {
+    "focus": "手のような胸びれと丸い体",
+    "photos": {
+      "kaeruankou.JPG": "黄色く丸い体を砂の上で支えるカエルアンコウ"
+    }
+  },
+  "kurohoshiishimochi": {
+    "focus": "岩礁を包む群れの泳ぎ方",
+    "photos": {
+      "kurohoshiishimochi.jpeg": "青い海に広がるクロホシイシモチの群れと下に続く岩礁"
+    }
+  },
+  "oniokoze": {
+    "focus": "ごつごつした背中と海底での姿",
+    "photos": {
+      "oniokoze.JPG": "岩場で背びれを立てた黄色いオニオコゼ"
+    }
+  },
+  "kawahagi": {
+    "focus": "ひし形の体と岩場での探し方",
+    "photos": {
+      "kawahagi.JPG": "海藻と岩の間を泳ぐまだら模様のカワハギ"
+    }
+  },
+  "hirame": {
+    "focus": "砂に隠れた目の見つけ方",
+    "photos": {
+      "hirame.JPG": "砂地に輪郭とまだら模様が浮かぶヒラメ"
+    }
+  },
+  "kuroishimochi": {
+    "focus": "暗い体色とひれの形",
+    "photos": {
+      "kuroishimochi.JPG": "砂粒の上に黒い体とひれの輪郭が浮かぶクロイシモチ"
+    }
+  },
+  "minamiginpo": {
+    "focus": "岩穴からのぞく顔",
+    "photos": {
+      "minamiginpo.JPG": "穴から顔を出すミナミギンポ。あごの黄色と白い線が見える"
+    }
+  },
+  "kamisoriuo": {
+    "focus": "枯れ葉に似た姿と擬態",
+    "photos": {
+      "kamisoriuo.JPG": "海底の枝にまぎれて斜めに浮かぶ細長いカミソリウオ"
+    }
+  },
+  "aoriika-tamago": {
+    "focus": "白い房の大きさと見られる季節",
+    "photos": {
+      "ikanoegg.JPG": "岩の隙間に白い袋が房のように集まったアオリイカの卵"
+    }
+  },
+  "torafukebori": {
+    "focus": "黄色い体を走る黒いしま模様",
+    "photos": {
+      "torafukebori.JPG": "岩に付いたトラフケボリ。黄色い表面に黒い線が並ぶ"
+    }
+  },
+  "nekozame": {
+    "focus": "丸い頭と岩陰での見つけ方",
+    "photos": {
+      "nekozame.JPG": "岩の下から太い帯模様の体をのぞかせるネコザメ",
+      "nekozame2.JPG": "岩場で背びれを立てたネコザメの横顔"
+    }
+  },
+  "aoyagara": {
+    "focus": "細長い体と筒状の口",
+    "photos": {
+      "aoyagara.JPG": "砂地の上に細い線のような姿が浮かぶアオヤガラ"
+    }
+  },
+  "amefurashi": {
+    "focus": "ウサギの耳に似た触角",
+    "photos": {
+      "amefurashi.JPG": "海藻の上で白い斑点のある黒い体を伸ばしたアメフラシ"
+    }
+  },
+  "gomafubirodoumiushi": {
+    "focus": "白い体と黒いゴマのような点",
+    "photos": {
+      "gomafubirodumiushi.JPG": "岩の上で白い背に細かい黒い点が見えるゴマフビロードウミウシ"
+    }
+  }
+}

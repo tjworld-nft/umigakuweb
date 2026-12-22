@@ -15,6 +15,7 @@
 .sl-head__photo { margin: 0; border-radius: 18px; overflow: hidden; background: var(--bg-soft); }
 .sl-head__photo img { display: block; width: 100%; height: auto; }
 /* 説明文はここに全文を出す（2026-11：下の「図鑑の記録」と同じ文が2回出ていたのを、ここ1か所に） */
+.sl-head__photo figcaption { padding: .65rem 1rem; font-size: .9rem; color: var(--ink); font-weight: 700; }
 .sl-head__lead { margin: 0; font-size: 1rem; line-height: 1.85; color: var(--text-dark); }
 .sl-head__go { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--teal-ink); text-decoration: none; }
 @media (min-width: 860px) {
@@ -91,13 +92,46 @@
 .sl-index__group summary::after { content: "＋"; margin-left: auto; font-weight: 700; color: var(--teal-ink); }
 .sl-index__group[open] summary::after { content: "－"; }
 .sl-index__group h3 { font-size: 1rem; color: var(--ink); margin: 0; }
-.sl-index__group ul { list-style: none; margin: 0; padding: 0 1rem 1rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.sl-index__group ul { list-style: none; margin: 0; padding: 0 .65rem .65rem; }
+.sl-index__group li + li { border-top: 1px solid var(--border); }
 .sl-index__group a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .85rem; border-radius: 999px;
-  background: #F2F7F9; color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: none;
+  display: grid; gap: .1rem; min-height: 44px; padding: .6rem .55rem; border-radius: 8px;
+  color: var(--teal-ink); font-size: .97rem; font-weight: 700; text-decoration: none;
+}
+.sl-index__group small { color: var(--text-sub); font-size: .87rem; font-weight: 400; }
+@media (min-width: 460px) and (max-width: 719px), (min-width: 1000px) {
+  .sl-index__group a { grid-template-columns: 42% 1fr; align-items: center; gap: .75rem; }
 }
 .sl-index__group a:hover { background: #E6F3F1; color: var(--teal-ink); }
 .modal-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; font-weight: 700; color: var(--teal-ink); }
 @media (min-width: 860px) {
   .sl-about--photos .sl-facts { position: sticky; top: calc(var(--hdr, 72px) + 1rem); }
+}
+
+/* 図鑑の写真検索 */
+.sl-examples { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: -.6rem 0 1.3rem; }
+.sl-examples button {
+  min-height: 44px; padding: .35rem .85rem; border: 1px solid var(--border); border-radius: 24px;
+  background: var(--bg-soft); color: var(--teal-ink); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer;
+}
+.sl-examples [data-clear] { background: #fff; text-decoration: underline; text-underline-offset: .2em; }
+.sl-examples button:hover, .sl-examples button:focus-visible { border-color: currentColor; }
+.sl-cue { color: var(--text-dark); font-size: .85rem; line-height: 1.6; margin: .3rem 0 .5rem; }
+#zukan .sci-name { overflow-wrap: anywhere; }
+#zukan .no-results { grid-column: 1 / -1; }
+.sl-guides { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1.25rem; margin: 1rem 0 0; }
+.sl-guides a { display: inline-flex; align-items: center; min-height: 44px; color: var(--teal-ink); font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+
+#zukan .sealife-intro { margin-bottom: 1rem; }
+#zukan .sec-head { margin-bottom: .75rem; }
+#zukan .filter-bar { margin-bottom: .65rem; gap: .35rem; }
+#zukan .filter-btn { min-height: 44px; padding: .3rem .75rem; }
+#zukan .creature-count { margin-bottom: .25rem; font-size: 1rem; color: var(--ink); font-weight: 700; }
+#zukan .creature-legend { margin: 0 0 .9rem; }
+#zukan .creature-legend b, #zukan .creature-rarity { color: #925e00; }
+#zukan .creature-card:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 3px; }
+@media (max-width: 480px) {
+  #zukan .sl-examples { margin-bottom: .75rem; gap: .3rem; }
+  #zukan .sl-examples button { padding: .25rem .6rem; font-size: .82rem; }
+  #zukan .filter-btn { font-size: .81rem; padding: .25rem .6rem; }
 }
