@@ -16,7 +16,21 @@ function snapshot(Store $s): void {
     $tmp=$dir.'/'.randomKey().'.tmp';
     $partial=$tmp.'.sealed';
     try {
-        $s->db->exec('VACUUM INTO '.$s->db->quote($tmp));
+        // Use SQLite's online backup even on hosts without VACUUM INTO.
+        if (method_exists(\SQLite3::class,'backup')) {
+            $source=$base.'/passes.sqlite';
+            if (is_link($source)||!is_file($source)||file_exists($tmp)) throw new \RuntimeException('source');
+            $reader=new \SQLite3($source,SQLITE3_OPEN_READONLY);
+            try {
+                $reader->busyTimeout(6000);
+                $dest=new \SQLite3($tmp,SQLITE3_OPEN_READWRITE|SQLITE3_OPEN_CREATE);
+                try {
+                    if (!$reader->backup($dest)) throw new \RuntimeException('backup');
+                } finally { $dest->close(); }
+            } finally { $reader->close(); }
+        } else {
+            $s->db->exec('VACUUM INTO '.$s->db->quote($tmp));
+        }
         if (!is_file($tmp) || !filesize($tmp) || filesize($tmp)>32*1024*1024) throw new \RuntimeException('size');
         $copy=new Store($s->c,$tmp);
         if ($copy->value('PRAGMA integrity_check')!=='ok') throw new \RuntimeException('integrity');
