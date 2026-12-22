@@ -38,7 +38,7 @@
   <!-- 最初の表示に要るものを先に。写真はヒーローのLCP候補 -->
   <link rel="preload" as="image" href="image/optimized/home-hero-soft-diving.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css?v=2026111501">
-  <link rel="stylesheet" href="css/home.css?v=2026122201">
+  <link rel="stylesheet" href="css/home.css?v=2026122301">
 
   <!-- オープニング「水面へ」（等速の全編を映像欄から再生。予約や料金をすぐ見られるよう自動再生はオフ）。
        ここでは「出すかどうか」を決めて、最初の描画から海の絵を敷き、動画を取りに行くだけ。本体は js/opening.js。
@@ -345,6 +345,16 @@
         <a class="hero-compare" href="#finder">コースと料金を比べる ↓</a>
       </div>
     </aside>
+
+    <!-- 海の福袋 2027：1/1〜1/11 に、本当に買える時だけ js/home.js が出す。1/12 以降はHTMLから消す -->
+    <a class="h-wrap sea27-shop" id="sea27-shop" href="/fukubukuro/?from=home" data-from="2027-01-01" data-expires="2027-01-12" hidden>
+      <img src="image/home/fukubukuro-2027-960.webp" width="960" height="504" alt="海の福袋 2027。透明な福袋の中で、クララと海の生き物が泳いでいるイラスト" loading="lazy" decoding="async">
+      <span class="sea27-shop__copy">
+        <strong>中身が見える、<span>福袋。</span></strong>
+        <span>ダイビングと講習のチケット。<br>1月11日（月・祝）まで。</span>
+        <b>福袋を見る</b>
+      </span>
+    </a>
 
     <aside class="h-wrap lift" id="newyear-movie" aria-label="クララの新春短編" data-episode="1">
       <a class="ny-film" data-film="newyear" href="/video/home/umigaku-newyear-2027.mp4?v=1" aria-haspopup="dialog">
@@ -1091,7 +1101,7 @@
 
   <script src="js/main.js?v=2026121404" defer></script>
   <script src="js/fuyu-skill.js?v=2026122101" defer></script>
-  <script src="js/home.js?v=2026122201" defer></script>
+  <script src="js/home.js?v=2026122301" defer></script>
   <!-- サイト全体に敷く水。端末を見て、描ける環境にだけ本体を取りに行く -->
   <!-- ⚠ js/ocean/* はサーバが7日キャッシュする（max-age=604800）。
        ocean-src を作り直したら、必ずこの ?v= を上げること。

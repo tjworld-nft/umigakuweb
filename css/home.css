@@ -932,3 +932,15 @@ html.is-theater { overflow: hidden; }
   .more-card--umigaku { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; border-radius: 24px; }
   .more-card--umigaku img.icon { width: 88px; height: 88px; border-radius: 20px; }
 }
+
+/* 海の福袋 2027（1/1〜1/11・買える時だけ js/home.js が出す。1/12 以降はHTMLと一緒に消す） */
+.sea27-shop { display: grid; margin-top: clamp(1rem, 2.6vw, 2rem); padding: 0; overflow: hidden; color: #0b2233; background: #fff; border: 3px solid #0b2233; text-decoration: none; }
+.sea27-shop[hidden] { display: none; }
+.sea27-shop img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sea27-shop__copy { display: grid; gap: .6rem; align-content: center; justify-items: start; padding: 1.1rem 1.2rem 1.3rem; line-height: 1.7; }
+.sea27-shop strong { font-size: clamp(1.35rem, 5.6vw, 2rem); line-height: 1.35; }
+.sea27-shop strong span { display: inline-block; }
+.sea27-shop b { justify-self: stretch; padding: .85rem 1rem; text-align: center; background: #ffe100; border: 3px solid #0b2233; }
+.sea27-shop:hover b { text-decoration: underline; }
+@media (max-width: 760px) { .sea27-shop { width: auto; margin-inline: 1rem; } }
+@media (min-width: 761px) { .sea27-shop { grid-template-columns: 1.4fr 1fr; } .sea27-shop__copy { padding: 1.6rem 2rem; } }
