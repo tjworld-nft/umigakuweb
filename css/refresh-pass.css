@@ -1,0 +1,126 @@
+/* リフレッシュ料金表の海の回数券 */
+.refresh-pass {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  margin: clamp(1.6rem,4vw,2.8rem) auto;
+  max-width: 976px;
+  scroll-margin-top: 9rem;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #b7d9df;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px #08435b0f;
+  color: #113c57;
+}
+.refresh-pass__cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg,#03334c 0%,#025575b3 40%,#02648539 70%),url(/image/kaisuken/hero-sea-800.webp) center / cover;
+}
+.refresh-pass__cover img {
+  position: absolute;
+  z-index: -1;
+  width: auto;
+  max-width: 100%;
+  height: 99%;
+  top: 31%;
+  left: 50%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center top;
+}
+.refresh-pass__cover h3 {
+  margin: 0;
+  padding: 1.75rem .3rem 0;
+  font-size: clamp(1.5rem,3vw,2.1rem);
+  color: #fff;
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: .05em;
+  line-height: 1.45;
+}
+.refresh-pass__cover small {
+  display: block;
+  margin-top: .32rem;
+  font-size: .91rem;
+  font-weight: 700;
+  letter-spacing: .015em;
+  color: #ffe495;
+}
+.refresh-pass__body { padding: clamp(1.4rem,3vw,2.1rem); min-width: 0; }
+.refresh-pass__body p { margin: 0; line-height: 1.8; font-size: 1rem; }
+.refresh-pass__body .refresh-pass__title {
+  margin-bottom: .55rem;
+  font-size: clamp(1.22rem,2.6vw,1.7rem);
+  font-weight: 900;
+  line-height: 1.45;
+  color: #063856;
+}
+.refresh-pass__body .refresh-pass__label {
+  margin: 1rem 0 .55rem;
+  padding-top: .85rem;
+  border-top: 1px dashed #9cc9cf;
+  font-size: .95rem;
+  font-weight: 800;
+}
+.refresh-pass__rates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 0 1rem;
+  background: #eaf8f7;
+  border-radius: 14px;
+  text-align: center;
+  padding: .92rem 0;
+}
+.refresh-pass__rates div + div { border-left: 1px solid #acd4d4; }
+.refresh-pass__rates dt { font-weight: 700; font-size: .96rem; line-height: 1.5; }
+.refresh-pass__rates dd {
+  color: #006a6b;
+  margin: 0;
+  font-size: clamp(1.65rem,3vw,2.1rem);
+  line-height: 1.4;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.refresh-pass__rates small { display: block; font-size: .81rem; line-height: 1.6; font-weight: 600; color: #315568; }
+.refresh-pass__body .refresh-pass__terms { margin-top: .3rem; font-size: .83rem; line-height: 1.7; color: #415f70; }
+.refresh-pass__links { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.35rem; }
+.refresh-pass__links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font-weight: 800;
+  font-size: .95rem;
+  color: #006668;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.refresh-pass__links a:first-child {
+  padding: .75rem 1.3rem;
+  background: #ffd569;
+  color: #05344e;
+  text-decoration: none;
+  border-radius: 30px;
+}
+.refresh-pass__links a:first-child::after { content: ""; width: .44em; height: .44em; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); margin-left: .65rem; }
+.refresh-pass__links a:hover { color: #032c46; text-decoration: underline; }
+.refresh-pass__links a:focus-visible { outline: 3px solid #05577d; outline-offset: 3px; }
+@media (max-width: 800px) {
+  .refresh-pass { grid-template-columns: 100%; border-radius: 20px; max-width: 580px; }
+  .refresh-pass__cover {
+    background-image: linear-gradient(100deg,#033550 5%,#034d6fee 49%,#037f9233 90%),url(/image/kaisuken/hero-sea-800.webp);
+  }
+  .refresh-pass__cover img { height: 229%; left: auto; right: 4%; transform: none; top: 3%; max-width: 44%; }
+  .refresh-pass__cover h3 { padding: 1.4rem 0 1.4rem 6%; text-align: left; font-size: clamp(1.4rem,6.5vw,1.8rem); }
+  .refresh-pass__cover small { font-size: clamp(.76rem,3.5vw,.92rem); }
+  .refresh-pass__body { padding: 1.2rem clamp(.8rem,4vw,1.5rem) .65rem; }
+  .refresh-pass__body p { font-size: .94rem; }
+  .refresh-pass__body .refresh-pass__title { font-size: clamp(1.08rem,5vw,1.4rem); }
+  .refresh-pass__body .refresh-pass__label { font-size: clamp(.81rem,3.6vw,.97rem); text-align: center; }
+  .refresh-pass__rates dt { font-size: .87rem; }
+  .refresh-pass__rates small { font-size: clamp(.75rem,3.3vw,.82rem); }
+  .refresh-pass__links { flex-direction: column; gap: .1rem; }
+  .refresh-pass__links a { width: 100%; }
+}
