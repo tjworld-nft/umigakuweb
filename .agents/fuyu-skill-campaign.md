@@ -34,8 +34,8 @@
 
 ## 導線（2026-10-15 作成・期限つき）
 - トップの #fuyuskill-campaign は12/27まで通常の受付期限を案内し、12/28から受付終了を案内。リンクの表示期限は従来どおり data-expires="2027-01-01"。
-- /specialty/：`.facts` の直後に `.camp` の帯・12コースの見出しの下の注記（「ドリフトを除く11コースのうち5つ」）・FAQ「冬に受けやすい」に1文（いずれも `"2027-01-01"`）。/specialty/ の料金の説明は「講習料は乗船料・教材・申請料込み・レンタル器材は別」（常設・期限なし）。
-- /advanced/・/license/・/fun-diving/・/winter-diving/：1行ずつ（`"2027-01-01"`）。
+- /specialty/：`.facts` の直後に `.camp` の帯・12コースの見出しの下の注記（「ドリフトを除く11コースのうち5つ」）（いずれも `"2027-01-01"`）。帯の新規受付は12/28から終了表示。FAQには参加者向けの情報と専用ページのリンクを掲載。/specialty/ の料金の説明は「講習料は乗船料・教材・申請料込み・レンタル器材は別」（常設・期限なし）。
+- /advanced/・/license/・/fun-diving/・/winter-diving/・/padi/（2か所）は、募集期限を繰り返さず、受付状況と対象条件を専用ページで確認できるようにする（`"2027-01-01"`）。
 - /buddy/・/tsuzukeru/・/mydry/（条件の欄とFAQの画面・JSON-LD）：併用の1文（`"2027-10-01"`）。
 - winter-diving は js/page.js を読まないので、`data-expires` を外す小さなインラインスクリプトを `</body>` の直前に足した（page.js と同じ決まり）。
   **buddy・tsuzukeru は 2026-11-14 に下層ページの型（`pages/buddy.html`・`pages/tsuzukeru.html` → `build.py`）で作り直したので、いまは js/page.js が外す**。
@@ -52,10 +52,10 @@
 - 申し込みのあとの雑談で「冬スキル割がきっかけでしたか？」を聞いて台帳に（効果を測る）。
 
 ## 片づけ
-- /specialty/ の FAQ「ドライスーツSPは必要ですか？」と「冬に受けるなら」：画面の冬スキル割の文は `data-expires` で消えるが、**FAQPage の構造化データ（ld.json の text）には残る**ので、1/1 以降に ld.json からも消して build する（2026-11-07 検品の指摘）。
+- 2026-12-22更新。/specialty/ のFAQは申込募集をせず、参加者向けの説明を本文と同じ内容でFAQPageにも残す（本文から自動生成）。まんが第24話は画像と動画を維持し、それぞれの前に12/27までの通常受付と12/31注文の例外を明記。専用ページ・トップ・スペシャルティの帯・第24話の注記は同じスクリプトで切り替える。
 - **新規受付の切り替え**（2026-12-21更新） トップと詳細の data-fuyu-status は js/fuyu-skill.js で12/28の午前0時（日本時間）から終了表示。詳細の data-expires と data-from も同時に切り替える。詳細は同じURLで維持し、参加者の期限と12/31までのマイドライ割注文の例外を残す。
 - /mydry/ の併用の文は「2026年11月1日以降に受けはじめたものは冬スキル割の5つに数えます」（10月に受けた半額ドライは数えない）。
-- **2027-01-01（マイドライ割の片づけと同じPR・予約タスクで 0:05 にマージ）**：外からの導線（トップ `#fuyuskill-campaign`、/specialty/ の帯・注記・FAQの1文、/advanced/・/license/・/fun-diving/・/winter-diving/ の行）を HTML と pages/ から削除。/fuyu-skill/ を「受付終了・参加中の方の条件」に作り替える（はじめ方・募集の文を外し、条件・期限・6つ目・差額・FAQの一部を残す。JSが外す要素〈見出し上の帯の日付・数字の帯の4つ目など〉もHTMLから消す＝読み込み時のずれを残さない）。META の desc・ogDesc と、`fuyu-skill.ld.json` の Offer の description・validThrough も「受付終了・参加中の方の条件」に直す（JSでは消えない）。OGP画像の「新規受付は12月27日（日）まで」は `tools/og.py` の JOBS の文を変えて `python3 tools/og.py fuyu-skill` で作り直す。llms.txt の行を「受付終了・参加中の方の条件」に。
+- **2027-01-01（マイドライ割の片づけと同じPR・予約タスクで 0:05 にマージ）**：外からの導線（トップ `#fuyuskill-campaign`、/specialty/ の帯・注記、/advanced/・/license/・/fun-diving/・/winter-diving/・/padi/ の行）を HTML と pages/ から削除。/fuyu-skill/ を「受付終了・参加中の方の条件」に作り替える（はじめ方・募集の文を外し、条件・期限・6つ目・差額・FAQの一部を残す。JSが外す要素〈見出し上の帯の日付・数字の帯の4つ目など〉もHTMLから消す＝読み込み時のずれを残さない）。META の desc・ogDesc と、`fuyu-skill.ld.json` の Offer の description・validThrough も「受付終了・参加中の方の条件」に直す（JSでは消えない）。OGP画像の「新規受付は12月27日（日）まで」は `tools/og.py` の JOBS の文を変えて `python3 tools/og.py fuyu-skill` で作り直す。llms.txt の行を「受付終了・参加中の方の条件」に。
   - **/fuyu-skill/ の #manga 節**（まんが2ページ・最後のコマが「まずはラインで相談してね」の勧誘。2026-10-15 の v4 で追加）を外すか、参加中の方向けに残すかを決める。外すなら、ヒーローの「まんがで見る ↓」ボタン（`href="#manga"`）も一緒に直す（目次 `.lnav` には入れていない）。組み方の節（#ways）・ヒーローのリードの勧誘の文も同じときに見直す。
 - **2027-07-01**：「6つ目は平日に（9月30日まで）」の表示を確かめる（7〜9月は平日のみ）。
 - **2027-10-01**：/buddy/・/mydry/（条件・FAQの画面とJSON-LD）・/tsuzukeru/ の併用の1文を HTML からも削除（buddy・tsuzukeru は `pages/buddy.html`・`pages/tsuzukeru.html` の各2か所を消して `build.py buddy tsuzukeru`）。winter-diving のインラインスクリプトも、ほかに使っていなければ外す。
