@@ -1,0 +1,118 @@
+/* ファンダイビングの回数券。金額と特典は画像に入れず本文に置く。 */
+.pass-ribbon, .pass-price, .dpass { color: #082e48; font-weight: 700; }
+.pass-ribbon {
+  display: flex; justify-content: center; align-items: center; gap: .85rem;
+  width: fit-content; max-width: 100%; padding: .75rem 1.25rem; margin: 1.35rem auto 0;
+  color: #083858; font-size: 1rem; line-height: 1.5; text-align: center;
+  background: linear-gradient(108deg,#fff1cb,#fffaf0); border: 1px solid #e4bf71; border-radius: 14px;
+}
+.pass-ribbon > span:first-child { padding: .1rem .85rem .1rem 0; border-right: 1px dashed #b98c42; }
+.pass-ribbon > span { flex: none; }
+.pass-ribbon:hover, .pass-price:hover { color: #664209; text-decoration: underline; }
+.pass-price { display: inline-flex; align-items: center; min-height: 44px; color: #006d66; font-size: .94rem; text-decoration: underline; text-underline-offset: .23em; }
+@media (max-width: 620px) {
+  .pass-ribbon { font-size: .87rem; gap: .55rem; padding: .6rem .75rem; }
+  .pass-ribbon > span:first-child { padding-right: .55rem; }
+}
+@media (max-width: 415px) {
+  .pass-ribbon { display: block; width: 100%; padding-inline: .3rem; font-size: clamp(.78rem,3.65vw,.92rem); }
+  .pass-ribbon > span:first-child { display: block; border: 0; padding: 0; color: #78500c; }
+  .pass-ribbon strong { margin-right: .25rem; }
+}
+.dpass {
+  display: grid; grid-template-columns: 55% 45%; border-radius: 24px; overflow: hidden;
+  margin: clamp(2rem,5vw,4rem) auto; background: #fffcf6;
+  box-shadow: 0 12px 36px #00264218, 0 0 0 1px #edded0;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+.dpass__gift { display: flex; flex-direction: column; background: #032344; color: white; text-align: left; min-width: 0; }
+.dpass__art { container-type: inline-size; position: relative; isolation: isolate; aspect-ratio: 1.649; flex: auto; }
+.dpass__art img {
+  position: absolute; top: 0; right: 0; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; object-position: right 38%; max-height: 66.67cqw;
+  -webkit-mask-image: linear-gradient(#000 78%,transparent); mask-image: linear-gradient(#000 78%,transparent);
+}
+.dpass__art::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(0deg,#032344,transparent 22%),linear-gradient(90deg,#012243aa 5%,#00224866 33%,transparent 55%);
+}
+.dpass__message {
+  --inset: 5.256cqw; --top: 7.776cqw; --label: 4.223cqw; --third: 7.795cqw; --free: 7.307cqw; --four: 15.319cqw;
+  --gap: 2.932cqw; --leading: 1.163;
+  position: absolute; left: var(--inset); top: var(--top); margin: 0; color: white;
+  line-height: 1; font-weight: 800; white-space: nowrap;
+}
+.dpass__stamp {
+  display: inline-block; background: linear-gradient(115deg,#ffda7a,#fff0b1,#ffc960);
+  padding: .45em 1em; border-radius: .23em; color: #062b49; font-size: var(--label); letter-spacing: .08em;
+  -webkit-mask: radial-gradient(circle at left,transparent .22em,#000 .24em) left / 51% 100% no-repeat,
+                radial-gradient(circle at right,transparent .22em,#000 .24em) right / 51% 100% no-repeat;
+}
+.dpass__third { display: block; margin-top: var(--gap); font-size: var(--third); line-height: var(--leading); letter-spacing: .015em; }
+.dpass__message strong { display: flex; align-items: baseline; font-size: var(--free); color: #ffdc78; letter-spacing: -.015em; text-shadow: 0 2px 12px #012445; }
+.dpass__message b { font: 900 var(--four)/1 "Arial Black",Arial,sans-serif; margin: 0 .065em 0 -.03em; letter-spacing: -.03em; }
+.dpass__value { padding: 0 .55rem 1.35rem; text-align: center; font-size: clamp(.9rem,1.55vw,1.15rem); line-height: 1.35; }
+.dpass__value p { margin: 0; color: white; }
+.dpass__value b { color: #ffdf84; font: 800 1.55em/1.3 Arial,sans-serif; }
+.dpass__value small { font-size: .7em; }
+.dpass__value span { display: inline-block; }
+.dpass__value p:first-child span { margin: 0 .35em; }
+.dpass__value p+p { color: #e1f4ff; font-size: .82rem; margin-top: .4rem; line-height: 1.55; }
+.dpass__body { padding: clamp(1.35rem,2.7vw,2.25rem); align-self: center; text-align: left; min-width: 0; }
+.dpass__body h3 { color: #092f4c; font-size: clamp(1.6rem,2.5vw,2.05rem); line-height: 1.25; margin: 0; letter-spacing: .04em; }
+.dpass__base { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; font-size: .98rem; color: #123e56; margin: .65rem 0 1.05rem; line-height: 1.5; }
+.dpass__base span { font-size: .85em; }
+.dpass__base b { font-size: 1.23em; }
+.dpass table { color: #0c3654; width: 100%; border: 0; border-spacing: 0; border-collapse: separate; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.dpass :is(td,th) { padding: .68rem .63rem; text-align: right; line-height: 1.25; border: 0; font-weight: 700; white-space: nowrap; }
+.dpass tr > :first-child { text-align: left; }
+.dpass thead th { color: #48606b; font-size: .8rem; padding-block: .4rem; }
+.dpass tbody tr:not(:last-child) > * { border-top: 1px solid #dfdcd1; }
+.dpass tbody tr { position: relative; }
+.dpass th a { color: #075765; text-decoration: underline; text-underline-offset: .2em; }
+.dpass th a span { display: inline-block; margin-left: .24em; }
+.dpass th small { display: block; font-size: .76rem; color: #7c3912; margin-top: .15rem; }
+.dpass th a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.dpass th a:is(:hover,:focus-visible)::after { box-shadow: inset 0 0 0 2px #00776c; }
+.dpass td:last-child { color: #006960; font-size: 1.22em; }
+.dpass tbody tr:last-child { background: #ffebac; }
+.dpass tbody tr:last-child th { border-radius: 10px 0 0 10px; }
+.dpass tbody tr:last-child td:last-child { border-radius: 0 10px 10px 0; color: #083752; }
+.dpass .dpass__note { color: #445d6a; margin: .85rem 0 1.05rem; font-size: .82rem; line-height: 1.65; font-weight: 500; }
+.dpass__note span { display: inline-block; }
+.dpass__note span:last-child { display: block; }
+.dpass .dpass__go {
+  display: flex; align-items: center; justify-content: center; gap: 1em; min-height: 52px;
+  padding: .75rem .5rem; font-size: 1rem; line-height: 1.5; color: white; background: #006f69;
+  border-radius: 999px; text-decoration: none; box-shadow: 0 4px 12px #00696024;
+}
+.dpass .dpass__go:hover { background: #005d56; }
+.dpass__go span { font-size: 1.3em; line-height: 1; }
+@media (max-width: 899px) {
+  .dpass { max-width: 640px; grid-template-columns: 100%; border-radius: 20px; }
+  .dpass__value { font-size: clamp(.9rem,4.1vw,1.15rem); padding-bottom: 1rem; }
+  .dpass__body { padding: 1.007rem clamp(1rem,5vw,2rem); }
+  .dpass__base { margin: .45rem 0 .65rem; font-size: .92rem; }
+  .dpass :is(td,th) { padding: 0.462rem .45rem; }
+}
+@media (max-width: 440px) {
+  .dpass table { font-size: .91rem; }
+  .dpass thead th { font-size: .76rem; }
+  .dpass__value p+p { font-size: .76rem; }
+  .dpass .dpass__note { font-size: 0.818rem; margin: .7rem 0 .8rem; }
+  .dpass .dpass__go { min-height: 48px; font-size: .93rem; }
+}
+@media (max-width: 389px) {
+  .dpass__value p+p span { display: block; }
+}
+@media (max-width: 360px) {
+  .dpass :is(td,th) { padding-inline: .25rem; }
+  .dpass th a span { display: none; }
+  .dpass table { font-size: .85rem; }
+
+  .dpass__base { font-size: .82rem; }
+  .dpass__value { font-size: .83rem; }
+}
+
+/* 直リンクでも、目次の位置を測った後に固定ヘッダーの余白が縮まないようにする。 */
+.sub .site-header { padding-block: .6rem; }

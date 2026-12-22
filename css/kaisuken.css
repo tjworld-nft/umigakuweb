@@ -114,7 +114,7 @@
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 60'%3E%3Cpath d='M5 14c11.700 0 11.700-9 23.300-9s11.700 9 23.300 9 11.700-9 23.400-9 11.700 9 23.300 9 11.700-9 23.400-9 11.600 9 23.300 9M5 32c11.700 0 11.700-9 23.300-9s11.700 9 23.300 9 11.700-9 23.400-9 11.700 9 23.300 9 11.700-9 23.400-9 11.600 9 23.300 9M5 50c11.700 0 11.700-9 23.300-9s11.700 9 23.300 9 11.700-9 23.400-9 11.700 9 23.300 9 11.700-9 23.400-9 11.600 9 23.300 9' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .kt--12 .kt__main::after { display: none; }
-@media (max-width: 699px) { .kt__main::after { display: none; } }
+@media (max-width: 899px) { .kt__main::after { display: none; } }
 
 .kt__brand {
   display: flex; align-items: center; gap: .4rem; margin: 0 0 .55rem;
@@ -135,14 +135,17 @@
 }
 .kt__dots li::before { content: counter(kt); font-family: var(--ff-accent); font-size: .75rem; font-weight: 700; line-height: 1; color: var(--kt); }
 
-/* 12回券のおまけ（追加ダイブ無料券 4枚） */
+.kt__terms { margin: 0 0 .7rem; font-size: .79rem; color: #3b5260; line-height: 1.65; }
+.kt__terms a { display: inline-block; text-decoration: underline; color: #00685e; font-weight: 700; }
+
+/* 12回券の特典（追加ダイブ無料券 4枚） */
 .kt__bonus {
-  display: flex; align-items: center; gap: .6rem; margin: .85rem 0 0; padding: .5rem .75rem; border-radius: 12px;
-  background: var(--kt-tint); color: var(--ink); font-size: .84rem; font-weight: 700; line-height: 1.5;
+  display: block; margin: .85rem 0 0; padding: .5rem .75rem; border-radius: 12px;
+  background: #ffedb5; color: var(--ink); font-size: .92rem; font-weight: 700; line-height: 1.5;
 }
-.kt__bonus b { font-family: var(--ff-accent); font-size: 1.15em; color: var(--kt); }
-.kt__bonus small { display: inline-block; font-size: .78rem; font-weight: 700; color: var(--text-sub); }
-.kt__minis { display: inline-flex; gap: 3px; flex: none; }
+.kt__bonus b { display: block; font-size: 1.46em; color: #9c3720; }
+.kt__bonus small { display: block; font-size: .78rem; font-weight: 700; color: #364c54; }
+.kt__minis { display: inline-flex; align-items: center; float: right; gap: 3px; margin: .12rem 0 .2rem .28rem; }
 .kt__minis i { position: relative; width: 13px; height: 20px; border-radius: 3px; background: var(--kt); }
 .kt__minis i::after { content: ""; position: absolute; left: 2px; right: 2px; top: 62%; border-top: 1.5px dashed #fff; }
 
@@ -170,22 +173,24 @@
 
 .kt-note { max-width: 760px; margin: 1.7rem auto 0; text-align: center; }
 
-@media (max-width: 699px) {
+@media (max-width: 899px) {
   .kt-list { grid-template-columns: minmax(0, 440px); justify-content: center; gap: 1.5rem; }
   .kt-note { text-align: left; }
+  /* 12回券のリンクから来たときに、特典と申込先を近くに置く。 */
+  .kt__main { padding: .9rem 1rem; }
+  .kt__brand { margin-bottom: .3rem; }
+  .kt__name b { font-size: 2.8rem; }
+  .kt__dots { max-width: 14rem; margin-top: .65rem; }
+  .kt__bonus { margin-top: .6rem; }
+  .kt__price { padding-top: .7rem; }
+  .kt__stub { padding: .9rem 1rem 1.5rem; }
+  .kt__per { margin-bottom: .65rem; }
+  .kt__card { margin-top: .2rem; }
 }
 @media (max-width: 359px) {   /* 幅のせまいスマホ：おまけの札は縦に／ヒーローのボタンの文字を1行に */
-  .kt__bonus { flex-direction: column; align-items: flex-start; gap: .35rem; }
+  .kt__minis { float: none; display: flex; margin: .1rem 0 .3rem; }
   .sub .ph__cta .btn-line { font-size: .95rem; padding-left: 1rem; padding-right: 1rem; }
 }
-@media (min-width: 700px) and (max-width: 899px) {
-  .kt__main { padding: 1rem 1rem 1.15rem; }
-  .kt__stub { padding: 1.1rem 1rem 1.7rem; }
-  .kt__name b { font-size: 3rem; }
-  .kt__bonus { flex-direction: column; align-items: flex-start; gap: .35rem; }
-  .kt .btn-line { padding: .8rem .6rem; font-size: .9rem; gap: .4rem; }
-}
-
 /* ================================================================
    .kc — どれを選ぶ？（1年＝12マス。色のついたマスが、潜る月）
    ================================================================ */
@@ -348,3 +353,6 @@
 .kb__before li { font-size: .86rem; line-height: 1.6; color: var(--ink); }
 .kt-note--also { margin-top: .6rem; }
 @media (max-width: 699px) { .kb__btns, .kb__btns--one, .kb__cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* 直リンクでも、目次の位置を測った後に固定ヘッダーの余白が縮まないようにする。 */
+.sub .site-header { padding-block: .6rem; }
