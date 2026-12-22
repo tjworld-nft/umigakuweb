@@ -50,6 +50,15 @@ if (!isset($_GET['file'])) {
             if (!is_readable($dir . $current . '.' . $ext)) stopFilm(503);
         }
         [, $result['first'], $result['second'], $result['seconds']] = $episodes[$current];
+        // 公開済みの旧作だけを返す。欠けた回があっても最新話は再生できるようにする。
+        $result['previous'] = [];
+        for ($id = 1; $id < $current; $id++) {
+            foreach ($types as $ext => $_) {
+                if (!is_readable($dir . $id . '.' . $ext)) continue 2;
+            }
+            [, $first, $second, $seconds] = $episodes[$id];
+            $result['previous'][] = ['number' => $id, 'title' => $first . $second, 'seconds' => $seconds];
+        }
     }
     echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     exit;

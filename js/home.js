@@ -150,10 +150,45 @@
     var card = $('#newyear-movie');
     if (!card || !window.fetch || !window.AbortController) return;
     var link = $('.ny-film', card);
+    var archive = $('.ny-archive', card);
     var endpoint = 'video/home/clara.php';
     var timer, pending = false, ended = false;
     // 直リンク用の位置を保ったまま、初回の判定まで第1話の表示を待つ。
     card.style.visibility = 'hidden';
+
+    function episodeFilm(number, title) {
+      var base = endpoint + '?file=' + number + '.';
+      return {
+        title: title, vertical: true, preview: true,
+        poster: base + 'webp', base: [base + 'mp4', 'video/mp4'], track: base + 'vtt'
+      };
+    }
+
+    function updateArchive(item) {
+      if (!archive) return;
+      var list = $('.ny-archive__list', archive);
+      var template = $('template', archive);
+      var previous = item.previous || [];
+      // 切替時も、再生中の旧作のリンクを残して閉じた時のフォーカスを保つ。
+      previous.forEach(function (episode, index) {
+        var key = 'newyear-' + episode.number;
+        var a = list.children[index];
+        if (a && a.dataset.film === key) return;
+        var film = episodeFilm(episode.number, episode.title);
+        FILMS[key] = film;
+        if (!a) {
+          a = template.content.firstElementChild.cloneNode(true);
+          list.appendChild(a);
+        }
+        a.dataset.film = key;
+        a.href = film.base[0];
+        $('b', a).textContent = '第' + episode.number + '話';
+        $('span', a).textContent = episode.title;
+        $('small', a).textContent = episode.seconds + '秒';
+      });
+      while (list.children.length > previous.length) list.lastElementChild.remove();
+      archive.hidden = !previous.length;
+    }
 
     function schedule(ms) {
       clearTimeout(timer);
@@ -175,6 +210,7 @@
               !Number.isFinite(item.nextMs)) throw new Error('invalid schedule');
           schedule(item.nextMs);
           card.style.visibility = '';
+          updateArchive(item);
           if (!item.number) {
             card.hidden = true;
             ended = item.nextMs === 0;
@@ -182,16 +218,11 @@
           }
           if (card.dataset.episode === String(item.number) && !card.hidden) return;
 
-          var base = endpoint + '?file=' + item.number + '.';
           var label = item.number === 6 ? '最終話' : '第' + item.number + '話';
-          var title = item.first + item.second;
-          FILMS.newyear = {
-            title: title, vertical: true, preview: true,
-            poster: base + 'webp', base: [base + 'mp4', 'video/mp4'], track: base + 'vtt'
-          };
+          FILMS.newyear = episodeFilm(item.number, item.first + item.second);
           card.dataset.episode = item.number;
-          link.href = base + 'mp4';
-          $('img', link).src = base + 'webp';
+          link.href = FILMS.newyear.base[0];
+          $('img', link).src = FILMS.newyear.poster;
           $('.ny-film__label', link).textContent = 'クララの新春短編　' + label;
           $('strong', link).firstChild.textContent = item.first;
           $('strong span', link).textContent = item.second;
