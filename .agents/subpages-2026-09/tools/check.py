@@ -19,6 +19,14 @@ PRICES = {
     # 海の回数券（2026-11・正本 .agents/kaisuken-campaign.md）：券の値段／1回あたり／通常（1回¥13,200）との差／城ヶ島のボートの差額（返金の計算の例 ¥42,600 は 2026-11-19 にやめた）
     36000, 69000, 138000, 12000, 11500, 3600, 10200, 20400, 10100,
 }
+# 記事中の通常料金の試算（実技2日、ファンは城ヶ島ビーチ2本）。対象ページだけで照合。
+OWD_RENTAL = 53900 + 2 * 5500
+BEACH_RENTAL = 13200 + 5500
+EXAMPLES = {
+    'beginner-guide/': {OWD_RENTAL + 3 * BEACH_RENTAL, 3 * BEACH_RENTAL, 3 * 13200},
+    'trial-diving/': {19800 + OWD_RENTAL},
+    'license/': {OWD_RENTAL + BEACH_RENTAL},
+}
 # /gear/ のメーカー希望小売価格・公式工賃（FACTS.md「器材の販売」。/gear/ だけで通す＝ほかのページに出たら今までどおり WARN）
 PRICES_GEAR = {
     17600, 10450, 48400, 8250, 69300, 162800, 164560, 459800, 84700, 224400, 82500, 31900, 73700,
@@ -184,7 +192,7 @@ def check(name):
     body = re.sub(r'<script.*?</script>', '', src, flags=re.S)
     for m in re.finditer(r'¥\s?([0-9,]{3,})', body):
         v = int(m.group(1).replace(',', ''))
-        if v not in PRICES and not (path == 'gear/' and v in PRICES_GEAR): warn.append(f'FACTSに無い金額: ¥{m.group(1)}（前後: {body[max(0,m.start()-30):m.end()+10]!r}）')
+        if v not in PRICES and v not in EXAMPLES.get(path, ()) and not (path == 'gear/' and v in PRICES_GEAR): warn.append(f'FACTSに無い金額: ¥{m.group(1)}（前後: {body[max(0,m.start()-30):m.end()+10]!r}）')
     # 絵文字（本文のアイコン代わり）
     main = re.search(r'<main.*?</main>', src, re.S)
     if main and re.search(r'[\U0001F300-\U0001FAFF]', main.group(0)): warn.append('本文に絵文字がある')

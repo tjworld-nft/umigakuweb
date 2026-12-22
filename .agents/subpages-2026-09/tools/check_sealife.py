@@ -6,7 +6,7 @@
 見るもの：title（字数・重複）、description（字数・重複）、canonical（自分のURL）、h1 が1つ、
 OGP（og:image が実在・大きさ）、img の width/height/alt、サイト内リンクの行き先が実在（リンク切れ）、
 JSON-LD の構文と中身（WebPage.about・BreadcrumbList・ImageObject の contentUrl が実在）、
-creatures.json との一致（名前・学名・説明がページにある）、禁止の言葉、一覧ページの静的リンク89本。
+creatures.json との一致（名前・学名・説明がページにある）、禁止の言葉、一覧ページの静的リンク・写真ごとの代替文・撮影エリアに応じた案内。
 NG があれば終了コード1。
 """
 import json
@@ -150,6 +150,10 @@ def check_page(c, titles, descs, ng, warn, stats, all_c):
     # JSON-LD
     if len(p.ld) != 1:
         ng.append(f'{cid}: JSON-LD が {len(p.ld)} 個')
+    photos = {a['src']: a.get('alt') for tag, a in p.tags
+              if tag == 'img' and a.get('src', '').startswith('/image/fish/web/')}
+    if len(photos) != len(c['photos']):
+        ng.append(f'{cid}: 個別写真と掲載枚数が一致しない')
     for raw in p.ld:
         try:
             ld = json.loads(raw)
@@ -162,6 +166,8 @@ def check_page(c, titles, descs, ng, warn, stats, all_c):
         wp = (g.get('WebPage') or [{}])[0]
         if wp.get('url') != url or wp.get('about', {}).get('name') != c['name_ja']:
             ng.append(f'{cid}: WebPage の url/about')
+        if wp.get('name') != title or wp.get('description') != d or meta.get('og:title') != title:
+            ng.append(f'{cid}: 見出し・説明と共有用データが一致しない')
         alt = wp.get('about', {}).get('alternateName')
         alts = alt if isinstance(alt, list) else [alt]
         if c['name_sci'] not in alts:
@@ -173,6 +179,9 @@ def check_page(c, titles, descs, ng, warn, stats, all_c):
         if len(imgs) != len(c['photos']):
             ng.append(f'{cid}: ImageObject {len(imgs)} / 写真 {len(c["photos"])}')
         for im in imgs:
+            photo_path = im.get('contentUrl', '')[len(BASE):]
+            if not photos.get(photo_path) or im.get('caption') != photos[photo_path]:
+                ng.append(f'{cid}: 写真の代替文とImageObjectの説明が一致しない {photo_path}')
             tf = local_target(im.get('contentUrl', ''))
             if not tf or not os.path.exists(tf):
                 ng.append(f'{cid}: ImageObject.contentUrl が無い')
@@ -207,7 +216,7 @@ def check_page(c, titles, descs, ng, warn, stats, all_c):
 
 def main():
     sys.path.insert(0, HERE)
-    from build_sealife import EXCLUDE
+    from build_sealife import EXCLUDE, PHOTO_NOTES, web_name, esc
     all_c = [c for c in json.load(open(os.path.join(SITE, 'sea-life', 'creatures.json'), encoding='utf-8')) if c['id'] not in EXCLUDE]
     ng, warn, stats = [], [], []
     for x in EXCLUDE:  # 公開しない種：ページ・索引・mentions のどこにも無いこと
@@ -234,6 +243,28 @@ def main():
     if not sec:
         ng.append('一覧ページに静的なリンク一覧が無い')
     else:
+        for c in all_c:
+            cid = c['id']
+            notes = PHOTO_NOTES.get(cid, {})
+            cue = notes.get('focus')
+            if not cue:
+                warn.append(f'{cid}: 写真を確認して sealife-photos.json に見どころを追加')
+            elif f'href="/sea-life/{cid}/">{esc(c["name_ja"])}<small>{esc(cue)}</small>' not in sec.group(0):
+                ng.append(f'{cid}: 索引の見どころと名前が一致しない')
+            page = os.path.join(SITE, 'sea-life', cid, 'index.html')
+            if not os.path.isfile(page):
+                continue
+            src = open(page, encoding='utf-8').read()
+            point = 'miyagawa-bay' if '宮川湾' in c['spot'] else 'jogashima-kajinohama'
+            if f'href="/diving-point/{point}/"' not in src:
+                ng.append(f'{cid}: 案内先のポイントを確認')
+            for ph in c['photos']:
+                file = ph['file']
+                alt = notes.get('photos', {}).get(file)
+                if not alt:
+                    warn.append(f'{cid}: 写真を確認して代替文を追加 {file}')
+                elif f'src="/image/fish/web/{web_name(file)}" alt="{esc(alt)}"' not in src:
+                    ng.append(f'{cid}: 写真と代替文の組み合わせが違う {file}')
         got = set(re.findall(r'href="/sea-life/([a-z0-9-]+)/"', sec.group(0)))
         if got != {c['id'] for c in all_c}:
             ng.append(f'一覧のリンクと creatures.json が合わない（{len(got)}本）')

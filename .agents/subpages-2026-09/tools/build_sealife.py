@@ -5,7 +5,7 @@
   python3 .agents/subpages-2026-09/tools/build_sealife.py ao-umiushi # 1種だけ
   python3 .agents/subpages-2026-09/tools/sealife_blog.py             # （先に）ブログの記事の控えを新しくする
 
-- 元は sea-life/creatures.json だけ（事実を足さない・直さない）。
+- 生き物の記録は sea-life/creatures.json。写真を見て書いた見どころと代替文は sealife-photos.json。
 - 出力：sea-life/<id>/index.html、写真は image/fish/web/<元の名前>.webp（幅1200・q80）。
 - 一覧 sea-life/index.html の「名前から探す」の静的なリンク一覧（<!-- sealife:index:start/end --> の間）も書き換える。
 - ヘッダー・フッター・相談の帯は build.py の部品をそのまま使う（ほかの下層ページと同じ骨組み）。
@@ -28,8 +28,8 @@ from PIL import Image, ImageOps  # noqa: E402
 SITE = B.SITE
 BASE = B.BASE
 LINE = B.LINE
-MODIFIED = '2026-12-20'
-SL_CSS_V = '20261215'
+MODIFIED = '2026-12-22'
+SL_CSS_V = '20261222'
 FISH = os.path.join(SITE, 'image', 'fish')
 WEB = os.path.join(FISH, 'web')
 MENTIONS = os.path.join(HERE, 'sealife-mentions.json')  # 種ごとの照合結果だけ（本文なし・リポジトリに入れてよい）
@@ -49,6 +49,10 @@ DOKU_IDS = ['minokasago', 'oniokoze', 'gonzui', 'akaei', 'hirataei', 'yuureikura
 # 「大人になると、どう変わる？」の節（2026-12-15）。文と出どころの正本は sealife-grow.json（公の図鑑・博物館で確かめたことだけ）
 GROW = json.load(open(os.path.join(HERE, 'sealife-grow.json'), encoding='utf-8'))
 GROW_MODIFIED = '2026-12-15'
+
+# 写真の順番が変わっても他の写真の代替文を使わないよう、実ファイル名で引く。
+with open(os.path.join(HERE, 'sealife-photos.json'), encoding='utf-8') as f:
+    PHOTO_NOTES = json.load(f)
 
 esc = B.esc
 KATA = r'[゠-ヿㇰ-ㇿｦ-ﾟ]'  # カタカナ（長音「ー」と中黒も含む）
@@ -129,11 +133,6 @@ def is_binomial(s):
     return bool(re.fullmatch(r'[A-Z][a-z]+ [a-z]+', s or ''))
 
 
-def area_of(c):
-    # 題名の地名。旧拠点で撮った写真が混じる可能性があるので「城ヶ島」は入れない（2026-11-07 ディレクター）
-    return '三浦・宮川湾の海' if '宮川湾' in c['spot'] else '三浦の海'
-
-
 def one_line(c):
     # ひとことで答える1行（2026-12-08 SEO毎日の1手）。「〇〇 大きさ」などの小さな疑問に、図鑑の記録だけで答える。
     name, size = c['name_ja'], c['size']
@@ -156,12 +155,15 @@ def one_line(c):
     return f'{lead}。{note}図鑑の記録では、{place}の水深{c["depth"]}で、{when}見られます。'
 
 
-def short_desc(s, n=130):
-    if len(s) <= n:
-        return s
-    cut = s[:n]
-    k = cut.rfind('。')
-    return cut[:k + 1] if k >= 60 else cut[:n - 1] + '…'
+def search_copy(c, focus, hero_alt):
+    name = c['name_ja']
+    title = f'{name}｜{focus}｜三浦 海の学校の生き物図鑑'
+    # 記録の目安と、実際の写真に写っている個体の特徴を区別する。
+    facts = one_line(c)
+    if not focus:
+        return f'{name}の大きさと見られる季節｜三浦 海の学校の生き物図鑑', facts
+    detail = f'写真は{hero_alt}。'
+    return title, facts + detail if len(facts + detail) <= 130 else facts
 
 
 def _fill_of(c, all_c, n_same):
@@ -262,16 +264,23 @@ def build_one(c, all_c, posts):
     name = c['name_ja']
     path = f'sea-life/{cid}/'
     url = f'{BASE}/{path}'
-    area = area_of(c)
+    boat = '宮川湾' in c['spot']
+    # 図鑑の「ビーチポイント」には過去の撮影地もある。今の案内先と撮影地を区別する。
+    point = '/diving-point/miyagawa-bay/' if boat else '/diving-point/jogashima-kajinohama/'
+    point_name = '宮川湾のボート' if boat else '城ヶ島・梶の浜のビーチ'
+    plan = '宮川湾ボート2本・器材持参¥19,800' if boat else '城ヶ島ビーチ2本・器材持参¥13,200'
+    rental = '宮川湾ボート2本は¥25,300（乗船料込み）' if boat else '城ヶ島ビーチ2本は¥18,700'
+    notes = PHOTO_NOTES.get(cid, {})
+    focus = notes.get('focus', '')
     photos = []
     for i, p in enumerate(c['photos'], start=1):
         w, h = make_webp(p['file'])
+        fallback = f'{name}（{i}枚目）' if len(c['photos']) > 1 else name
         photos.append({'src': '/image/fish/web/' + web_name(p['file']), 'w': w, 'h': h,
-                       'alt': f'{name}の写真（{i}枚目・三浦 海の学校の図鑑より）' if len(c['photos']) > 1 else f'{name}の写真（三浦 海の学校の図鑑より）',
+                       'alt': notes.get('photos', {}).get(p['file'], fallback),
                        'credit': p.get('credit', '')})
     hero = photos[0]
-    title = f'{name}｜{area}で見られる生き物図鑑｜三浦 海の学校'
-    desc = short_desc(c['description'])
+    title, desc = search_copy(c, focus, hero['alt'])
     hits = blog_hits(c, posts)
     same, fill = related(c, all_c)
     topic = f'図鑑の「{name}」を見ました。'
@@ -301,7 +310,7 @@ def build_one(c, all_c, posts):
 
     m = {
         'path': path, 'title': title, 'desc': desc, 'from': 'sea-life-page', 'og': hero['src'],
-        'ogAlt': hero['alt'], 'ogTitle': f'{name}｜三浦の海の生き物図鑑',
+        'ogAlt': hero['alt'], 'ogTitle': title,
         'ogType': 'article',
         '_ld': '\n'.join('  ' + l for l in ld.split('\n')),
         'extraHead': (f'  <link rel="preload" as="image" href="{hero["src"]}" fetchpriority="high">\n'
@@ -336,6 +345,7 @@ def build_one(c, all_c, posts):
 {chr(10).join(figs)}
           </div>
 ''' if figs else '')
+    caption = f'<figcaption>{esc(focus)}</figcaption>' if focus else ''
     body = f'''
   <main id="main">
 
@@ -354,7 +364,7 @@ def build_one(c, all_c, posts):
         </div>
       </div>
       <div class="sl-head__body">
-        <figure class="sl-head__photo"><img src="{hero['src']}" alt="{esc(hero['alt'])}" width="{hero['w']}" height="{hero['h']}" fetchpriority="high" decoding="async"></figure>
+        <figure class="sl-head__photo"><img src="{hero['src']}" alt="{esc(hero['alt'])}" width="{hero['w']}" height="{hero['h']}" fetchpriority="high" decoding="async">{caption}</figure>
         <div class="sl-head__text">
           <p class="sl-head__lead" style="margin-bottom:.6rem"><b>ひとことで：</b>{esc(one_line(c))}</p>
           <p class="sl-head__lead">{esc(c['description'])}</p>
@@ -493,7 +503,8 @@ def build_one(c, all_c, posts):
         <div class="sec-head">
           <span class="h-label">Diving <small>会いに行く</small></span>
           <h2 id="go-title" class="h-title">この海で、<span class="nw">潜るには？</span></h2>
-          <p class="h-lead">見たい生き物がいれば、名前と潜った経験をお知らせください。季節や海況によって、出会える生き物は変わります。</p>
+          <p class="h-lead">{esc(name)}を探してみたい方は、潜った経験と希望の時期をお知らせください。出会える生き物は季節や海況によって変わります。</p>
+          <p class="mt-1"><a class="link-arrow" href="{point}">{point_name}のポイントマップを見る</a></p>
         </div>
         <div class="grid grid--3">
           <a class="card" href="/license/">
@@ -508,11 +519,11 @@ def build_one(c, all_c, posts):
           </a>
           <a class="card" href="/fun-diving/">
             <span class="tag">ライセンスを取ったばかりの方も</span>
-            <h3>ファンダイビング<small>城ヶ島ビーチ2本・器材持参¥13,200</small></h3>
+            <h3>ファンダイビング<small>{plan}</small></h3>
             <span class="go">ビーチとボートの違いを見る</span>
           </a>
         </div>
-        <p class="note mt-1">料金はすべて税込です。ライセンス講習は実技2日分のレンタル器材込み。フルレンタルの場合、リフレッシュは¥25,300、ビーチ2本は¥18,700です。</p>
+        <p class="note mt-1">料金はすべて税込です。ライセンス講習は実技2日分のレンタル器材込み。フルレンタルの場合、リフレッシュは¥25,300、{rental}です。</p>
         <p class="sec-foot"><a class="link-arrow" href="/trial-diving/">一度試したい方は半日の体験ダイビングへ</a><a class="link-arrow" href="/sea-conditions/">月別の水温と透明度を見る</a></p>
       </div>
     </section>
@@ -540,7 +551,12 @@ def index_section(all_c):
         groups.setdefault(x['category'], []).append(x)
     parts = []
     for cat, xs in groups.items():
-        links = '\n'.join(f'            <li><a href="/sea-life/{x["id"]}/">{esc(x["name_ja"])}</a></li>' for x in xs)
+        links = []
+        for x in xs:
+            focus = PHOTO_NOTES.get(x['id'], {}).get('focus')
+            cue = f'<small>{esc(focus)}</small>' if focus else ''
+            links.append(f'            <li><a href="/sea-life/{x["id"]}/">{esc(x["name_ja"])}{cue}</a></li>')
+        links = '\n'.join(links)
         parts.append(f'''        <details class="sl-index__group">
           <summary><h3>{esc(cat)}（{len(xs)}種）</h3></summary>
           <ul>
@@ -553,7 +569,7 @@ def index_section(all_c):
         <div class="sec-head">
           <span class="h-label">Index <small>名前の一覧</small></span>
           <h2 id="sealife-index-title" class="h-title">名前の一覧から探す<span class="nw">（{len(all_c)}種）</span></h2>
-          <p class="h-lead">分類を開くと名前が並びます。1種ずつ、写真・大きさ・季節・見つけ方のコツをまとめたページがあります。</p>
+          <p class="h-lead">分類を開くと、名前と見どころが並びます。気になる生き物を選ぶと、写真や大きさ、三浦で見られる季節が分かります。</p>
         </div>
         <div class="sl-index__grid">
 {chr(10).join(parts)}

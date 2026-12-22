@@ -3,7 +3,7 @@
     "@type": "Article",
     "@id": "https://miura-diving.com/beginner-guide/#article",
     "headline": "ダイビング初心者ガイド｜始め方・費用・体験とライセンスの違い",
-    "description": "これからダイビングを始める初心者の方へ。体験ダイビングとライセンス取得（PADIオープンウォーター）の違い、費用、日数、持ち物、泳げない・一人参加・年齢などのよくある不安を、神奈川・三浦のPADIコースディレクターがまとめたガイドです。",
+    "description": "これからダイビングを始める初心者の方へ。体験ダイビングとライセンス取得（PADIオープンウォーター）の違い、初年度と取得後の年間費用の試算、日数、持ち物、泳げない・一人参加・年齢などのよくある不安を、神奈川・三浦のPADIコースディレクターがまとめたガイドです。",
     "url": "https://miura-diving.com/beginner-guide/",
     "mainEntityOfPage": {"@id": "https://miura-diving.com/beginner-guide/#webpage"},
     "inLanguage": "ja",
@@ -11,7 +11,7 @@
       "https://miura-diving.com/image/og-beginner-guide.jpg",
       "https://miura-diving.com/image/sub/beginner-hero-1600.webp"
     ],
-    "dateModified": "2026-10-09",
+    "dateModified": "2026-12-22",
     "author": {
       "@type": "Person",
       "@id": "https://miura-diving.com/instructor/#person",
