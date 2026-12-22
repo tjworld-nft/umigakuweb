@@ -26,6 +26,7 @@ EXAMPLES = {
     'beginner-guide/': {OWD_RENTAL + 3 * BEACH_RENTAL, 3 * BEACH_RENTAL, 3 * 13200},
     'trial-diving/': {19800 + OWD_RENTAL},
     'license/': {OWD_RENTAL + BEACH_RENTAL},
+    'refresh/': {19800 - 13200 + 5500},  # 回数券1回分を充当し、器材をフルレンタルする日の支払額
 }
 # /gear/ のメーカー希望小売価格・公式工賃（FACTS.md「器材の販売」。/gear/ だけで通す＝ほかのページに出たら今までどおり WARN）
 PRICES_GEAR = {
