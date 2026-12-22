@@ -1,0 +1,116 @@
+<header class="top">
+  <a class="brand" href="/kaisuken/"><small>三浦 海の学校</small><b>海の回数券</b></a>
+  <button class="btn btn-line btn-small" id="logout" type="button" hidden>ログアウト</button>
+</header>
+
+<main class="page">
+  <noscript><p class="box">この画面を使うには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
+
+  <div class="problem" id="problem" hidden>
+    <p id="problem-text" role="alert"></p>
+    <button class="btn btn-main" id="reload" type="button">最新の状態を読み込む</button>
+  </div>
+  <p class="notice" id="notice" role="status" tabindex="-1"></p>
+
+  <p class="loading" id="loading-view" hidden>読み込んでいます…</p>
+
+  <!-- ログイン -->
+  <section class="login" id="login-view" aria-labelledby="login-title" hidden>
+    <div class="cover">
+      <img src="/image/kaisuken/four-dives-768.webp" width="768" height="512" alt="">
+      <p>あと何回、<br>潜れるかな。</p>
+    </div>
+    <div class="box">
+      <h1 id="login-title" tabindex="-1">回数券をひらく</h1>
+      <div id="demo-login"></div>
+      <form id="login-form" method="post">
+        <fieldset class="plain" id="login-fields">
+          <p id="login-lead"></p>
+          <label for="login-email">メールアドレス</label>
+          <input id="login-email" type="email" autocomplete="email" maxlength="254" required>
+          <div id="password-row" hidden>
+            <label for="login-password">店舗のパスワード</label>
+            <input id="login-password" type="password" autocomplete="current-password">
+          </div>
+          <button class="btn btn-main btn-wide" type="submit">確認コードを受け取る</button>
+        </fieldset>
+      </form>
+      <p class="switch"><a id="login-switch" href="#staff">店舗の方はこちら</a></p>
+    </div>
+  </section>
+
+  <!-- 確認コード -->
+  <section class="box narrow" id="verify-view" aria-labelledby="verify-title" hidden>
+    <h1 id="verify-title" tabindex="-1">確認コードを入力</h1>
+    <p>登録済みのメールアドレスには、6桁のコードが届きます。5分以内に入力してください。</p>
+    <form id="verify-form" method="post">
+      <label for="code">6桁の確認コード</label>
+      <input class="code" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="code-help" required>
+      <p class="small" id="code-help">届かないときは、迷惑メールと、お申し込み時のアドレスをご確認ください。</p>
+      <button class="btn btn-main btn-wide" type="submit">ひらく</button>
+      <button class="btn btn-line btn-wide" id="verify-cancel" type="button">中止して戻る</button>
+    </form>
+  </section>
+
+  <!-- お客様 -->
+  <section id="customer-view" aria-labelledby="customer-title" hidden>
+    <h1 id="customer-title" tabindex="-1">あなたの回数券</h1>
+    <div id="customer-passes"></div>
+    <div class="actions" id="customer-links"></div>
+    <ul class="rules">
+      <li>1回で、ビーチ2本。</li>
+      <li>使えるのは、1日1枚。</li>
+      <li>12回券なら、同じ日の追加ダイブ（ビーチ3本目）が4回分無料です。1日1枚まで、ボートは対象外です。</li>
+    </ul>
+    <p class="small">残り回数があるうちに買い足すと、有効な回数券の期限は新しい券と同じ日まで延びます。</p>
+    <div class="box notify" id="customer-notify"></div>
+  </section>
+
+  <!-- 店舗 -->
+  <section id="staff-view" aria-labelledby="staff-title" hidden>
+    <div class="staff-head">
+      <h1 id="staff-title" tabindex="-1">回数券の受付</h1>
+      <button class="btn btn-line btn-small" id="staff-refresh" type="button">更新</button>
+    </div>
+    <p class="warn" id="delivery" hidden></p>
+    <div id="exceptions"></div>
+    <div class="search">
+      <label for="search">お客様をさがす</label>
+      <input id="search" type="search" autocomplete="off" placeholder="名前・券番号・メール">
+      <p class="small" id="search-count" role="status"></p>
+    </div>
+    <ul class="list" id="staff-passes"></ul>
+
+    <details class="box issue" id="issue">
+      <summary>現金・銀行振込の券を発券する</summary>
+      <p class="warn">カード払いの券は自動で発券されます。ここでは発券しないでください。</p>
+      <form id="issue-form" method="post">
+        <label for="issue-name">お名前</label>
+        <input id="issue-name" type="text" autocomplete="off" maxlength="80" required>
+        <label for="issue-email">ご本人専用のメールアドレス</label>
+        <input id="issue-email" type="email" autocomplete="off" maxlength="254" required>
+        <fieldset class="choices">
+          <legend>券の種類</legend>
+          <label><input type="radio" name="plan" value="3" required><span>3回券<small>36,000円</small></span></label>
+          <label><input type="radio" name="plan" value="6"><span>6回券<small>69,000円</small></span></label>
+          <label><input type="radio" name="plan" value="12"><span>12回券<small>138,000円</small></span></label>
+        </fieldset>
+        <fieldset class="choices">
+          <legend>入金済みのお支払い</legend>
+          <label><input type="radio" name="payment" value="cash" required><span>現金</span></label>
+          <label><input type="radio" name="payment" value="bank"><span>銀行振込</span></label>
+        </fieldset>
+        <label for="issue-date">入金日</label>
+        <input id="issue-date" type="date" required>
+        <label for="issue-receipt">店の受領番号</label>
+        <input id="issue-receipt" type="text" autocomplete="off" maxlength="64" required>
+        <button class="btn btn-main btn-wide" type="submit">内容を確認する</button>
+      </form>
+    </details>
+  </section>
+</main>
+
+<dialog class="sheet" id="dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title" tabindex="-1" autofocus></h2>
+  <div id="dialog-body"></div>
+</dialog>
