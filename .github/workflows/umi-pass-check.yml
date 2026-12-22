@@ -1,0 +1,90 @@
+name: 海の回数券 自動点検
+
+on:
+  schedule:
+    - cron: '37 20 * * *'  # 日本時間 05:37
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/umi-pass-check.yml'
+      - '.agents/umi-wallet/**'
+      - 'kaisuken/**'
+      - 'fun-diving/index.html'
+      - 'refresh/index.html'
+      - 'image/kaisuken/**'
+      - 'css/**'
+      - 'js/**'
+  workflow_run:
+    workflows: ['Deploy to Server via FTP']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  production:
+    name: 本番の匿名閲覧
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+       && github.event.workflow_run.event == 'push'
+       && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      # Use trusted main only. Never load a PR's artifacts, code or cache in this job.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.agents/umi-wallet/monitor/
+            /kaisuken/
+            /fun-diving/index.html
+            /refresh/index.html
+            /css/
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: 公開ファイル・未ログイン時の保護設定
+        run: node .agents/umi-wallet/monitor/public.cjs
+
+  sandbox:
+    name: 画面・認証・台帳のテスト
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .agents/umi-wallet/monitor
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.agents/umi-wallet/
+            /kaisuken/
+            /refresh/index.html
+            /fun-diving/index.html
+            /css/
+            /js/
+            /image/kaisuken/
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: 日本語フォント・PHP・テスト用ブラウザ
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk php8.3-cli php8.3-mbstring php8.3-sqlite3
+          sudo update-alternatives --set php /usr/bin/php8.3
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: 架空の会員で点検
+        run: npm test
