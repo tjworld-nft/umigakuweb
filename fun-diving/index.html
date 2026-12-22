@@ -37,7 +37,7 @@
   <link rel="preload" as="image" href="/image/sub/fun-hero-800.webp" imagesrcset="/image/sub/fun-hero-800.webp 800w, /image/sub/fun-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
   <link rel="stylesheet" href="/css/page.css?v=2026122001">
-
+  <link rel="stylesheet" href="/css/fun-pass.css?v=2026122201">
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -245,7 +245,7 @@
             "name": "まとめて買うと安くなりますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "なります。城ヶ島のビーチ2本を先にまとめて買う海の回数券があります。3回券 ¥36,000（1回あたり ¥12,000）、6回券 ¥69,000・12回券 ¥138,000（1回あたり ¥11,500）で、通常は1回 ¥13,200 です（いずれも税込・レンタル器材別）。期限は買った日から1年、月に何回でも使えます（1日に使えるのは1枚）。ボートの日とリフレッシュの日は、差額のお支払いで使えます。"
+              "text": "なります。城ヶ島のビーチ2本を先にまとめて買う海の回数券があります。3回券 ¥36,000（1回あたり ¥12,000）、6回券 ¥69,000・12回券 ¥138,000（1回あたり ¥11,500）で、通常は1回 ¥13,200 です（いずれも税込・レンタル器材別）。12回券には、ビーチの3本目に使える無料券が4枚つきます（回数券を使う日に1日1枚）。期限は買った日から1年、月に何回でも使えます（1日に使えるのは1枚）。ボートの日とリフレッシュの日は、差額のお支払いで使えます。"
             }
           },
           {
@@ -378,10 +378,19 @@
       </ul>
     </section>
 
+    <div class="h-wrap">
+      <a class="pass-ribbon" href="#kaisuken">
+        <span>海の回数券</span>
+        <strong><span class="nw">12回券なら</span><span class="nw">ビーチの3本目が4回分無料</span></strong>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+
     <nav class="lnav" aria-label="このページの目次" data-depth="18">
       <div class="lnav__in">
         <ul class="lnav__list">
           <li><a href="#plans">プランと料金</a></li>
+          <li><a href="#kaisuken">海の回数券</a></li>
           <li><a href="#refresh">ブランク明けの方</a></li>
           <li><a href="#points">潜る場所</a></li>
           <li><a href="#creatures">会える生き物</a></li>
@@ -412,6 +421,7 @@
             <span class="tag">はじめてのファンダイビングにも</span>
             <h3>ビーチダイビング<small>2ダイブ・城ヶ島</small></h3>
             <p class="price">¥13,200<small>税込・器材持参</small></p>
+            <a class="pass-price" href="#kaisuken">海の回数券なら1回 ¥11,500〜 ↓</a>
             <p>岸から歩いて海へ。ライセンスを取ったばかりの方にもおすすめです。フルレンタルなら2本で¥18,700です。</p>
             <dl>
               <div><dt>含むもの</dt><dd>ガイド・タンク・ウエイト・施設使用料</dd></div>
@@ -448,13 +458,39 @@
         </div>
 
         <!-- 海の回数券（/kaisuken/）の案内。値段の正本は .agents/kaisuken-campaign.md -->
-        <div class="deal" id="kaisuken">
-          <div class="deal__big"><small>回数券なら 1回</small><b>¥12,000〜</b></div>
-          <div>
-            <h3>次の海を、先に持っておく。<span class="nw">「海の回数券」</span></h3>
-            <p>ファンダイビングを、先にまとめて買う券です。ビーチ2本の券が、3回券 ¥36,000・6回券 ¥69,000・12回券 ¥138,000（税込・期限は買った日から1年）。ボートの日は、差額で使えます。<a class="link-arrow" href="/kaisuken/">海の回数券を見る</a></p>
+        <section class="dpass" id="kaisuken" aria-labelledby="pass-title">
+          <div class="dpass__gift">
+            <div class="dpass__art">
+              <img src="/image/kaisuken/four-dives-768.webp"
+                srcset="/image/kaisuken/four-dives-768.webp 768w, /image/kaisuken/four-dives-1200.webp 1200w"
+                sizes="(min-width: 1180px) 627px, (min-width: 900px) 54vw, (min-width: 680px) 640px, calc(100vw - 40px)"
+                width="768" height="512" alt="金色の無料券を4枚掲げるクララ" loading="lazy" decoding="async">
+              <p class="dpass__message">
+                <span class="dpass__stamp">12回券限定</span>
+                <span class="dpass__third">ビーチの<br>3本目が</span>
+                <strong><b>4</b>回分無料</strong>
+              </p>
+            </div>
+            <div class="dpass__value">
+              <p>通常 ¥5,500 × 4回<span aria-hidden="true">＝</span><b>¥22,000<small>分</small></b></p>
+              <p><span>無料券は回数券を使う日に1日1枚。</span><span>ボートは対象外。</span></p>
+            </div>
           </div>
-        </div>
+          <div class="dpass__body">
+            <h3 id="pass-title">海の回数券</h3>
+            <p class="dpass__base">城ヶ島ビーチ2本<span>通常1回 <b>¥13,200</b></span></p>
+            <table aria-label="城ヶ島ビーチ2本の回数券料金">
+              <thead><tr><th scope="col">券の種類</th><th scope="col">購入金額</th><th scope="col">1回あたり</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="/kaisuken/#ticket-3">3回券<span aria-hidden="true">→</span></a></th><td>¥36,000</td><td>¥12,000</td></tr>
+                <tr><th scope="row"><a href="/kaisuken/#ticket-6">6回券<span aria-hidden="true">→</span></a></th><td>¥69,000</td><td>¥11,500</td></tr>
+                <tr><th scope="row"><a href="/kaisuken/#ticket-12">12回券<span aria-hidden="true">→</span></a><small>＋無料券4枚</small></th><td>¥138,000</td><td>¥11,500</td></tr>
+              </tbody>
+            </table>
+            <p class="dpass__note"><span>税込・器材レンタル別。</span><span>購入日から1年間有効。</span><span>他の割引との併用はできません。</span></p>
+            <a class="dpass__go" href="/kaisuken/#tickets">回数券の詳細と購入方法<span aria-hidden="true">→</span></a>
+          </div>
+        </section>
 
         <h3 class="h-title mt-2" style="font-size:clamp(1.2rem,2.8vw,1.5rem)">器材持参とフルレンタルの料金</h3>
         <ul class="eg" role="list">
@@ -767,7 +803,7 @@
           </details>
           <details class="faq-item">
             <summary>まとめて買うと安くなりますか？</summary>
-            <div class="faq-answer">なります。城ヶ島のビーチ2本を先にまとめて買う<a href="/kaisuken/">海の回数券</a>があります。3回券 ¥36,000（1回あたり ¥12,000）、6回券 ¥69,000・12回券 ¥138,000（1回あたり ¥11,500）で、通常は1回 ¥13,200 です（いずれも税込・レンタル器材別）。期限は買った日から1年、月に何回でも使えます（1日に使えるのは1枚）。ボートの日とリフレッシュの日は、差額のお支払いで使えます。</div>
+            <div class="faq-answer">なります。城ヶ島のビーチ2本を先にまとめて買う<a href="/kaisuken/">海の回数券</a>があります。3回券 ¥36,000（1回あたり ¥12,000）、6回券 ¥69,000・12回券 ¥138,000（1回あたり ¥11,500）で、通常は1回 ¥13,200 です（いずれも税込・レンタル器材別）。12回券には、ビーチの3本目に使える無料券が4枚つきます（回数券を使う日に1日1枚）。期限は買った日から1年、月に何回でも使えます（1日に使えるのは1枚）。ボートの日とリフレッシュの日は、差額のお支払いで使えます。</div>
           </details>
           <details class="faq-item">
             <summary>冬もファンダイビングはできますか？</summary>
