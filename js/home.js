@@ -47,6 +47,16 @@
     });
   })();
 
+  /* 海の福袋 2027：期間の中で、売り場が「販売中」と答えた時だけ、トップに入口を出す（答えが無ければ出さない） */
+  (function sea27() {
+    var el = $('#sea27-shop');
+    if (!el || ymd(jstNow()) < el.getAttribute('data-from') || !window.fetch) return;
+    fetch('/fukubukuro/api.php?a=sale', { cache: 'no-store', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && (d.data || d).selling === true) el.hidden = false; })
+      .catch(function () {});
+  })();
+
   /* ==========================================================================
      2. トースト（「コピーしました」）
      ========================================================================== */
