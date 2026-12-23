@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
   <link rel="stylesheet" href="/css/page.css?v=2026122001">
   <link rel="stylesheet" href="/css/sea-life.css?v=20261114">
-  <link rel="stylesheet" href="/css/sea-life-doku.css?v=20261205">
+  <link rel="stylesheet" href="/css/sea-life-doku.css?v=20261224">
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/sea-life/doku/#breadcrumb"
         },
-        "dateModified": "2026-12-05",
+        "dateModified": "2026-12-24",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-sea-life-doku.jpg"
@@ -414,7 +414,7 @@
         </div>
 
         <h3 class="sl-sub">体に、毒をためているウミウシ</h3>
-        <div class="grid grid--3 sl-cards dk-cards">
+        <div class="grid sl-cards dk-cards dk-cards--one">
           <a class="card sl-card" href="/sea-life/koibo-umiushi/">
             <span class="card__img"><img src="/image/fish/web/koiboumiushi.webp" alt="赤っぽい岩の上の、イボのような突起が並ぶコイボウミウシ（三浦の海で撮影）" width="1200" height="900" loading="lazy" decoding="async"></span>
             <span class="tag dk-tag dk-tag--tame">体に毒</span>
@@ -506,7 +506,7 @@
             <div><b>浮いたまま、止まる</b><span>中性浮力（浮きも沈みもしない状態）なら、底につかずに見られます。</span></div>
           </li>
           <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#E6F3F1"/><path d="M14 30c3-8 7-12 10-12s7 4 10 12" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/><path d="M22 34h4" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/><path d="M33 15v6m-3-3h6" stroke="#D12F6A" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#E6F3F1"/><path d="M20 38V25c0-5 3-9 7-12 4 0 9 3 11 8 2 6 1 12-1 17z" fill="#C9A56A" stroke="#8A6A34" stroke-width="2" stroke-linejoin="round"/><ellipse cx="29" cy="28" rx="6" ry="5" fill="#1E3A44"/><path d="M6 28h15m-4-4 4 4-4 4" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20l10 16M18 20L8 36" stroke="#D12F6A" stroke-width="2.5" stroke-linecap="round"/></svg>
             <div><b>すき間に手を入れない</b><span>ウツボやネコザメは、岩のすき間や穴の中にいます。</span></div>
           </li>
         </ul>
@@ -529,14 +529,17 @@
           <li><span><b>何に刺されたか</b>を、分かる範囲で伝える</span></li>
           <li><span><b>医療機関で</b>、手当てを受ける</span></li>
         </ol>
-        <div id="sources" class="dk-src">
+        <details id="sources" class="fold">
+          <summary>資料に書かれている手当ての例<small>（出どころ）</small></summary>
+          <div class="fold__body dk-src">
           <p>公的な資料には、ゴンズイ・ミノカサゴに刺されたとき、湯に患部をつけると痛みがある程度やわらぐことがあり、痛みが続くときは医療機関で手当てを受けるように、と書かれています。
             <cite>葉山町「海の危険な生物」（2013年・<a href="https://www.town.hayama.lg.jp/material/files/group/23/44778810.pdf" target="_blank" rel="noopener">PDF</a>）</cite></p>
           <p>オコゼに刺された例では、傷口を洗い、43℃前後のお湯に30〜90分つけ、病院で治療を受ける、という応急処置の例が示されています。
             <cite>海上保安庁 第九管区海上保安本部「海の安全情報」2023年8月号（<a href="https://www.kaiho.mlit.go.jp/09kanku/safety_news/202308.pdf" target="_blank" rel="noopener">PDF</a>）</cite></p>
           <p>アカエイの尾のとげは太く長く、かえしがあり、刺されると強い痛みが長く続くとされ、痛みが続くときは医療機関で手当てを受けるように、と書かれています。
             <cite>葉山町「海の危険な生物」（2013年・<a href="https://www.town.hayama.lg.jp/material/files/group/23/44778810.pdf" target="_blank" rel="noopener">PDF</a>）</cite></p>
-        </div>
+          </div>
+        </details>
         <p class="dk-note">このページは手当ての方法を決めるものではありません。体のことは、医師の判断にしたがってください。</p>
       </div>
     </section>
@@ -648,20 +651,6 @@
             <p>うさぎみたい・青・緑・白。19種を色と形で。</p>
             <span class="go">ウミウシを見る</span>
           </a>
-          <a class="card" href="/glossary/">
-            <span class="card__img"><img src="/image/sub/owd-skill-960.webp" alt="水中で空気を分け合う練習をする2人のダイバー" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="tag">用語集</span>
-            <h3>ダイビング用語集</h3>
-            <p>中性浮力・耳抜き・安全停止など69語を、やさしく。</p>
-            <span class="go">用語集を見る</span>
-          </a>
-          <a class="card" href="/diving-depth/">
-            <span class="card__img"><img src="/image/sub/descent-rope-960.webp" alt="ブイから伸びるロープをつたって潜っていくダイバー" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="tag">深さ</span>
-            <h3>何メートルまで潜れる？</h3>
-            <p>18m・30m・40m。深さで変わることを1枚の図で。</p>
-            <span class="go">深さの話を読む</span>
-          </a>
           <a class="card" href="/beginner-guide/">
             <span class="card__img"><img src="/image/sub/beginner-hero-800.webp" alt="はじめてダイビングをする人と、そばで見守るインストラクター" width="800" height="600" loading="lazy" decoding="async"></span>
             <span class="tag">はじめての方</span>
@@ -670,6 +659,7 @@
             <span class="go">初心者ガイドを読む</span>
           </a>
         </div>
+        <p class="dk-note">言葉の意味は<a href="/glossary/">ダイビング用語集</a>で、深さの話は<a href="/diving-depth/">何メートルまで潜れる？</a>で読めます。</p>
       </div>
     </section>
 
@@ -687,7 +677,7 @@
     <section id="contact" class="ask" aria-labelledby="ask-title">
       <div class="h-wrap">
         <span class="h-label">Contact <small>予約・相談</small></span>
-        <h2 id="ask-title">気になる生き物がいたら、<span class="nw">名前をひと言で。</span></h2>
+        <h2 id="ask-title"><span class="nw">気になる</span><span class="nw">生き物がいたら、</span><span class="nw">名前をひと言で。</span></h2>
         <p class="h-lead">「ミノカサゴを見てみたい」「クラゲが心配」。どんな所に、どう近づかずに見るかをお返事します。はじめての方の質問だけでも大丈夫です。</p>
 
         <div class="ask-grid">
@@ -710,6 +700,7 @@
           </div>
         </div>
 
+        <p class="ask-info" data-expires="2027-01-04"><span><svg aria-hidden="true"><use href="#i-cal"/></svg>12/28(月)〜1/3(日)はお休み。お返事は1/4(月)から順に</span></p>
         <p class="ask-info">
           <span><svg aria-hidden="true"><use href="#i-clock"/></svg>営業時間 9:00〜16:00（不定休）</span>
           <span><svg aria-hidden="true"><use href="#i-train"/></svg>京急三崎口駅から無料送迎（要予約）</span>

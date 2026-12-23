@@ -166,6 +166,11 @@ def check(name):
     for j in p.ld:
         try: json.loads(j)
         except Exception as e: ng.append(f'JSON-LD 壊れ: {e}')
+    # 画面の FAQ と、構造化データの FAQ の数（class より先に id を書くと build.py が拾えない）。
+    # class="faq-item mt-1" のような折りたたみは FAQ ではないので数えない
+    n_faq = len(re.findall(r'<details\b[^>]*\bclass="faq-item"', src))
+    n_ld = sum(j.count('"@type": "Question"') for j in p.ld)
+    if n_faq != n_ld and path: ng.append(f'FAQ の数が合わない: 画面 {n_faq} / 構造化データ {n_ld}')
     # リンク・画像
     for h in p.hrefs:
         if h.startswith('#'):

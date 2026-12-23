@@ -25,17 +25,25 @@
 .dk-dot--moshi { background: #6B7A86; }
 
 /* カード：名前の下に「毒のある所」と「いる所」 */
-.dk-cards .card p { margin: .45rem 0 0; font-size: .9rem; line-height: 1.75; }
+.dk-cards .card p { word-break: auto-phrase; margin: .45rem 0 0; font-size: .9rem; line-height: 1.75; }
 .dk-cards .card__img img { width: 100%; height: 100%; object-fit: cover; }
 .dk-facts { margin: .55rem 0 0; display: grid; gap: .3rem; }
 .dk-facts div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: .4rem; font-size: .85rem; line-height: 1.6; }
 .dk-facts dt { font-weight: 700; color: var(--text-sub); }
 .dk-facts dd { margin: 0; color: var(--text-dark); overflow-wrap: anywhere; word-break: auto-phrase; }
-/* スマホの2列カードでは、見出しの下に答えを置く（1文字ずつ折れないように） */
+/* スマホのカードは、写真が左・文が右の横長（1文字だけの行を作らない）。1枚だけのカードは、どの幅でも横長 */
 @media (max-width: 640px) {
+  .dk-cards.sl-cards { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .dk-cards .card { display: block; padding: .9rem 1rem .9rem calc(36% + .9rem); position: relative; overflow: hidden; }
+  .dk-cards .card .card__img { position: absolute; left: 0; top: 0; bottom: 0; width: 36%; margin: 0; aspect-ratio: auto; border-radius: 0; }
+  .dk-cards .card p { font-size: .88rem; line-height: 1.7; }
   .dk-facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .dk-facts dt { font-size: .78rem; }
-  .dk-cards .card p { font-size: .86rem; line-height: 1.7; }
+}
+@media (min-width: 641px) {
+  .dk-cards--one { grid-template-columns: minmax(0, 760px); }
+  .dk-cards--one .card { display: block; position: relative; overflow: hidden; padding: 1.4rem 1.4rem 1.4rem calc(42% + 1.4rem); min-height: 240px; }
+  .dk-cards--one .card .card__img { position: absolute; left: 0; top: 0; bottom: 0; width: 42%; margin: 0; aspect-ratio: auto; border-radius: 0; }
 }
 .dk-tag { border: 1px solid transparent; }
 .dk-cards .card .dk-tag--doku, .sec--soft .dk-cards .card .dk-tag--doku { color: #8A4A00; background: #FDF0DF; }
@@ -58,7 +66,7 @@
 .dk-steps b { color: var(--ink); }
 
 /* 公的な資料に書かれていること（出どころつき） */
-.dk-src { margin-top: 1.2rem; display: grid; gap: .6rem; }
+.dk-src { display: grid; gap: .6rem; }
 .dk-src p { margin: 0; padding: .9rem 1rem; border-left: 4px solid #BFD8E4; background: #F4F9FB; border-radius: 0 12px 12px 0; font-size: .92rem; line-height: 1.75; color: var(--text-dark); }
 .dk-src cite { display: block; margin-top: .25rem; font-style: normal; font-size: .82rem; color: var(--text-sub); }
 .dk-src cite a { color: var(--teal-ink); }
@@ -69,10 +77,16 @@
 .dk-other b { display: block; color: var(--ink); }
 @media (max-width: 640px) { .dk-other { grid-template-columns: 1fr; } }
 
-.dk-note { margin: 1.2rem 0 0; font-size: .85rem; line-height: 1.75; color: var(--text-sub); }
+.dk-note { max-width: 46em; margin: 1.2rem 0 0; font-size: .85rem; line-height: 1.75; color: var(--text-sub); }
 .dk-note a { color: var(--teal-ink); }
 
-/* 次に読む */
-.dk-reads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 900px) { .dk-reads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .dk-reads { grid-template-columns: 1fr; } }
+/* 次に読む：3枚。スマホは写真を小さくした横長 */
+@media (max-width: 640px) {
+  .dk-reads { gap: .8rem; }
+  .dk-reads .card { display: block; position: relative; overflow: hidden; padding: .9rem 1rem .9rem calc(36% + .9rem); }
+  .dk-reads .card .card__img { position: absolute; left: 0; top: 0; bottom: 0; width: 36%; margin: 0; aspect-ratio: auto; border-radius: 0; }
+  .dk-reads .card .card__img img { width: 100%; height: 100%; object-fit: cover; }
+  .dk-reads .card h3 { font-size: 1.02rem; word-break: auto-phrase; }
+  .dk-reads .card .tag { margin-bottom: .35rem; }
+  .dk-reads .card .go { display: block; padding-top: .4rem; }
+}
