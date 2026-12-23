@@ -5,7 +5,7 @@ pages/<name>.html（本文の断片＋先頭のMETA JSON）と pages/<name>.ld.j
 完成した静的HTMLをサイトの worktree に書き出す。
 使い方: python3 build.py license fun-diving ...   （引数なしなら pages/ の全部）
 """
-import html, json, os, re, sys
+import datetime, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGES = os.path.join(os.path.dirname(HERE), 'pages')
@@ -16,6 +16,8 @@ PAGE_CSS_V = '2026122001'
 PAGE_JS_V = '2026122001'
 STYLE_V = '2026111501'
 MAIN_JS_V = '2026121404'  # js/main.js（全ページ共通）。直したら、ここと main.js の中の ASSET_V、手書きのページの ?v= も上げる
+# 年末年始のお知らせ（相談の帯の1行）。until になると page.js が画面から外し、その日より後の組み立てでは書き出さない
+HOLIDAY = {'until': '2027-01-04', 'text': '12/28(月)〜1/3(日)はお休み。お返事は1/4(月)から順に'}
 MODIFIED = '2026-09-27'  # 断片の META に modified があればそちらを使う
 
 SPRITE = '''  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -216,6 +218,10 @@ def ask(m):
     # 帯の2つの固定の文は、META の ask.lineNote / ask.cancel で、ページごとに上書きできる（HTML可。省略すれば下の既定の文）
     line_note = a.get('lineNote', '友だち追加して、ひと言送るだけ。<br>「空いている日を知りたい」などでOKです。')
     cancel = a.get('cancel', 'キャンセルは前日17時まで無料')
+    holiday = ''
+    if datetime.date.today().isoformat() < HOLIDAY['until']:
+        holiday = f'''        <p class="ask-info" data-expires="{HOLIDAY['until']}"><span><svg aria-hidden="true"><use href="#i-cal"/></svg>{HOLIDAY['text']}</span></p>
+'''
     return f'''
     <!-- ============================================================
          CONTACT — いちばん深いところ（予約・相談）
@@ -246,7 +252,7 @@ def ask(m):
           </div>
         </div>
 
-        <p class="ask-info">
+{holiday}        <p class="ask-info">
           <span><svg aria-hidden="true"><use href="#i-clock"/></svg>営業時間 9:00〜16:00（不定休）</span>
           <span><svg aria-hidden="true"><use href="#i-train"/></svg>京急三崎口駅から無料送迎（要予約）</span>
           <span><svg aria-hidden="true"><use href="#i-pin"/></svg>開催場所・集合場所はご予約時にご案内</span>
