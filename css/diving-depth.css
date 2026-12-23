@@ -61,7 +61,7 @@
   .dp-fig { padding: .7rem .15rem .8rem; border-radius: 18px; }
   .dp-fig figcaption { padding: 0 .6rem; }
   /* 図はスマホで約0.93倍に縮むので、小さい文字を大きめに指定して12px以上に */
-  .dp-ruler .dp-s { font-size: 13.5px; }
+  .dp-ruler .dp-s { font-size: 14px; }
   .dp-ruler .dp-l2 { font-size: 14px; }
   .dp-ruler .dp-n { font-size: 14px; }
   .dp-grid { grid-template-columns: 1fr; }
@@ -96,4 +96,8 @@
 
 @media (max-width: 999px) {
   .dp-scale { grid-template-columns: 1fr; }
+}
+/* せまいスマホ（320〜374px）：図だけ左右に広げて、図の文字を12px以上にする（2026-12-24） */
+@media (max-width: 374px) {
+  .dp-fig { width: calc(100% + 2rem); max-width: none; margin-inline: -1rem; padding-inline: 0; }
 }
