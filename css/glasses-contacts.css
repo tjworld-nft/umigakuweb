@@ -1,32 +1,36 @@
 /* /glasses-contacts/ だけの見た目（page.css の部品で足りない所だけ）2026-12-19
    クラス名は gc- で始める（.fa- は全ページ共通のアイコンの名前なので使わない） */
 
-/* 3つの方法のカード */
-.gc-ways { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
-.gc-way { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 1rem 1.05rem 1.05rem; }
-.gc-way--hl { border-color: var(--teal-ink); box-shadow: 0 0 0 2px rgba(15, 118, 110, .12); }
-.gc-way__ic { display: block; width: 64px; height: 40px; margin-bottom: .5rem; }
-.gc-way h3 { font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.45; margin: 0 0 .35rem; }
-.gc-way p { font-size: .95rem; line-height: 1.8; }
-.gc-tbl tbody th { white-space: normal; min-width: 7.5em; }
+/* 3つの方法：表ひとつにまとめる（スマホは1つの方法＝1枚のカード） */
+.gc-tbl { table-layout: fixed; }
+.gc-tbl thead th:first-child { width: 18%; }
+.gc-tbl tbody th { white-space: normal; line-height: 1.5; font-size: 1rem; }
+.gc-tbl tbody th > span { display: block; }
+.gc-tbl td { line-height: 1.75; word-break: auto-phrase; }
+.gc-way__ic { display: block; flex: none; width: 58px; height: 36px; margin-bottom: .4rem; }
 
-/* コンタクトの5つの注意 */
-.gc-steps { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
-.gc-steps li { position: relative; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 1rem .95rem 1rem; }
-.gc-steps h3 { font-size: 1rem; font-weight: 700; color: var(--ink); line-height: 1.45; margin: 0 0 .35rem 2.2rem; min-height: 1.8rem; display: flex; align-items: center; }
-.gc-steps p { font-size: .93rem; line-height: 1.75; }
-.gc-steps__no { position: absolute; left: .9rem; top: .95rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--teal-ink); color: #fff; font-family: var(--ff-accent); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: .9rem; }
-.gc-steps li:nth-child(2) { border-color: var(--coral-ink); box-shadow: 0 0 0 2px rgba(209, 47, 106, .12); }
-.gc-steps li:nth-child(2) .gc-steps__no { background: var(--coral-ink); }
+/* コンタクトの注意：大事な2つ＋準備の短い一覧 */
+.gc-sub { font-size: 1.12rem; font-weight: 700; color: var(--ink); line-height: 1.5; margin: 1.6rem 0 .7rem; }
+.gc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.gc-steps li { background: #fff; border: 2px solid var(--coral-ink); border-radius: 18px; padding: 1.1rem 1.2rem; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .4rem .7rem; align-items: center; }
+.gc-steps h4 { font-size: 1.18rem; font-weight: 700; color: var(--ink); line-height: 1.4; margin: 0; }
+.gc-steps p { grid-column: 1 / -1; font-size: .95rem; line-height: 1.8; }
+.gc-steps__no { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--coral-ink); color: #fff; font-family: var(--ff-accent); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+.gc-prep { list-style: none; margin: 0; padding: 0 1.2rem; background: #fff; border: 1px solid var(--border); border-radius: 18px; }
+.gc-prep li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: .1rem 1rem; padding: .8rem 0; font-size: .95rem; line-height: 1.75; }
+.gc-prep li + li { border-top: 1px solid var(--border); }
+.gc-prep b { color: var(--ink); }
+.gc-prep a { color: var(--teal-ink); }
 
 /* 水中の見え方の図 */
-.gc-fig { margin: 0 auto; max-width: 720px; }
+.gc-view { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 420px); gap: 1.6rem; align-items: center; }
+.gc-fig { margin: 0; }
 .gc-svg { display: block; width: 100%; height: auto; }
-.gc-svg .gc-h { font-size: 17px; font-weight: 700; fill: #12343D; }
-.gc-svg .gc-k { font-size: 15px; font-weight: 700; fill: #0F766E; }
-.gc-svg .gc-s { font-size: 15px; fill: #2F4A55; }
+.gc-svg .gc-h { font-size: 14px; font-weight: 700; fill: #12343D; }
+.gc-svg .gc-k { font-size: 12px; font-weight: 700; fill: #0F766E; }
+.gc-svg .gc-s { font-size: 12px; fill: #2F4A55; }
 .gc-fig figcaption { font-size: .82rem; line-height: 1.7; color: var(--text-sub); margin-top: .6rem; }
-.gc-tip { max-width: 720px; margin: 1rem auto 0; font-size: 1rem; line-height: 1.85; background: #fff; border-left: 4px solid var(--teal-ink); border-radius: 12px; padding: .9rem 1.1rem; }
+.gc-tip { margin: 0; font-size: 1rem; line-height: 1.85; background: #fff; border-left: 4px solid var(--teal-ink); border-radius: 12px; padding: .9rem 1.1rem; }
 
 /* 度付きマスク：借りる・作る */
 .gc-mask { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -44,15 +48,27 @@
 .mid-cta__btns { display: flex; flex-wrap: wrap; gap: .6rem; }
 .mid-cta__btns a { min-height: 48px; }
 
-@media (max-width: 1099px) {
-  .gc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gc-steps li:last-child { grid-column: span 2; }
-}
 @media (max-width: 899px) {
-  .gc-ways { grid-template-columns: minmax(0, 1fr); }
+  .gc-view { grid-template-columns: minmax(0, 480px); justify-content: center; gap: 1rem; }
 }
 @media (max-width: 640px) {
-  .gc-steps { grid-template-columns: minmax(0, 1fr); }
-  .gc-steps li:last-child { grid-column: auto; }
+  .gc-steps { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .gc-prep { padding: 0 1rem; }
+  .gc-prep li { grid-template-columns: minmax(0, 1fr); }
   .gc-mask { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .mid-cta__btns, .mid-cta__btns a { width: 100%; justify-content: center; }
+  .mid-cta__btns .btn-line { font-size: .92rem; padding-inline: .7rem; }
+  /* 図はスマホで縮むので、文字は大きめに指定する */
+  .gc-svg .gc-h { font-size: 17px; }
+  .gc-svg .gc-k, .gc-svg .gc-s { font-size: 15px; }
+}
+@media (max-width: 340px) {
+  .gc-fig { margin-inline: -.6rem; }
+}
+/* page.css の「表をスマホで縦に積む」と同じ幅で、1つの方法を1列に */
+@media (max-width: 640px) {
+  .gc-tbl.tbl--stack tr { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .gc-tbl.tbl--stack tbody th { display: flex; align-items: center; gap: .8rem; font-size: 1.08rem; padding-bottom: .1rem; }
+  .gc-tbl .gc-way__ic { margin: 0; }
+  .gc-tbl.tbl--stack td:nth-of-type(1)::before { content: none; }
 }
