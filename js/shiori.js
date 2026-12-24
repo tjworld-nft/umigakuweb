@@ -47,8 +47,11 @@
   function jstToday() { var n = new Date(), j = new Date(n.getTime() + n.getTimezoneOffset() * 60000 + 9 * 3600000); return new Date(j.getFullYear(), j.getMonth(), j.getDate()); }
   var TODAY = jstToday();
 
+  /* 季節。生き物の写真（海の生き物図鑑の季節の印）を替える */
+  var SEASON = ['冬', '冬', '春', '春', '春', '夏', '夏', '夏', '秋', '秋', '秋', '冬'];
+
   /* ---------- えらんだこと（このタブの中だけ） ---------- */
-  function blank() { return { days: [], other: '', none: false, people: '', split: false, own: false }; }
+  function blank() { return { fish: [], days: [], other: '', none: false, people: '', split: false, own: false }; }
   function load() {
     var s = blank(), raw = null;
     try { raw = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
@@ -58,6 +61,7 @@
       s.other = isDay(raw.other) && raw.other >= min && !closed(raw.other) ? raw.other : '';
       s.none = !!raw.none && !s.days.length && !s.other;
       s.people = PEOPLE.indexOf(raw.people) >= 0 ? raw.people : '';
+      s.fish = (Array.isArray(raw.fish) ? raw.fish : []).filter(function (f) { return /^[ァ-ヶー]{2,14}$/.test(f); }).slice(0, 4);
       s.split = !!raw.split; s.own = !!raw.own;
     }
     return s;
@@ -206,13 +210,45 @@
     var hosts = $$('[data-sh-days]', root), noteField = $('[data-sh-note]', root);
     var peopleInputs = $$('input[data-sh-people]', root), splitInputs = $$('input[data-sh-split]', root), own = $('input[data-sh-own]', root);
     var titleEl = $('[data-sh-title]', root), bar = $('.mobile-cta-bar'), slip = $('.sh__slip', root);
+    var seen = { slip: false, cover: false, go: false }, coverGo = $('.sh-go', root);
+    var askLine = $('.ask [data-line-msg]'), askHint = $('.ask .hint q'), askForm = $('.ask .ask-form-btn');
+    var askMsg = askLine ? askLine.getAttribute('data-line-msg') : '', askHref = askForm ? askForm.getAttribute('href') : '';
+    /* 下の固定バー：表紙と申し込みの紙では引っこめる。ただし、日にちをえらんだのに緑のボタンが画面の外なら出す */
+    function barShow() {
+      if (!bar || !slip || !('IntersectionObserver' in window)) return;
+      var some = wanted(st).length > 0 || st.none;
+      bar.hidden = seen.slip || (seen.cover && !(some && coverGo && !seen.go));
+    }
     var exampleDay = (function () { var h = hosts[0], t = h ? tiles(h) : []; return t.length ? t[0].v : ''; })();
 
     function set(sel, text) { $$('[data-sh-' + sel + ']', root).forEach(function (e) { e.textContent = text; }); }
     function show(sel, on) { $$('[data-sh-' + sel + ']', root).forEach(function (e) { e.hidden = !on; }); }
 
+    /* 生き物：季節で写真を替える。丸を付けたものは、送る文に入る */
+    var fishBox = $('[data-sh-fishes]', root), fishSet = {}, fishNow = '';
+    if (fishBox) fishBox.getAttribute('data-sh-fishes').split('|').forEach(function (p) {
+      var a = p.split('=');
+      fishSet[a[0]] = a[1].split(',').map(function (x) { return x.split(':'); });
+    });
+    function season(k) {
+      if (!fishBox || !fishSet[k]) return;
+      var names = fishSet[k].map(function (f) { return f[1]; });
+      st.fish = st.fish.filter(function (f) { return names.indexOf(f) >= 0; });
+      set('season', k);
+      $$('.sh-fish', fishBox).forEach(function (l, n) {
+        var f = fishSet[k][n], i = $('input', l);
+        if (fishNow !== k) { $('img', l).src = '/image/shiori/ikimono-' + f[0] + '.webp'; $('b', l).textContent = f[1]; i.value = f[1]; }
+        i.checked = st.fish.indexOf(f[1]) >= 0;
+      });
+      fishNow = k;
+    }
+    function noteAll() {
+      var n = noteField ? noteField.value.trim() : '';
+      return (fishBox && st.fish.length ? st.fish.join('、') + 'に会えたら、うれしいです。' : '') + n;
+    }
+
     /* 日にちの札が無いページ（初心者ガイド）では、ほかのページでえらんだ日を文に入れない */
-    function letter() { return message(base, hosts.length ? st : Object.assign(blank(), { people: st.people }), two, noteField ? noteField.value : ''); }
+    function letter() { return message(base, hosts.length ? st : Object.assign(blank(), { people: st.people }), two, noteAll()); }
 
     function render(pop) {
       hosts.forEach(function (h) { h._sync(); });
@@ -240,9 +276,11 @@
         set('month', m + '月'); set('sea', String(Math.round(s[0]))); set('land', String(Math.round(s[1])));
         show('dry', dry); show('wet', !dry);
         show('warm', s[0] - s[1] >= 3);
+        season(SEASON[m - 1]);
       }
       show('go', picked || st.none);
-      set('go', picked ? dayText(first, two) + (w.length > 1 ? ' ほか' : '') + 'の空きを聞く' : 'まだ未定のまま、聞いてみる');
+      var which = w.length > 1 ? 'えらんだ' + w.length + 'つの' + (two ? '週末' : '日') : picked ? dayText(first, two) : '';
+      set('go', picked ? which + 'の空きを聞く' : 'まだ未定のまま、聞いてみる');
       /* おかね */
       var n = st.people ? PEOPLE.indexOf(st.people) + 1 : 1;
       var one = fee + (st.own ? 0 : rent * days);
@@ -251,10 +289,17 @@
       /* 申し込みの紙 */
       var text = letter();
       set('letter', text);
-      set('slip', picked ? dayText(first, two) + (w.length > 1 ? ' ほか' : '') + 'の空きを、聞く。' : '空きを、聞く。');
+      set('slip', picked ? which + 'の空きを、聞く。' : '空きを、聞く。');
       var go = '/contact/?from=' + encodeURIComponent(from) + '-shiori&category=' + encodeURIComponent(cat) + '#form';
       $$('[data-sh-form]', root).forEach(function (a) { a.setAttribute('href', go); });
       $$('[data-sh-talk]', root).forEach(function (a) { a.setAttribute('href', LINE_TALK + encodeURIComponent(text)); });
+      /* いちばん下の相談の帯にも、えらんだことを入れる（何もえらんでいなければ、元の文のまま） */
+      if (askLine) {
+        var some2 = text !== base;
+        askLine.setAttribute('data-line-msg', some2 ? text : askMsg);
+        if (askHint) askHint.textContent = some2 ? text.replace('\n', '') : askMsg;
+        if (askForm) askForm.setAttribute('href', some2 ? go : askHref);
+      }
       /* 下の固定バー */
       if (bar && slip) {
         if (!$('.bar-plan', bar)) {
@@ -266,13 +311,14 @@
           $('[data-bar-when]', bar).textContent = fixed; $('[data-bar-sum]', bar).textContent = root.getAttribute('data-bar-sub') || '';
           goA.textContent = root.getAttribute('data-bar-go'); goA.setAttribute('href', '#' + slip.id);
         } else {
-        $('[data-bar-when]', bar).textContent = picked ? dayText(first, two) + (w.length > 1 ? ' ほか' : '') : st.none ? '日にちは未定' : yen(one) + '（税込）';
+        $('[data-bar-when]', bar).textContent = picked ? which : st.none ? '日にちは未定' : yen(one) + '（税込）';
         $('[data-bar-sum]', bar).textContent = !some ? '器材レンタルも入った総額' : (st.people || '1名') + '　' + (n < 5 ? yen(one * n) : '1名 ' + yen(one));
         goA.textContent = some ? '空きを聞く' : '日にちをえらぶ';
         goA.setAttribute('href', some ? '#' + slip.id : '#hi');
         }
       }
       save(st);
+      barShow();
     }
 
     function changed(t) {
@@ -285,6 +331,12 @@
     peopleInputs.forEach(function (i) { i.addEventListener('change', function () { st.people = i.value; changed(i); }); });
     splitInputs.forEach(function (i) { i.addEventListener('change', function () { st.split = i.value === '1'; changed(i); }); });
     if (own) own.addEventListener('change', function () { st.own = own.checked; changed(own); });
+    if (fishBox) fishBox.addEventListener('change', function (e) {
+      var v = e.target.value;
+      st.fish = st.fish.filter(function (f) { return f !== v; });
+      if (e.target.checked) st.fish.push(v);
+      changed(e.target);
+    });
     if (noteField) noteField.addEventListener('input', function () { render(false); });
 
     /* LINE：文をコピーして、そのまま友だち追加のページを開く（リンクは止めない） */
@@ -301,10 +353,11 @@
       });
     });
     /* フォーム：ひとことは URL に残さず、タブの中で一度だけ渡す（js/contact.js が受け取る） */
-    $$('[data-sh-form]', root).forEach(function (a) {
+    $$('[data-sh-form]', root).concat(askForm ? [askForm] : []).forEach(function (a) {
       a.addEventListener('click', function () {
+        if (a === askForm && letter() === base) return;
         if (window.umiTap) window.umiTap('ask_form');
-        var n = noteField ? noteField.value.trim() : '';
+        var n = noteAll();
         try { sessionStorage.setItem('umi-shiori-note', JSON.stringify({ t: Date.now() + 600000, n: n.slice(0, 200), b: base })); } catch (e) {}
       });
     });
@@ -324,13 +377,13 @@
     });
     /* 表紙（日にちの札）と申し込みの紙が見えている間は、下の固定バーを引っこめる（同じボタンを重ねない） */
     if (bar && slip && 'IntersectionObserver' in window) {
-      var seen = new Map(), cover = $('.sh__cover', root);
-      bar.hidden = true;
+      var cover = $('.sh__cover', root);
+      seen.cover = !!cover; bar.hidden = true;
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
-        bar.hidden = !!(seen.get(slip) || (cover && seen.get(cover)));
+        es.forEach(function (e) { seen[e.target === slip ? 'slip' : 'cover'] = e.isIntersecting; }); barShow();
       }, { rootMargin: '-12% 0px -22% 0px' });
       io.observe(slip); if (cover) io.observe(cover);
+      if (coverGo) new IntersectionObserver(function (es) { seen.go = es[es.length - 1].isIntersecting; barShow(); }, { threshold: .8 }).observe(coverGo);
     }
     window.addEventListener('pageshow', function (e) { if (e.persisted) { st = Object.assign(st, load()); render(false); } });
     root.classList.add('is-ready');
