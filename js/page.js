@@ -17,8 +17,14 @@
   var hero = $('.ph');
 
   /* ---------- 固定ヘッダー／目次の高さを CSS に渡す（アンカーの着地位置に使う） ---------- */
+  /* 帯の余白は、ふわっと広がりながら付く（style.css の transition: all）。Safari では、その途中で測ると 33〜56px になり、
+     余白が変わっても ResizeObserver は動かないので、小さい数のまま残っていた。動きを止めてから測る */
   function measure() {
-    if (header) root.style.setProperty('--hdr', header.offsetHeight + 'px');
+    if (header) {
+      header.style.transition = 'none';
+      root.style.setProperty('--hdr', header.offsetHeight + 'px');
+      header.style.transition = '';
+    }
     if (lnav) root.style.setProperty('--lnav-h', lnav.offsetHeight + 'px');
   }
   measure();
