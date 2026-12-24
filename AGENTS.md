@@ -418,7 +418,7 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
 - 手書きの字体 `css/fonts/shiori-pen.woff2` は、Yusei Magic（SIL OFL）から**使う字だけ**を抜いた物（約27KB）。見出し・日付・金額の文を変えて字が足りないと、その字だけ別の書体になる。
   足し方は `.agents/apply-pages-2026-12/tools/font.sh`（このMacだけ・git外）。
 - `shiori.css`・`shiori.js`・`contact.js` を変えたら、原稿の `?v=` を上げて4ページを作り直す（サーバーは7日キャッシュ）。
-- ボタンを数える種類に `shiori`（きりとりの LINE）と `shiori_share`（しおりを送る）を足した（`contact/tap.php` の `TAP_KINDS`）。
+- ボタンを数える種類に `shiori`（札や人数をはじめてえらんだ・1回の訪問で1つ）と `shiori_share`（しおりを送る）を足した（`contact/tap.php` の `TAP_KINDS`）。きりとりの LINE は `js/main.js` が `line` で数える（`ask_line` は送らない＝2重にしない）。フォームへは `ask_form`。
 - **見た目の決まり**：枠で囲むのは「時間割・おかね・もしも」の3つだけ。ほかは題の下に線を1本。スマホは `.sh-leaf`（紙の切れ目とページの数）で4枚に分け、パソコンは見開き。花・貝・テープ・矢印・英語の判子などの飾りを足さない。
 - **折り返し**：Safari と Firefox は `word-break:auto-phrase` が効かないので、`js/shiori.js` の `phrase()` が言葉の切れ目に `<wbr>` を入れる。JS で文を書きかえる所には使わない。
 - iPhone は「ほかの日」のカレンダーを開いただけで今日を入れてくる。だから、今日の日付は受けとらない（札は明日から）。

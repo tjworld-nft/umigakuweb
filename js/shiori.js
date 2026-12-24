@@ -210,7 +210,7 @@
     else if (p) t = '人数は' + p + 'です。';
     if (two && st.split) t += wanted(st).length > 1 ? '2日は、この中で分けて受けたいです。' : '2日は、日を分けて受けたいです。';
     if (two && st.own) t += '自分の器材を使います。';
-    if (two && st.buddy && !st.own && st.people && st.people !== '1名') t += 'バディ割を使いたいです。';
+    if (two && st.buddy && !st.own && st.people === '2名') t += 'バディ割を使いたいです。';
     note = (note || '').replace(/\s+/g, ' ').trim();
     return base + t + (note ? '\n' + note : '');
   }
@@ -381,12 +381,12 @@
       }
       /* おかね */
       var n = st.people ? PEOPLE.indexOf(st.people) + 1 : 1;
-      var many = n > 1, pal = many && buddy && !st.own;
+      var many = n > 1, pal = n === 2 && buddy && !st.own;   /* バディ割は、2人の時だけ計算する（3人からは、お返事で） */
       if (!pal && !st.own) st.buddy = false;
       if (buddyIn) buddyIn.checked = !!(pal && st.buddy);
       var less = pal && st.buddy ? buddy : 0, one = fee + (st.own ? 0 : rent * days) - less;
       show('many', many); show('buddybox', !!pal); show('buddyrow', !!less);
-      set('rent', st.own ? '¥0' : yen(rent * days)); set('one', yen(one)); set('total', yen(one * n));
+      set('sumnote', st.own ? '講習費だけ（レンタルなし）' : 'レンタルも入った総額'); set('rent', st.own ? '¥0' : yen(rent * days)); set('one', yen(one)); set('total', yen(one * n));
       show('sum', many && n < 5); set('n', n + '人分'); show('five', n === 5);
       /* 申し込みの紙 */
       var text = letter();
@@ -416,7 +416,7 @@
           goA.textContent = root.getAttribute('data-bar-go'); goA.setAttribute('href', '#' + slip.id);
         } else {
         $('[data-bar-when]', bar).textContent = picked ? which : st.none ? '日にちは未定' : yen(one) + '（税込）';
-        $('[data-bar-sum]', bar).textContent = !some ? '器材レンタルも入った総額' : (st.people || '1名') + '　' + (n < 5 ? yen(one * n) : '1名 ' + yen(one));
+        $('[data-bar-sum]', bar).textContent = !some ? (st.own ? '講習費だけ（レンタルなし）' : '器材レンタルも入った総額') : (st.people || '1名') + '　' + (n < 5 ? yen(one * n) : '1名 ' + yen(one));
         goA.textContent = some ? '空きを聞く' : '日にちをえらぶ';
         goA.setAttribute('href', some ? '#' + slip.id : '#hi');
         }
@@ -466,7 +466,6 @@
     $$('[data-sh-line]', root).forEach(function (a) {
       a.addEventListener('click', function () {
         var text = HELLO + letter();
-        if (window.umiTap) window.umiTap('ask_line');
         cut(true);
         var after = function (ok) {
           sent = true; show('done', true); show('stamp', ok); show('copytext', !ok);
