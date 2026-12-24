@@ -1,0 +1,64 @@
+/* /sagami-bay/ だけの見た目（page.css の部品で足りない所だけ）2026-12-25 */
+
+/* 地図：絵の上に、線と文字の SVG を重ねる */
+.sb-fig { margin: 0 auto; max-width: 780px; background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: .8rem .8rem .9rem; }
+.sb-map { position: relative; border-radius: 14px; overflow: hidden; }
+.sb-map img { display: block; width: 100%; height: auto; }
+.sb-map svg { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--ff-body); }
+.sb-map text { font-size: 14px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: rgba(255, 255, 255, .92); stroke-width: 3.5px; stroke-linejoin: round; }
+.sb-map .sb-sea { fill: #fff; stroke: rgba(4, 38, 58, .8); }
+.sb-map .sb-big { font-size: 18px; }
+.sb-map .sb-land { fill: #5E4630; }
+.sb-map .sb-dot { fill: #fff; stroke: #183D52; stroke-width: 1.4; }
+.sb-map .sb-deep { fill: #FF5A5F; stroke: #fff; stroke-width: 1.6; }
+.sb-map path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sb-case { stroke: rgba(4, 38, 58, .75); stroke-width: 5; }
+.sb-l1 { stroke: #FFD84D; stroke-width: 2.8; }
+.sb-l2 { stroke: #fff; stroke-width: 2.4; stroke-dasharray: 7 5; }
+.sb-l3 { stroke: #FF9DA0; stroke-width: 2.6; }
+.sb-scale { stroke: #fff; stroke-width: 2; }
+.sb-fig figcaption { font-size: .8rem; line-height: 1.7; color: var(--text-sub); margin-top: .6rem; padding: 0 .3rem; }
+
+/* 線の見分け方と、海の色 */
+.sb-key { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .8rem 0 0; padding: 0 .3rem; font-size: .82rem; font-weight: 700; line-height: 1.6; color: var(--ink); }
+.sb-key li { display: flex; align-items: center; gap: .5rem; }
+.sb-key i { flex: none; width: 30px; height: 10px; border-radius: 5px; background: #0A3550; position: relative; }
+.sb-key i::after { content: ""; position: absolute; left: 4px; right: 4px; top: 3px; height: 4px; background: #FFD84D; }
+.sb-key .k2::after { background: repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 10px); }
+.sb-key .k3::after { background: #FF9DA0; }
+.sb-key .k4 { width: 12px; height: 12px; margin: 0 9px; border-radius: 50%; background: #FF5A5F; box-shadow: 0 0 0 1.5px #183D52; }
+.sb-key .k4::after { content: none; }
+.sb-bar { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; padding: 0 .3rem; font-size: .78rem; font-weight: 700; color: var(--text-sub); }
+.sb-bar i { flex: 1; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #CDF0F7 0%, #AAE2F0 2.5%, #68BEDC 10%, #2D8CBC 25%, #145C92 50%, #0C3A6A 75%, #082246 100%); }
+
+.sb-ans, .split__body > .sb-ans { font-size: 1.12rem; font-weight: 700; color: var(--ink); line-height: 1.65; margin-bottom: .6rem; }
+.sb-tbl { margin-top: 1.4rem; }
+.sb-tbl + .checks { margin-top: 1.4rem; }
+.sb-tbl thead .num { font-family: var(--ff-body); color: var(--text-sub); }
+
+/* 図鑑の写真 */
+.sb-fish { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.sb-fish a { display: block; color: var(--ink); font-weight: 700; font-size: .95rem; line-height: 1.5; text-decoration: none; }
+.sb-fish img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; margin-bottom: .45rem; }
+.sb-fish a:hover { color: var(--teal-ink); text-decoration: underline; }
+.sb-reads { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (min-width: 700px) {
+  .sb-map text { font-size: 9.5px; stroke-width: 2.4px; }
+  .sb-map .sb-big { font-size: 13px; }
+  .sb-l1, .sb-l3 { stroke-width: 1.8; }
+  .sb-l2 { stroke-width: 1.6; }
+  .sb-case { stroke-width: 3.2; }
+}
+@media (max-width: 999px) { .sb-reads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .sb-fig { padding: .5rem .5rem .8rem; }
+  .sb-fish { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sb-reads { grid-template-columns: 1fr; }
+  .sb-ans, .split__body > .sb-ans { font-size: 1.05rem; }
+}
+/* ごく細いスマホでも、地図の文字を12pxより小さくしない */
+@media (max-width: 350px) {
+  .sb-map text { font-size: 16.6px; }
+  .sb-map .sb-big { font-size: 19px; }
+}
