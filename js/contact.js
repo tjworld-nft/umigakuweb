@@ -33,7 +33,10 @@
   var dateField = id('date'), msgField = id('message'), letter = id('letter');
   var catNow = function () { var c = form.querySelector('input[name="category"]:checked'); return c ? c.value : ''; };
   var catText = function (v) {
-    for (var i = 0; i < radios.length; i++) if (radios[i].value === v) return radios[i].nextElementSibling.firstChild.textContent;
+    for (var i = 0; i < radios.length; i++) if (radios[i].value === v) {
+      /* 小さい字（値段など）だけ外す。先頭の字だけを読むと、iPhone では折れ目が入って「迷っている・」で切れる（2026-12-24） */
+      return Array.from(radios[i].nextElementSibling.childNodes).filter(function (n) { return n.nodeName !== 'SMALL'; }).map(function (n) { return n.textContent; }).join('');
+    }
     return '';
   };
 
@@ -140,6 +143,9 @@
     S.buildDays(host, st, function () { host._sync(); paint(); });
   }
 
+  /* 書く箱は、中の文が全部見える高さに */
+  function grow() { var m = msgField.style; m.overflow = 'hidden'; m.height = 'auto'; m.height = Math.min(msgField.scrollHeight + 4, 420) + 'px'; m.overflow = ''; }
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', grow);   /* 字のファイルが届くと、行の数が変わる */
   function paint() {
     if (submitting) return;
     var c = catNow(), w = S ? S.wanted(st) : [];
@@ -153,7 +159,9 @@
     var winter = id('winterNote');
     if (winter) winter.hidden = !(S && c === '体験ダイビング' && w.some(S.dryDay));
     if (S) S.paper(letter, compose()); else letter.textContent = compose();
-    letter.hidden = raw && !/（変えたところ/.test(letter.textContent) || !letter.textContent;
+    letter.hidden = (raw || compact) && !/（変えたところ/.test(letter.textContent) || !letter.textContent;   /* 上に「えらんだ内容」と書いた文が見えている時は、同じ文を2回見せない */
+    var kyozai = id('kyozai'); if (kyozai) kyozai.hidden = !!c && !/ライセンス/.test(c);
+    grow();
     if (S) S.save(st);
     if (compact) sumText();
   }
@@ -179,7 +187,7 @@
   if (cat && (viaShiori || viaAsk)) {
     compact = true; sum.hidden = false;
     ['g-category', 'g-date', 'g-people'].forEach(function (x) { id(x).hidden = true; });
-    sumText();
+    paint();
   }
   if (missingNote || lostNote) {
     var warning = document.createElement('p');
@@ -273,7 +281,7 @@
     (bad[0][0] === 'category' ? id('g-category') : f).scrollIntoView({ block: 'center' });
     f.focus({ preventScroll: true });
   }
-  var BACK = { 'OWDライセンス': ['/license/', 'ライセンスのしおりに戻る'], '体験ダイビング': ['/trial-diving/', '体験のしおりに戻る'], 'ファンダイビング': ['/fun-diving/', 'ファンダイビングを見る'], 'リフレッシュ': ['/refresh/', 'リフレッシュを見る'], 'AOWライセンス': ['/advanced/', 'アドバンスのしおりに戻る'], 'マリンアクティビティ': ['/marine-activity/', 'スノーケリングを見る'] };
+  var BACK = { 'OWDライセンス': ['/license/', 'ライセンスのしおりに戻る'], '体験ダイビング': ['/trial-diving/', '体験のしおりに戻る'], 'ファンダイビング': ['/fun-diving/', 'ファンダイビングのしおりに戻る'], 'リフレッシュ': ['/refresh/', 'リフレッシュのしおりに戻る'], 'AOWライセンス': ['/advanced/', 'アドバンスのしおりに戻る'], 'マリンアクティビティ': ['/marine-activity/', 'スノーケリングを見る'] };
   function showSuccess(line, c) {
     errorBox.hidden = true;
     form.hidden = true;

@@ -399,9 +399,9 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
 - 🔴 動きの確認に Browser pane は使えない（裏扱いで描画が進まない）。iOSシミュレータの Safari は `localhost` だと読み込みが止まる → `http://127.0.0.1:ポート` を `xcrun simctl openurl` で開く。
 - 同じ変更で、**スマホの背の低い画面でヒーロー先頭の帯（マイドライ割）が固定ヘッダーの下に潜っていたのを直した**（`.home .hero-content { padding-top: 4.3rem }`・768px以下）。
 
-## 申し込みの4ページ「しおり」（2026-12-24・`css/shiori.css` / `js/shiori.js` / `js/contact.js`）
+## 申し込みの8ページ「しおり」（2026-12-24・`css/shiori.css` / `js/shiori.js` / `js/contact.js`）
 
-- 対象は `/license/`・`/trial-diving/`・`/beginner-guide/`・`/contact/` と、同じ日に足した `/advanced/`・`/specialty/`（下の節）。遠足のしおりの形で、**行けそうな日に丸 → その日のしおりに変わる → いちばん下の「きりとり」で空きを聞く**（LINE かフォーム）。
+- 対象は `/license/`・`/trial-diving/`・`/beginner-guide/`・`/contact/` と、同じ日に足した `/advanced/`・`/specialty/`・`/refresh/`・`/fun-diving/`（下の節）。遠足のしおりの形で、**行けそうな日に丸 → その日のしおりに変わる → いちばん下の「きりとり」で空きを聞く**（LINE かフォーム）。
   ほかの下層ページは、いままでの `page.css` の部品のまま。原稿は `.agents/subpages-2026-09/pages/<名前>.html`、`tools/build.py <名前>` → `tools/check.py <名前>`。
 - **予約が入っている日は、札に出さない**（2026-12-24 吉田さん「1月の予定がすでに入っているけど？」）。日付は `.agents/subpages-2026-09/busy-days.txt`（日付だけ。お客様の名前は書かない）。
   直し方は `python3 .agents/subpages-2026-09/tools/busy.py 2027-01-10 …`（きょうから先の、予約のある日を全部ならべる）→ 差分を見て公開。HTML の `data-sh-busy` に入るので、公開すればすぐ効く（JS の `?v=` は上げない）。
@@ -421,7 +421,7 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
   「迷っている・質問だけ」は、ひとことも必須。項目名と種別の value は前のまま。`send_mail.php` は触っていない。
 - 手書きの字体 `css/fonts/shiori-pen.woff2` は、Yusei Magic（SIL OFL）から**使う字だけ**を抜いた物（約27KB）。見出し・日付・金額の文を変えて字が足りないと、その字だけ別の書体になる。
   足し方は `.agents/apply-pages-2026-12/tools/font.sh`（このMacだけ・git外）。
-- `shiori.css`・`shiori.js`・`contact.js` を変えたら、原稿の `?v=` を上げて6ページを作り直す（サーバーは7日キャッシュ）。
+- `shiori.css`・`shiori.js`・`contact.js` を変えたら、原稿の `?v=` を上げて8ページを作り直す（サーバーは7日キャッシュ）。
 - ボタンを数える種類に `shiori`（札や人数をはじめてえらんだ・1回の訪問で1つ）と `shiori_share`（しおりを送る）、`shiori_card`（ブログの記事の中の札）を足した（`contact/tap.php` の `TAP_KINDS`）。きりとりの LINE は `js/main.js` が `line` で数える（`ask_line` は送らない＝2重にしない）。フォームへは `ask_form`。
 - **見た目の決まり**：枠で囲むのは「時間割・おかね・もしも」の3つだけ。ほかは題の下に線を1本。スマホは `.sh-leaf`（紙の切れ目とページの数）で4枚に分け、パソコンは見開き。花・貝・テープ・矢印・英語の判子などの飾りを足さない。
 - **折り返し**：Safari と Firefox は `word-break:auto-phrase` が効かないので、`js/shiori.js` の `phrase()` が言葉の切れ目に `<wbr>` を入れる。包む箱は `<sh-t>`（`<span>` にすると、札の枠の決まりが中にも付いて、iPhone だけ枠が二重になる）。JS が書く文は `js/shiori-log.js` の `soft()` が、読点・「・」・「＆」の後ろに見えない切れ目を入れる（送る文には入れない）。JS で文を書きかえる所には使わない。
@@ -440,7 +440,15 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
   - 集合の時刻と場所は書いていない（オープンウォーターの 8:30／9:00 と同じか、吉田さんに未確認）。ドリフトの年齢と本数も未確認（「お返事で」）。
   - 冬スキル割の1行は `js/fuyu-skill.js` と `data-expires` が自動で切りかえる。友だち限定のアドバンスのレンタル無料は、ここに書かない（公式LINEだけ）。
   - スペシャルティの表紙は、パソコンの低い画面では下のボタンがとどく高さで止まる（`--cv`）。
-- 旧アンカーは残してある：`advanced/` の `#price` `#why` `#dives` `#days` `#compare` `#welcome` `#place`、`specialty/` の `#choose` `#list` `#catalog` と各コースの id（`#drysuit` など12個）・`#rescue` `#msd` `#pro`、`license/` の `#price` `#flow` `#courses` `#aow` `#sp-title`、`beginner-guide/` の `#difference` など、`contact/` の `#line` `#form`。
+- **`/refresh/` と `/fun-diving/` も、しおりの形**（2026-12-25 公開）。同じ `shiori-log.js` の `data-log="ref"` と `data-log="fun"`。
+  - リフレッシュ＝問1「最後に潜ったのは？」→ 日にち →「どこが、あやしい？」に丸 → 時間割に赤ペンが入る（陸・浅場・海の3か所）。手の合図は、押すと答えが出る（絵は `image/shiori/sign-*.webp`。親指を上＝浮上、で「いいね」ではない）。
+    「もう1本」は同じ日のビーチ＋¥5,500（`data-more`）。所要時間・集合の時刻と場所・古い器材の点検は未確認なので書かない。
+  - ファン＝海の地図に丸（城ヶ島ビーチ・宮川湾ボート・城ヶ島ボート・おまかせ）→ 本数 → 海のカード・おかね・送る文が変わる。**料金は、本数の札（`input[data-log-plan]`）の `data-fee` が正**（JS に金額を書かない）。
+    変える時は、札・`#more-dives` の料金表・よくある質問・構造化データ・`/refresh/`・`/kaisuken/`・`llms.txt`・公式LINEのプロフィールをそろえる。
+  - 地図の海岸線は OpenStreetMap から作った（© の表示を消さない）。潜る所と道は「だいたいの位置」。**城ヶ島のボートが出る港は未確認なので、道を引いていない**（場所に丸だけ）。
+  - 2ページの回数券の所（`#kaisuken`）は、回数券の自動点検（`.agents/umi-wallet/monitor/ui.cjs`・毎朝5:37 と PR のたび）が、券の値段・差額・リンクを見ている。言葉や形を変えたら、点検も直す。
+  - 最後に潜ったのが半年以上前なら、ファンのきりとりからリフレッシュへ案内する（日にちは引きつぐ）。もらったしおりは `?p=miya-2` の形。
+- 旧アンカーは残してある：`refresh/` の `#worry` `#blank` `#flow` `#price` `#kaisuken` `#place` `#card` `#teacher` `#after`、`fun-diving/` の `#plans` `#kaisuken` `#more-dives` `#refresh` `#points` `#creatures` `#season` `#rental`、`advanced/` の `#price` `#why` `#dives` `#days` `#compare` `#welcome` `#place`、`specialty/` の `#choose` `#list` `#catalog` と各コースの id（`#drysuit` など12個）・`#rescue` `#msd` `#pro`、`license/` の `#price` `#flow` `#courses` `#aow` `#sp-title`、`beginner-guide/` の `#difference` など、`contact/` の `#line` `#form`。
 - 試す道具は `.agents/apply-pages-2026-12/tools/`（git外）：`flow.cjs`（動き・約230項目。`ENGINE=webkit` で Safari のしくみ）・`kakudo.cjs`（日付・読み上げ・大きな字・キー・JSなし）・`measure.cjs`（7つの幅）・`perf.cjs`（速さ）。
 
 ## 下層ページ（2026-09-27 全面リニューアル・`css/page.css` / `js/page.js`）
@@ -448,7 +456,7 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
 - 対象：license・fun-diving・trial-diving・marine-activity（中身はスノーケリング）・beginner-guide・instructor・contact・sea-life・
   diving-point/jogashima-kajinohama・tokusho・privacy-policy・地域ページ4つ（tokyo- / yokohama- / kanagawa-diving-license・yokosuka-diving）。
   トップと同じ色・見出し・ボタン・ヘッダー・フッター・相談帯（`.ask`）・スマホ下部バー。**Font Awesome は使わない**（ページ先頭のインラインSVG `<symbol id="i-…">`）。
-- 骨組みはどのページも同じ順（**license・trial-diving・beginner-guide・contact・advanced・specialty の6つは、2026-12-24 から上の「しおり」の形**）：`.ph`（写真のヒーロー＋パンくず）→ `.facts`（数字4つ・ヒーローに重なる）→（期間限定 `.camp`）→
+- 骨組みはどのページも同じ順（**license・trial-diving・beginner-guide・contact・advanced・specialty・refresh・fun-diving の8つは、2026-12-24〜25 から上の「しおり」の形**）：`.ph`（写真のヒーロー＋パンくず）→ `.facts`（数字4つ・ヒーローに重なる）→（期間限定 `.camp`）→
   `.lnav`（ページ内の目次・追従。右端の「このページの水深」は `data-depth` の最大mまで進む）→ `.sec` の並び → FAQ → `.about`（検索向けの読み物）→ `.ask`。
 - 部品は `css/page.css` にまとめてある（`.est` 総額シミュレーター／`.tbl--stack` スマホで縦に積む表（セルに `data-label`）／`.steps` タイムライン／
   `.split` 写真＋文章／`.places` 写真カード／`.maps` 手描きマップ／`.gallery`／`.mgs` 関連まんが／`.eg` 総額の例／`.deal` 割引の一言／`.reads` 次に読むページ／

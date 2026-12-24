@@ -252,7 +252,7 @@
       var before = t.previousSibling, last = before && before.nodeType === 1 && before.tagName !== 'BR' ? before.textContent.trim() : !before && x.d === 'inline' && p.previousSibling ? p.previousSibling.textContent : '';
       var f = document.createDocumentFragment(), run = '', cut = 0;
       Array.from(PHRASE.segment(t.data), function (s) { return s.segment; }).forEach(function (s) {
-        var ok = /^＋/.test(s) || !/^(?:方|付け|合わせ|込み)/.test(s) && (/[、。・！？」』）]$/.test(last) ? !/^[\s、。・！？」』）]/.test(s) : KANA.test(last) && !/^[おご]$|[一-龠][いえきけしちみめり]$/.test(last) && (HEAD.test(s) || (/^[はがをにもへ]$/.test(last) && /^[ぁ-ん]{2}/.test(s))));
+        var ok = /^＋/.test(s) || run.length > 9 && /^（/.test(s) || !/^(?:方|付け|合わせ|込み)/.test(s) && !(last === 'か' && /^[月所]/.test(s)) && (/[、。・！？」』）]$/.test(last) ? !/^[\s、。・！？」』）]/.test(s) : KANA.test(last) && !/^[おご]$|[一-龠][いえきけしちみめり]$/.test(last) && (HEAD.test(s) || (/^[はがをにもへ]$/.test(last) && /^[ぁ-ん]{2}/.test(s))));
         if (ok) { if (run) f.appendChild(document.createTextNode(run)); run = ''; f.appendChild(document.createElement('wbr')); cut++; }
         run += s; last = s;
       });
@@ -438,7 +438,7 @@
           $('[data-bar-when]', bar).textContent = fixed; $('[data-bar-sum]', bar).textContent = root.getAttribute('data-bar-sub') || '';
           goA.textContent = root.getAttribute('data-bar-go'); goA.setAttribute('href', '#' + slip.id);
         } else {
-        $('[data-bar-when]', bar).textContent = picked ? which : st.none ? '日にちは未定' : x && x.from || yen(one) + '（税込）';
+        $('[data-bar-when]', bar).textContent = picked ? which : st.none ? '日にちは未定' : (x && x.from || yen(one)) + '（税込）';
         $('[data-bar-sum]', bar).textContent = !some ? x ? x.bar : (st.own ? '講習費だけ（レンタルなし）' : '器材レンタルも入った総額') : (st.people || 'ひとり') + '　' + (n < 5 ? yen(one * n) : '1名 ' + yen(one));
         goA.textContent = some ? '空きを聞く' : '日にちをえらぶ';
         goA.setAttribute('href', some ? '#' + slip.id : '#hi');

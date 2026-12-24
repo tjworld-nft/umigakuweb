@@ -17,7 +17,7 @@ PAGE_JS_V = '2026122402'
 STYLE_V = '2026111501'
 MAIN_JS_V = '2026121404'  # js/main.js（全ページ共通）。直したら、ここと main.js の中の ASSET_V、手書きのページの ?v= も上げる
 # 年末年始のお知らせ（相談の帯の1行）。until になると page.js が画面から外し、その日より後の組み立てでは書き出さない
-HOLIDAY = {'until': '2027-01-04', 'text': '12/28(月)〜1/3(日)はお休み。お返事は1/4(月)から順に'}
+HOLIDAY = {'until': '2027-01-04', 'text': '<sh-t><sh-t>12/28(月)〜1/3(日)はお休み。</sh-t><sh-t>お返事は1/4(月)から順に</sh-t></sh-t>'}
 MODIFIED = '2026-09-27'  # 断片の META に modified があればそちらを使う
 
 SPRITE = '''  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">

@@ -1,12 +1,16 @@
 @charset "UTF-8";
 /* ==========================================================================
-   三浦 海の学校 — しおりの「えらぶ」部分（/advanced/・/specialty/ だけ）
+   三浦 海の学校 — しおりの「えらぶ」部分（/advanced/・/specialty/・/refresh/・/fun-diving/）
    css/shiori.css の後ろに読む。動きは js/shiori-log.js。
    ・/advanced/ ：5本の組み方（.sp-picks）と、深さの線の絵（.lg）
    ・/specialty/：12コースの札（.sp-wall）・えらんだ講習のカード（.sp-card）・はんこの台紙（.sp-stamps）
+   ・/refresh/  ：何年ぶり（.rf-years）・赤ペンの書きこみ（.rf-red）・手の合図（.rf-signs）
+   ・/fun-diving/：手描きの地図（.mp）・本数（.mp-plans）・海のカード（.mp-card）
    ========================================================================== */
 .p-shiori--aow { --paper: #FFDCB5; --paper-2: #FFEFDD; --paper-edge: #EDB37A; --ground: #FFF7EE; --pen-red: #A5133F; }
 .p-shiori--sp  { --paper: #E2DAF8; --paper-2: #F2EEFC; --paper-edge: #B9A9E4; --ground: #F8F6FE; --pen-red: #A5134C; }
+.p-shiori--ref { --paper: #BDF0E2; --paper-2: #E0F9F2; --paper-edge: #84CFBC; --ground: #EFFBF7; --pen-red: #A5133F; }
+.p-shiori--fun { --paper: #E6F28F; --paper-2: #F4FACB; --paper-edge: #BCCB55; --ground: #FAFCE9; --pen-red: #A5133F; }
 
 /* ---------- 絵のある札（横長）：アドバンスの3本 ---------- */
 .sp-q { margin-top: .9rem; }
@@ -88,7 +92,7 @@
 .sp-gear { margin-bottom: .2rem; }
 @media (prefers-reduced-motion: reduce) { .lg__sea path.is-new, .sp-pick input:checked + span::after, .sp-tile input:checked + span::after, .sp-card.is-new, .sp-here, .sp-stamp input:checked + span::after, .sp-toast { animation: none !important; } }
 /* Safari：あとから入る講習の名前は、句の切れ目が無い。折れるようにして、箱からはみ出さない */
-.is-phrase .p-shiori main :is(.sp-card, .sp-card *, .sp-here) { word-break: normal; overflow-wrap: anywhere; line-break: strict; }
+.is-phrase .p-shiori main :is(.sp-card, .sp-card *, .sp-here) { word-break: normal; overflow-wrap: anywhere; line-break: strict; } .is-phrase .p-shiori main .sp-card [data-c-say] { word-break: keep-all; }
 /* 黒い背景の設定（強制カラー）：紺の線の絵が見えるように、札だけ元の色で */
 @media (forced-colors: active) { :is(.sp-tile, .sp-pick, .sp-stamp) > span, .sp-list img, .sp-card { forced-color-adjust: none; } }
 
@@ -165,3 +169,122 @@
 .sp-jump a { display: inline-flex; align-items: center; min-height: 44px; }
 .sp-needsay { margin: .5rem 0 0; font-size: .875rem; font-weight: 700; color: var(--pen-red); }
 .sp-say { margin: .9rem 0 .6rem; text-align: left; color: var(--pen-red); }
+
+/* ==========================================================================
+   /refresh/
+   ========================================================================== */
+.rf-years { min-height: 0; } .rf-years .sh-day > span { min-height: 58px; }
+.rf-say { margin: .75rem 0 0; font-size: .97rem; font-weight: 700; line-height: 1.7; color: var(--pen-red); } .rf-say[hidden] { display: none; }
+.rf-say a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* 時間割への、赤ペンの書きこみ */
+.rf-red { display: block; font-style: normal; font-family: var(--pen); font-size: 1.12rem; line-height: 1.4; color: var(--pen-red); } .rf-red[hidden] { display: none; }
+.rf-red.is-new { animation: sh-write .6s ease-out both; }
+/* 手の合図。押すと、答え */
+.rf-signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.6rem, calc((100% - 16px) / 3)), 1fr)); gap: 8px; }
+.rf-signs details { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: var(--box); text-align: center; min-height: 148px; }
+.rf-signs summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; height: 100%; padding: .4rem .2rem .45rem; border-radius: inherit; -webkit-tap-highlight-color: transparent; }
+.rf-signs summary::-webkit-details-marker { display: none; }
+.rf-signs summary:focus-visible { outline: 3px solid #0F6CBD; outline-offset: 3px; }
+.rf-signs img { width: min(84px, 100%); height: auto; aspect-ratio: 1; object-fit: contain; transition: width .15s; }
+.rf-signs summary b { margin-top: auto; font-size: .8125rem; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px; }
+.rf-signs details[open] summary { height: auto; padding-bottom: 0; } .rf-signs details[open] summary b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.rf-signs details[open] img { width: min(74px, 100%); }
+.sh-box .rf-signs p { padding: .1rem .2rem .45rem; line-height: 1.35; animation: sp-in .2s ease-out both; }
+.rf-signs p b { display: block; font-family: var(--pen); font-weight: 400; font-size: min(1.06rem, 4.3vw); line-height: 1.3; letter-spacing: -.03em; color: var(--pen-red); }
+.rf-signs p small { font-size: max(12px, .78rem); font-weight: 700; letter-spacing: -.03em; }
+.rf-pass { display: grid; grid-template-columns: 104px minmax(0, 40rem); gap: 0 1.6rem; margin-top: 2.6rem; padding-top: 1.6rem; border-top: 2px solid var(--ink); }
+.rf-pass > img { width: 104px; height: 104px; object-fit: contain; } .rf-pass .sp-h3 { margin-top: .2rem; } .rf-pass .sh-yen { margin: .9rem 0 .6rem; } .rf-pass .fine { font-size: .875rem; line-height: 1.75; margin: 0 0 .5rem; }
+@media (max-width: 599px) { .rf-pass { grid-template-columns: minmax(0, 1fr); } .rf-pass > img { width: 84px; height: 84px; } }
+.vs--1 { grid-template-columns: minmax(0, 46rem); }
+
+/* ==========================================================================
+   /fun-diving/  地図
+   ========================================================================== */
+.mp { position: relative; border: 2px solid var(--ink); border-radius: var(--box); overflow: hidden; background: #D5EEF6; }
+.mp svg { display: block; width: 100%; height: auto; }
+.mp path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mp .land { fill: #FFFDF2; } .mp .coast { stroke: var(--ink); stroke-width: 1.8; }
+.mp .wv path { stroke: rgba(11, 42, 58, .42); stroke-width: 1.4; }
+.mp .road { stroke: rgba(11, 42, 58, .5); stroke-width: 2; stroke-dasharray: .1 5; }
+.mp .go { stroke: var(--pen-red); stroke-width: 3; opacity: 0; }
+.mp[data-on="beach"] .go--beach, .mp[data-on="miya"] .go--miya, .mp[data-on="jboat"] .go--jboat { opacity: 1; }
+.mp.is-new .go { stroke-dasharray: 420; animation: mp-go 1s ease-out both; }
+@keyframes mp-go { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+.mp .st rect { fill: var(--ink); } .mp .st path { stroke: #fff; stroke-width: 2.4; }
+.mp text { font-family: var(--ff-body); font-weight: 700; font-size: 13px; fill: var(--ink); paint-order: stroke; stroke: #FFFDF2; stroke-width: 4px; stroke-linejoin: round; }
+.mp text.s { font-size: 12px; }
+.mp .dot circle { fill: var(--pen-red); stroke: #fff; stroke-width: 2; }
+.mp-tag { position: absolute; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.mp-tag input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.mp-tag > span { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: .3rem min(.6rem, 1.7vw) .35rem; text-align: center; background: #fff; border: 2px solid var(--ink); border-radius: var(--box); color: var(--ink); line-height: 1.25; }
+.mp-tag b { font-family: var(--pen); font-weight: 400; font-size: min(1.12rem, 4.5vw); line-height: 1.22; white-space: nowrap; } .mp-tag small { font-size: max(12px, .76rem); font-weight: 700; line-height: 1.4; white-space: nowrap; letter-spacing: -.02em; }
+.mp-tag--beach { right: 71.5%; top: 61%; transform: translateY(-66%); } .mp-tag--miya { left: 68.5%; top: 60%; } .mp-tag--jboat { left: 41.5%; top: calc(71% + 13px); transform: translateX(-50%); }   /* 点の場所（地図の座標）にくっつける */ .mp-tag--any { left: 2%; top: 2.4%; } .mp-tag--any > span { border-style: dashed; }
+@media (max-width: 349px) { .mp-tag > span { padding-inline: .15rem; } }
+@media (hover: hover) { .mp-tag:hover > span { background: var(--paper-2); } }
+.mp-tag:active > span { transform: translateY(2px); }
+.mp-tag input:focus-visible + span { outline: 3px solid #0F6CBD; outline-offset: 2px; }
+.mp-tag input:checked + span { background: var(--paper-2); border-color: rgba(11, 42, 58, .38); }
+.mp-tag input:checked + span::after {
+  content: ""; position: absolute; inset: -8px -7px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84' preserveAspectRatio='none'%3E%3Cpath d='M70 6C36 1 8 17 6 42c-2 24 27 37 57 36 31-1 53-15 52-39C114 18 86 4 48 10' fill='none' stroke='%23A5133F' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  -webkit-mask: conic-gradient(from 18deg, #000 var(--sh-a), transparent 0); mask: conic-gradient(from 18deg, #000 var(--sh-a), transparent 0);
+  animation: sh-circle .42s ease-out both;
+}
+/* 地図の下の、えらび方の3行。押すと、地図にも丸が付く */
+.mp-guide { margin-top: .7rem; } .mp-row { position: relative; display: block; cursor: pointer; } .mp-row input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.mp-row > span { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 0 .7rem; padding: .62rem .1rem .55rem 1.5rem; min-height: 44px; border-bottom: 1.5px dashed rgba(11, 42, 58, .38); position: relative; line-height: 1.45; }
+.mp-row small { font-size: max(12px, .8125rem); font-weight: 700; } .mp-row b { font-size: .97rem; } .mp-row em { font-style: normal; font-weight: 700; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.mp-row > span::before { content: ""; position: absolute; left: .1rem; top: .95rem; width: .95rem; height: .95rem; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
+.mp-row input:checked + span::before { border-color: var(--pen-red); background: radial-gradient(circle, var(--pen-red) 0 44%, #fff 48%); } .mp-row input:checked + span :is(b, em) { color: var(--pen-red); }
+.mp-row input:focus-visible + span { outline: 3px solid #0F6CBD; outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 374px) { .mp-row > span { grid-template-columns: minmax(0, 1fr) auto; } .mp-row small { grid-column: 1 / -1; } }
+.sh-box p.mp-say, .sh p.mp-say { margin: .7rem 0 0; font-size: .97rem; font-weight: 700; line-height: 1.7; color: var(--pen-red); } .mp-say[hidden] { display: none; }
+.sh__alt { margin: .55rem 0 0; font-size: .875rem; font-weight: 700; line-height: 1.6; } .sh__alt a { color: var(--ink); text-underline-offset: 4px; }
+/* 本数：タンクの絵を、潜る数だけ */
+.mp-q2 { margin-top: 1.2rem; }
+.mp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.4rem, calc((100% - 16px) / 3)), 1fr)); gap: 8px; } .mp-plans[hidden] { display: none; }
+.mp-plans--2 { grid-template-columns: repeat(auto-fit, minmax(max(7.6rem, calc((100% - 8px) / 2)), 1fr)); }
+.mp-plan > span { justify-content: flex-start; padding-block: .45rem .5rem; } .mp-plan b { font-size: min(1.06rem, 4.4vw); line-height: 1.25; } .mp-plan small { margin-top: auto; padding-top: .1rem; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.mp-plan b i { font: 700 .86em/1 "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; margin-right: .1em; }   /* 手書きの字の＋は、漢字の十に見える */
+/* 横に長い札でも、赤ペンの線の太さは同じ */
+.mp-plan input:checked + span::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84' preserveAspectRatio='none'%3E%3Cpath d='M70 6C36 1 8 17 6 42c-2 24 27 37 57 36 31-1 53-15 52-39C114 18 86 4 48 10' fill='none' stroke='%23A5133F' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.mp-osm { display: block; } .mp-osm a { word-break: normal; overflow-wrap: anywhere; }
+.tk { display: flex; justify-content: center; margin-bottom: .15rem; } .tk img { width: 34px; height: 34px; object-fit: contain; margin: 0 -5px; } .tk img.b { transform: rotate(9deg); }
+.mp-any { padding: .7rem .2rem 0; font-family: var(--pen); font-size: 1.12rem !important; line-height: 1.5 !important; color: var(--pen-red); } .mp-any[hidden] { display: none; }
+.mp-card { margin: 1rem 0 0; background: #fff; padding: 7px 7px 0; box-shadow: 0 1px 2px rgba(11, 42, 58, .25), 0 6px 16px rgba(11, 42, 58, .14); } .mp-card[hidden] { display: none; }
+.mp-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 45%; }
+.mp-card figcaption { padding: .55rem .45rem .7rem; font-size: .875rem; font-weight: 700; line-height: 1.65; } .mp-card figcaption b { display: block; font-family: var(--pen); font-weight: 400; font-size: 1.18rem; line-height: 1.4; }
+.mp-card a { display: flex; align-items: center; min-height: 44px; margin-bottom: -.6rem; color: var(--ink) !important; }
+/* タブレット・横向き：地図のとなりに、本数と写真（地図だけで画面がうまらないように） */
+.mp { max-width: 30rem; margin-inline: auto; }
+@media (min-width: 720px) and (max-width: 959px) {
+  #points { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto auto; gap: 0 1.4rem; }
+  #points > :is(h2, p) { grid-column: 1 / -1; } #points > .mp-q { grid-column: 1; grid-row: 2 / 4; margin-top: .9rem; align-self: start; } #points > .mp-guide { grid-column: 2; grid-row: 2; margin-top: .5rem; } #points > .mp-q2 { grid-column: 2; grid-row: 3 / 5; align-self: start; } #points > .mp-card { grid-column: 1; grid-row: 4; align-self: start; }
+}
+.sh-tt td > span[data-log-when], .sh-tt td > span:is([data-log-mix], [data-log-nomix]) { display: block; } .sh-tt td > span[hidden] { display: none !important; }
+.sh-yen .mp-eg { display: inline-block; margin-right: .5em; color: var(--pen-red); } .sh-yen .mp-eg[hidden] { display: none; }
+.sh-box p.mp-blank, .sh p.mp-blank { margin: .6rem 0 0; font-size: .97rem; font-weight: 700; line-height: 1.7; color: var(--pen-red); } .mp-blank[hidden] { display: none; }
+.mp-maps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.mp-maps a { color: var(--ink); text-decoration: none; } .mp-maps img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; object-position: 50% 0; background: #fff; border-radius: 6px; box-shadow: 0 1px 4px rgba(11, 42, 58, .3); }
+.mp-maps b { display: block; margin-top: .6rem; font-size: 1.06rem; text-decoration: underline; text-underline-offset: 4px; } .mp-maps a > span { display: block; font-size: .875rem; line-height: 1.7; } .mp-maps span b { display: inline-block; margin: 0; font: inherit; text-decoration: none; }
+@media (max-width: 767px) { .mp-maps { grid-template-columns: repeat(3, 74%); overflow-x: auto; margin-inline: -1.25rem; padding: 0 1.25rem .6rem; scroll-snap-type: x proximity; scroll-padding-inline: 1.25rem; -webkit-overflow-scrolling: touch; } .mp-maps a { scroll-snap-align: start; } }
+/* 写真は、しおりに貼った時と同じ白いふち */
+.p-shiori--fun .gallery > * { min-width: 0; } .p-shiori--fun .gallery figcaption { overflow-wrap: anywhere; }
+.p-shiori--fun .gallery figure { overflow: visible; aspect-ratio: auto; border-radius: 3px; border: 5px solid #fff; background: #fff; box-shadow: 0 1px 4px rgba(11, 42, 58, .28); }
+.p-shiori--fun .gallery figure img { display: block; height: auto; aspect-ratio: 4 / 3; border-radius: 0; } .p-shiori--fun .gallery figcaption { position: static; display: block; padding: .3rem .2rem .1rem; background: none; color: var(--ink); font-size: .8125rem; font-weight: 700; text-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* 料金の表：スマホでも3列のまま、1枚で */
+.mp-rates { min-width: 0; table-layout: fixed; } .tbl-wrap:has(> .mp-rates) { max-width: 46rem; } .mp-rates thead th { line-height: 1.4; } .mp-rates th:first-child { width: 44%; }
+.mp-rates :is(th, td) { padding: .5rem .8rem; white-space: normal; } .mp-rates .num { white-space: nowrap; } .mp-rates tbody th { font-size: .97rem; }
+.mp-rates .mp-g th { padding-top: .7rem; background: var(--paper-2); font-family: var(--pen); font-weight: 400; font-size: 1.18rem; line-height: 1.4; } .mp-rates .mp-g small { display: inline-block; margin-left: .7em; font-family: var(--ff-body); font-size: .8125rem; font-weight: 700; }
+.mp-tix { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.mp-tix a { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; padding: .8rem .3rem .75rem; text-align: center; background: #fff; border: 2px solid var(--ink); border-radius: 10px; color: var(--ink); text-decoration: none; line-height: 1.4; }
+.mp-tix a::before { content: ""; position: absolute; left: 6px; right: 6px; top: 2.7rem; border-top: 2px dashed rgba(11, 42, 58, .4); }
+.mp-tix b { font-family: var(--pen); font-weight: 400; font-size: min(1.3rem, 5vw); line-height: 1.3; } .mp-tix strong { margin-top: .75rem; font-family: var(--pen); font-weight: 400; font-size: min(1.6rem, 5.4vw); line-height: 1.3; font-variant-numeric: tabular-nums; } .mp-tix span { font-size: max(12px, min(.875rem, 3.3vw)); font-weight: 700; } .mp-tix em { font-style: normal; font-size: max(12px, min(.875rem, 3.3vw)); font-weight: 700; color: var(--pen-red); }
+/* 料金表と、レンタルの表。パソコンでは横にならべる */
+.mp-two { display: grid; gap: 0 2.6rem; } .mp-two > div { min-width: 0; } .mp-rent .tbl-wrap { margin-top: 1rem; }
+.mp-rent, #more-dives, .rf-pass { scroll-margin-top: calc(var(--hdr) + 14px); }
+@media (min-width: 900px) { .mp-two { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .rf-red.is-new, .rf-signs p, .mp.is-new .go, .mp-tag input:checked + span::after { animation: none !important; } .mp.is-new .go { stroke-dasharray: none; } }
+@media (forced-colors: active) { .rf-signs details, .mp, .mp-plan > span, .rf-pass > img { forced-color-adjust: none; } }

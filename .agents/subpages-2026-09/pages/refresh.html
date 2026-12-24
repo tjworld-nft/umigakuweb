@@ -1,370 +1,333 @@
 <!--META
 {
   "path": "refresh/",
-  "modified": "2026-12-24",
-  "extraHead": "  <link rel=\"stylesheet\" href=\"/css/refresh-pass.css?v=2026122201\">",
+  "modified": "2026-12-25",
+  "extraHead": "  <link rel=\"preload\" as=\"image\" href=\"/image/sub/refresh-hero-800.webp\" imagesrcset=\"/image/sub/refresh-hero-800.webp 800w, /image/sub/refresh-hero-1600.webp 1600w\" imagesizes=\"100vw\" media=\"(max-width: 959px)\" fetchpriority=\"high\">\n  <link rel=\"preload\" as=\"image\" href=\"/image/sub/yokosuka-hero-800.webp\" imagesrcset=\"/image/sub/yokosuka-hero-800.webp 800w, /image/sub/yokosuka-hero-1600.webp 1600w\" imagesizes=\"100vw\" media=\"(min-width: 960px)\" fetchpriority=\"high\">\n  <link rel=\"preload\" href=\"/css/fonts/shiori-pen.woff2?v=2026122403\" as=\"font\" type=\"font/woff2\" crossorigin>\n  <link rel=\"stylesheet\" href=\"/css/shiori.css?v=2026122403\">\n  <link rel=\"stylesheet\" href=\"/css/shiori-log.css?v=2026122403\">",
   "current": "refresh",
   "from": "refresh",
   "title": "ブランクダイバーのリフレッシュダイビング｜神奈川・三浦で¥19,800｜三浦 海の学校",
   "desc": "ブランクのある方や経験本数が少ない方へ。神奈川・三浦の城ヶ島で、器材の使い方と基本スキルを浅場で確かめてから海へ1本潜るリフレッシュダイビング¥19,800（税込・レンタル器材別）。Cカードに有効期限はありません。少人数制・一人参加も歓迎、三崎口駅から無料送迎。",
   "ogTitle": "何年ぶりでも、また海へ。リフレッシュダイビング｜三浦 海の学校",
   "ogDesc": "器材の使い方から、浅場で基本のスキルを確かめて海へ1本。自分の器材なら¥19,800、フルレンタルなら¥25,300。講習以来の方もご相談ください。",
-  "og": "/image/og-refresh.jpg",
-  "ogAlt": "水中でピースサインをするダイバーと「リフレッシュダイビング」の文字",
-  "hero": {"800": "/image/sub/refresh-hero-800.webp", "1600": "/image/sub/refresh-hero-1600.webp"},
-  "crumbs": [["ファンダイビング・リフレッシュ", "/fun-diving/"], ["リフレッシュダイビング", "/refresh/"]],
+  "og": "/image/og-shiori-refresh.jpg",
+  "ogAlt": "ピースサインで海にもどってきたダイバーと「何年ぶりでも、リフレッシュダイビング」の文字",
+  "crumbs": [
+    [
+      "ファンダイビング",
+      "/fun-diving/"
+    ],
+    [
+      "リフレッシュダイビング",
+      "/refresh/"
+    ]
+  ],
   "about": "https://miura-diving.com/refresh/#service",
   "ask": {
-    "title": "最後に潜ったのは、<span class=\"nw\">いつですか？</span>",
-    "lead": "「最後に潜ったのは5年前」「器材の組み立てを全部忘れた」——それだけで大丈夫です。その方に合わせて1日を組み立てます。",
+    "title": "覚えていなくても、<span class=\"nw\">大丈夫。</span>",
+    "lead": "「10年ぶりです」「カードが見つかりません」。日にちといっしょに、いま気になることを教えてください。",
     "msg": "リフレッシュダイビングの内容と日程を相談したいです。",
-    "cat": "リフレッシュ"
-  }
+    "cat": "リフレッシュ",
+    "art": "cover-refresh"
+  },
+  "bodyClass": "p-shiori p-shiori--ref",
+  "extraScripts": "  <script src=\"/js/shiori-log.js?v=2026122403\" defer></script>\n  <script src=\"/js/shiori.js?v=2026122403\" defer></script>"
 }
 META-->
   <main id="main">
 
     <!-- ============================================================
-         HERO
+         しおり — 何年ぶり → 日にち → 忘れたところ → 空きを聞く（js/shiori-log.js・js/shiori.js）
+         料金は data-fee（コース）・data-rent（レンタル1日）・data-more（もう1本）が正
          ============================================================ -->
-    <section class="ph ph--course" aria-labelledby="page-title" style="--pos: 55% 40%">
-      <picture class="ph__bg">
-        <img src="/image/sub/refresh-hero-1600.webp" srcset="/image/sub/refresh-hero-800.webp 800w, /image/sub/refresh-hero-1600.webp 1600w" sizes="100vw"
-          alt="三浦の海の中で、落ち着いた様子でピースサインをするダイバー" width="1600" height="1200" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="ph__inner">
-        <nav class="crumbs" aria-label="パンくずリスト">
-          <ol><li><a href="/">ホーム</a></li><li><a href="/fun-diving/">ファンダイビング・リフレッシュ</a></li><li aria-current="page">リフレッシュダイビング</li></ol>
-        </nav>
-        <p class="ph__eyebrow"><span>城ヶ島でリフレッシュダイビング</span></p>
-        <h1 id="page-title"><span class="ln">久しぶりの海は、</span><br><span class="ln">復習から。</span></h1>
-        <p class="ph__lead">講習以来でも、何年ぶりでも。城ヶ島で器材の組み立てと基本を復習し、海で1本潜ります。器材持参なら<b>¥19,800</b>、フルレンタルなら¥25,300です。</p>
-        <div class="ph__cta">
-          <a class="btn-line" data-ask="refresh" href="/contact/?from=refresh-hero&amp;category=リフレッシュ#form">復習内容と日程を相談する</a>
-          <a class="btn-glass" href="#flow">1日の流れ ↓</a>
-        </div>
-      </div>
-    </section>
+    <div id="shiori" class="sh" data-shiori data-log="ref" data-max="9" data-fee="19800" data-rent="5500" data-more="5500" data-days="1" data-cat="リフレッシュ" data-from="refresh"
+      data-msg="リフレッシュダイビングの空きを知りたいです。" data-share="久しぶりに、いっしょに潜らない？ 復習からできるよ。予定と費用がここにまとまってるよ。">
+      <div class="sh__sea"><picture><source media="(min-width: 960px)" srcset="/image/sub/yokosuka-hero-800.webp 800w, /image/sub/yokosuka-hero-1600.webp 1600w" sizes="100vw"><img src="/image/sub/refresh-hero-1600.webp" srcset="/image/sub/refresh-hero-800.webp 800w, /image/sub/refresh-hero-1600.webp 1600w" sizes="100vw" alt="リフレッシュダイビングで潜る、三浦の海の中" width="1600" height="1200" fetchpriority="high" decoding="async" style="--pos: 50% 30%; --pos-pc: 50% 20%"></picture></div>
+      <nav class="crumbs" aria-label="パンくずリスト">
+        <ol><li><a href="/">ホーム</a></li><li><a href="/fun-diving/">ファンダイビング</a></li><li aria-current="page">リフレッシュダイビング</li></ol>
+      </nav>
 
-    <section class="facts" aria-label="リフレッシュダイビングの要点">
-      <ul class="facts__card" role="list">
-        <li><span class="facts__num">¥19,800</span><span class="facts__txt">器材持参・税込<br>フルレンタルで<span class="nw">¥25,300</span></span></li>
-        <li><span class="facts__num">半年<em>以上</em></span><span class="facts__txt">潜っていない方に<br><b>おすすめしています</b></span></li>
-        <li><span class="facts__num">期限<em>なし</em></span><span class="facts__txt">Cカードに<br><b>有効期限はありません</b></span></li>
-        <li><span class="facts__num">最大4<em>名</em></span><span class="facts__txt">インストラクター1名あたり<br><b>一人参加も歓迎</b></span></li>
-      </ul>
-    </section>
+      <div class="sh__book">
+        <!-- 表紙 -->
+        <section class="sh__page sh__cover" aria-labelledby="page-title">
+          <p class="sh__eyebrow">神奈川・三浦の海へ、おかえりなさい</p>
+          <h1 id="page-title"><span class="ln">何年ぶりでも、</span><br><span class="ln">リフレッシュ</span><span class="ln">ダイビング</span></h1>
+          <ul class="sh-ok"><li><a href="#w-forget">忘れていても</a></li><li><a href="#w-solo">ひとりでも</a></li><li><a href="#w-lost">カードが見つからなくても</a></li></ul>
+          <p class="sh__yen"><b>¥19,800〜</b><span>復習と、海の1本（税込）</span></p>
+          <p class="sh__gist"><span class="nw"><b>器材の組み立てから、いっしょに。</b></span><span class="nw">器材をぜんぶ借りても¥25,300。</span></p>
+          <fieldset class="sh-q rf-q" id="blank">
+            <legend>最後に潜ったのは？</legend>
+            <div class="sh-days rf-years">
+              <label class="sh-day"><input type="radio" name="log-last" value="半年以内" data-k="y0" data-log-last><span><b>半年</b><small>以内</small></span></label>
+              <label class="sh-day"><input type="radio" name="log-last" value="半年〜1年くらい前" data-k="y1" data-log-last><span><b>1年</b><small>くらい</small></span></label>
+              <label class="sh-day"><input type="radio" name="log-last" value="1〜3年くらい前" data-k="y3" data-log-last><span><b>1〜3年</b></span></label>
+              <label class="sh-day"><input type="radio" name="log-last" value="4〜9年くらい前" data-k="y4" data-log-last><span><b>4〜9年</b></span></label>
+              <label class="sh-day"><input type="radio" name="log-last" value="10年以上前" data-k="y10" data-log-last><span><b>10年</b><small>以上</small></span></label>
+              <label class="sh-day"><input type="radio" name="log-last" value="覚えていないくらい前" data-k="yx" data-log-last><span><b>さあ？</b><small>忘れました</small></span></label>
+            </div>
+            <p class="rf-say" data-log-when="y0" hidden>半年以内なら、<a href="/fun-diving/">ふつうのファンダイビング</a>から始められる方が多いです。不安が大きい方は、こちらでどうぞ。</p>
+            <p class="rf-say" data-log-when="y1" hidden>ちょうど、復習どき。PADIも、6か月以上あいたら復習をすすめています。</p>
+            <p class="rf-say" data-log-when="y3" hidden>手順を、もう一度なぞってから、海へ行きましょう。</p>
+            <p class="rf-say" data-log-when="y4" hidden>器材の組み立てから、順番になぞっていきましょう。</p>
+            <p class="rf-say" data-log-when="y10" hidden>忘れていて、当たり前。器材の名前や仕組みから、ゆっくり思い出しましょう。</p>
+            <p class="rf-say" data-log-when="yx" hidden>それくらい前なら、器材の組み立てから、いっしょにやりましょう。</p>
+          </fieldset>
+          <fieldset class="sh-q" id="hi">
+            <legend>行けそうな日に、丸を。<small>空きはお返事で</small></legend>
+            <div class="sh-days" data-sh-days data-sh-kind="single" data-sh-lead="3" data-sh-busy="@@BUSY@@"><p class="sh-nojs">下の「空きを聞く」から、希望の日をお送りください。</p></div>
+            <p class="sh-tip">平日がいい方は「ほかの日」から。</p>
+          </fieldset>
+          <p class="sh-made" data-sh-made hidden><b data-sh-day></b><span>の、しおりができました</span></p>
+          <a class="sh-go" href="#kiku" data-sh-go hidden>この日で、空きを聞く</a>
+          <img class="sh__art" src="/image/shiori/cover-refresh.webp" alt="古い箱からフィンを見つけた生徒と、両手を広げてむかえる先生の線画" width="720" height="486" decoding="async" fetchpriority="low">
+        </section>
 
-    <nav class="lnav" aria-label="このページの目次" data-depth="12">
-      <div class="lnav__in">
-        <ul class="lnav__list">
-          <li><a href="#worry">久しぶりの不安</a></li>
-          <li><a href="#blank">ブランクの長さ</a></li>
-          <li><a href="#flow">1日の流れ</a></li>
-          <li><a href="#price">料金・回数券</a></li>
-          <li><a href="#place">潜る場所</a></li>
-          <li><a href="#card">Cカード</a></li>
-          <li><a href="#after">そのあと</a></li>
-          <li><a href="#faq">よくある質問</a></li>
-          <li><a href="#contact">予約・相談</a></li>
-        </ul>
-        <span class="lnav__depth" aria-hidden="true">このページの水深 <b>0.0m</b></span>
-      </div>
-      <i class="lnav__bar" aria-hidden="true"></i>
-    </nav>
+        <!-- なかみ -->
+        <div class="sh__page sh__in" id="nakami">
+          <div class="sh-leaf" aria-hidden="true"></div>
+          <p class="sh__title"><small data-sh-eg>たとえば</small><span data-sh-title>久しぶりの1日</span>の、しおり</p>
+          <p class="sh__more" data-sh-more hidden></p>
 
-    <!-- ============================================================
-         WORRY — 久しぶりの不安
-         ============================================================ -->
-    <section id="worry" class="sec" aria-labelledby="worry-title">
-      <div class="h-wrap">
-        <div class="split">
-          <figure class="split__media">
-            <img src="/image/sub/beach-surface-960.webp" alt="城ヶ島・梶の浜ビーチの水面で、笑顔を見せるダイバー" width="960" height="720" loading="lazy" decoding="async">
-          </figure>
-          <div class="split__body">
-            <span class="h-label">After a break <small>久しぶりの不安</small></span>
-            <h2 id="worry-title" class="h-title">久しぶりに潜る前の不安は、<span class="nw">みんな似ています。</span></h2>
-            <ul class="checks">
-              <li>器材の<b>組み立ての順番</b>を覚えていない</li>
-              <li><b>耳抜き</b>がうまくできるか心配</li>
-              <li>マスクに水が入ったら、<b>あわててしまいそう</b></li>
-              <li>浮いたり沈んだり、<b>浮力の調整</b>を忘れている</li>
-              <li>一緒に潜る人に<b>迷惑をかけないか</b>気になる</li>
+          <section class="sh-box sh-box--free" id="skill">
+            <h2><b>復習</b> <span>どこが、あやしい？ 忘れたところに、丸を</span></h2>
+            <fieldset class="sh-q sp-q"><legend class="sr-only">復習したいところ</legend>
+              <div class="sp-picks">
+              <label class="sp-pick"><input type="checkbox" value="set" data-log-pick data-name="器材の組み立て"><span><img src="/image/shiori/sp-tank.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><span><b>器材の組み立て</b><small>つなぎ方、順番</small></span></span></label>
+              <label class="sp-pick"><input type="checkbox" value="ear" data-log-pick data-name="耳抜き"><span><img src="/image/shiori/re-ear.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><span><b>耳抜き</b><small>できるか心配</small></span></span></label>
+              <label class="sp-pick"><input type="checkbox" value="mask" data-log-pick data-name="マスクの水"><span><img src="/image/shiori/re-mask.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><span><b>マスクの水</b><small>あわてそう</small></span></span></label>
+              <label class="sp-pick"><input type="checkbox" value="reg" data-log-pick data-name="レギュレーター"><span><img src="/image/shiori/re-reg.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><span><b>レギュレーター</b><small>外れたとき</small></span></span></label>
+              <label class="sp-pick"><input type="checkbox" value="hover" data-log-pick data-name="浮き沈み"><span><img src="/image/shiori/sp-hover.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><span><b>浮き沈み</b><small>浮力の合わせ方</small></span></span></label>
+              <label class="sp-pick"><input type="checkbox" value="any" data-log-pick data-name="ぜんぶ"><span><img src="/image/shiori/re-box.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><span><b>ぜんぶ、忘れた</b><small>おまかせで</small></span></span></label>
+              </div>
+            </fieldset>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>2</b></div>
+
+          <section class="sh-box" id="flow">
+            <h2><b>時間割</b> <span>リフレッシュの1日</span></h2>
+            <table class="sh-tt">
+              <tbody>
+                <tr><th scope="row">まず<b>陸で</b><img src="/image/shiori/sp-tank.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>器材の組み立てと、点検。</b><em class="rf-red" data-log-red="land" hidden></em><small>タンクのつなぎ方、空気の確かめ方、着ける順番。忘れているところを、いっしょにやり直します。</small></td></tr>
+                <tr><th scope="row">つぎに<b>浅場で</b><img src="/image/shiori/float.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>足の着く所で、復習。</b><em class="rf-red" data-log-red="shallow" hidden></em><small>くわえ直す、マスクの水を出す、呼吸で浮き沈みを整える。できるまで、くり返します。</small></td></tr>
+                <tr><th scope="row">そして<b>海を1本</b><img src="/image/shiori/diver.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>思い出したことで、海へ。</b><em class="rf-red" data-log-red="sea" hidden></em><small>インストラクター1名に、最大4名。そばについて潜ります。</small></td></tr>
+                <tr><th scope="row">おわりに<b>ログ付け</b><img src="/image/shiori/sp-log.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>できたことを、ノートに。</b><small>その日に次の日にちを決めると、次回のファンダイビングが¥800引きです<span class="nw">（<a href="/tsuzukeru/">つづける割</a>）。</span></small></td></tr>
+              </tbody>
+            </table>
+            <p class="fine">ブランクの長さと、不安なことに合わせて、内容と時間の配分を変えます。</p>
+            <figure class="sh-photo"><img src="/image/sub/owd-skill-960.webp" alt="水中で空気を分け合う練習をする2人のダイバー" width="960" height="720" loading="lazy" decoding="async"><figcaption>基本を、ひとつずつ。これは、空気を分け合う練習です。</figcaption></figure>
+          </section>
+
+          <section class="sh-box sh-box--free" id="aizu">
+            <h2><b>合図</b> <span>海の中の手の合図、いくつ覚えてる？</span></h2>
+            <div class="rf-signs">
+              <details><summary><img src="/image/shiori/sign-ok.webp" alt="親指と人さし指で、丸を作った手" width="240" height="240" loading="lazy" decoding="async"><b>答えを見る</b></summary><p><b>OK</b><small>だいじょうぶ</small></p></details>
+              <details><summary><img src="/image/shiori/sign-up.webp" alt="親指を上に立てた手" width="240" height="240" loading="lazy" decoding="async"><b>答えを見る</b></summary><p><b>上がろう</b><small>「いいね」ではない</small></p></details>
+              <details><summary><img src="/image/shiori/sign-down.webp" alt="親指を下に向けた手" width="240" height="240" loading="lazy" decoding="async"><b>答えを見る</b></summary><p><b>下がろう</b><small>もぐって行くよ</small></p></details>
+              <details><summary><img src="/image/shiori/sign-stop.webp" alt="手のひらを、前に向けた手" width="240" height="240" loading="lazy" decoding="async"><b>答えを見る</b></summary><p><b>止まって</b><small>その場で待つ</small></p></details>
+              <details><summary><img src="/image/shiori/sign-air.webp" alt="にぎった手を、胸に当てるダイバー" width="240" height="240" loading="lazy" decoding="async"><b>答えを見る</b></summary><p><b>空気が少ない</b><small>早めに伝える</small></p></details>
+              <details><summary><img src="/image/shiori/sign-ear.webp" alt="耳を指さすダイバー" width="240" height="240" loading="lazy" decoding="async"><b>答えを見る</b></summary><p><b>耳がおかしい</b><small>少し上がって待つ</small></p></details>
+            </div>
+            <p class="fine">忘れていても大丈夫。合図は、海に入る前に、いっしょに確かめます。</p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>3</b></div>
+
+          <section class="sh-box sh-box--free">
+            <h2><b>集合</b> <span>三崎口駅から、無料で送迎</span></h2>
+            <ul class="sh-route">
+              <li><img src="/image/shiori/train.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><p><b>電車なら</b><span class="sh-route__way"><span class="nw">京急三崎口駅</span><i>無料の送迎</i><span class="nw">城ヶ島へ</span></span></p></li>
+              <li><img src="/image/shiori/van.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><p><b>車なら</b><span class="sh-route__way"><span class="nw">場所は、ご予約のときに</span></span></p></li>
             </ul>
-            <p>どれも「向いていない」のではなく、しばらく使っていなかった手順の記憶が薄れているだけです。手順は、もう一度やればまた体に戻ってきます。リフレッシュダイビングは、それを海に入る前に、足の着く浅場で一つずつ確かめるためのプログラムです。</p>
-          </div>
-        </div>
-      </div>
-    </section>
+            <p class="fine">品川から約70分、横浜から約55分。車は衣笠ICから約20〜30分です。送迎はご予約のときにお申し込みください。<b>時刻と場所は、<span class="nw">日にちが</span>決まったらお伝えします。</b></p>
+          </section>
 
-    <!-- ============================================================
-         BLANK — ブランクの長さで
-         ============================================================ -->
-    <section id="blank" class="sec sec--soft" aria-labelledby="blank-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">How long? <small>ブランクの長さ</small></span>
-          <h2 id="blank-title" class="h-title">どれくらい空いたら、<span class="nw">リフレッシュから？</span></h2>
-          <p class="h-lead">PADIも、6か月以上潜っていないダイバーには復習をすすめています。経験本数が少ない方は、特に一度確かめておくと安心です。目安は下のとおりですが、迷ったらLINEで相談してください。</p>
-        </div>
-        <div class="grid grid--3">
-          <div class="card">
-            <span class="tag">半年未満</span>
-            <h3>そのままファンダイビングへ</h3>
-            <p>多くの方は、ふつうの<a href="/fun-diving/">ファンダイビング</a>から始められます。不安なことがあれば、ご予約のときに教えてください。最初の1本をゆっくり始めます。</p>
-          </div>
-          <div class="card">
-            <span class="tag">半年以上</span>
-            <h3>リフレッシュダイビングがおすすめ</h3>
-            <p>器材の使い方と基本のスキルを確かめてから海へ。経験本数が少ない方、最後のダイビングで不安が残った方にも。</p>
-          </div>
-          <div class="card">
-            <span class="tag">何年も・10年以上</span>
-            <h3>器材の組み立てから一緒に</h3>
-            <p>忘れていて当たり前です。器材の名前や仕組みから、ゆっくり思い出していきます。10年ぶりに潜りに来てくださった方もいます。</p>
-          </div>
-        </div>
-        <figure class="v-card mt-2"><blockquote><p>10年ぶりのダイビングでしたが、丁寧なブリーフィングで安心して潜れました。三浦の海は想像以上にきれいで、また来たいです！</p></blockquote><figcaption>T.Hさん（40代男性）<small>ファンダイビング</small></figcaption></figure>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         FLOW — 1日の流れ
-         ============================================================ -->
-    <section id="flow" class="sec" aria-labelledby="flow-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Flow <small>1日の流れ</small></span>
-          <h2 id="flow-title" class="h-title">器材の確認から、<span class="nw">海の1本まで。</span></h2>
-          <p class="h-lead">ブランクの長さや不安なことに合わせて、内容と時間の配分を変えます。下は一例です。</p>
-        </div>
-
-        <ol class="steps">
-          <li class="step">
-            <span class="step__no" aria-hidden="true">01</span>
-            <div class="step__body">
-              <p class="step__when">申し込む前に</p>
-              <h3>LINEでブランクの長さを伝える</h3>
-              <p>最後に潜った時期、おおよその経験本数、Cカードを取った団体、不安なこと。分かる範囲で大丈夫です。お持ちの器材があれば、それも教えてください。</p>
-              <ul class="chips"><li>質問だけでもOK</li><li>一人参加も歓迎</li></ul>
+          <section class="sh-box sh-box--free" id="umi">
+            <h2><b>海と服</b> <span><i data-sh-month>1月</i>は、海と陸、どっちがあたたかい？</span></h2>
+            <div class="sh-sea">
+              <div style="--t:14.5" data-sh-tsea>海の中<b><i data-sh-sea>14〜15</i><em>℃</em></b></div>
+              <div style="--t:7" data-sh-tland>陸の上<b><i data-sh-land>7</i><em>℃</em></b></div>
+              <span data-sh-dry><img src="/image/shiori/dry.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span><span data-sh-wet hidden><img src="/image/shiori/sunny.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
             </div>
-          </li>
-          <li class="step">
-            <span class="step__no" aria-hidden="true">02</span>
-            <div class="step__body">
-              <p class="step__when">当日・陸の上で</p>
-              <h3>器材の組み立てと点検を、一緒に</h3>
-              <p>タンクへのつなぎ方、空気の確かめ方、装着の順番。忘れているところを一緒にやり直します。潜る前の確認の手順も、あらためて言葉にしておきます。</p>
-              <ul class="chips"><li>器材の使い方から</li><li>忘れていて当たり前</li></ul>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step__no" aria-hidden="true">03</span>
-            <div class="step__body">
-              <p class="step__when">当日・足の着く浅場で</p>
-              <h3>基本のスキルを思い出す</h3>
-              <p>たとえば、外れたレギュレーターをくわえ直す、マスクに入った水を出す、呼吸で浮き沈みを整える。オープンウォーターで習った基本を、穏やかな浅場で一つずつ確かめます。</p>
-              <ul class="chips"><li>城ヶ島の遠浅のビーチ</li><li>できるまで繰り返す</li></ul>
-            </div>
-            <figure class="step__img"><img src="/image/sub/owd-skill-960.webp" alt="水中で空気を分け合う練習をする2人のダイバー" width="960" height="720" loading="lazy" decoding="async"></figure>
-          </li>
-          <li class="step step--goal">
-            <span class="step__no" aria-hidden="true">GO</span>
-            <div class="step__body">
-              <p class="step__when">当日・海へ</p>
-              <h3>海を1本。そして、次の予定</h3>
-              <p>思い出したスキルを使って、城ヶ島の海を1本。上がったらログを付けて、今日できたことと次に意識することを振り返ります。そのまま次に潜る日を決めると、次回のファンダイビングが¥800引きになります（<a href="/tsuzukeru/">つづける割</a>）。</p>
-              <ul class="chips"><li>ログ付けまで</li><li>次回¥800引き</li></ul>
-            </div>
-            <figure class="step__img"><img src="/image/sub/divers-thumbs-960.webp" alt="水中で両手の親指を立てて、落ち着いた様子のダイバー" width="960" height="720" loading="lazy" decoding="async"></figure>
-          </li>
-        </ol>
-      </div>
-    </section>
+            <p class="sh-warm" data-sh-warm>海のほうが、あたたかい。</p>
+            <p data-sh-dry><b>ドライスーツで潜ります。</b>器材を借りる方は、レンタル（1日¥5,500）にドライスーツも入っています。はじめての方は、「自分で書く」で教えてください。</p>
+            <p data-sh-wet hidden><b>ウェットスーツで潜ります。</b>器材を借りる方は、レンタルに入っています。</p>
+            <p class="fine"><span data-sh-seasrc>海は、当店の目安。</span>陸は、三浦の平年の気温（気象庁）。真冬の海は12℃くらいまで下がる日もあります。<a href="/sea-conditions/">月ごとの水温を見る</a></p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>4</b></div>
 
-    <!-- ============================================================
-         PRICE
-         ============================================================ -->
-    <section id="price" class="sec sec--soft" aria-labelledby="price-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Price <small>料金</small></span>
-          <h2 id="price-title" class="h-title">器材持参と<span class="nw">フルレンタルの料金</span></h2>
-          <p class="h-lead">ガイド・タンク・ウエイト・施設使用料まで入っています。別にかかるのはレンタル器材だけです（税込）。</p>
-        </div>
-        <div class="tbl-wrap">
-          <table class="tbl tbl--stack tbl--rates">
-            <caption>リフレッシュダイビングの料金（税込）</caption>
-            <thead><tr><th scope="col">プラン</th><th scope="col" class="num">器材持参</th><th scope="col" class="num">レンタル器材</th><th scope="col" class="num">レンタル込み</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">リフレッシュダイビング<small>スキルの復習＋1ダイブ</small></th><td class="num hl" data-label="器材持参">¥19,800</td><td class="num" data-label="レンタル器材">1日 ¥5,500</td><td class="num" data-label="レンタル込み">¥25,300</td></tr>
-              <tr><th scope="row">続けてもう1本<small>同じ日にビーチでもう1本潜る場合</small></th><td class="num" data-label="料金">＋¥5,500</td><td class="num" data-label="レンタル器材">—</td><td class="num" data-label="レンタル込み">—</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note mt-1">※ 単品のレンタルもあります（レギュレーター¥2,750・BCD¥2,750・ウエットスーツ¥1,100・マスクなど各¥550）。足りない物だけ借りることもできます。<br>
-          ※ 京急三崎口駅から開催地までの送迎は無料です（要予約）。<br>
-          ※ ドライスーツの季節（10月中旬〜6月中旬）は、フルセットのレンタル（1日¥5,500）にドライスーツも入っています。サイズやインナーはご予約のときにご相談ください。</p>
+          <section class="sh-box sh-box--free" id="bring">
+            <h2><b>持ち物</b> <span>器材がない方は、ぜんぶ借りられます</span></h2>
+            <ul class="sh-items sh-items--6">
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/sp-card.webp" alt="" width="200" height="200" loading="lazy" decoding="async">Cカード</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/sp-log.webp" alt="" width="200" height="200" loading="lazy" decoding="async">ログブック</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/swim.webp" alt="" width="200" height="200" loading="lazy" decoding="async">水着</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/towel.webp" alt="" width="200" height="200" loading="lazy" decoding="async">タオル</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/clothes.webp" alt="" width="200" height="200" loading="lazy" decoding="async">着替え</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/bottle.webp" alt="" width="200" height="200" loading="lazy" decoding="async">飲み物</span></label></li>
+            </ul>
+            <p class="sh-tip">そろったら、チェックを。</p>
+            <p class="fine">カードが見つからない方は<a href="#card">こちら</a>。更衣室・シャワー・トイレがあります。</p>
+          </section>
 
-        <aside class="refresh-pass" id="kaisuken" aria-labelledby="refresh-pass-title">
-          <div class="refresh-pass__cover">
-            <img src="/image/kaisuken/hero-clara-540.webp" width="317" height="540" loading="lazy" decoding="async" alt="">
-            <h3 id="refresh-pass-title">海の回数券<small>3回券・6回券・12回券</small></h3>
-          </div>
-          <div class="refresh-pass__body">
-            <p class="refresh-pass__title">リフレッシュにも<span class="nw">使えます</span></p>
-            <p>通常料金¥19,800のうち、¥13,200分を回数券でお支払いいただけます。</p>
-            <p class="refresh-pass__label">回数券1回分を使った日の<span class="nw">お支払い（税込）</span></p>
-            <dl class="refresh-pass__rates">
-              <div><dt>器材持参</dt><dd>¥6,600<small>コースの差額のみ</small></dd></div>
-              <div><dt>フルレンタル</dt><dd>¥12,100<small>差額＋器材代¥5,500</small></dd></div>
+          <section class="sh-box" id="price">
+            <h2><b>おかね</b> <span>リフレッシュダイビングの料金（税込）</span></h2>
+            <dl class="sh-yen">
+              <div><dt>リフレッシュ<small>スキルの復習・海で1本・ガイド・タンク・ウエイト・施設使用料</small></dt><dd>¥19,800</dd></div>
+              <div data-log-rentrow hidden><dt>レンタル器材<small>スーツ・マスク・フィン・呼吸する器材など、フルセット</small></dt><dd>¥5,500</dd></div>
+              <div data-log-somerow hidden><dt>借りる分<small>レギュレーター・BCD 各¥2,750、ウエットスーツ¥1,100、ドライスーツ¥5,500、マスクなど各¥550</small></dt><dd>お返事で</dd></div>
+              <div data-log-morerow hidden><dt>もう1本<small>同じ日に、ビーチでもう1本</small></dt><dd>¥5,500</dd></div>
+              <div><dt>三崎口駅からの送迎</dt><dd>¥0</dd></div>
+              <div class="sum"><dt>ひとり<small data-log-plus hidden>＋借りる分</small></dt><dd data-sh-one>¥19,800</dd></div>
+              <div class="sum2" data-sh-sum hidden><dt data-sh-n>2人分</dt><dd data-sh-total>人数しだい</dd></div>
             </dl>
-            <p>ご予約時に「回数券で」とお伝えください。</p>
-            <p class="refresh-pass__terms">回数券を使う日は、つづける割などの割引と併用できません。</p>
-            <div class="refresh-pass__links">
-              <a href="/kaisuken/#tickets">回数券の詳細・購入</a>
-              <a href="/kaisuken/wallet/index.php">残り回数・利用履歴を見る</a>
+            <fieldset class="sh-who sh-asks sp-gear"><legend>器材は</legend>
+              <div class="sh-row">
+                  <label class="sh-chip"><input type="radio" name="log-gear" value="own" data-log-gear><span>ぜんぶ自分の</span></label>
+                  <label class="sh-chip"><input type="radio" name="log-gear" value="rent" data-log-gear><span>ぜんぶ借りる</span></label>
+                  <label class="sh-chip"><input type="radio" name="log-gear" value="some" data-log-gear><span>一部だけ借りる</span></label>
+              </div>
+            </fieldset>
+            <label class="sh-toggle"><input type="checkbox" data-log-more>同じ日に、もう1本潜る（＋¥5,500）</label>
+            <p class="fine">器材をぜんぶ借りると<b>¥25,300</b>です。別にかかるのは、三崎口駅までの交通費（車の方は駐車場代）です。<a href="#kaisuken">回数券をお持ちの方</a></p>
+          </section>
+
+          <section class="sh-box" id="moshimo">
+            <h2><b>もしも</b> <span>行けなくなったら、海が荒れたら</span></h2>
+            <dl class="sh-if">
+              <div><dt>海が荒れた</dt><dd>こちらから中止にします。<b class="sh-red">キャンセル料なし。</b></dd></div>
+              <div><dt>都合が悪くなった</dt><dd><b class="sh-red">前日17時まで無料。</b>空きがあれば、日にちの変更も無料。</dd></div>
+              <div><dt>まだ、不安が残る</dt><dd>無理に、先へは進みません。浅い所で、もう一度やりましょう。</dd></div>
+            </dl>
+            <p class="fine">キャンセル料は、前日17時以降が料金の50%、当日と無連絡が100%です。</p>
+          </section>
+        </div>
+
+        <!-- きりとり線から下：空きを聞く紙 -->
+        <section class="sh__slip" id="kiku" aria-labelledby="kiku-title">
+          <p class="sh__cut" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="6.500" r="3"/><circle cx="5.500" cy="17.500" r="3"/><path d="M8 8.300 21 18M8 15.700 21 6"/></svg>きりとり</p>
+          <div class="sh__slip2">
+            <div>
+              <h2 id="kiku-title" data-sh-slip>空きを、聞く。</h2>
+              <p><b>まだ予約ではありません。</b><span class="nw">空きを聞くだけです。</span></p>
+              <fieldset class="sh-who"><legend>何人で</legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="1名" data-sh-people><span>1名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="2名" data-sh-people><span>2名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="3名" data-sh-people><span>3名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="4名" data-sh-people><span>4名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="5名以上" data-sh-people><span>5名〜</span></label>
+                </div>
+              </fieldset>
+              <div class="sh-many" data-sh-many hidden>
+                <p data-sh-sum><b data-sh-n>2人分</b><b class="sh-many__yen" data-sh-total>人数しだい</b><small data-sh-sumnote>ガイドもタンクも入った料金</small></p>
+                <p data-sh-five hidden>5名以上でいっしょに潜れるかは、日にちごとに確かめてお返事します。</p>
+              </div>
+              <fieldset class="sh-who sh-asks"><legend>伝えたいこと<small>なくても大丈夫</small></legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="checkbox" value="Cカードが見つかりません。" data-sh-ask><span>カードが見つからない</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="ほかのお店で取ったカードです。" data-sh-ask><span>ほかのお店で取った</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="自分の器材が、使えるか心配です。" data-sh-ask><span>古い器材がある</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="持病や薬のことで、聞きたいことがあります。" data-sh-ask><span>持病や薬</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="メガネをかけています。" data-sh-ask><span>メガネ</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="帰りの時刻を知りたいです。" data-sh-ask><span>帰りの時刻</span></label>
+                  <button class="sh-chip" type="button" data-sh-write aria-expanded="false" aria-controls="sh-notebox"><span>自分で書く</span></button>
+                </div>
+              </fieldset>
+              <p class="sh-note" id="sh-notebox" data-sh-notebox hidden><label for="sh-note" data-sh-notelabel>ひとこと</label><input id="sh-note" type="text" maxlength="200" autocomplete="off" placeholder="例：経験は10本くらいです" data-sh-note></p>
+            </div>
+            <div>
+              <p class="sh-letter" data-sh-letter aria-live="polite">こんにちは。リフレッシュダイビングの空きを知りたいです。</p>
+              <p class="sh-pre"><span class="nw">LINEのボタンを押すと、</span><b class="nw">この文がコピーされます。</b><span class="nw">友だち追加のあと、</span><span class="nw">トークに貼って送るだけ。</span></p>
+              <div class="sh-send">
+                <a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-sh-line><svg aria-hidden="true"><use href="#i-line"/></svg><span class="on-sp">LINEで空きを聞く</span><span class="on-pc">スマホのLINEで聞く</span></a>
+                <a class="sh-btn sh-btn--form" href="/contact/?from=refresh-shiori&amp;category=リフレッシュ#form" data-sh-form><svg aria-hidden="true"><use href="#i-mail"/></svg>フォームで聞く</a>
+              </div>
+              <div class="sh-done" data-sh-done tabindex="-1" role="status" hidden>
+                <p class="sf-stamp" data-sh-stamp>コピーしました</p>
+                <b data-sh-done-head>あとは、LINEに貼るだけ。</b>
+                <p class="sh-copytext" data-sh-copytext hidden></p>
+                <ol class="on-sp"><li>LINEで「追加」を押す</li><li>トークに貼りつけて、送る</li></ol>
+                <div class="sh-qr on-pc"><img src="/image/optimized/line-qr.webp" alt="三浦 海の学校 公式LINEの友だち追加QRコード" width="104" height="104" loading="lazy" decoding="async"><p>スマホのLINEなら、QRで友だち追加をして、日にちと人数を送ってください。パソコンのままなら、フォームが早いです。</p></div>
+                <a class="sh-btn sh-btn--form" href="https://line.me/R/oaMessage/%40438towqp/" data-sh-talk rel="noopener noreferrer">もう友だちの方：トークを開く</a>
+              </div>
+              <ul class="sh-safe">
+                <li>聞くだけなら、お金はかかりません</li>
+                <li><span class="nw">予約が決まったあとも、</span><span class="nw">前日17時までキャンセル無料</span></li>
+                <li>フォームのお返事は、ふつう1営業日以内</li>
+                <li data-expires="2027-01-04">12/28〜1/3はお休み。お返事は1/4からです</li>
+              </ul>
             </div>
           </div>
-        </aside>
-
-        <div class="next-step">
-          <p>ブランクの長さと、お持ちの器材を教えてください。日程と合計をお返事します。</p>
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-ask="refresh" data-line-msg="リフレッシュダイビングの内容と日程を相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>リフレッシュの空きを聞く</a>
-          <a class="link-arrow" href="/contact/?from=refresh-mid&amp;category=リフレッシュ#form">フォームで相談する</a>
-        </div>
+          <p class="sh-share"><button type="button" data-sh-share data-label="いっしょに行く人に、しおりを送る" hidden>いっしょに行く人に、しおりを送る</button></p>
+        </section>
       </div>
-    </section>
+    </div>
 
-    <!-- ============================================================
-         PLACE — 城ヶ島ビーチ
-         ============================================================ -->
-    <section id="place" class="sec" aria-labelledby="place-title">
+    <section id="worry" class="sec sec--tight" aria-labelledby="worry-title">
       <div class="h-wrap">
-        <div class="split split--rev">
-          <figure class="split__media">
-            <img src="/image/sub/kajinohama-card-960.webp" alt="城ヶ島・梶の浜ビーチの穏やかな水面で、エントリーを待つダイバー" width="960" height="562" loading="lazy" decoding="async">
-          </figure>
-          <div class="split__body">
-            <span class="h-label">Where <small>潜る場所</small></span>
-            <h2 id="place-title" class="h-title">遠浅の城ヶ島ビーチで、<span class="nw">ゆっくり戻る。</span></h2>
-            <p>リフレッシュダイビングは、おもに城ヶ島・梶の浜ビーチで行います。岸から歩いて入り、ゆるやかに深くなっていく遠浅の海なので、足の着くところでスキルを確かめてから、そのまま少しずつ深い方へ進めます。ライセンス講習や体験ダイビングでも使う、初心者やブランクのある方の練習に向いたビーチです。</p>
-            <p>三崎口駅から開催地までは無料で送迎します（要予約）。集合場所と時間は、ご予約のときにご案内します。</p>
-            <div class="sec-foot">
-              <a class="link-arrow" href="/diving-point/jogashima-kajinohama/">梶の浜ビーチのポイントマップを見る</a>
-            </div>
-          </div>
-        </div>
+        <div class="sec-head"><h2 id="worry-title" class="h-title pen-h">久しぶりの不安は、<span class="nw">みんな似ています。</span></h2><p class="h-lead">どれも、しばらく使っていなかった手順を、<span class="nw">忘れているだけです。</span></p></div>
+        <dl class="rn">
+          <div id="w-forget"><dt>器材の組み立てを、覚えていません。</dt><dd><b>忘れていて、当たり前です。</b>つなぎ方も、空気の確かめ方も、着ける順番も。陸の上で、いっしょにやり直してから海に入ります。</dd></div>
+          <div id="w-solo"><dt>いっしょに潜る人に、迷惑をかけませんか？</dt><dd><b>少人数なので、あなたのペースで。</b>インストラクター1名に、最大4名。ひとりで来る方が多いお店です。<a href="https://miura-diving.com/manga/solo-diving/">まんが「ひとりで来ていいの？」</a></dd></div>
+          <div id="w-lost"><dt>カードが、見つかりません。</dt><dd><b>まず、LINEでどうぞ。</b>取った団体と、だいたいの時期と、そのときのお名前が分かれば、確かめ方をご案内します。<a href="#card">なくしたときのこと</a></dd></div>
+          <div><dt>何年も前の、ほかのお店のカードです。</dt><dd><b>カードに、期限はありません。</b>何年たっても、そのまま使えます。PADI以外で取った方も参加できます。</dd></div>
+          <div><dt>体調が、昔とちがいます。</dt><dd><b>申し込む前に、ひとことください。</b>ブランクの間に、体調や薬が変わることもあります。必要なときは、健康状態の質問票や、医師の同意をお願いします。</dd></div>
+          <div><dt>ふつうのファンダイビングと、どっち？</dt><dd><b>半年以上あいたら、こちらから。</b>ふつうの<a href="/fun-diving/">ファンダイビング</a>は、海を2本。リフレッシュは、陸と浅い所で復習してから、海を1本。思い出したら、同じ日にもう1本（＋¥5,500）も潜れます。半年未満でも、不安が大きい方はこちらで大丈夫です。</dd></div>
+        </dl>
       </div>
     </section>
 
     <!-- ============================================================
-         CARD — Cカードが見つからない
+         Cカードが見つからない
          ============================================================ -->
     <section id="card" class="sec sec--soft" aria-labelledby="card-title">
       <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Your C-card <small>Cカード</small></span>
-          <h2 id="card-title" class="h-title">Cカードが見つからなくても、<span class="nw">まずは相談を。</span></h2>
-          <p class="h-lead">Cカードは、取った日から何年たっても有効です。引き出しの奥で見つからない、という方も少なくありません。</p>
-        </div>
-        <div class="grid grid--2">
-          <div class="card">
-            <span class="tag">分かる範囲で</span>
-            <h3>取った団体と、おおよその時期を</h3>
-            <p>Cカードを取った指導団体（PADIなど）と、おおよその時期、そのときのお名前が分かれば、確かめ方をご案内します。カードの写真があれば、それをLINEで送っていただくのがいちばん早いです。</p>
-          </div>
-          <div class="card">
-            <span class="tag">PADIの方は</span>
-            <h3>カードの再発行もできます</h3>
-            <p>PADIで取った方は、PADIの公式サイトからカードの再発行（デジタルのeカードを含む）を申し込めます。すでにeカードをお持ちなら、PADIの公式アプリで確かめられます。手続きが分からなければ、ご予約のときにお尋ねください。再発行の流れは<a href="/c-card/#lost">Cカードをなくしたとき</a>にまとめています。</p>
-          </div>
-        </div>
+        <div class="sec-head"><h2 id="card-title" class="h-title pen-h"><span class="nw">カードが見つからない時は、</span><span class="nw">この順番で。</span></h2></div>
+        <ul class="sp-list" role="list">
+          <li><img src="/image/shiori/sp-card.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><div><h3>写真が残っていないか、見る<small>いちばん早い</small></h3><p>カードの写真があれば、LINEで送ってください。PADIのeカードをお持ちなら、PADIの公式アプリで見られます。</p></div></li>
+          <li><img src="/image/shiori/sp-log.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><div><h3>団体・時期・名前を、思い出す</h3><p>取った団体（PADIなど）と、だいたいの時期、そのときのお名前。分かる範囲で送ってもらえれば、確かめ方をご案内します。</p></div></li>
+          <li><img src="/image/shiori/study.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><div><h3>PADIの方は、再発行もできます</h3><p>PADIの公式サイトから、カードの再発行（スマホで見るeカードを含む）を申し込めます。<a href="/c-card/#lost">再発行の流れを見る</a></p></div></li>
+        </ul>
+        <p class="sec-foot"><a class="sh-btn sh-btn--form sh-btn--up" href="#hi">行ける日をえらぶ</a></p>
       </div>
     </section>
 
     <!-- ============================================================
-         TEACHER
+         先生と、10年ぶりの方の声
          ============================================================ -->
     <section id="teacher" class="sec" aria-labelledby="teacher-title">
       <div class="h-wrap">
-        <div class="sec-head h-center">
-          <span class="h-label">Instructor <small>教える人</small></span>
-          <h2 id="teacher-title" class="h-title">ブランクからの戻り方を、<span class="nw">本にした人が教えます。</span></h2>
-        </div>
-        <a class="byline" href="/instructor/" style="text-decoration:none">
-          <img src="/image/optimized/instructor.webp" alt="三浦 海の学校 代表インストラクター 吉田哲司" width="800" height="800" loading="lazy" decoding="async">
+        <div class="tch">
+          <figure><img class="ph-main" src="/image/optimized/instructor.webp" alt="カメラを手に水中を泳ぐ、代表の吉田 哲司" width="800" height="800" loading="lazy" decoding="async"><figcaption>カメラを持って泳ぐ、吉田 哲司</figcaption></figure>
           <div>
-            <b>PADI COURSE DIRECTOR</b>
-            <h3>代表 吉田 哲司</h3>
-            <p>PADIコースディレクターは、インストラクターを育てることができるPADIのプロ資格の最高位。1997年から講習ひとすじで、三浦の海は約14年です。久しぶりに潜る方の不安と戻り方をまとめた『ブランクダイバー復活ガイド』の著者でもあります。<span class="link-arrow">インストラクター紹介を読む</span></p>
+            <h2 id="teacher-title" class="h-title pen-h">もどり方を、<span class="nw">本にした先生です。</span></h2>
+            <p class="mt-1">代表の吉田 哲司は、『ブランクダイバー復活ガイド』の著者で、インストラクターを育てる資格を持つ<b>PADIコースディレクター</b>です。1997年にオーストラリアでプロの資格を取り、三浦の海は約14年になります。</p>
+            <ul class="linkrow mt-1">
+              <li><a href="/instructor/">先生のことを、もう少し</a></li>
+              <li><a href="https://amzn.to/4kec8Ke" target="_blank" rel="noopener noreferrer">『ブランクダイバー復活ガイド』（Amazon）</a></li>
+            </ul>
           </div>
-        </a>
-        <p class="sec-foot"><a class="link-arrow" href="https://amzn.to/4kec8Ke" target="_blank" rel="noopener noreferrer">『ブランクダイバー復活ガイド』（Amazon）</a></p>
+        </div>
+        <h2 class="sr-only">10年ぶりに潜った方の声</h2>
+        <div class="vs vs--1">
+          <figure><blockquote><p>10年ぶりのダイビングでしたが、丁寧なブリーフィングで安心して潜れました。三浦の海は想像以上にきれいで、また来たいです！</p></blockquote><figcaption>T.Hさん（40代男性）ファンダイビング</figcaption></figure>
+        </div>
+        <p class="sec-foot"><a class="sh-btn sh-btn--form sh-btn--up" href="#blank">何年ぶりか、えらぶ</a></p>
       </div>
     </section>
 
     <!-- ============================================================
-         MANGA
+         海 — 潜る場所
          ============================================================ -->
-    <section class="sec sec--tight" aria-labelledby="manga-title">
+    <section id="place" class="sec sec--soft" aria-labelledby="place-title">
       <div class="h-wrap">
         <div class="sec-head">
-          <span class="h-label">Comics <small>まんがで読む</small></span>
-          <h2 id="manga-title" class="h-title" style="font-size:clamp(1.35rem,3.2vw,1.9rem)">ブランクのこと、<span class="nw">まんがで3分。</span></h2>
+          <h2 id="place-title" class="h-title pen-h">城ヶ島のビーチで、<span class="nw">足の着く所から。</span></h2>
+          <p class="h-lead">おもに、城ヶ島の梶の浜ビーチで潜ります。岸から歩いて入り、ゆるやかに深くなる海。足の着く所で確かめてから、そのまま少しずつ深いほうへ進めます。</p>
         </div>
-        <div class="mgs">
-          <a class="mgs__lead" href="https://miura-diving.com/manga/refresh/">
-            <img src="/image/manga/refresh/cover.webp" alt="まんが第2話「ブランクは、1日で戻る」の表紙" width="560" height="750" loading="lazy" decoding="async">
-            <span>
-              <span class="mgs__tag">EP.02・全10ページ</span>
-              <b>ブランクは、1日で戻る</b>
-              <span class="t">Cカードに有効期限がないこと、PADIが6か月以上のブランクに復習をすすめていること、リフレッシュダイビングの1日の流れと費用を、案内役のクララが紹介します。</span>
-              <span class="go">まんがを読む →</span>
-            </span>
-          </a>
-          <ul class="mgs__list">
-            <li><a href="https://miura-diving.com/manga/fun-diving-debut/"><img src="/image/manga/fun-diving-debut/cover.webp" alt="" width="560" height="750" loading="lazy"><span><b>第5話 講習は練習、ファンダイビングが本編</b><small>ライセンスを取ったあとの1本目</small></span></a></li>
-            <li><a href="https://miura-diving.com/manga/solo-diving/"><img src="/image/manga/solo-diving/cover.webp" alt="" width="560" height="750" loading="lazy"><span><b>第22話 ひとりで来ていいの？</b><small>一人で参加するときのこと</small></span></a></li>
-          </ul>
+        <div class="seas" tabindex="0" role="group" aria-label="城ヶ島の海の写真">
+          <a href="/diving-point/jogashima-kajinohama/"><img src="/image/sub/kajinohama-card-960.webp" alt="城ヶ島・梶の浜ビーチの穏やかな水面で、エントリーを待つダイバー" width="960" height="562" loading="lazy" decoding="async"><b>梶の浜ビーチ</b><span>手描きのポイントマップを見る</span></a>
+          <div><img src="/image/sub/beach-surface-960.webp" alt="城ヶ島・梶の浜ビーチの水面で、笑顔を見せるダイバー" width="960" height="720" loading="lazy" decoding="async"><b>まず、水面でひと息</b><span>落ち着いてから、ゆっくり下ります。</span></div>
+          <a href="/sea-life/"><img src="/image/sub/fish-red-960.webp" alt="赤い海藻の根のまわりを群れて泳ぐ、赤い小魚たち" width="960" height="720" loading="lazy" decoding="async"><b>三浦の海の中</b><span>ここで撮った生き物は、図鑑で見られます</span></a>
         </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         AFTER — そのあと
-         ============================================================ -->
-    <section id="after" class="sec sec--soft" aria-labelledby="after-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">After refresh <small>戻ったら</small></span>
-          <h2 id="after-title" class="h-title">戻ってきたら、<span class="nw">次はどこへ潜る？</span></h2>
-        </div>
-        <div class="reads">
-          <a class="card" href="/fun-diving/">
-            <span class="card__img"><img src="/image/sub/fish-school-960.webp" alt="三浦の海で群れて泳ぐ魚たち" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="tag">いつもの海へ</span>
-            <h3>ファンダイビング</h3>
-            <p>城ヶ島・宮川湾で。ビーチ2本¥13,200、ボート2本は宮川湾¥19,800・城ヶ島¥23,300（乗船料込み）。</p>
-            <span class="go">プランと料金を見る</span>
-          </a>
-          <a class="card" href="/advanced/">
-            <span class="card__img"><img src="/image/sub/aow-compass-960.webp" alt="水中コンパスでナビゲーションを練習するダイバー" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="tag">ブランクがあってもOK</span>
-            <h3>アドバンス講習（AOW）</h3>
-            <p>2日・5ダイブで最大30mへ。器材持参で¥59,800〜、フルレンタルで¥70,800〜（乗船料込み）。</p>
-            <span class="go">アドバンスを見る</span>
-          </a>
-          <a class="card" href="/winter-diving/">
-            <span class="card__img"><img src="/image/sub/surface-blue-960.webp" alt="城ヶ島・梶の浜の穏やかな海と、白い灯台の見える堤防" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="tag">冬もいちばん青い</span>
-            <h3>秋冬のダイビング</h3>
-            <p>三浦の冬は透明度が上がる季節。ドライスーツで、海の季節を続けましょう。</p>
-            <span class="go">秋冬の海を見る</span>
-          </a>
-        </div>
-        <p class="mt-2">潜ったあとに飛行機で帰る旅の予定なら、<a href="/flying-after-diving/">ダイビングのあと、飛行機は何時間あけるか</a>を先に見ておくと、日程が組みやすくなります。</p>
       </div>
     </section>
 
@@ -373,11 +336,42 @@ META-->
          ============================================================ -->
     <section id="faq" class="sec" aria-labelledby="faq-title">
       <div class="h-wrap">
-        <div class="sec-head h-center">
-          <span class="h-label">FAQ <small>よくある質問</small></span>
-          <h2 id="faq-title" class="h-title">ブランクダイバーの、<span class="nw">よくある質問</span></h2>
-        </div>
+        <div class="sec-head h-center"><h2 id="faq-title" class="h-title pen-h">ブランクダイバーの、<span class="nw">よくある質問</span></h2></div>
         <div class="faq-list">
+          <details class="faq-item">
+            <summary>料金には何が含まれますか？</summary>
+            <div class="faq-answer">リフレッシュダイビング¥19,800（税込）には、ガイド・タンク・ウエイト・施設使用料が含まれます。レンタル器材は別で、フルセットは1日¥5,500です（合計¥25,300）。自分の器材を使う方はレンタル代がかかりません。同じ日にビーチでもう1本潜る場合は¥5,500です。</div>
+          </details>
+          <details class="faq-item">
+            <summary>リフレッシュダイビングにも海の回数券を使えますか？</summary>
+            <div class="faq-answer">はい。3回券・6回券・12回券のどれでも、最初の1回から使えます。回数券1回分に加えて、器材持参なら当日¥6,600、フルレンタルなら当日¥12,100をお支払いください。同じ日に続けてもう1本潜る場合は別途¥5,500です。12回券に4枚付く無料券は、ビーチで同じ日に3本目を追加するときの特典です。<a href="#kaisuken">回数券を使う日の料金を見る</a></div>
+          </details>
+          <details class="faq-item">
+            <summary>冬でもリフレッシュダイビングはできますか？</summary>
+            <div class="faq-answer">できます。三浦では10月中旬〜6月中旬はドライスーツで潜っています（当店の運用・年によって前後します）。ドライスーツは、フルセットのレンタル（1日¥5,500）に入っています。ドライスーツがはじめての方は、ご予約のときにお知らせください。<a href="/specialty/#drysuit">ドライスーツ・ダイバーSP講習</a>（¥27,500）もあります。</div>
+          </details>
+          <details class="faq-item">
+            <summary>リフレッシュのあと、そのままアドバンスに進めますか？</summary>
+            <div class="faq-answer">進めます。アドバンス講習（AOW）の受講条件はオープンウォーターと12歳以上であることだけで、経験本数の決まりはありません。宮川湾のボート2本の乗船料を含めて、器材持参で¥59,800、フルレンタルで¥70,800です。城ヶ島のボートはどちらも＋¥3,500です。くわしくは<a href="/advanced/">アドバンス講習</a>をご覧ください。</div>
+          </details>
+          <details class="faq-item">
+            <summary>着替える場所や、シャワーはありますか？</summary>
+            <div class="faq-answer">城ヶ島・宮川湾とも、更衣室・シャワー・トイレがあります。女性サイズのレンタル器材もあります。メイクや髪、生理のことは、<a href="https://miura-diving.com/manga/women-diving/">まんが第18話</a>にまとめています。</div>
+          </details>
+          <details class="faq-item">
+            <summary>支払いは、いつ、どうやってしますか？</summary>
+            <div class="faq-answer">クレジットカード、銀行振込、当日の現金から選べます。カードは、お支払い用のページをメールかLINEでご案内します（ご予約のときか、当日）。銀行振込は、予約が決まってから3営業日以内です（振込手数料はご負担をお願いします）。空きを聞く段階では、お金はかかりません。</div>
+          </details>
+          <details class="fold faq-more"><summary>ほかの質問も見る（8）</summary>
+          <div class="fold__body">
+          <details class="faq-item">
+            <summary>キャンセル料はかかりますか？</summary>
+            <div class="faq-answer">開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。天気や海が荒れて、こちらから中止にしたときは、キャンセル料はいただきません。日にちの変更は、空きがあれば無料です。</div>
+          </details>
+          <details class="faq-item">
+            <summary>東京や横浜から日帰りで来られますか？</summary>
+            <div class="faq-answer">はい。最寄りの京急三崎口駅までは品川から約70分、横浜から約55分です。三崎口駅から開催地までは無料で送迎しています（要予約）。車の場合は横浜横須賀道路の衣笠ICから約20〜30分です。</div>
+          </details>
           <details class="faq-item">
             <summary>何年ぶりでも参加できますか？</summary>
             <div class="faq-answer">できます。Cカードに有効期限はないので、何年たっても資格はそのまま使えます。10年ぶりに潜りに来てくださった方もいます。ブランクの長さに合わせて、器材の使い方から確かめていきます。</div>
@@ -391,14 +385,6 @@ META-->
             <div class="faq-answer">忘れていて当たり前です。タンクへのつなぎ方や空気の確かめ方、装着の順番まで、陸の上で一緒にやり直してから海に入ります。</div>
           </details>
           <details class="faq-item">
-            <summary>料金には何が含まれますか？</summary>
-            <div class="faq-answer">リフレッシュダイビング¥19,800（税込）には、ガイド・タンク・ウエイト・施設使用料が含まれます。レンタル器材は別で、フルセットは1日¥5,500です（合計¥25,300）。自分の器材を使う方はレンタル代がかかりません。同じ日にビーチでもう1本潜る場合は¥5,500です。</div>
-          </details>
-          <details class="faq-item">
-            <summary>リフレッシュダイビングにも海の回数券を使えますか？</summary>
-            <div class="faq-answer">はい。3回券・6回券・12回券のどれでも、最初の1回から使えます。回数券1回分に加えて、器材持参なら当日¥6,600、フルレンタルなら当日¥12,100をお支払いください。同じ日に続けてもう1本潜る場合は別途¥5,500です。12回券に4枚付く無料券は、ビーチで同じ日に3本目を追加するときの特典です。<a href="#kaisuken">回数券を使う日の料金を見る</a></div>
-          </details>
-          <details class="faq-item">
             <summary>一人で参加しても大丈夫ですか？</summary>
             <div class="faq-answer">大丈夫です。お一人で参加される方が多いお店です。インストラクター1名につき最大4名の少人数制で、当日はインストラクターがそばについています。</div>
           </details>
@@ -407,25 +393,49 @@ META-->
             <div class="faq-answer">まずはLINEでご相談ください。取った指導団体と、おおよその時期、そのときのお名前が分かれば、確かめ方をご案内します。PADIで取った方は、PADIの公式サイトからカードの再発行（デジタルのeカードを含む）を申し込めます。すでにeカードをお持ちなら、PADIの公式アプリで確かめられます。</div>
           </details>
           <details class="faq-item">
-            <summary>冬でもリフレッシュダイビングはできますか？</summary>
-            <div class="faq-answer">できます。三浦では10月中旬〜6月中旬はドライスーツで潜っています（当店の運用・年によって前後します）。ドライスーツは、フルセットのレンタル（1日¥5,500）に入っています。ドライスーツがはじめての方は、ご予約のときにお知らせください。<a href="/specialty/#drysuit">ドライスーツ・ダイバーSP講習</a>（¥27,500）もあります。</div>
-          </details>
-          <details class="faq-item">
             <summary>体調や持病が心配です。</summary>
             <div class="faq-answer">ブランクの間に体調や服薬が変わることもあります。持病のある方、服薬中の方、最近手術を受けた方などは、申し込む前にLINEでご相談ください。必要に応じて、健康状態の質問票や医師の同意をお願いすることがあります。</div>
           </details>
-          <details class="faq-item">
-            <summary>リフレッシュのあと、そのままアドバンスに進めますか？</summary>
-            <div class="faq-answer">進めます。アドバンス講習（AOW）の受講条件はオープンウォーターと12歳以上であることだけで、経験本数の決まりはありません。宮川湾のボート2本の乗船料を含めて、器材持参で¥59,800、フルレンタルで¥70,800です。城ヶ島のボートはどちらも＋¥3,500です。くわしくは<a href="/advanced/">アドバンス講習</a>をご覧ください。</div>
-          </details>
-          <details class="faq-item">
-            <summary>キャンセル料はかかりますか？</summary>
-            <div class="faq-answer">開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。悪天候・海況不良で当方が開催を中止した場合、キャンセル料はいただきません。日程変更は空きがあれば無料で承ります。</div>
-          </details>
-          <details class="faq-item">
-            <summary>東京や横浜から日帰りで来られますか？</summary>
-            <div class="faq-answer">はい。最寄りの京急三崎口駅までは品川から約70分、横浜から約55分です。三崎口駅から開催地までは無料で送迎しています（要予約）。車の場合は横浜横須賀道路の衣笠ICから約20〜30分です。</div>
-          </details>
+          </div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         もどったあと・回数券
+         ============================================================ -->
+    <section id="after" class="sec sec--soft" aria-labelledby="after-title">
+      <div class="h-wrap">
+        <div class="two-ep">
+          <a href="https://miura-diving.com/manga/refresh/"><img src="/image/manga/refresh/cover.webp" alt="まんが第2話「ブランクは、1日で戻る」の表紙" width="560" height="750" loading="lazy" decoding="async"><b>まんがで読む、リフレッシュ</b><span>第2話・3分</span></a>
+          <div>
+            <h2 id="after-title" class="h-title pen-h">もどってきたら、<span class="nw">次はどこへ？</span></h2>
+            <p>いつもの海なら、城ヶ島のビーチ2本で¥13,200。船で行くボート2本は、宮川湾¥19,800・城ヶ島¥23,300です（乗船料込み）。</p>
+            <ul class="linkrow mt-1">
+              <li><a href="/fun-diving/">ファンダイビングの海をえらぶ</a></li>
+              <li><a href="/advanced/">アドバンス講習で、30mまで</a></li>
+              <li><a href="/winter-diving/">いちばん青い、冬の海</a></li>
+              <li><a href="https://miura-diving.com/manga/fun-diving-debut/">まんが「講習は練習、ファンダイビングが本編」</a></li>
+              <li><a href="/flying-after-diving/">潜ったあと、飛行機は何時間あける？</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rf-pass" id="kaisuken">
+          <img src="/image/shiori/re-ticket.webp" alt="" width="200" height="200" loading="lazy" decoding="async">
+          <div>
+            <h3 class="pen-h sp-h3">海の回数券を、<span class="nw">お持ちの方へ</span></h3>
+            <p class="sp-p">リフレッシュにも使えます。3回券・6回券・12回券のどれでも、最初の1回から。¥13,200分を券でお支払いいただき、残りを当日に。</p>
+            <dl class="sh-yen">
+              <div><dt>器材持参の日<small>回数券1回分と、あわせて</small></dt><dd>¥6,600</dd></div>
+              <div><dt>器材をぜんぶ借りる日<small>回数券1回分と、あわせて</small></dt><dd>¥12,100</dd></div>
+            </dl>
+            <p class="fine">ご予約のときに「回数券で」とお伝えください。使う日は、つづける割などの割引といっしょには使えません。もう1本潜る場合は、別に¥5,500です。</p>
+            <ul class="linkrow">
+              <li><a href="/kaisuken/#tickets">回数券の中身と、買い方</a></li>
+              <li><a href="/kaisuken/wallet/index.php">残りの回数を見る</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
