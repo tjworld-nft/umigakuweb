@@ -1,6 +1,6 @@
 <!--META
 {
-  "modified": "2026-12-22",
+  "modified": "2026-12-24",
   "path": "trial-diving/",
   "current": "trial-diving",
   "from": "trial",
@@ -10,332 +10,228 @@
   "ogDesc": "三浦・城ヶ島で体験ダイビング。¥19,800（レンタル器材込み）・半日・10歳から。足の着く浅場で練習してから、インストラクターと海の中へ。",
   "og": "/image/og-trial-diving.jpg",
   "ogAlt": "晴れた三浦の海の水面に浮かぶダイバーと「はじめての海は、体験ダイビングから。」の文字",
-  "hero": {"800": "/image/sub/trial-hero-800.webp", "1600": "/image/sub/trial-hero-1600.webp"},
-  "crumbs": [["体験ダイビング", "/trial-diving/"]],
+  "hero": {
+    "800": "/image/sub/trial-hero-800.webp",
+    "1600": "/image/sub/trial-hero-1600.webp"
+  },
+  "crumbs": [
+    [
+      "体験ダイビング",
+      "/trial-diving/"
+    ]
+  ],
   "about": "https://miura-diving.com/trial-diving/#service",
   "ask": {
-    "title": "はじめての海、<span class=\"nw\">ご案内します。</span>",
-    "lead": "「この日は空いてる？」「泳げないけど大丈夫？」——日程や不安なこと、質問だけでも大丈夫です。",
+    "title": "迷ったままで、<span class=\"nw\">大丈夫。</span>",
+    "lead": "「この日は空いてる？」「泳げないけど大丈夫？」など、日程も不安なことも、質問だけでもどうぞ。",
     "msg": "体験ダイビングの空き日程を知りたいです。",
     "cat": "体験ダイビング"
-  }
+  },
+  "bodyClass": "p-shiori p-shiori--trial",
+  "extraHead": "  <link rel=\"preload\" href=\"/css/fonts/shiori-pen.woff2?v=20261224\" as=\"font\" type=\"font/woff2\" crossorigin>\n  <link rel=\"stylesheet\" href=\"/css/shiori.css?v=2026122401\">",
+  "extraScripts": "  <script src=\"/js/shiori.js?v=2026122401\" defer></script>"
 }
 META-->
   <main id="main">
 
     <!-- ============================================================
-         HERO
+         しおり — 日にちをえらぶ → 中身 → 空きを聞く（js/shiori.js・css/shiori.css）
+         料金は data-fee（1名分・器材込み）が正
          ============================================================ -->
-    <section class="ph ph--course" aria-labelledby="page-title" style="--pos: 50% 45%">
-      <picture class="ph__bg">
-        <img src="/image/sub/trial-hero-1600.webp" srcset="/image/sub/trial-hero-800.webp 800w, /image/sub/trial-hero-1600.webp 1600w" sizes="100vw"
-          alt="晴れた三浦の海の水面に浮かび、潜る前の合図を待つダイバー" width="1600" height="1200" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="ph__inner">
-        <nav class="crumbs" aria-label="パンくずリスト">
-          <ol><li><a href="/">ホーム</a></li><li aria-current="page">体験ダイビング</li></ol>
-        </nav>
-        <p class="ph__eyebrow"><span>ライセンス不要・10歳から</span><span aria-hidden="true">｜</span><span>城ヶ島</span></p>
-        <h1 id="page-title"><span class="ln">三浦・城ヶ島で、</span><br><span class="ln">はじめての</span><br><span class="ln">体験ダイビング。</span></h1>
-        <p class="ph__lead">泳ぎに自信がなくても、足の着く浅場で呼吸の練習から。インストラクターと一緒に城ヶ島の海を1本潜ります。<b>半日で¥19,800</b>（税込・器材込み）。京急三崎口駅から無料送迎があります（要予約）。</p>
-        <div class="ph__cta">
-          <a class="btn-line" data-ask="trial" href="/contact/?from=trial-hero&amp;category=体験ダイビング#form">空き日程を相談する</a>
-          <a class="btn-glass" href="#price">料金と当日の流れ ↓</a>
-        </div>
-      </div>
-    </section>
+    <div id="shiori" class="sh" data-shiori data-fee="19800" data-days="1" data-cat="体験ダイビング" data-from="trial"
+      data-msg="体験ダイビングの空きを知りたいです。" data-share="体験ダイビング、いっしょに行かない？ 予定と費用がここにまとまってるよ。">
+      <div class="sh__sea"><img src="/image/sub/trial-hero-1600.webp" srcset="/image/sub/trial-hero-800.webp 800w, /image/sub/trial-hero-1600.webp 1600w" sizes="100vw" alt="晴れた三浦の海の水面に浮かび、潜る前の合図を待つダイバー" width="1600" height="1200" fetchpriority="high" decoding="async" style="--pos: 50% 62%"></div>
+      <nav class="crumbs" aria-label="パンくずリスト">
+        <ol><li><a href="/">ホーム</a></li><li aria-current="page">体験ダイビング</li></ol>
+      </nav>
 
-    <!-- 数字の帯（ヒーローの下端に重なる） -->
-    <section class="facts" aria-label="体験ダイビングの要点">
-      <ul class="facts__card" role="list">
-        <li><span class="facts__num">¥19,800</span><span class="facts__txt">レンタル器材込み<br><b>当日の追加料金なし</b></span></li>
-        <li><span class="facts__num"><span class="pre">約</span>4〜5<em>時間</em></span><span class="facts__txt">半日で1ダイブ<br><b>ライセンス不要</b></span></li>
-        <li><span class="facts__num">10<em>歳から</em></span><span class="facts__txt">年齢の上限なし<br><b>ご家族での参加も</b></span></li>
-        <li><span class="facts__num">最大4<em>名</em></span><span class="facts__txt">インストラクター1名あたり<br><b>一人参加も多いです</b></span></li>
-      </ul>
-    </section>
+      <div class="sh__book">
+        <!-- 表紙 -->
+        <section class="sh__page sh__cover" aria-labelledby="page-title">
+          <p class="sh__eyebrow">ライセンスはいりません</p>
+          <h1 id="page-title"><span class="ln">三浦・城ヶ島で、</span><br><span class="ln">はじめての</span><br><span class="ln">体験ダイビング。</span></h1>
+          <p class="sh__yen"><b>¥19,800</b><span>器材も入って、当日の追加なし（税込）</span></p>
+          <p class="sh__gist"><b>半日で、海に1本。</b>足の着く浅い所で、息の練習をしてから行きます。</p>
+          <fieldset class="sh-q" id="hi">
+            <legend>行けそうな日に、丸を。<small>3つまで</small></legend>
+            <div class="sh-days" data-sh-days data-sh-kind="single" data-sh-lead="3"><p class="sh-nojs">下の「空きを聞く」から、希望の日をお送りください。</p></div>
+          </fieldset>
+          <a class="sh-go" href="#kiku" data-sh-go hidden>この日で、空きを聞く</a>
+          <img class="sh__art" src="/image/shiori/cover-trial.webp" alt="どきどきしている生徒と先生が、足の着く海に入っていく線画" width="720" height="684" decoding="async">
+        </section>
 
-    <!-- ページ内の目次（追従）。data-depth は「このページの水深」の最大値 -->
-    <nav class="lnav" aria-label="このページの目次" data-depth="12">
-      <div class="lnav__in">
-        <ul class="lnav__list">
-          <li><a href="#price">料金</a></li>
-          <li><a href="#flow">当日の流れ</a></li>
-          <li><a href="#swim">泳げなくても</a></li>
-          <li><a href="#place">潜る場所</a></li>
-          <li><a href="#teacher">教える人</a></li>
-          <li><a href="#next-step">体験のあとに</a></li>
-          <li><a href="#faq">よくある質問</a></li>
-          <li><a href="#contact">予約・相談</a></li>
-        </ul>
-        <span class="lnav__depth" aria-hidden="true">このページの水深 <b>0.0m</b></span>
-      </div>
-      <i class="lnav__bar" aria-hidden="true"></i>
-    </nav>
+        <!-- なかみ -->
+        <div class="sh__page sh__in" id="nakami">
+          <p class="sh__title"><small data-sh-eg>たとえば</small><span data-sh-title>体験の半日</span>の、しおり</p>
+          <p class="sh__more" data-sh-more hidden></p>
 
-    <!-- ============================================================
-         PRICE — 料金と含まれるもの
-         ============================================================ -->
-    <section id="price" class="sec" aria-labelledby="price-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Price <small>料金</small></span>
-          <h2 id="price-title" class="h-title">料金は¥19,800。<span class="nw">当日の追加料金はありません。</span></h2>
-          <p class="h-lead">「あとから何かかかるのでは……」と思わなくていいように、先にすべてお見せします（税込）。</p>
-        </div>
+          <section class="sh-box" id="flow">
+            <h2><b>時間割</b><span>半日（約4〜5時間）の流れ</span></h2>
+            <table class="sh-tt">
+              <tbody>
+                <tr><th scope="row">はじめに<b>集合</b><img src="/image/shiori/van.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>集まって、器材あわせ。</b>息のしかたと合図を、やさしく説明します。<small>三崎口駅から無料で送迎します（要予約）。時刻と場所は、ご予約のときに。</small></td></tr>
+                <tr><th scope="row">まず<b>練習</b><img src="/image/shiori/float.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>足の着く浅い所で、息の練習。</b>プールのように穏やかな浅場です。慣れるまで、急ぎません。</td></tr>
+                <tr><th scope="row">そして<b>海へ</b><img src="/image/shiori/diver.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>海の中を、おさんぽ。</b>1名のインストラクターに最大4名。そばについて、いっしょに潜ります。</td></tr>
+                <tr><th scope="row">おわりに<b>着替え</b><img src="/image/shiori/clothes.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>着替えて、おしまい。</b>更衣室・シャワー・トイレがあります。<small>もう1本潜りたい方だけ、<span class="nw">＋¥6,600。</span></small></td></tr>
+              </tbody>
+            </table>
+          </section>
 
-        <div class="grid grid--2" style="align-items:start">
-          <div class="card plan">
-            <span class="card__img"><img src="/image/optimized/enjoy-shallow-duo.webp" alt="三浦の浅瀬で、器材をつけて並んで笑う2人" width="800" height="534" loading="lazy" decoding="async"></span>
-            <span class="tag">ライセンス不要・半日</span>
-            <h3>体験ダイビング<small>約4〜5時間・1ダイブ・城ヶ島</small></h3>
-            <p class="price">¥19,800<small>税込</small></p>
-            <p>足の着く浅場で練習してから、インストラクターと一緒に城ヶ島の海の中をおさんぽします。</p>
-            <dl>
-              <div><dt>含むもの</dt><dd>浅場での基本練習・海での1ダイブ・<b>レンタル器材</b></dd></div>
-              <div><dt>対象</dt><dd>10歳から（年齢の上限なし）。ライセンスは要りません</dd></div>
-              <div><dt>追加</dt><dd>もう1本潜りたい方は、追加1ダイブ ¥6,600</dd></div>
-            </dl>
-            <a class="btn-line" data-ask="trial" href="/contact/?from=trial-price&amp;category=体験ダイビング#form">体験ダイビングの空きを聞く</a>
-          </div>
-
-          <div style="display:grid;gap:1rem">
-            <div class="card">
-              <h3>料金のほかに、かかるもの</h3>
-              <ul class="checks" style="margin-top:.6rem">
-                <li><b>レンタル器材は料金に込み</b><small>器材を買ったり、持ってきたりする必要はありません</small></li>
-                <li><b>三崎口駅から開催地までは無料送迎</b><small>要予約。京急三崎口駅までの交通費は別です</small></li>
-              </ul>
-              <ul class="checks checks--plus" style="margin-top:.5rem">
-                <li><b>もう1本潜りたい方だけ ¥6,600</b><small>追加1ダイブ（税込）。当日の様子を見てご相談ください</small></li>
-              </ul>
+          <section class="sh-box" id="umi">
+            <h2><b>海と服</b><span><i data-sh-month>1月</i>の海は、陸とくらべると</span></h2>
+            <div class="sh-sea">
+              <div>海の中<b><i data-sh-sea>16</i><em>℃</em></b></div>
+              <div>陸の上<b><i data-sh-land>7</i><em>℃</em></b></div>
+              <img src="/image/shiori/swim.webp" alt="" width="200" height="200" loading="lazy" decoding="async">
             </div>
-            <div class="card" id="bring">
-              <h3>当日の持ち物</h3>
-              <ul class="checks" style="margin-top:.6rem">
-                <li><b>水着・タオル</b></li>
-                <li><b>サンダル・着替え</b></li>
-                <li><b>日焼け止め・飲み物</b></li>
-              </ul>
-              <p class="note mt-1">季節によって必要なものは、ご予約のときにご案内します。集合場所もご予約のときにお知らせします。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+            <p class="sh-warm" data-sh-warm>海のほうが、あたたかい。</p>
+            <p data-sh-dry><b>この時期にできる日と、着るものは、お返事でお伝えします。</b>10月中旬〜6月中旬の体験は、日にちごとに確かめてご案内しています。</p>
+            <p data-sh-wet hidden><b>水着の上に、ウェットスーツを着ます。</b>料金に入っています。</p>
+            <p class="fine">気象庁の平年値（海は相模湾の平均）。<a href="/sea-conditions/">月ごとの水温を見る</a></p>
+          </section>
 
-    <!-- ============================================================
-         FLOW — 当日の流れ
-         ============================================================ -->
-    <section id="flow" class="sec sec--soft" aria-labelledby="flow-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Flow <small>当日の流れ</small></span>
-          <h2 id="flow-title" class="h-title">浅いところから、<span class="nw">少しずつ海へ。</span></h2>
-          <p class="h-lead">半日（約4〜5時間）の流れです。穏やかな浅場で呼吸に慣れてから、少しずつ進みます。</p>
-        </div>
-
-        <ol class="steps">
-          <li class="step">
-            <span class="step__no" aria-hidden="true">01</span>
-            <div class="step__body">
-              <p class="step__when">集合</p>
-              <h3>集合・受付</h3>
-              <p>集合場所はご予約のときにご案内します。京急「三崎口駅」から開催地までは、無料で送迎します（要予約）。</p>
-              <ul class="chips"><li>三崎口駅から無料送迎</li><li>要予約</li></ul>
-            </div>
-            <figure class="step__img"><img src="/image/optimized/trial-flow-1.webp" style="object-position:50% 15%" alt="海辺の集合場所で、インストラクターがお出迎えするイラスト" width="800" height="600" loading="lazy" decoding="async"></figure>
-          </li>
-          <li class="step">
-            <span class="step__no" aria-hidden="true">02</span>
-            <div class="step__body">
-              <p class="step__when">説明</p>
-              <h3>説明と器材あわせ</h3>
-              <p>呼吸の仕方、耳抜き、水中でのサイン。大切なことだけをやさしく説明して、体に合った器材を準備します。</p>
-              <ul class="chips"><li>器材はレンタル込み</li><li>分からないことはその場で</li></ul>
-            </div>
-            <figure class="step__img"><img src="/image/optimized/trial-flow-2.webp" style="object-position:50% 15%" alt="インストラクターがマスクや器材をやさしく説明するイラスト" width="800" height="600" loading="lazy" decoding="async"></figure>
-          </li>
-          <li class="step">
-            <span class="step__no" aria-hidden="true">03</span>
-            <div class="step__body">
-              <p class="step__when">練習</p>
-              <h3>浅場で水慣れ・呼吸の練習</h3>
-              <p>城ヶ島のプールのように穏やかな浅場（限定水域）で、足の着く深さから練習します。呼吸に慣れるまでのペースは人それぞれ。急がずに進めます。</p>
-              <ul class="chips"><li>足の着く深さから</li><li>自分のペースで</li></ul>
-            </div>
-            <figure class="step__img"><img src="/image/optimized/trial-flow-3.webp" style="object-position:50% 15%" alt="足の着く穏やかな浅場で、呼吸の練習をするイラスト" width="800" height="600" loading="lazy" decoding="async"></figure>
-          </li>
-          <li class="step step--goal">
-            <span class="step__no" aria-hidden="true">GO</span>
-            <div class="step__body">
-              <p class="step__when">本番</p>
-              <h3>海の中をおさんぽ（1ダイブ）</h3>
-              <p>インストラクターがずっと横について、城ヶ島の海をご案内します。魚の群れやウミウシなど、季節の生き物に会いに行きましょう。</p>
-              <ul class="chips"><li>インストラクターがそばに</li><li>もう1本は＋¥6,600</li></ul>
-            </div>
-            <figure class="step__img"><img src="/image/optimized/trial-flow-4.webp" style="object-position:50% 15%" alt="インストラクターと並んで、魚やウミウシに会いに行く水中散歩のイラスト" width="800" height="600" loading="lazy" decoding="async"></figure>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SWIM — 泳げなくても
-         ============================================================ -->
-    <section id="swim" class="sec" aria-labelledby="swim-title">
-      <div class="h-wrap">
-        <div class="split">
-          <figure class="split__media">
-            <img src="/image/optimized/enjoy-shallow-smile.webp" alt="三浦の浅瀬で、器材をつけて笑顔でピースする2人" width="800" height="534" loading="lazy" decoding="async">
-            <p class="split__badge"><b>足の着く浅場から</b><span>呼吸に慣れるまで、急がずに練習します</span></p>
-          </figure>
-          <div class="split__body">
-            <span class="h-label">Not a swimmer? <small>泳げなくても</small></span>
-            <h2 id="swim-title" class="h-title">泳ぎに自信がなくても、<span class="nw">大丈夫です。</span></h2>
-            <p>ダイビングは水泳とは別ものです。器材を使って呼吸し、浮き沈みも器材で調整します。いきなり海に入るのではなく、足の着く穏やかな浅場で呼吸の練習をしてから進みます。</p>
-            <ul class="checks">
-              <li><b>急がずに、一つずつ</b>——呼吸に慣れるまでのペースは人それぞれ。様子を見ながら進めます</li>
-              <li><b>インストラクターがそばに</b>——1名につき最大4名の少人数制。海の中でもずっと横についています</li>
-              <li><b>一人参加も多いです</b>——周りを気にせず、自分のペースで楽しめます</li>
+          <section class="sh-box" id="bring">
+            <h2><b>持ち物</b><span>器材は、ぜんぶ料金に入っています</span></h2>
+            <ul class="sh-items sh-items--6">
+              <li><img src="/image/shiori/swim.webp" alt="" width="200" height="200" loading="lazy" decoding="async">水着</li>
+              <li><img src="/image/shiori/towel.webp" alt="" width="200" height="200" loading="lazy" decoding="async">タオル</li>
+              <li><img src="/image/shiori/sandal.webp" alt="" width="200" height="200" loading="lazy" decoding="async">サンダル</li>
+              <li><img src="/image/shiori/clothes.webp" alt="" width="200" height="200" loading="lazy" decoding="async">着替え</li>
+              <li><img src="/image/shiori/sun.webp" alt="" width="200" height="200" loading="lazy" decoding="async">日焼け止め</li>
+              <li><img src="/image/shiori/bottle.webp" alt="" width="200" height="200" loading="lazy" decoding="async">飲み物</li>
             </ul>
-            <figure class="v-card" style="margin:1.2rem 0 0"><blockquote><p>泳ぎに自信がなく、最初は水中で呼吸するのも緊張しました。急がずに何度も説明してもらえたので、最後は落ち着いて海を楽しめました。</p></blockquote><figcaption>Y.Sさん（20代女性）<small>オープンウォーター講習</small></figcaption></figure>
-            <div class="sec-foot">
-              <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="泳ぎに自信がないのですが、体験ダイビングに参加できますか？"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>泳ぎの不安をLINEで相談</a>
-              <a class="link-arrow" href="/beginner-guide/">初心者ガイドを読む</a>
+            <p class="fine">コンタクトレンズは、着けたままで大丈夫。度付きのマスクも借りられます（先にご相談ください）。</p>
+          </section>
+
+          <section class="sh-box" id="price">
+            <h2><b>おかね</b><span>体験ダイビングの料金（税込）</span></h2>
+            <dl class="sh-yen">
+              <div><dt>体験ダイビング<small>浅場での練習・海で1本・器材一式</small></dt><dd>¥19,800</dd></div>
+              <div><dt>三崎口駅からの送迎<small>要予約</small></dt><dd>¥0</dd></div>
+              <div class="sum"><dt>ひとり</dt><dd data-sh-one>¥19,800</dd></div>
+              <div class="sum2" data-sh-sum hidden><dt data-sh-n>2人分</dt><dd data-sh-total>人数しだい</dd></div>
+            </dl>
+            <p class="fine"><b>別にかかるもの：</b>三崎口駅までの交通費だけ。当日に増えることはありません。</p>
+          </section>
+
+          <section class="sh-box">
+            <h2><b>もしも</b><span>こわくなったら、海が荒れたら</span></h2>
+            <dl class="sh-if">
+              <div><dt>こわくなった</dt><dd><b class="sh-red">無理に続けません。</b>その日の様子に合わせて進めます。</dd></div>
+              <div><dt>海が荒れた</dt><dd>こちらから中止にします。<b class="sh-red">キャンセル料なし。</b></dd></div>
+              <div><dt>都合が悪くなった</dt><dd><b class="sh-red">前日17時まで無料。</b>空きがあれば、日にちの変更も無料。</dd></div>
+            </dl>
+            <p class="fine">前日17時以降は料金の50%、当日と無連絡は100%です。</p>
+          </section>
+        </div>
+
+        <!-- きりとり線から下：空きを聞く紙 -->
+        <section class="sh__slip" id="kiku" aria-labelledby="kiku-title">
+          <p class="sh__cut" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="6.500" r="3"/><circle cx="5.500" cy="17.500" r="3"/><path d="M8 8.300 21 18M8 15.700 21 6"/></svg>きりとり</p>
+          <div class="sh__slip2">
+            <div>
+              <h2 id="kiku-title" data-sh-slip>空きを、聞く。</h2>
+              <p><b>まだ予約ではありません。</b>空きを確かめてお返事します。決めるのは、それからで大丈夫です。</p>
+              <fieldset class="sh-who"><legend>何人で</legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="1名" data-sh-people><span>1名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="2名" data-sh-people><span>2名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="3名" data-sh-people><span>3名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="4名" data-sh-people><span>4名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="5名以上" data-sh-people><span>5名〜</span></label>
+                </div>
+              </fieldset>
+              <p class="sh-note"><label for="sh-note">気になること<small>なくても大丈夫</small></label><input id="sh-note" type="text" maxlength="200" autocomplete="off" placeholder="例：10歳の子どもと行きます" data-sh-note></p>
+            </div>
+            <div>
+              <p class="sh-letter" data-sh-letter aria-live="polite">体験ダイビングの空きを知りたいです。</p>
+              <div class="sh-send">
+                <a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-sh-line><svg aria-hidden="true"><use href="#i-line"/></svg>LINEで空きを聞く</a>
+                <a class="sh-btn sh-btn--form" href="/contact/?from=trial-shiori&amp;category=体験ダイビング#form" data-sh-form><svg aria-hidden="true"><use href="#i-mail"/></svg>フォームで聞く</a>
+              </div>
+              <div class="sh-done" data-sh-done tabindex="-1" role="status" hidden>
+                <b data-sh-done-head>文をコピーしました。あとは貼るだけです。</b>
+                <ol><li>LINEで「追加」を押す</li><li>トークに貼りつけて、送る</li></ol>
+                <a class="sh-btn sh-btn--form" href="https://line.me/R/oaMessage/%40438towqp/" data-sh-talk rel="noopener noreferrer">もう友だちの方：文が入ったトークを開く</a>
+              </div>
+              <ul class="sh-safe">
+                <li>聞くだけなら、お金はかかりません</li>
+                <li>フォームのお返事は、ふつう1営業日以内</li>
+                <li data-expires="2027-01-04">12/28〜1/3はお休み。お返事は1/4からです</li>
+              </ul>
             </div>
           </div>
-        </div>
+          <p class="sh-share"><button type="button" data-sh-share data-label="いっしょに行く人に、しおりを送る" hidden>いっしょに行く人に、しおりを送る</button></p>
+        </section>
+      </div>
+    </div>
+
+    <section id="swim" class="sec sec--tight" aria-labelledby="swim-title">
+      <div class="h-wrap">
+        <div class="sec-head"><h2 id="swim-title" class="h-title pen-h">先に、聞いておきたいこと。</h2></div>
+        <dl class="rn">
+          <div><dt>泳げなくても、大丈夫ですか？</dt><dd><b>大丈夫です。</b>ダイビングは器材で息をするので、水泳とは別のもの。足の着く所から始めます。</dd></div>
+          <div><dt>水の中で、こわくなったら？</dt><dd><b>無理に続けることはありません。</b>こわいと感じるのは自然なこと。その日の様子に合わせて進めます。<a href="/blog/diving-kowai-kokufuku-2026-04-11/">こわさの慣らし方</a></dd></div>
+          <div><dt>ひとりで行っても浮きませんか？</dt><dd><b>ひとりの方が多いです。</b>少人数なので、まわりを気にせず自分のペースで。<a href="https://miura-diving.com/manga/solo-diving/">まんが「ひとりで来ていいの？」</a></dd></div>
+          <div><dt>子どもや、年上の家族もできますか？</dt><dd><b>10歳から、上限なし。</b>ご家族での参加も歓迎です。60代、70代で楽しまれる方もいます。</dd></div>
+          <div><dt>メガネなんですが。</dt><dd><b>コンタクトは着けたままで。</b>度付きレンズのマスクも借りられます。<a href="/glasses-contacts/">メガネ・コンタクトの話</a></dd></div>
+          <div><dt>耳は痛くなりませんか？</dt><dd><b>痛くなる前に、少しずつ。</b>耳抜きのこつを先に練習します。うまく抜けないときは、無理に深くは行きません。</dd></div>
+        </dl>
       </div>
     </section>
 
     <!-- ============================================================
-         PLACE — 潜る場所とアクセス
+         海 — 潜る場所
          ============================================================ -->
     <section id="place" class="sec sec--soft" aria-labelledby="place-title">
       <div class="h-wrap">
-        <div class="split split--rev">
-          <figure class="split__media">
-            <img src="/image/optimized/surface.webp" alt="城ヶ島の穏やかな入り江で、水面に浮かんで笑顔を見せる体験ダイビングの参加者たち" width="800" height="800" loading="lazy" decoding="async">
-            <p class="split__badge"><b>城ヶ島</b><span>練習する浅場も、おさんぽする海も</span></p>
-          </figure>
-          <div class="split__body">
-            <span class="h-label">Where &amp; access <small>潜る場所</small></span>
-            <h2 id="place-title" class="h-title">城ヶ島の、<span class="nw">穏やかな海で。</span></h2>
-            <p>体験ダイビングは、神奈川県三浦市の城ヶ島で開催しています。岸から歩いて入り、ゆるやかに深くなっていく海なので、はじめての方の練習にぴったりです。集合場所は、ご予約のときにご案内します。</p>
-            <div class="kpis">
-              <div class="kpi"><b>約70<em>分</em></b><span>品川から<br>三崎口駅まで</span></div>
-              <div class="kpi"><b>約55<em>分</em></b><span>横浜から<br>三崎口駅まで</span></div>
-              <div class="kpi"><b>無料<em>送迎</em></b><span>三崎口駅から<br>開催地まで（要予約）</span></div>
-            </div>
-            <ul class="checks">
-              <li><b>日帰りで来られます</b>——東京・横浜・横須賀方面から。車なら横浜横須賀道路・衣笠ICから約20〜30分です</li>
-              <li><b>天気と海況を見て判断</b>——安全を最優先に、当日の海況を確かめて開催を決めます。当方が中止した場合、キャンセル料はかかりません</li>
-            </ul>
-            <div class="sec-foot">
-              <a class="link-arrow" href="/diving-point/jogashima-kajinohama/">城ヶ島のポイント紹介を見る</a>
-            </div>
-          </div>
+        <div class="sec-head">
+          <h2 id="place-title" class="h-title pen-h">城ヶ島の、おだやかな海で。</h2>
+          <p class="h-lead">岸から歩いて入る、ゆるやかに深くなる海です。品川から三崎口駅まで約70分、横浜から約55分。車なら衣笠ICから約20〜30分。</p>
+        </div>
+        <div class="seas" tabindex="0" role="group" aria-label="海の写真">
+          <div><img src="/image/optimized/enjoy-shallow-smile.webp" alt="三浦の浅瀬で、器材をつけて笑顔でピースする2人" width="800" height="534" loading="lazy" decoding="async"><b>足の着く所から</b><span>器材をつけて、まずは息の練習。</span></div>
+          <a href="/sea-life/"><img src="/image/sub/fish-school-960.webp" alt="三浦の海で群れて泳ぐ魚たち" width="960" height="720" loading="lazy" decoding="async"><b>三浦の海の中</b><span>ここで撮った生き物は、図鑑で見られます。</span></a>
+          <a href="/diving-point/jogashima-kajinohama/"><img src="/image/optimized/surface.webp" alt="城ヶ島の穏やかな入り江で、水面に浮かんで笑顔を見せる体験ダイビングの参加者たち" width="800" height="800" loading="lazy" decoding="async"><b>おつかれさま</b><span>城ヶ島の入り江で。場所のくわしい紹介へ。</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         TEACHER — 教える人
-         ============================================================ -->
     <section id="teacher" class="sec" aria-labelledby="teacher-title">
       <div class="h-wrap">
-        <div class="sec-head h-center">
-          <span class="h-label">Instructor <small>教える人</small></span>
-          <h2 id="teacher-title" class="h-title">はじめての海を、<span class="nw">講習ひとすじの人と。</span></h2>
-        </div>
-        <a class="byline" href="/instructor/" style="text-decoration:none">
-          <img src="/image/optimized/instructor.webp" alt="三浦 海の学校 代表インストラクター 吉田哲司" width="800" height="800" loading="lazy" decoding="async">
+        <div class="tch">
+          <figure><img class="ph-main" src="/image/optimized/instructor.webp" alt="カメラを手に水中を泳ぐ、代表の吉田 哲司" width="800" height="800" loading="lazy" decoding="async"></figure>
           <div>
-            <b>PADI COURSE DIRECTOR</b>
-            <h3>代表 吉田 哲司</h3>
-            <p>1997年にオーストラリアでプロダイバーの資格を取ってから、初心者の講習からプロの養成まで、ずっと「講習」を中心に活動してきました。PADIコースディレクターは、インストラクターを育てることができるPADIのプロ資格の最高位です。三浦の海は約14年。<span class="link-arrow">インストラクター紹介を読む</span></p>
+            <h2 id="teacher-title" class="h-title pen-h">教えるのは、先生の先生。</h2>
+            <p class="mt-1">代表の吉田 哲司は、インストラクターを育てる資格を持つ<b>PADIコースディレクター</b>です。1997年にオーストラリアでプロの資格を取り、三浦の海は約14年。初心者の講習から、プロの養成まで続けてきました。</p>
+            <p class="mt-1"><a class="link-arrow" href="/instructor/">先生のことを、もう少し</a></p>
           </div>
-        </a>
-        <div class="promises mt-1">
-          <div class="promise"><span class="n">PROMISE 01</span><h3>急がせない。</h3><p>呼吸に慣れる速さも、不安に感じることも人それぞれ。様子を見ながら、無理なく進めます。</p></div>
-          <div class="promise"><span class="n">PROMISE 02</span><h3>最大4名の少人数制。</h3><p>インストラクター1名につき最大4名。目が届くから、質問もしやすい雰囲気です。</p></div>
-          <div class="promise"><span class="n">PROMISE 03</span><h3>料金は、先にぜんぶ。</h3><p>¥19,800にレンタル器材まで込み。当日になって追加料金がかかることはありません。</p></div>
         </div>
+        <h2 class="sr-only">受けた方の声</h2>
+        <div class="vs vs--2">
+          <figure><blockquote><p>泳ぎに自信がなく、最初は水中で呼吸するのも緊張しました。急がずに何度も説明してもらえたので、最後は落ち着いて海を楽しめました。</p></blockquote><figcaption>Y.Sさん（20代女性）オープンウォーター講習</figcaption></figure>
+          <figure><blockquote><p>60歳を過ぎてからの挑戦でしたが、自分のペースに合わせてもらえて楽しめました。今ではファンダイビングにも通っています。</p></blockquote><figcaption>60代男性　オープンウォーター講習</figcaption></figure>
+        </div>
+        <p class="sec-foot"><a class="btn-line" href="#hi">行ける日をえらぶ</a></p>
       </div>
     </section>
 
     <!-- ============================================================
-         MANGA — このページに関係する話
+         まんが・体験のあとに
          ============================================================ -->
-    <section class="sec sec--soft sec--tight" aria-labelledby="manga-title">
+    <section id="next-step" class="sec sec--soft" aria-labelledby="next-title">
       <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Comics <small>まんがで読む</small></span>
-          <h2 id="manga-title" class="h-title" style="font-size:clamp(1.35rem,3.2vw,1.9rem)">「続けるか分からないのに、<span class="nw">始めていいのかな」と思ったら。</span></h2>
-        </div>
-        <div class="mgs">
-          <a class="mgs__lead" href="https://miura-diving.com/manga/trial-diving/">
-            <img src="/image/manga/trial-diving/cover.webp" alt="まんが第4話「決めるのは、潜ってからでいい」の表紙" width="560" height="750" loading="lazy" decoding="async">
-            <span>
-              <span class="mgs__tag">EP.04・全10ページ</span>
-              <b>決めるのは、潜ってからでいい</b>
-              <span class="t">体験ダイビングの一日と料金を、3分で読めるまんがにしました。続けるかどうかは、海の中を見てから決めれば大丈夫です。</span>
-              <span class="go">まんがを読む →</span>
-            </span>
-          </a>
-          <ul class="mgs__list">
-            <li><a href="https://miura-diving.com/manga/solo-diving/"><img src="/image/manga/solo-diving/cover.webp" alt="" width="560" height="750" loading="lazy"><span><b>第22話 ひとりで来ていいの？</b><small>一人で参加するときの不安</small></span></a></li>
-            <li><a href="https://miura-diving.com/manga/age-no-limit/"><img src="/image/manga/age-no-limit/cover.webp" alt="" width="560" height="750" loading="lazy"><span><b>第8話 上に、線はない</b><small>年齢の上限と健康の条件</small></span></a></li>
-            <li><a href="https://miura-diving.com/manga/diving-license/"><img src="/image/manga/diving-license/cover.webp" alt="" width="560" height="750" loading="lazy"><span><b>第1話 Cカードって、なんですか？</b><small>体験の次の、ライセンスの話</small></span></a></li>
-            <li><a href="https://miura-diving.com/manga/gear-rental/"><img src="/image/manga/gear-rental/cover.webp" alt="" width="560" height="750" loading="lazy"><span><b>第10話 器材は、レンタルでいい</b><small>器材はレンタルでいい？費用と揃え方</small></span></a></li>
-          </ul>
-        </div>
-        <p class="sec-foot"><a class="link-arrow" href="https://miura-diving.com/manga/">まんが一覧を見る（全話無料・1話3〜4分）</a></p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         NEXT STEP — 体験のあとに（ライセンスへ）
-         ============================================================ -->
-    <section id="next-step" class="sec" aria-labelledby="next-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Next step <small>体験のあとに</small></span>
-          <h2 id="next-title" class="h-title">「もっと潜りたい」と<span class="nw">思ったら。</span></h2>
-          <p class="h-lead">体験で海が好きになったら、次はPADIのライセンス（Cカード）へ。Cカードには有効期限がなく、世界中の海で潜れるようになります。</p>
-        </div>
-
-        <div class="deal" style="margin-top:0">
-          <p class="deal__big"><small>ライセンスの総額</small><b>¥64,900</b></p>
+        <div class="two-ep">
+          <a href="https://miura-diving.com/manga/trial-diving/"><img src="/image/manga/trial-diving/cover.webp" alt="まんが第4話「決めるのは、潜ってからでいい」の表紙" width="560" height="750" loading="lazy" decoding="async"><b>まんがで読む、体験の一日</b><span>第4話・3分</span></a>
           <div>
-            <h3>オープンウォーター（はじめてのライセンス）</h3>
-            <p>講習費¥53,900にレンタル器材2日分を足した総額です（税込）。学科は自宅のeラーニング、実技は最短2日。1日目の午前にプールで基本を練習してから、体験と同じ城ヶ島の海で実習します。<a class="link-arrow" href="/license/">ライセンス取得の料金と流れを見る</a></p>
+            <h2 id="next-title" class="h-title pen-h">「もっと潜りたい」と思ったら。</h2>
+            <p>つぎは、ライセンスです。学科は家で、実技は最短2日。器材レンタルも入って<b>総額¥64,900</b>（税込）。取れば、世界中の海で潜れます。体験をしないで、ライセンスから始めても大丈夫です。</p>
+            <ul class="linkrow mt-1">
+              <li><a href="/license/">ライセンスのしおりを見る</a></li>
+              <li><a href="/beginner-guide/#difference">体験とライセンスをくらべる</a></li>
+              <li><a href="/marine-activity/">水面から見るスノーケリング</a></li>
+            </ul>
           </div>
-        </div>
-
-        <div class="reads mt-2">
-          <a class="card" href="/beginner-guide/#difference">
-            <span class="card__img"><img src="/image/optimized/beginner-compare.webp" alt="体験ダイビングとライセンス取得の違いを表すイラスト" width="900" height="502" loading="lazy" decoding="async"></span>
-            <span class="tag">迷っている方へ</span>
-            <h3>体験とライセンスの違い</h3>
-            <p>「一度見てみたい」なら体験、「趣味として続けたい」ならライセンス。違いを初心者ガイドで整理しています。</p>
-            <span class="go">初心者ガイドを読む</span>
-          </a>
-          <a class="card" href="/license/">
-            <span class="card__img"><img src="/image/optimized/dive.webp" alt="青い海の中でOKサインを出すダイバー" width="1200" height="900" loading="lazy" decoding="async"></span>
-            <span class="tag">PADI Cカード</span>
-            <h3>ダイビングライセンス 総額¥64,900</h3>
-            <p>レンタル器材込みの総額。学科はeラーニング、実技は最短2日。10歳から、年齢の上限はありません。</p>
-            <span class="go">料金と流れを見る</span>
-          </a>
-          <a class="card" href="/marine-activity/">
-            <span class="card__img"><img src="/image/optimized/snorkel.webp" alt="ライフジャケットとマスクをつけて、水の中から手を伸ばす子ども" width="800" height="800" loading="lazy" decoding="async"></span>
-            <span class="tag">ダイビング以外なら</span>
-            <h3>スノーケリング 大人¥7,700</h3>
-            <p>水面に浮かんで、海の中をのぞく半日プラン。子ども（小〜中学生）¥5,500。器材・ライフジャケット込み。</p>
-            <span class="go">スノーケリングを見る</span>
-          </a>
         </div>
       </div>
     </section>
@@ -343,12 +239,9 @@ META-->
     <!-- ============================================================
          FAQ
          ============================================================ -->
-    <section id="faq" class="sec sec--soft" aria-labelledby="faq-title">
+    <section id="faq" class="sec" aria-labelledby="faq-title">
       <div class="h-wrap">
-        <div class="sec-head h-center">
-          <span class="h-label">FAQ <small>よくある質問</small></span>
-          <h2 id="faq-title" class="h-title">体験ダイビングの、<span class="nw">よくある質問</span></h2>
-        </div>
+        <div class="sec-head h-center"><h2 id="faq-title" class="h-title pen-h">体験ダイビングの、<span class="nw">よくある質問</span></h2></div>
         <div class="faq-list">
           <details class="faq-item">
             <summary>体験ダイビングをしてからライセンスを取ると、合計いくらですか？</summary>
@@ -357,6 +250,10 @@ META-->
           <details class="faq-item">
             <summary>泳げなくても大丈夫ですか？</summary>
             <div class="faq-answer">大丈夫です。ダイビングは水泳と違い、器材を使って呼吸します。足の着く穏やかな浅場で呼吸の練習をしてから海に進み、慣れるまでのペースに合わせて急がずに進めます。</div>
+          </details>
+          <details class="faq-item">
+            <summary>こわくなったら、途中でやめられますか？</summary>
+            <div class="faq-answer">はい。こわいと感じるのは自然なことで、無理に続けることはありません。呼吸に慣れる、顔を水につけるところから、その日の状態に合わせて進めます。怖さの理由ごとの慣らし方は<a href="/blog/diving-kowai-kokufuku-2026-04-11/">ダイビングが怖い人へ</a>にまとめています。</div>
           </details>
           <details class="faq-item">
             <summary>料金のほかに、かかる費用はありますか？</summary>
@@ -377,6 +274,18 @@ META-->
           <details class="faq-item">
             <summary>持ち物は何が必要ですか？</summary>
             <div class="faq-answer">水着、タオル、サンダル、着替え、日焼け止め、飲み物が基本です。ダイビング器材はレンタル代込みなので要りません。季節によって必要なものは、ご予約のときにご案内します。</div>
+          </details>
+          <details class="faq-item">
+            <summary>冬でも体験ダイビングはできますか？</summary>
+            <div class="faq-answer">10月中旬〜6月中旬は、日にちごとに、できるかどうかと着るものを確かめてご案内しています。行きたい日を書いて、LINEかフォームでお聞きください。ライセンス講習は冬も受けられます（ドライスーツもレンタルに入っています）。</div>
+          </details>
+          <details class="faq-item">
+            <summary>着替える場所や、シャワーはありますか？</summary>
+            <div class="faq-answer">城ヶ島・宮川湾とも、更衣室・シャワー・トイレがあります。女性サイズのレンタル器材もあります。メイクや髪、生理のことは、<a href="https://miura-diving.com/manga/women-diving/">まんが第18話</a>にまとめています。</div>
+          </details>
+          <details class="faq-item">
+            <summary>支払いは、いつ、どうやってしますか？</summary>
+            <div class="faq-answer">クレジットカード、銀行振込、当日の現金から選べます。カードは、お支払い用のページをメールかLINEでご案内します（ご予約のときか、当日）。銀行振込は、予約が決まってから3営業日以内です。空きを聞く段階では、お金はかかりません。</div>
           </details>
           <details class="faq-item">
             <summary>天気が悪い日はどうなりますか？</summary>

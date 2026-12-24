@@ -1,0 +1,340 @@
+/* ==========================================================================
+   三浦 海の学校 — しおり（2026-12・ライセンス／体験／初心者ガイド／フォーム）
+   --------------------------------------------------------------------------
+   行ける日をえらぶと、その日の時間割・水温・着るもの・合計が入り、
+   下の「きりとり線」から LINE かフォームで、そのまま空きを聞ける。
+   ・JSが無くても、中身は HTML に書いてあって読める。フォームへの道もある。
+   ・ここに料金は書かない。料金は HTML の data 属性（data-fee・data-rent・data-days）が正。
+   ・えらんだ日と人数は、このタブの中だけに覚える（sessionStorage）。名前や文は残さない。
+   ・空きがあるかのように見せない。日にちは「希望」で、空きはお返事で伝える。
+   ・LINE の行き先は友だち追加（lin.ee）。文が入ったトークを開く方は、もう友だちの人だけに出す。
+   ========================================================================== */
+(function () {
+  'use strict';
+  var LINE_ADD = 'https://lin.ee/kK3d5p2';
+  var LINE_TALK = 'https://line.me/R/oaMessage/%40438towqp/?';
+  var KEY = 'umi-shiori-1';
+  var WD = ['日', '月', '火', '水', '木', '金', '土'];
+  var PEOPLE = ['1名', '2名', '3名', '4名', '5名以上'];
+  var MAX = 3;                                        /* 希望は第3まで */
+
+  /* お休み。js/ask.js の CLOSED・contact/send_mail.php の $closed_periods と同じ期間。
+     過ぎた行は残っていても害はない（片づけのときに、3つ一緒に消す） */
+  var CLOSED = [
+    { from: '2026-12-28', to: '2027-01-03', text: '12/28(月)〜1/3(日)はお休みです。年内は12/27(日)まで、新年は1/4(月)からえらべます。' }
+  ];
+  /* 国民の祝日・休日（内閣府「国民の祝日について」）。土日につながる日だけが、札の「3連休」に効く */
+  var HOLIDAY = {
+    '2027-01-01': 1, '2027-01-11': 1, '2027-02-11': 1, '2027-02-23': 1, '2027-03-21': 1, '2027-03-22': 1, '2027-04-29': 1,
+    '2027-05-03': 1, '2027-05-04': 1, '2027-05-05': 1, '2027-07-19': 1, '2027-08-11': 1, '2027-09-20': 1, '2027-09-23': 1,
+    '2027-10-11': 1, '2027-11-03': 1, '2027-11-23': 1
+  };
+  /* 月ごとの平年値：海＝相模湾の海面の平均、陸＝三浦の平均気温（気象庁・1991〜2020年。/sea-conditions/ の表と同じ） */
+  var SEA = [0, [16.4, 6.6], [15.4, 7.0], [15.7, 9.9], [17.0, 14.3], [19.3, 18.4], [21.7, 21.3], [24.5, 24.8], [26.5, 26.5], [25.5, 23.6], [23.1, 18.5], [20.8, 13.7], [18.4, 9.1]];
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var parse = function (s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+  var add = function (d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
+  var md = function (d) { return (d.getMonth() + 1) + '/' + d.getDate(); };
+  var mdw = function (d) { return md(d) + '(' + WD[d.getDay()] + ')'; };
+  var yen = function (n) { return '¥' + n.toLocaleString('ja-JP'); };
+  var isDay = function (s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || '') && iso(parse(s)) === s; };
+  var closed = function (s) { for (var i = 0; i < CLOSED.length; i++) if (s >= CLOSED[i].from && s <= CLOSED[i].to) return CLOSED[i]; return null; };
+  function jstToday() { var n = new Date(), j = new Date(n.getTime() + n.getTimezoneOffset() * 60000 + 9 * 3600000); return new Date(j.getFullYear(), j.getMonth(), j.getDate()); }
+  var TODAY = jstToday();
+
+  /* ---------- えらんだこと（このタブの中だけ） ---------- */
+  function blank() { return { days: [], other: '', none: false, people: '', split: false, own: false }; }
+  function load() {
+    var s = blank(), raw = null;
+    try { raw = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+    if (raw && typeof raw === 'object') {
+      var min = iso(TODAY);
+      s.days = (Array.isArray(raw.days) ? raw.days : []).filter(function (d) { return isDay(d) && d >= min && !closed(d); }).slice(0, MAX);
+      s.other = isDay(raw.other) && raw.other >= min && !closed(raw.other) ? raw.other : '';
+      s.none = !!raw.none && !s.days.length && !s.other;
+      s.people = PEOPLE.indexOf(raw.people) >= 0 ? raw.people : '';
+      s.split = !!raw.split; s.own = !!raw.own;
+    }
+    return s;
+  }
+  function save(s) { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+
+  /* ---------- 札にする日 ---------- */
+  function off(d) { return d.getDay() === 0 || d.getDay() === 6 || HOLIDAY[iso(d)]; }
+  /* 2日の講習：土日（つづく祝日があれば3連休）を1枚に */
+  function weekends(n, lead) {
+    var out = [], d = add(TODAY, lead);
+    d = add(d, (6 - d.getDay() + 7) % 7);
+    for (var g = 0; out.length < n && g < 60; g++, d = add(d, 7)) {
+      var sun = add(d, 1), mon = add(d, 2), fri = add(d, -1);
+      if (closed(iso(d)) || closed(iso(sun))) continue;
+      out.push({ v: iso(d), top: md(d) + '・' + (sun.getMonth() === d.getMonth() ? sun.getDate() : md(sun)), sub: '土・日', tag: (HOLIDAY[iso(mon)] || HOLIDAY[iso(fri)]) ? '3連休' : '' });
+    }
+    return out;
+  }
+  /* 1日のコース：土・日・祝を1日ずつ */
+  function singles(n, lead) {
+    var out = [], d = add(TODAY, lead);
+    for (var g = 0; out.length < n && g < 200; g++, d = add(d, 1)) {
+      if (!off(d) || closed(iso(d))) continue;
+      out.push({ v: iso(d), top: md(d), sub: WD[d.getDay()] + (HOLIDAY[iso(d)] ? '・祝' : ''), tag: '' });
+    }
+    return out;
+  }
+  function tiles(root) {
+    var two = root.getAttribute('data-sh-kind') === 'weekend';
+    var lead = parseInt(root.getAttribute('data-sh-lead') || '1', 10);
+    return two ? weekends(4, lead) : singles(4, lead);
+  }
+  /* 選んだ日の言い方：2日の講習で土曜なら「1/9(土)・10(日)」 */
+  function dayText(s, two) {
+    var d = parse(s);
+    if (!two || d.getDay() !== 6) return mdw(d);
+    var e = add(d, 1);
+    return mdw(d) + '・' + (e.getMonth() === d.getMonth() ? e.getDate() + '(日)' : mdw(e));
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function () { return oldCopy(text); });
+    return oldCopy(text);
+  }
+  function oldCopy(text) {
+    return new Promise(function (res, rej) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy'); document.body.removeChild(ta); ok ? res() : rej();
+      } catch (e) { rej(e); }
+    });
+  }
+
+  /* ---------- 日にちの札を作る（しおりとフォームで共通） ---------- */
+  function buildDays(host, st, changed) {
+    var two = host.getAttribute('data-sh-kind') === 'weekend';
+    var list = tiles(host), uid = 'sh' + Math.random().toString(36).slice(2, 7);
+    var html = list.map(function (t) {
+      return '<label class="sh-day"><input type="checkbox" name="' + uid + '" value="' + t.v + '" aria-label="' + dayText(t.v, two) + (t.tag ? '（' + t.tag + '）' : '') + '"><span aria-hidden="true"><b>' + t.top + '</b><small>' + t.sub + '</small>' + (t.tag ? '<em>' + t.tag + '</em>' : '') + '</span></label>';
+    }).join('');
+    html += '<label class="sh-day"><input type="date" class="sh-other" aria-label="ほかの日をえらぶ" min="' + iso(add(TODAY, 1)) + '"><span aria-hidden="true"><b data-other-top>ほかの日</b><small data-other-sub>カレンダー</small></span></label>';
+    html += '<label class="sh-day"><input type="checkbox" name="' + uid + '" value="none" aria-label="日にちは、まだ決まっていない"><span aria-hidden="true"><b>まだ</b><small>決まっていない</small></span></label>';
+    host.innerHTML = html;
+    var note = document.createElement('p');
+    note.className = 'sh-closed'; note.hidden = true; note.setAttribute('role', 'status');
+    host.parentNode.insertBefore(note, host.nextSibling);
+    var other = $('.sh-other', host);
+    other.addEventListener('click', function () { try { if (other.showPicker) other.showPicker(); } catch (e) {} });
+    var say = function (t) { note.textContent = t || ''; note.hidden = !t; };
+    host.addEventListener('change', function (e) {
+      var t = e.target; say('');
+      if (t === other) {
+        var v = t.value, c = v ? closed(v) : null;
+        if (c) { t.value = ''; v = ''; say(c.text); }
+        if (v && v < iso(TODAY)) v = '';
+        if (v && st.days.indexOf(v) >= 0) v = '';
+        st.other = v; if (v) st.none = false;
+      } else if (t.value === 'none') {
+        st.none = t.checked; if (t.checked) { st.days = []; st.other = ''; }
+      } else {
+        if (t.checked) {
+          if (st.days.length + (st.other ? 1 : 0) >= MAX) { t.checked = false; say('えらべるのは3つまでです。どれかをもう一度押すと、外せます。'); return; }
+          st.days.push(t.value); st.none = false;
+        } else st.days = st.days.filter(function (d) { return d !== t.value; });
+      }
+      changed(t);
+    });
+    host._sync = function () {
+      $$('input[type=checkbox]', host).forEach(function (i) { i.checked = i.value === 'none' ? st.none : st.days.indexOf(i.value) >= 0; });
+      other.value = st.other;
+      var lab = other.parentNode;
+      lab.classList.toggle('is-set', !!st.other);
+      $('[data-other-top]', lab).textContent = st.other ? md(parse(st.other)) : 'ほかの日';
+      $('[data-other-sub]', lab).textContent = st.other ? WD[parse(st.other).getDay()] : 'カレンダー';
+    };
+    /* 前にえらんだ日が、いまの札に無いとき（別のページで選んだ日など）は「ほかの日」に入れる */
+    var known = list.map(function (t) { return t.v; });
+    st.days.slice().forEach(function (d) {
+      if (known.indexOf(d) < 0) { st.days = st.days.filter(function (x) { return x !== d; }); if (!st.other) st.other = d; }
+    });
+    host._sync();
+  }
+
+  /* 希望の日を、早い順に */
+  function wanted(st) {
+    var a = st.days.slice(); if (st.other && a.indexOf(st.other) < 0) a.push(st.other);
+    return a.sort();
+  }
+  function whenText(st, two) { return wanted(st).map(function (d) { return dayText(d, two); }).join('か、'); }
+
+  function message(base, st, two, note) {
+    var w = whenText(st, two), p = st.people, t = '';
+    if (w && p) t = '希望日は' + w + '、人数は' + p + 'です。';
+    else if (w) t = '希望日は' + w + 'です。';
+    else if (st.none && p) t = '日にちはまだ未定で、人数は' + p + 'です。';
+    else if (st.none) t = '日にちはまだ未定です。';
+    else if (p) t = '人数は' + p + 'です。';
+    if (two && st.split) t += '2日を分けて受けたいです。';
+    if (two && st.own) t += '自分の器材を使います。';
+    note = (note || '').replace(/\s+/g, ' ').trim();
+    return base + t + (note ? '\n' + note : '');
+  }
+
+  window.UmiShiori = { load: load, save: save, blank: blank, buildDays: buildDays, wanted: wanted, whenText: whenText, message: message, dayText: dayText, closed: closed, PEOPLE: PEOPLE };
+
+  /* ==========================================================================
+     しおりの本体（<div data-shiori>）
+     ========================================================================== */
+  $$('[data-shiori]').forEach(function (root) {
+    var two = root.getAttribute('data-two') === '1';
+    var fee = +root.getAttribute('data-fee'), rent = +(root.getAttribute('data-rent') || 0), days = +(root.getAttribute('data-days') || 1);
+    var base = root.getAttribute('data-msg'), cat = root.getAttribute('data-cat'), from = root.getAttribute('data-from');
+    var st = load(), touched = false, sent = false;
+
+    /* 友だちから届いたしおり（?d=2027-01-09&n=2）を開く */
+    var q = new URLSearchParams(location.search), gift = q.get('d');
+    if (isDay(gift) && gift >= iso(TODAY) && !closed(gift)) {
+      st = blank(); st.days = [gift];
+      if (/^[1-5]$/.test(q.get('n') || '')) st.people = PEOPLE[+q.get('n') - 1];
+      save(st);
+    }
+
+    var hosts = $$('[data-sh-days]', root), noteField = $('[data-sh-note]', root);
+    var peopleInputs = $$('input[data-sh-people]', root), splitInputs = $$('input[data-sh-split]', root), own = $('input[data-sh-own]', root);
+    var titleEl = $('[data-sh-title]', root), bar = $('.mobile-cta-bar'), slip = $('.sh__slip', root);
+    var exampleDay = (function () { var h = hosts[0], t = h ? tiles(h) : []; return t.length ? t[0].v : ''; })();
+
+    function set(sel, text) { $$('[data-sh-' + sel + ']', root).forEach(function (e) { e.textContent = text; }); }
+    function show(sel, on) { $$('[data-sh-' + sel + ']', root).forEach(function (e) { e.hidden = !on; }); }
+
+    /* 日にちの札が無いページ（初心者ガイド）では、ほかのページでえらんだ日を文に入れない */
+    function letter() { return message(base, hosts.length ? st : Object.assign(blank(), { people: st.people }), two, noteField ? noteField.value : ''); }
+
+    function render(pop) {
+      hosts.forEach(function (h) { h._sync(); });
+      peopleInputs.forEach(function (i) { i.checked = i.value === st.people; });
+      splitInputs.forEach(function (i) { i.checked = (i.value === '1') === st.split; });
+      if (own) own.checked = st.own;
+
+      var w = wanted(st), first = w[0] || exampleDay, d = first ? parse(first) : null, picked = w.length > 0;
+      /* 題 */
+      if (titleEl) {
+        var t = picked ? dayText(first, two) : st.none ? 'いつかの週末' : d ? dayText(first, two) : '';
+        if (titleEl.textContent !== t) {
+          titleEl.textContent = t;
+          if (pop && !REDUCE) { titleEl.classList.remove('is-new'); void titleEl.offsetWidth; titleEl.classList.add('is-new'); }
+        }
+        show('eg', !picked && !st.none);
+        show('more', w.length > 1); set('more', w.length > 1 ? 'ほかに ' + w.slice(1).map(function (x) { return dayText(x, two); }).join('、') + ' も' : '');
+      }
+      if (d) {
+        set('d1', mdw(d));
+        set('d2', st.split ? '別の日' : mdw(add(d, 1)));
+        var m = d.getMonth() + 1, s = SEA[m], day = d.getDate();
+        /* ドライスーツの季節：10月中旬〜6月中旬（年によって変わる） */
+        var dry = m <= 5 || m >= 11 || (m === 6 && day <= 15) || (m === 10 && day >= 11);
+        set('month', m + '月'); set('sea', String(Math.round(s[0]))); set('land', String(Math.round(s[1])));
+        show('dry', dry); show('wet', !dry);
+        show('warm', s[0] - s[1] >= 3);
+      }
+      show('go', picked || st.none);
+      set('go', picked ? dayText(first, two) + (w.length > 1 ? ' ほか' : '') + 'の空きを聞く' : 'まだ未定のまま、聞いてみる');
+      /* おかね */
+      var n = st.people ? PEOPLE.indexOf(st.people) + 1 : 1;
+      var one = fee + (st.own ? 0 : rent * days);
+      set('rent', st.own ? '¥0' : yen(rent * days)); set('one', yen(one)); set('total', yen(one * n));
+      show('sum', n > 1 && n < 5); set('n', n + '人分');
+      /* 申し込みの紙 */
+      var text = letter();
+      set('letter', text);
+      set('slip', picked ? dayText(first, two) + (w.length > 1 ? ' ほか' : '') + 'の空きを、聞く。' : '空きを、聞く。');
+      var go = '/contact/?from=' + encodeURIComponent(from) + '-shiori&category=' + encodeURIComponent(cat) + '#form';
+      $$('[data-sh-form]', root).forEach(function (a) { a.setAttribute('href', go); });
+      $$('[data-sh-talk]', root).forEach(function (a) { a.setAttribute('href', LINE_TALK + encodeURIComponent(text)); });
+      /* 下の固定バー */
+      if (bar && slip) {
+        if (!$('.bar-plan', bar)) {
+          bar.classList.add('is-shiori');
+          bar.innerHTML = '<span class="bar-plan"><b data-bar-when></b><span data-bar-sum></span></span><a class="bar-go"></a>';
+        }
+        var some = picked || st.none, goA = $('.bar-go', bar), fixed = root.getAttribute('data-bar');
+        if (fixed) {
+          $('[data-bar-when]', bar).textContent = fixed; $('[data-bar-sum]', bar).textContent = root.getAttribute('data-bar-sub') || '';
+          goA.textContent = root.getAttribute('data-bar-go'); goA.setAttribute('href', '#' + slip.id);
+        } else {
+        $('[data-bar-when]', bar).textContent = picked ? dayText(first, two) + (w.length > 1 ? ' ほか' : '') : st.none ? '日にちは未定' : yen(one) + '（税込）';
+        $('[data-bar-sum]', bar).textContent = !some ? '器材レンタルも入った総額' : (st.people || '1名') + '　' + (n < 5 ? yen(one * n) : '1名 ' + yen(one));
+        goA.textContent = some ? '空きを聞く' : '日にちをえらぶ';
+        goA.setAttribute('href', some ? '#' + slip.id : '#hi');
+        }
+      }
+      save(st);
+    }
+
+    function changed(t) {
+      if (!touched) { touched = true; if (window.umiTap) window.umiTap('shiori'); }
+      if (sent) { sent = false; show('done', false); }
+      render(true);
+    }
+
+    hosts.forEach(function (h) { buildDays(h, st, changed); });
+    peopleInputs.forEach(function (i) { i.addEventListener('change', function () { st.people = i.value; changed(i); }); });
+    splitInputs.forEach(function (i) { i.addEventListener('change', function () { st.split = i.value === '1'; changed(i); }); });
+    if (own) own.addEventListener('change', function () { st.own = own.checked; changed(own); });
+    if (noteField) noteField.addEventListener('input', function () { render(false); });
+
+    /* LINE：文をコピーして、そのまま友だち追加のページを開く（リンクは止めない） */
+    $$('[data-sh-line]', root).forEach(function (a) {
+      a.addEventListener('click', function () {
+        var text = letter();
+        if (window.umiTap) window.umiTap('ask_line');
+        var after = function (ok) {
+          sent = true; show('done', true);
+          set('done-head', ok ? '文をコピーしました。あとは貼るだけです。' : '上の「送る文」を長押しでコピーしてください。');
+          var box = $('[data-sh-done]', root); if (box) { try { box.focus({ preventScroll: true }); } catch (e) {} }
+        };
+        copy(text).then(function () { after(true); }, function () { after(false); });
+      });
+    });
+    /* フォーム：ひとことは URL に残さず、タブの中で一度だけ渡す（js/contact.js が受け取る） */
+    $$('[data-sh-form]', root).forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (window.umiTap) window.umiTap('ask_form');
+        var n = noteField ? noteField.value.trim() : '';
+        try { sessionStorage.setItem('umi-shiori-note', JSON.stringify({ t: Date.now() + 600000, n: n.slice(0, 200), b: base })); } catch (e) {}
+      });
+    });
+    /* いっしょに行く人へ、しおりを送る */
+    $$('[data-sh-share]', root).forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', function () {
+        var w = wanted(st)[0], u = new URL(location.pathname, 'https://miura-diving.com');
+        if (w) u.searchParams.set('d', w);
+        if (st.people) u.searchParams.set('n', String(PEOPLE.indexOf(st.people) + 1));
+        var text = (w ? dayText(w, two) + 'に、' : '') + root.getAttribute('data-share');
+        if (window.umiTap) window.umiTap('shiori_share');
+        var fb = function () { copy(text + '\n' + u.href).then(function () { b.textContent = 'コピーしました。貼って送れます'; setTimeout(function () { b.textContent = b.getAttribute('data-label'); }, 3600); }, function () {}); };
+        if (navigator.share && window.innerWidth < 960) navigator.share({ text: text, url: u.href }).catch(function (e) { if (!e || e.name !== 'AbortError') fb(); });
+        else fb();
+      });
+    });
+    /* 表紙（日にちの札）と申し込みの紙が見えている間は、下の固定バーを引っこめる（同じボタンを重ねない） */
+    if (bar && slip && 'IntersectionObserver' in window) {
+      var seen = new Map(), cover = $('.sh__cover', root);
+      bar.hidden = true;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+        bar.hidden = !!(seen.get(slip) || (cover && seen.get(cover)));
+      }, { rootMargin: '-12% 0px -22% 0px' });
+      io.observe(slip); if (cover) io.observe(cover);
+    }
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { st = Object.assign(st, load()); render(false); } });
+    root.classList.add('is-ready');
+    render(false);
+  });
+
+})();
