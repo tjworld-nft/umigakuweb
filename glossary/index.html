@@ -804,6 +804,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/css/shiori-fuda.css?v=2026122501">
 </head>
 
 <body class="sub">
@@ -1262,14 +1263,16 @@
     <!-- 途中の案内（器材の節の後） -->
     <section class="sec sec--tight gl-mid" aria-labelledby="mid-title">
       <div class="h-wrap">
-        <div class="gl-next">
-          <p id="mid-title" class="gl-next__q">言葉は、潜ってみると<span class="nw">すぐ覚えられます。</span></p>
-          <div class="gl-next__btns">
-            <a class="btn-deep" href="/trial-diving/">体験ダイビングの料金と1日の流れを見る</a>
-            <a class="btn-ink" href="/license/">ライセンス講習の料金と流れを見る</a>
+        <section class="fuda fuda--license" data-fuda="weekend" data-fuda-lead="7" aria-label="ライセンス講習の、行けそうな日をえらぶ">
+          <img class="fuda__img" src="/image/shiori/cover-license.webp" alt="" width="720" height="558" loading="lazy" decoding="async">
+          <div class="fuda__t">
+            <p class="fuda__q"><span id="mid-title">言葉は、<wbr>潜りながら<span class="nw">覚えれば<wbr>大丈夫。</span></span></p>
+            <p class="fuda__h">行けそうな日に、<span class="nw">丸を。</span></p>
+            <div class="fuda__days" data-fuda-days><a class="fuda__go" href="/license/">行けそうな日をえらぶ</a></div>
+            <p class="fuda__n"><a href="/license/">ライセンス講習のしおり</a>へ。<wbr><span class="nw">空きはお返事で。</span></p>
+            <p class="fuda__m"><a class="fuda__l" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="ダイビングの言葉について質問です。">分からない<wbr>言葉は、<wbr>LINEで<wbr>聞く</a></p>
           </div>
-          <p class="gl-next__line"><a href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="ダイビングの言葉について質問です。">分からない言葉は、LINEで聞く</a></p>
-        </div>
+        </section>
       </div>
     </section>
 
@@ -1605,6 +1608,7 @@
           </div>
         </div>
 
+        <p class="ask-info" data-expires="2027-01-04"><span><svg aria-hidden="true"><use href="#i-cal"/></svg><sh-t><sh-t>12/28(月)〜1/3(日)はお休み。</sh-t><sh-t>お返事は1/4(月)から順に</sh-t></sh-t></span></p>
         <p class="ask-info">
           <span><svg aria-hidden="true"><use href="#i-clock"/></svg>営業時間 9:00〜16:00（不定休）</span>
           <span><svg aria-hidden="true"><use href="#i-train"/></svg>京急三崎口駅から無料送迎（要予約）</span>
@@ -1710,7 +1714,8 @@
   <div class="toast" role="status" aria-live="polite"></div>
 
   <script src="/js/main.js?v=2026121404" defer></script>
-  <script src="/js/page.js?v=2026122001" defer></script>
+  <script src="/js/page.js?v=2026122402" defer></script>
+  <script src="/js/shiori-fuda.js?v=2026122501" defer></script>
 
 </body>
 

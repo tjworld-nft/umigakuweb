@@ -1,0 +1,130 @@
+@charset "UTF-8";
+/* ==========================================================================
+   三浦 海の学校 — しおりの部品その2（2026-12・町の4ページ／スノーケリング／海の場所2つ）
+   css/shiori.css の上に重ねる。使うのは js/shiori-machi.js を読むページだけ。
+   ・道すじ（.mc-line）：電車の路線図の形。駅の丸と、赤い線
+   ・コースの札（.mc-pick）・週のます（.mc-cal）・5つの質問（.mc-q）・人数の＋−（.mc-step）・手描きの地図（.mc-maps）
+   ========================================================================== */
+/* 足りない手書きの字だけの、小さなファイル。元の shiori-pen.woff2 と同じ名前で足す（公開ずみのページには影響しない） */
+@font-face { font-family: "Shiori Pen"; src: url("/css/fonts/shiori-pen-2.woff2?v=2026122501") format("woff2"); font-display: swap; font-weight: 400 700; unicode-range: U+43, U+44, U+50, U+65, U+305E, U+30A6, U+30AA, U+30B1, U+30B4, U+30CB, U+30CE, U+30DD, U+4E00, U+4F4D, U+5099, U+52A0, U+5348, U+53C2, U+53CB, U+53E3, U+54C1, U+5730, U+591A, U+592E, U+5948, U+5B50, U+5B63, U+5B9F, U+5BBF, U+5C0F, U+5CA1, U+5CA9, U+5D0E, U+5E73, U+5EAB, U+5F15, U+6025, U+606F, U+63CF, U+6587, U+65B0, U+6839, U+683C, U+6BB5, U+6BD4, U+6CA2, U+6CCA, U+6E0B, U+6E2F, U+6E96, U+7121, U+7528, U+753A, U+7802, U+795E, U+79D1, U+7A0E, U+7A2E, U+7B20, U+7B97, U+7BC0, U+7DCF, U+80B2, U+85E4, U+8863, U+89AA, U+8A08, U+8C37, U+8CBB, U+8CC7, U+8EFD, U+8FCE, U+8FD1, U+9014, U+901A, U+9053, U+9060, U+90FD, U+91CC, U+95A2, U+968E, U+96A3, U+984D, U+99C5, U+99D0, U+9AD8, U+FF1A; }
+.p-shiori--machi  { --paper: #D9E2FD; --paper-2: #EDF1FE; --paper-edge: #A9B9EC; --ground: #F5F7FF; --pen-red: #A8124A; }
+.p-shiori--snorkel { --paper: #FFD3C4; --paper-2: #FFEAE2; --paper-edge: #F0A78F; --ground: #FFF6F2; --pen-red: #A01040; }
+.p-shiori--umi { --paper: #E6F28F; --paper-2: #F4FACB; --paper-edge: #BCCB55; --ground: #FAFCE9; --pen-red: #A5133F; }
+/* 「ダイビングライセンスを」が1行に入る大きさ（パソコンの表紙） */
+@media (min-width: 960px) { :is(.p-shiori--tokyo, .p-shiori--yokohama, .p-shiori--kanagawa) .sh h1 { font-size: clamp(1.9rem, 3.1vw, 2.55rem); } }
+.p-shiori .sh [hidden] { display: none !important; }
+
+/* ---------- 乗る駅 ---------- */
+.mc-eki { margin: 0 0 1.1rem; } .mc-eki legend { font-family: var(--pen); font-weight: 400; font-size: 1.18rem; line-height: 1.35; margin: 0 0 .45rem; float: none; }
+.mc-eki .sh-chip > span { font-size: .94rem; padding: .3rem .72rem; }
+
+/* ---------- 道すじ（路線図） ---------- */
+.mc-line { list-style: none; margin: 0; padding: 0; --t: 4.3rem; --g: 2.1rem; }
+.mc-line > li { position: relative; display: grid; grid-template-columns: var(--t) var(--g) minmax(0, 1fr); align-items: start; line-height: 1.5; }
+.mc-line time { grid-column: 1; font-family: var(--pen); font-size: 1.06rem; line-height: 1.3; color: var(--pen-red); text-align: right; padding-top: .02rem; word-break: keep-all; }
+.mc-line > li > div { grid-column: 3; min-width: 0; padding-bottom: 1.05rem; }
+.mc-line b { font-family: var(--pen); font-weight: 400; font-size: 1.28rem; line-height: 1.25; display: block; }
+.mc-line p { font-size: .94rem; line-height: 1.65; margin: .1rem 0 0; word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+.mc-line small { display: block; font-size: .8125rem; line-height: 1.6; }
+/* 赤い線と、駅の丸 */
+.mc-line > li::before { content: ""; position: absolute; left: calc(var(--t) + var(--g) / 2 - 3px); top: .85rem; bottom: -.85rem; width: 6px; background: var(--pen-red); }
+.mc-line > li::after { content: ""; position: absolute; left: calc(var(--t) + var(--g) / 2 - 9px); top: .1rem; width: 18px; height: 18px; box-sizing: border-box; border: 4px solid var(--ink); border-radius: 50%; background: #fff; }
+.mc-line > li:last-child::before { display: none; }
+.mc-line > li:last-child > div { padding-bottom: .1rem; }
+/* 乗っている間：丸なし、乗り物の絵 */
+.mc-line > .mc-ride::after { display: none; } .mc-line > .mc-ride::before { top: -.2rem; }
+.mc-line > .mc-ride > div { display: flex; align-items: center; gap: .7rem; padding-bottom: 1rem; }
+.mc-ride img { width: 54px; height: 54px; object-fit: contain; flex: none; }
+.mc-line > .mc-ride b { display: inline; font-size: 1.12rem; }
+.mc-line > .mc-ride p { margin: 0; font-weight: 700; }
+/* 送迎は、点線 */
+.mc-line > .mc-van::before { background: repeating-linear-gradient(var(--pen-red) 0 7px, transparent 7px 13px); }
+.mc-pic { float: right; width: 56px; height: 56px; object-fit: contain; margin: -.2rem 0 0 .5rem; }
+.mc-line + p, .mc-line + .fine { margin-top: .9rem; }
+
+/* ---------- コースの札（横須賀・梶の浜・宮川湾） ---------- */
+.mc-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(7.9rem, calc((100% - 8px) / 2)), 1fr)); gap: 8px; }
+.mc-pick .sh-day > span { min-height: 74px; padding: .45rem .3rem; }
+.mc-pick .sh-day b { font-size: min(1.12rem, 4.7vw); white-space: normal; } .mc-pick .sh-day small { font-size: .875rem; font-variant-numeric: tabular-nums; }
+.mc-pick .sh-day input:checked + span::after { inset: -8px -6px; }
+.sh-q + .sh-q { margin-top: 1.15rem; }
+.mc-next { display: flex; align-items: center; gap: .9rem; margin: 1.3rem 0 .4rem; font-weight: 700; font-size: .94rem; line-height: 1.6; }
+.mc-next img { width: 88px; height: auto; flex: none; }
+.p-shiori .sh .mc-next a { display: inline; padding: .7rem 0; }
+
+/* ---------- 週のます（つづけて／日を分けて） ---------- */
+.mc-cal { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; margin: 0 -3px; }
+.mc-cal th { font-size: .8125rem; font-weight: 700; padding: 0 0 .1rem; text-align: center; }
+.mc-cal td { height: 58px; padding: 2px 1px; text-align: center; vertical-align: middle; background: #fff; border: 1.5px solid rgba(11, 42, 58, .35); border-radius: 5px 3px 6px 4px; font-size: 12px; font-weight: 700; line-height: 1.25; }
+.mc-cal td.mc-e { background: none; border-style: dashed; }
+.mc-cal td.mc-on { border: 2.5px solid var(--pen-red); color: var(--pen-red); white-space: nowrap; letter-spacing: -.05em; padding-inline: 0; }
+@media (max-width: 359px) { .mc-cal { border-spacing: 2px; margin: 0 -8px; width: calc(100% + 16px); } .mc-cal td.mc-on { letter-spacing: -.1em; border-width: 2px; } }
+.mc-cal img { display: block; width: 30px; height: 30px; object-fit: contain; margin: 0 auto; }
+.mc-cal caption { caption-side: bottom; padding-top: .5rem; text-align: left; font-size: .875rem; font-weight: 700; line-height: 1.6; }
+
+/* ---------- 5つの質問（神奈川） ---------- */
+.mc-q { list-style: none; margin: 0; padding: 0; counter-reset: q; }
+.mc-q > li { position: relative; padding: .95rem 0 1rem 2.7rem; border-top: 1.5px dashed rgba(11, 42, 58, .45); counter-increment: q; }
+.mc-q > li:first-child { border-top: 0; padding-top: .1rem; }
+.mc-q > li::before { content: counter(q); position: absolute; left: 0; top: .92rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; font-family: var(--pen); font-size: 1.2rem; line-height: 1; border: 2px solid var(--ink); border-radius: 6px 4px 7px 5px; background: #fff; }
+.mc-q > li:first-child::before { top: .08rem; }
+.mc-q h3 { font-size: 1.06rem; font-weight: 700; line-height: 1.5; margin: 0; color: var(--ink); }
+.mc-q p { margin: .25rem 0 0; }
+.mc-q .mc-a { font-family: var(--pen); font-size: 1.16rem; line-height: 1.5; color: var(--pen-red); }
+.mc-q .mc-a small { display: block; font: 500 .94rem/1.7 var(--ff-body); color: var(--ink); }
+.mc-q .mc-why { font-size: .875rem; line-height: 1.7; }
+.mc-copy { margin: 1rem 0 0; } .mc-copy button { width: 100%; font: inherit; font-weight: 700; font-size: .97rem; line-height: 1.4; min-height: 52px; padding: .5rem 1rem; color: var(--ink); background: #fff; border: 2px dashed var(--ink); border-radius: 12px; cursor: pointer; }
+.mc-copy button:hover { background: var(--paper-2); } .mc-copy button:focus-visible { outline: 3px solid #0F6CBD; outline-offset: 3px; }
+
+.mc-key { font-size: .94rem; margin: 0 0 1.1rem; }
+/* ---------- 式：プール ＋ 海4回 ＝ カード（東京） ---------- */
+.mc-sum { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .2rem; margin: .3rem 0 .9rem; text-align: center; font-weight: 700; line-height: 1.4; }
+.mc-sum img { display: block; width: min(100%, 92px); height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 auto .2rem; }
+.mc-sum b { display: block; font-family: var(--pen); font-weight: 400; font-size: 1.18rem; line-height: 1.3; } .mc-sum small { display: block; font-size: .8125rem; line-height: 1.45; }
+.mc-sum i { font: 700 1.6rem/1 "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; color: var(--pen-red); padding-bottom: 2.4rem; }
+
+/* ---------- 人数の＋−（スノーケリング） ---------- */
+.mc-steps { display: grid; gap: .55rem; margin: .2rem 0 1rem; }
+.mc-steps > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .6rem; }
+.mc-steps b { font-size: 1rem; line-height: 1.4; } .mc-steps b small { display: block; font-size: .8125rem; font-weight: 700; }
+.mc-step { display: inline-flex; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: var(--box); }
+.mc-step button { width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 700 1.5rem/1 "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; cursor: pointer; touch-action: manipulation; }
+.mc-step button:disabled { opacity: .32; cursor: default; } .mc-step button:focus-visible { outline: 3px solid #0F6CBD; outline-offset: 1px; border-radius: 8px; }
+.mc-step output { min-width: 2.1rem; text-align: center; font-family: var(--pen); font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.mc-say { margin: .55rem 0 0 !important; font-size: .875rem !important; font-weight: 700; line-height: 1.6 !important; color: var(--pen-red); }
+
+.mc-who2 { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .8rem; font-weight: 700; min-height: 44px; margin: .8rem 0 .2rem; }
+.mc-who2 span { font-family: var(--pen); font-weight: 400; font-size: 1.2rem; color: var(--pen-red); } .mc-who2 a { padding: .6rem 0; } .mc-who2 i { font-style: normal; }
+.p-shiori .sh-yen i { font-style: normal; }
+
+/* ---------- 手描きの地図 ---------- */
+.mc-maps { display: grid; gap: 1.2rem; } .mc-maps figure { margin: 0; }
+.mc-maps figure > a { display: block; } .mc-maps img { display: block; width: 100%; height: auto; border: 6px solid #fff; border-radius: 3px; box-shadow: 0 1px 4px rgba(11, 42, 58, .28); }
+.mc-maps figcaption { margin-top: .6rem; font-size: .94rem; line-height: 1.75; } .mc-maps figcaption b { display: block; font-family: var(--pen); font-weight: 400; font-size: 1.3rem; line-height: 1.35; } .mc-maps figcaption b small { font-family: var(--ff-body); font-size: .875rem; font-weight: 700; margin-left: .5rem; }
+@media (min-width: 560px) { .mc-maps--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+b.mc-in, .mc-maps figcaption b.mc-in { display: inline; font-family: inherit; font-weight: 700; font-size: inherit; line-height: inherit; }
+.mc-mikata { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .5rem 1.2rem; margin: 1rem 0 0; }
+.mc-mikata > div { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: .6rem; } .mc-mikata dt { font-weight: 700; font-size: .875rem; line-height: 1.65; } .mc-mikata dd { margin: 0; font-size: .875rem; line-height: 1.65; }
+/* 図鑑の写真（12枚まで）。丸を付けると、送る文に入る */
+.mc-fishes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem .5rem; }
+@media (min-width: 560px) { .mc-fishes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mc-fishes .sh-fish b { font-size: 12px; letter-spacing: -.05em; word-break: keep-all; overflow-wrap: anywhere; } .mc-fishes .sh-fish small { display: block; font-size: 12px; line-height: 1.4; }
+.mc-fishes .sh-fish input:checked + span::after { inset: 0 1px 40px; }
+.mc-more { margin: .7rem 0 0; } .mc-more summary { cursor: pointer; font-weight: 700; font-size: .94rem; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.mc-more dl { margin: .2rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; } .mc-more dt { font-weight: 700; font-size: .94rem; } .mc-more dt small { font-size: .8125rem; margin-left: .4rem; } .mc-more dd { margin: 0; font-size: .875rem; line-height: 1.75; }
+.mc-more dt a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* 下の節：ほかの町から・海の写真 */
+.mc-machi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .7rem; margin-top: 1.1rem; }
+.mc-machi a { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: .7rem; min-height: 74px; padding: .5rem .7rem; background: #fff; border-radius: 4px 9px 5px 8px; box-shadow: 0 1px 2px rgba(11, 42, 58, .22), 0 4px 10px rgba(11, 42, 58, .08); color: var(--ink); text-decoration: none; font-weight: 700; font-size: .94rem; line-height: 1.5; }
+.mc-machi img { width: 74px; height: 56px; object-fit: contain; } .mc-machi small { display: block; font-size: .8125rem; }
+@media (hover: hover) { .mc-machi a:hover { background: var(--paper-2); } }
+@media (forced-colors: active) { .mc-line > li::before, .mc-line > li::after, .mc-cal td { forced-color-adjust: none; } }
+/* 写真のすぐ後ろがページの切れ目の時は、ページの番号にかからないように */
+@media (max-width: 959px) { .sh-box:has(+ .sh-leaf) > .sh-photo { margin-bottom: .9rem; } }
+/* 地図の小さい札（神奈川）：押すと、その海のしおりへ */
+.mc-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: .4rem; } .mc-mini a { display: block; color: inherit; text-decoration: none; }
+.mc-mini img { display: block; width: 100%; height: auto; border: 5px solid #fff; border-radius: 3px; box-shadow: 0 1px 4px rgba(11, 42, 58, .28); }
+.mc-mini b { display: block; margin-top: .5rem; font-family: var(--pen); font-weight: 400; font-size: 1.15rem; line-height: 1.35; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; } .mc-mini span { display: block; font-size: .875rem; line-height: 1.6; }
+/* 幅360〜380のスマホで、見出しの「を」だけが次の行に落ちないように */
+@media (max-width: 389px) { .p-shiori--machi .sh h1 { font-size: 7.6vw; } }

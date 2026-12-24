@@ -1,7 +1,7 @@
 <!--META
 {
   "path": "diving-point/miyagawa-bay/",
-  "modified": "2026-12-20",
+  "modified": "2026-12-25",
   "current": "fun-diving",
   "from": "miyagawa",
   "title": "宮川湾ボートダイビング｜カサゴ根・トビ根のポイントマップ（神奈川・三浦）｜三浦 海の学校",
@@ -10,270 +10,234 @@
   "ogDesc": "カサゴ根・トビ根の手描きマップと、会える生き物・季節の見どころ。ボート2本¥19,800（乗船料込み）。はじめてのボートダイビングにも。",
   "og": "/image/og-miyagawa-bay.jpg",
   "ogAlt": "宮川湾で、ロープのそばで手を振る2人のダイバーと「宮川湾」の文字",
-  "hero": {"800": "/image/sub/miyagawa-hero-800.webp", "1600": "/image/sub/miyagawa-hero-1600.webp"},
-  "crumbs": [["ファンダイビング・リフレッシュ", "/fun-diving/"], ["宮川湾ボートダイビング", "/diving-point/miyagawa-bay/"]],
+  "crumbs": [
+    [
+      "ファンダイビング・リフレッシュ",
+      "/fun-diving/"
+    ],
+    [
+      "宮川湾ボートダイビング",
+      "/diving-point/miyagawa-bay/"
+    ]
+  ],
   "about": "https://miura-diving.com/diving-point/miyagawa-bay/#place",
   "ask": {
     "title": "宮川湾のボートを、<span class=\"nw\">LINEで聞いてみる。</span>",
     "lead": "「この週末、ボートは出ますか？」「ボートははじめてです」——空き状況と海況の目安をお返事します。",
     "msg": "宮川湾のボートダイビングの空き日程を知りたいです。",
-    "cat": "ファンダイビング"
-  }
+    "cat": "ファンダイビング",
+    "art": "cover-miyagawa"
+  },
+  "bodyClass": "p-shiori p-shiori--umi p-shiori--miyagawa",
+  "extraHead": "  <link rel=\"preload\" as=\"image\" href=\"/image/sub/miyagawa-hero-800.webp\" imagesrcset=\"/image/sub/miyagawa-hero-800.webp 800w, /image/sub/miyagawa-hero-1600.webp 1600w\" imagesizes=\"100vw\" fetchpriority=\"high\">\n  <link rel=\"preload\" href=\"/css/fonts/shiori-pen.woff2?v=2026122403\" as=\"font\" type=\"font/woff2\" crossorigin>\n  <link rel=\"stylesheet\" href=\"/css/shiori.css?v=2026122403\">\n  <link rel=\"stylesheet\" href=\"/css/shiori-machi.css?v=2026122501\">",
+  "extraScripts": "  <script src=\"/js/shiori-machi.js?v=2026122501\" defer></script>\n  <script src=\"/js/shiori.js?v=2026122403\" defer></script>"
 }
 META-->
   <main id="main">
 
     <!-- ============================================================
-         HERO
+         しおり — 日にち → 中身 → 空きを聞く（js/shiori-machi.js・js/shiori.js）
+         料金・駅の時間は、ここの data- が正
          ============================================================ -->
-    <section class="ph" aria-labelledby="page-title" style="--pos: 55% 45%">
-      <picture class="ph__bg">
-        <img src="/image/sub/miyagawa-hero-1600.webp" srcset="/image/sub/miyagawa-hero-800.webp 800w, /image/sub/miyagawa-hero-1600.webp 1600w" sizes="100vw"
-          alt="宮川湾で、ブイから伸びるロープのそばで手を振る2人のダイバー" width="1600" height="1200" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="ph__inner">
-        <nav class="crumbs" aria-label="パンくずリスト">
-          <ol><li><a href="/">ホーム</a></li><li><a href="/fun-diving/">ファンダイビング・リフレッシュ</a></li><li aria-current="page">宮川湾ボートダイビング</li></ol>
-        </nav>
-        <p class="ph__eyebrow"><span>神奈川・三浦のボートダイビングポイント</span><span aria-hidden="true">｜</span><span>宮川湾</span></p>
-        <h1 id="page-title"><span class="ln">港から5分の、</span><span class="ln">生き物の海。</span><small>宮川湾 ボートダイビング ポイントガイド</small></h1>
-        <p class="ph__lead">三浦 海の学校のボートダイビングのメインは、三浦市の宮川湾。港から船で約5分、最大水深は約18m。流れが少なく、根のまわりに小さな生き物がたくさん暮らしています。</p>
-        <div class="ph__cta">
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="宮川湾のボートダイビングの空き日程を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
-          <a class="btn-glass" href="#map">ポイントマップを見る ↓</a>
-        </div>
-      </div>
-    </section>
+    <div id="shiori" class="sh" data-shiori data-mc="miyagawa" data-days="1" data-fee="19800" data-cat="ファンダイビング" data-from="miyagawa" data-from-yen="¥19,800〜" data-from-text="ボート2本・船の料金も込み"
+      data-msg="宮川湾のボートダイビングの空き日程を知りたいです。" data-share="宮川湾のボートダイビング、いっしょに行かない？ 地図と費用がここにまとまってるよ。">
+      <div class="sh__sea"><picture><img src="/image/sub/miyagawa-hero-1600.webp" srcset="/image/sub/miyagawa-hero-800.webp 800w, /image/sub/miyagawa-hero-1600.webp 1600w" sizes="100vw" alt="宮川湾の海の中で、ロープのそばから手を振る2人のダイバー" width="1600" height="1200" fetchpriority="high" decoding="async" style="--pos: 50% 50%; --pos-pc: 50% 50%"></picture></div>
+      <nav class="crumbs" aria-label="パンくずリスト">
+        <ol><li><a href="/">ホーム</a></li><li><a href="/fun-diving/">ファンダイビング・リフレッシュ</a></li><li aria-current="page">宮川湾ボートダイビング</li></ol>
+      </nav>
 
-    <section class="facts" aria-label="宮川湾ボートダイビングの要点">
-      <ul class="facts__card" role="list">
-        <li><span class="facts__num">約5<em>分</em></span><span class="facts__txt">港から船で<br><b>移動がらくな近さ</b></span></li>
-        <li><span class="facts__num">約18<em>m</em></span><span class="facts__txt">最大水深<br><b>オープンウォーターの範囲</b></span></li>
-        <li><span class="facts__num">2<em>つの根</em></span><span class="facts__txt">カサゴ根とトビ根<br><b>地形も生き物も</b></span></li>
-        <li><span class="facts__num"><span class="pre">ボート2本</span>¥19,800</span><span class="facts__txt">乗船料込み（税込）<br><b>レンタル器材は別</b></span></li>
-      </ul>
-    </section>
-
-    <nav class="lnav" aria-label="このページの目次" data-depth="18">
-      <div class="lnav__in">
-        <ul class="lnav__list">
-          <li><a href="#map">ポイントマップ</a></li>
-          <li><a href="#features">はじめてのボートにも</a></li>
-          <li><a href="#species">会える生き物</a></li>
-          <li><a href="#season">季節の見どころ</a></li>
-          <li><a href="#courses">潜り方と料金</a></li>
-          <li><a href="#faq">よくある質問</a></li>
-          <li><a href="#contact">予約・相談</a></li>
-        </ul>
-        <span class="lnav__depth" aria-hidden="true">このページの水深 <b>0.0m</b></span>
-      </div>
-      <i class="lnav__bar" aria-hidden="true"></i>
-    </nav>
-
-    <!-- ============================================================
-         MAP — ポイントマップ
-         ============================================================ -->
-    <section id="map" class="sec" aria-labelledby="map-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Point map <small>ポイントマップ</small></span>
-          <h2 id="map-title" class="h-title">カサゴ根と、<span class="nw">トビ根。</span></h2>
-          <p class="h-lead">宮川湾のボートで潜る、代表的な2つの根の手描きマップです。その日の風と波を見て、安全に楽しめる方を選びます（海況によっては別のポイントになることがあります）。</p>
-        </div>
-
-        <div class="maps">
-          <article class="map-card">
-            <figure><a href="/image/miyagawa-kasagone-map.webp" target="_blank" rel="noopener" aria-label="カサゴ根のマップを大きな画像で開く"><img src="/image/miyagawa-kasagone-map.webp" alt="宮川湾カサゴ根の水中マップ。根の上は水深約4m、周囲の砂地は水深14〜18m。ブイからガイドロープで根へ移動する" width="1024" height="1536" loading="lazy" decoding="async"></a></figure>
-            <div class="map-card__body">
-              <h3 class="h-title" style="font-size:1.12rem;margin-bottom:.3rem">カサゴ根</h3>
-              <span class="depth">水深 約4〜18m</span>
-              <p>大きな根がドンと沈む、明るい砂地に囲まれたポイント。ブイからガイドロープ沿いに根へ向かうので、ボートダイビングがはじめてでも安心です。名前のとおりカサゴの仲間が多く、じっくり探すマクロ派にも人気。毎年5〜6月にはアオリイカの産卵床が置かれ、運が良ければ産卵に立ち会えることもあります。</p>
-              <ul class="chips"><li>カサゴの仲間・コケギンポ類</li><li>タツノオトシゴ・ハナタツ</li><li>アオリイカの産卵（5〜6月）</li><li>夏〜秋は季節来遊魚も</li></ul>
+      <div class="sh__book">
+        <!-- 表紙 -->
+        <section class="sh__page sh__cover" aria-labelledby="page-title">
+          <p class="sh__eyebrow">三浦の、ボートダイビングの海</p>
+          <h1 id="page-title"><span class="ln">港から5分の、</span><span class="ln">生き物の海。</span><small>宮川湾 ボートダイビング ポイントガイド</small></h1>
+          <ul class="sh-ok"><li><a href="#features">船は約5分</a></li><li><a href="#features">流れが少ない</a></li><li><a href="#features">はじめてでも</a></li></ul>
+          <fieldset class="sh-q" id="course">
+            <legend>何本、潜る？<small>税込・船の料金も込み</small></legend>
+            <div class="mc-pick">
+                <label class="sh-day"><input type="radio" name="mc-course" value="b2" data-mc-course data-fee="19800" data-rent="5500" data-cat="ファンダイビング" data-say="ボートを2本潜りたいです。" data-short="ボート2本" data-row="ボート 2本" data-rowsub="ガイド・タンク・ウエイト・船の料金・施設使用料" data-rentsub="フルセット1日分" data-log="miya-2"><span><b>ボート 2本</b><small>¥19,800</small></span></label>
+                <label class="sh-day"><input type="radio" name="mc-course" value="b3" data-mc-course data-fee="28600" data-rent="5500" data-cat="ファンダイビング" data-say="ボートを3本潜りたいです。" data-short="ボート3本" data-row="ボート 3本" data-rowsub="ガイド・タンク・ウエイト・船の料金・施設使用料" data-rentsub="フルセット1日分" data-log="miya-3"><span><b>ボート 3本</b><small>¥28,600</small></span></label>
+                <label class="sh-day"><input type="radio" name="mc-course" value="mix-3" data-mc-course data-fee="26400" data-rent="5500" data-cat="ファンダイビング" data-say="ボート2本と、城ヶ島のビーチ1本で潜りたいです。" data-short="ボート2＋ビーチ1" data-row="ボート2＋ビーチ1" data-rowsub="ガイド・タンク・ウエイト・船の料金・施設使用料" data-rentsub="フルセット1日分" data-log="miya-2-1"><span><b>ボート2＋ビーチ1</b><small>¥26,400</small></span></label>
+                <label class="sh-day"><input type="radio" name="mc-course" value="mix-4" data-mc-course data-fee="33000" data-rent="5500" data-cat="ファンダイビング" data-say="ボート2本と、城ヶ島のビーチ2本で潜りたいです。" data-short="ボート2＋ビーチ2" data-row="ボート2＋ビーチ2" data-rowsub="ガイド・タンク・ウエイト・船の料金・施設使用料" data-rentsub="フルセット1日分" data-log="miya-2-2"><span><b>ボート2＋ビーチ2</b><small>¥33,000</small></span></label>
             </div>
-          </article>
-          <article class="map-card">
-            <figure><a href="/image/miyagawa-tobine-map.webp" target="_blank" rel="noopener" aria-label="トビ根のマップを大きな画像で開く"><img src="/image/miyagawa-tobine-map.webp" alt="宮川湾トビ根の水中マップ。複数の根が入り組み、根の上は水深8〜10m、周囲は水深16〜18m" width="1024" height="1536" loading="lazy" decoding="async"></a></figure>
-            <div class="map-card__body">
-              <h3 class="h-title" style="font-size:1.12rem;margin-bottom:.3rem">トビ根</h3>
-              <span class="depth">水深 約8〜18m</span>
-              <p>いくつもの根が入り組んだ、ダイナミックな地形が魅力のポイント。根の間を縫うように泳ぐコース取りが楽しく、夏は根の上をネンブツダイの大群が覆います。岩壁のソフトコーラルには、ガラスハゼやトラフケボリなど小さな生き物がいっぱい。</p>
-              <ul class="chips"><li>ネンブツダイの群れ（夏）</li><li><a href="/sea-life/ishidai/">イシダイ</a>・メバルなどの根魚</li><li>ソフトコーラルとガラスハゼ</li><li>オトヒメエビ・アカホシカクレエビ</li></ul>
+          </fieldset>
+          <fieldset class="sh-q" id="hi">
+            <legend>行けそうな日に、丸を。<small>空きはお返事で</small></legend>
+            <div class="sh-days" data-sh-days data-sh-kind="single" data-sh-lead="3" data-sh-busy="@@BUSY@@"><p class="sh-nojs">下の「空きを聞く」から、希望の日をお送りください。</p></div>
+            <p class="sh-tip">平日がいい方は「ほかの日」から。</p>
+          </fieldset>
+          <p class="sh-made" data-sh-made hidden><b data-sh-day></b><span>の、しおりができました</span></p>
+          <a class="sh-go" href="#kiku" data-sh-go hidden>この日で、空きを聞く</a>
+          <img class="sh__art" src="/image/shiori/cover-miyagawa.webp" alt="小さな船が港を出て、クラゲの帽子の女の子が海を指さしている線画" width="720" height="626" decoding="async" fetchpriority="low">
+        </section>
+
+        <!-- なかみ -->
+        <div class="sh__page sh__in" id="nakami">
+          <div class="sh-leaf" aria-hidden="true"></div>
+          <p class="sh__title"><small data-sh-eg>たとえば</small><span data-sh-title>宮川湾の日</span>の、しおり</p>
+          <p class="sh__more" data-sh-more hidden></p>
+
+          <section class="sh-box" id="features">
+            <h2><b>船の道</b> <span>はじめてのボートでも、分かるように</span></h2>
+            <ol class="mc-line">
+              <li><time>港で</time><div><img class="mc-pic" src="/image/shiori/sp-tank.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>器材の準備</b><p>船の上での扱い方から、ご案内します。</p></div></li>
+              <li class="mc-ride"><div><img src="/image/shiori/mi-boat.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><p>船で<br><b>約5分</b></p></div></li>
+              <li><time>着いたら</time><div><img class="mc-pic" src="/image/shiori/diver.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>ロープで、下へ</b><p>ブイから伸びるロープをつかんで、自分のペースで潜ります。</p></div></li>
+              <li><time>海の中</time><div><img class="mc-pic" src="/image/shiori/sp-fish.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>根のまわりへ</b><p>生き物をさがします。流れが少ない湾です。先生1人に、4名まで。</p></div></li>
+              <li><time>おわり</time><div><b>船で、港へ</b><p>見つけた生き物を、図鑑で答え合わせ。</p></div></li>
+            </ol>
+            <p class="fine">最大水深は約18mで、オープンウォーターの認定の範囲です（<a href="/diving-depth/">18mで何が変わる？</a>）。集まる時刻と場所は、ご予約のときにご案内します。三崎口駅からは無料で送迎します（要予約）。</p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>2</b></div>
+          <section class="sh-box" id="courses">
+            <h2><b>おかね</b> <span><span data-mc-c="short">ボート2本</span>（税込）</span></h2>
+            <fieldset class="sh-who sh-asks"><legend>器材は</legend>
+              <div class="sh-row">
+                <label class="sh-chip"><input type="radio" name="mc-gear" value="own" data-mc-gear data-say="自分の器材を使います。"><span>持っている</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-gear" value="rent" data-mc-gear data-say="器材はぜんぶ借りたいです。"><span>ぜんぶ借りる</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-gear" value="some" data-mc-gear data-say="器材は、一部だけ借りたいです。"><span>足りない物だけ</span></label>
+              </div>
+              <p class="fine">レンタル器材は別です。ぜんぶ借りると <span class="nw">＋¥5,500で、</span><b class="nw" data-mc-with>¥25,300</b>。</p>
+            </fieldset>
+            <dl class="sh-yen">
+              <div><dt><span data-mc-c="row">ボート 2本</span><small data-mc-c="rowsub">ガイド・タンク・ウエイト・船の料金・施設使用料</small></dt><dd data-mc-c="fee">¥19,800</dd></div>
+              <div data-mc-rentrow hidden><dt>レンタル器材<small data-mc-c="rentsub">フルセット1日分</small></dt><dd data-mc-c="rent">¥5,500</dd></div>
+              <div data-mc-somerow hidden><dt>足りない物<small>何が要るか、いっしょに書いてください</small></dt><dd>お返事で</dd></div>
+              <div data-mc-way="train"><dt>三崎口駅からの送迎</dt><dd>¥0</dd></div>
+              <div class="sum"><dt>ひとり</dt><dd data-sh-one>¥19,800</dd></div>
+              <div class="sum2" data-sh-sum hidden><dt data-sh-n>2人分</dt><dd data-sh-total>人数しだい</dd></div>
+            </dl>
+            <p class="fine">ボート2＋ビーチは、宮川湾の船と、城ヶ島のビーチの組み合わせです。経験の本数の決まりはありません。<a href="/fun-diving/">ファンのしおり</a></p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>3</b></div>
+          <section class="sh-box sh-box--free" id="map">
+            <h2><b>地図</b> <span>手描きの、2つの根</span></h2>
+            <div class="mc-maps mc-maps--2">
+              <figure><a href="/image/miyagawa-kasagone-map.webp" target="_blank" rel="noopener" aria-label="カサゴ根の地図を、大きな絵でひらく"><img src="/image/sub/miyagawa-kasagone-map-720.webp" alt="宮川湾カサゴ根の水中マップ。根の上は水深約4m、周囲の砂地は水深14〜18m。ブイからガイドロープで根へ移動する" width="720" height="1080" loading="lazy" decoding="async"></a>
+                <figcaption><b>カサゴ根<small>水深 約4〜18m</small></b>明るい砂地に、大きな根がドン。ロープをたどって行くので、<b class="mc-in">はじめてのボートにも。</b>カサゴの仲間や、タツノオトシゴ・ハナタツ。毎年5〜6月は、アオリイカの産卵床が置かれます。</figcaption></figure>
+              <figure><a href="/image/miyagawa-tobine-map.webp" target="_blank" rel="noopener" aria-label="トビ根の地図を、大きな絵でひらく"><img src="/image/sub/miyagawa-tobine-map-720.webp" alt="宮川湾トビ根の水中マップ。複数の根が入り組み、根の上は水深8〜10m、周囲は水深16〜18m" width="720" height="1080" loading="lazy" decoding="async"></a>
+                <figcaption><b>トビ根<small>水深 約8〜18m</small></b>入り組んだ根のあいだを、ぬうように泳ぎます。夏は、ネンブツダイの大群。岩の壁には、ガラスハゼやトラフケボリ。<a href="/sea-life/ishidai/">イシダイ</a>・メバルなどの根魚も。</figcaption></figure>
             </div>
-          </article>
+            <p class="fine">どちらに潜るかは、その日の風と波で決めます（別の場所になることもあります）。水深・地形・ルートは目安です。</p>
+          </section>
+          <section class="sh-box sh-box--free" id="species">
+            <h2><b>生き物</b> <span>宮川湾で撮った顔ぶれ。会いたい子に、丸を（4つまで）</span></h2>
+            <div class="mc-fishes">
+              <label class="sh-fish"><input type="checkbox" value="タツノオトシゴ" data-mc-fish><span><img src="/image/fish/thumbs/tatsunootoshigo.webp" alt="宮川湾で見られるタツノオトシゴ" width="480" height="360" loading="lazy" decoding="async"><b>タツノオトシゴ</b><small>春〜秋</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="ガラスハゼ" data-mc-fish><span><img src="/image/fish/thumbs/garasuhaze.webp" alt="ムチカラマツの枝にとまるガラスハゼ" width="480" height="360" loading="lazy" decoding="async"><b>ガラスハゼ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="オトヒメエビ" data-mc-fish><span><img src="/image/fish/thumbs/otohimeebi.webp" alt="岩の隙間にいるオトヒメエビ" width="480" height="360" loading="lazy" decoding="async"><b>オトヒメエビ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="ボブサンウミウシ" data-mc-fish><span><img src="/image/fish/thumbs/bobusanumiushi.webp" alt="オレンジ色の体に青い模様のボブサンウミウシ" width="480" height="360" loading="lazy" decoding="async"><b>ボブサン&#8203;ウミウシ</b><small>冬〜春</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="テントウウミウシ" data-mc-fish><span><img src="/image/fish/thumbs/tentouumiushi.webp" alt="テントウムシのような模様の小さなテントウウミウシ" width="480" height="360" loading="lazy" decoding="async"><b>テントウ&#8203;ウミウシ</b><small>冬〜春</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="ゼブラガニ" data-mc-fish><span><img src="/image/fish/thumbs/zeburagani.webp" alt="ウニの棘のあいだにいる、しま模様のゼブラガニ" width="480" height="360" loading="lazy" decoding="async"><b>ゼブラガニ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="ノコギリヨウジ" data-mc-fish><span><img src="/image/fish/thumbs/nokogiriyouji.webp" alt="赤と白のしま模様のノコギリヨウジ" width="480" height="360" loading="lazy" decoding="async"><b>ノコギリヨウジ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="イボイソバナガニ" data-mc-fish><span><img src="/image/fish/thumbs/iboisobanagani.webp" alt="ヤギ類にそっくりなイボイソバナガニ" width="480" height="360" loading="lazy" decoding="async"><b>イボイソ&#8203;バナガニ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="トラフケボリ" data-mc-fish><span><img src="/image/fish/thumbs/torafukebori.webp" alt="虎模様の外套膜で殻を覆うトラフケボリ" width="480" height="360" loading="lazy" decoding="async"><b>トラフケボリ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="アカホシカクレエビ" data-mc-fish><span><img src="/image/fish/thumbs/akahoshikakureebi.webp" alt="イソギンチャクの触手のあいだにいるアカホシカクレエビ" width="480" height="360" loading="lazy" decoding="async"><b>アカホシ&#8203;カクレエビ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="メバル" data-mc-fish><span><img src="/image/fish/thumbs/mebaru.webp" alt="岩礁のそばに浮かぶメバル" width="480" height="360" loading="lazy" decoding="async"><b>メバル</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="コガネアジ" data-mc-fish><span><img src="/image/fish/thumbs/koganeaji.webp" alt="黄金色に輝くコガネアジ" width="480" height="360" loading="lazy" decoding="async"><b>コガネアジ</b><small>夏〜秋</small></span></label>
+            </div>
+            <details class="mc-more"><summary>どんな生き物？（12）</summary>
+              <dl>
+                <div><dt><a href="/sea-life/tatsunootoshigo/">タツノオトシゴ</a><small>春〜秋｜根のまわり</small></dt><dd>海藻やロープに尾を巻きつけて、じっとしていることが多い魚。オスがお腹の袋で卵を育てます。</dd></div>
+                <div><dt><a href="/sea-life/garasuhaze/">ガラスハゼ</a><small>通年｜ソフトコーラル</small></dt><dd>体が透きとおった、とても小さなハゼ。ムチカラマツなどの枝の上に張りついて暮らしています。</dd></div>
+                <div><dt><a href="/sea-life/otohimeebi/">オトヒメエビ</a><small>通年｜岩の隙間</small></dt><dd>赤と白のしま模様と、長い白いヒゲが目印。岩の隙間に、ペアで住んでいることが多いエビです。</dd></div>
+                <div><dt><a href="/sea-life/bobusanumiushi/">ボブサン&#8203;ウミウシ</a><small>冬〜春｜ウミウシ</small></dt><dd>オレンジ色の体に青い模様が入る、ウミウシ好きのあこがれ。冬から春にかけて出会えることがあります。</dd></div>
+                <div><dt><a href="/sea-life/tentouumiushi/">テントウ&#8203;ウミウシ</a><small>冬〜春｜海藻の上</small></dt><dd>テントウムシのような丸い体の、1cmに満たない小さなウミウシ。見つけられたらうれしい一匹です。</dd></div>
+                <div><dt><a href="/sea-life/zebragani/">ゼブラガニ</a><small>通年｜ウニの上</small></dt><dd>白と紫のしま模様の小さなカニ。大きなウニの棘のあいだに隠れて暮らしています。</dd></div>
+                <div><dt><a href="/sea-life/nokogiriyouji/">ノコギリヨウジ</a><small>通年｜岩の天井</small></dt><dd>赤と白のしま模様のヨウジウオの仲間。岩の隙間やオーバーハングの天井にくっつくように暮らしています。</dd></div>
+                <div><dt><a href="/sea-life/iboisobanagani/">イボイソ&#8203;バナガニ</a><small>通年｜ヤギ類</small></dt><dd>住んでいるヤギ類（ソフトコーラル）にそっくりな、とても小さなカニ。見つけるには観察力が要ります。</dd></div>
+                <div><dt><a href="/sea-life/torafukebori/">トラフケボリ</a><small>通年｜ソフトコーラル</small></dt><dd>虎模様の膜で貝殻を覆う巻貝の仲間。ソフトコーラルの上で、宿主と同じ色に溶けこんでいます。</dd></div>
+                <div><dt><a href="/sea-life/akahoshikakureebi/">アカホシ&#8203;カクレエビ</a><small>通年｜イソギンチャク</small></dt><dd>半透明の体に赤い点が散らばるエビ。イソギンチャクの触手のあいだを器用に歩きまわります。</dd></div>
+                <div><dt><a href="/sea-life/mebaru/">メバル</a><small>通年｜根魚</small></dt><dd>大きな目が特徴の根魚。岩礁の近くで、浮かぶようにじっとしていることが多く、群れで見られることも。</dd></div>
+                <div><dt><a href="/sea-life/koganeaji/">コガネアジ</a><small>夏〜秋｜季節来遊魚</small></dt><dd>全身が黄金色に輝くアジの仲間。夏から秋に、南の海から流れてくる季節来遊魚です。</dd></div>
+              </dl>
+            </details>
+            <p class="fine">季節と海で変わります。毎回会えるとは限りません。<a class="nw" href="/sea-life/">海の生き物図鑑を見る</a></p>
+          </section>
+          <section class="sh-box sh-box--free" id="season">
+            <h2><b>季節</b> <span>同じ湾でも、主役が変わります</span></h2>
+            <dl class="sh-if mc-kisetsu">
+              <div><dt>春〜初夏</dt><dd>アオリイカの産卵床（カサゴ根・5〜6月）</dd></div>
+              <div><dt>夏</dt><dd>ネンブツダイの大群（トビ根の上）</dd></div>
+              <div><dt>夏〜秋</dt><dd>コガネアジなど、南から来る魚</dd></div>
+              <div><dt>冬〜春</dt><dd>ボブサンウミウシ、テントウウミウシ</dd></div>
+            </dl>
+            <p class="fine">10月中旬〜6月中旬は、ドライスーツで潜っています（年によって前後します）。<a href="/winter-diving/">秋冬のダイビング</a>・<a href="/sea-conditions/">月ごとの海の温度</a></p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>4</b></div>
+          <section class="sh-box" id="moshimo">
+            <h2><b>もしも</b> <span>行けなくなったら、海が荒れたら</span></h2>
+            <dl class="sh-if">
+              <div><dt>船が出ない</dt><dd>こちらから中止にします。<b class="sh-red">キャンセル料なし。</b></dd></div>
+              <div><dt>都合が悪くなった</dt><dd><b class="sh-red">前日17時まで無料。</b>空きがあれば、日にちの変更も無料。</dd></div>
+            </dl>
+            <p class="fine">キャンセル料は、前日17時以降が料金の50%、当日と無連絡が100%です。</p>
+          </section>
         </div>
-        <p class="note mt-1">※ 水深・地形・ルートは目安です。実際の潜り方は、潮の流れ、波、透明度、参加する方の経験に合わせてインストラクターが判断します。</p>
-      </div>
-    </section>
 
-    <!-- ============================================================
-         FEATURES — はじめてのボートにも
-         ============================================================ -->
-    <section id="features" class="sec sec--soft" aria-labelledby="features-title">
-      <div class="h-wrap">
-        <div class="split">
-          <figure class="split__media">
-            <img src="/image/sub/descent-rope-960.webp" alt="宮川湾で、ブイから伸びるロープをつたって潜降するダイバー" width="960" height="720" loading="lazy" decoding="async">
-          </figure>
-          <div class="split__body">
-            <span class="h-label">First boat dive <small>はじめてのボートにも</small></span>
-            <h2 id="features-title" class="h-title">はじめてのボートダイビングに、<span class="nw">宮川湾が向いている理由。</span></h2>
-            <ul class="checks">
-              <li><b>港から船で約5分</b>——船に乗っている時間が短く、移動で疲れにくい近さです</li>
-              <li><b>流れが少ない</b>——根のまわりで、ゆっくり生き物を探せます</li>
-              <li><b>ロープをつたって潜る</b>——ブイから伸びるロープをつかみながら、自分のペースで潜降できます</li>
-              <li><b>最大水深は約18m</b>——オープンウォーターの認定の範囲で、根の上なら浅いところでも楽しめます（<a href="/diving-depth/">18mで何が変わる？</a>）</li>
-            </ul>
-            <p>宮川湾は、ライセンスを取ったあとのはじめてのボートダイビングや、<a href="/advanced/">アドバンス講習</a>のボートダイブでも使うポイントです。インストラクター1名につき最大4名の少人数で、船の上での器材の扱い方からご案内します。</p>
+        <!-- きりとり線から下：空きを聞く紙 -->
+        <section class="sh__slip" id="kiku" aria-labelledby="kiku-title">
+          <p class="sh__cut" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="6.500" r="3"/><circle cx="5.500" cy="17.500" r="3"/><path d="M8 8.300 21 18M8 15.700 21 6"/></svg>きりとり</p>
+          <div class="sh__slip2">
+            <div>
+              <h2 id="kiku-title" data-sh-slip>空きを、聞く。</h2>
+              <p><b>まだ予約ではありません。</b><span class="nw">空きを聞くだけです。</span></p>
+              <fieldset class="sh-who"><legend>何人で</legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="1名" data-sh-people><span>1名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="2名" data-sh-people><span>2名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="3名" data-sh-people><span>3名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="4名" data-sh-people><span>4名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="5名以上" data-sh-people><span>5名〜</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="sh-who sh-asks"><legend>伝えたいこと<small>なくても大丈夫</small></legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="checkbox" value="ボートははじめてです。" data-sh-ask><span>ボートがはじめて</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="しばらく潜っていません。" data-sh-ask><span>久しぶり</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="カメラを持っていきます。" data-sh-ask><span>カメラを持って</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="船酔いが心配です。" data-sh-ask><span>船酔いが心配</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="帰りの時刻を知りたいです。" data-sh-ask><span>帰りの時刻</span></label>
+                  <button class="sh-chip" type="button" data-sh-write aria-expanded="false" aria-controls="sh-notebox"><span>自分で書く</span></button>
+                </div>
+              </fieldset>
+              <p class="sh-note" id="sh-notebox" data-sh-notebox hidden><label for="sh-note" data-sh-notelabel>ひとこと</label><input id="sh-note" type="text" maxlength="200" autocomplete="off" placeholder="例：認定は去年、経験は8本です" data-sh-note></p>
+            </div>
+            <div>
+              <p class="sh-letter" data-sh-letter aria-live="polite">こんにちは。宮川湾のボートダイビングの空き日程を知りたいです。</p>
+              <p class="sh-pre"><span class="nw">LINEのボタンを押すと、</span><b class="nw">この文がコピーされます。</b><span class="nw">友だち追加のあと、</span><span class="nw">トークに貼って送るだけ。</span></p>
+              <div class="sh-send">
+                <a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-sh-line><svg aria-hidden="true"><use href="#i-line"/></svg><span class="on-sp">LINEで空きを聞く</span><span class="on-pc">スマホのLINEで聞く</span></a>
+                <a class="sh-btn sh-btn--form" href="/contact/?from=miyagawa-shiori&amp;category=ファンダイビング#form" data-sh-form><svg aria-hidden="true"><use href="#i-mail"/></svg>フォームで聞く</a>
+              </div>
+              <div class="sh-done" data-sh-done tabindex="-1" role="status" hidden>
+                <p class="sf-stamp" data-sh-stamp>コピーしました</p>
+                <b data-sh-done-head>あとは、LINEに貼るだけ。</b>
+                <p class="sh-copytext" data-sh-copytext hidden></p>
+                <ol class="on-sp"><li>LINEで「追加」を押す</li><li>トークに貼りつけて、送る</li></ol>
+                <div class="sh-qr on-pc"><img src="/image/optimized/line-qr.webp" alt="三浦 海の学校 公式LINEの友だち追加QRコード" width="104" height="104" loading="lazy" decoding="async"><p>スマホのLINEなら、QRで友だち追加をして、日にちと人数を送ってください。パソコンのままなら、フォームが早いです。</p></div>
+                <a class="sh-btn sh-btn--form" href="https://line.me/R/oaMessage/%40438towqp/" data-sh-talk rel="noopener noreferrer">もう友だちの方：トークを開く</a>
+              </div>
+              <ul class="sh-safe">
+                <li>聞くだけなら、お金はかかりません</li>
+                <li><span class="nw">予約が決まったあとも、</span><span class="nw">前日17時までキャンセル無料</span></li>
+                <li>フォームのお返事は、ふつう1営業日以内</li>
+                <li data-expires="2027-01-04">12/28〜1/3はお休み。お返事は1/4からです</li>
+              </ul>
+            </div>
           </div>
-        </div>
+          <p class="sh-share"><button type="button" data-sh-share data-label="いっしょに行く人に、しおりを送る" hidden>いっしょに行く人に、しおりを送る</button></p>
+        </section>
       </div>
-    </section>
-
-    <!-- ============================================================
-         SPECIES — 会える生き物
-         ============================================================ -->
-    <section id="species" class="sec" aria-labelledby="species-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Marine life <small>会える生き物</small></span>
-          <h2 id="species-title" class="h-title">宮川湾で、<span class="nw">出会った生き物たち。</span></h2>
-          <p class="h-lead">三浦 海の学校の<a href="/sea-life/">海の生き物図鑑</a>に、宮川湾で撮った写真で載せている生き物の一部です。季節や海況によって変わり、毎回会えるとは限りません。</p>
-        </div>
-
-        <div class="grid grid--3">
-          <article class="byline">
-            <img src="/image/fish/thumbs/tatsunootoshigo.webp" alt="宮川湾で見られるタツノオトシゴ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>春〜秋｜根のまわり</b><h3><a class="link-arrow" href="/sea-life/tatsunootoshigo/">タツノオトシゴ</a></h3><p>海藻やロープに尾を巻きつけて、じっとしていることが多い魚。オスがお腹の袋で卵を育てます。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/garasuhaze.webp" alt="ムチカラマツの枝にとまるガラスハゼ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜ソフトコーラル</b><h3><a class="link-arrow" href="/sea-life/garasuhaze/">ガラスハゼ</a></h3><p>体が透きとおった、とても小さなハゼ。ムチカラマツなどの枝の上に張りついて暮らしています。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/otohimeebi.webp" alt="岩の隙間にいるオトヒメエビ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜岩の隙間</b><h3><a class="link-arrow" href="/sea-life/otohimeebi/">オトヒメエビ</a></h3><p>赤と白のしま模様と、長い白いヒゲが目印。岩の隙間に、ペアで住んでいることが多いエビです。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/bobusanumiushi.webp" alt="オレンジ色の体に青い模様のボブサンウミウシ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>冬〜春｜ウミウシ</b><h3><a class="link-arrow" href="/sea-life/bobusanumiushi/">ボブサンウミウシ</a></h3><p>オレンジ色の体に青い模様が入る、ウミウシ好きのあこがれ。冬から春にかけて出会えることがあります。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/tentouumiushi.webp" alt="テントウムシのような模様の小さなテントウウミウシ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>冬〜春｜海藻の上</b><h3><a class="link-arrow" href="/sea-life/tentouumiushi/">テントウウミウシ</a></h3><p>テントウムシのような丸い体の、1cmに満たない小さなウミウシ。見つけられたらうれしい一匹です。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/zeburagani.webp" alt="ウニの棘のあいだにいる、しま模様のゼブラガニ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜ウニの上</b><h3><a class="link-arrow" href="/sea-life/zebragani/">ゼブラガニ</a></h3><p>白と紫のしま模様の小さなカニ。大きなウニの棘のあいだに隠れて暮らしています。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/nokogiriyouji.webp" alt="赤と白のしま模様のノコギリヨウジ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜岩の天井</b><h3><a class="link-arrow" href="/sea-life/nokogiriyouji/">ノコギリヨウジ</a></h3><p>赤と白のしま模様のヨウジウオの仲間。岩の隙間やオーバーハングの天井にくっつくように暮らしています。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/iboisobanagani.webp" alt="ヤギ類にそっくりなイボイソバナガニ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜ヤギ類</b><h3><a class="link-arrow" href="/sea-life/iboisobanagani/">イボイソバナガニ</a></h3><p>住んでいるヤギ類（ソフトコーラル）にそっくりな、とても小さなカニ。見つけるには観察力が要ります。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/torafukebori.webp" alt="虎模様の外套膜で殻を覆うトラフケボリ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜ソフトコーラル</b><h3><a class="link-arrow" href="/sea-life/torafukebori/">トラフケボリ</a></h3><p>虎模様の膜で貝殻を覆う巻貝の仲間。ソフトコーラルの上で、宿主と同じ色に溶けこんでいます。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/akahoshikakureebi.webp" alt="イソギンチャクの触手のあいだにいるアカホシカクレエビ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜イソギンチャク</b><h3><a class="link-arrow" href="/sea-life/akahoshikakureebi/">アカホシカクレエビ</a></h3><p>半透明の体に赤い点が散らばるエビ。イソギンチャクの触手のあいだを器用に歩きまわります。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/mebaru.webp" alt="岩礁のそばに浮かぶメバル" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜根魚</b><h3><a class="link-arrow" href="/sea-life/mebaru/">メバル</a></h3><p>大きな目が特徴の根魚。岩礁の近くで、浮かぶようにじっとしていることが多く、群れで見られることも。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/koganeaji.webp" alt="黄金色に輝くコガネアジ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>夏〜秋｜季節来遊魚</b><h3><a class="link-arrow" href="/sea-life/koganeaji/">コガネアジ</a></h3><p>全身が黄金色に輝くアジの仲間。夏から秋に、南の海から流れてくる季節来遊魚です。</p></div>
-          </article>
-        </div>
-        <p class="sec-foot"><a class="link-arrow" href="/sea-life/">三浦の海の生き物図鑑を見る</a></p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SEASON — 季節の見どころ
-         ============================================================ -->
-    <section id="season" class="sec sec--soft" aria-labelledby="season-title">
-      <div class="h-wrap">
-        <div class="split split--rev">
-          <figure class="split__media">
-            <img src="/image/sub/miyagawa-seahorse-960.webp" alt="宮川湾の根で、ソフトコーラルのそばにいるタツノオトシゴの仲間" width="960" height="720" loading="lazy" decoding="async">
-          </figure>
-          <div class="split__body">
-            <span class="h-label">Seasons <small>季節の見どころ</small></span>
-            <h2 id="season-title" class="h-title">同じ湾でも、<span class="nw">季節で主役が変わる。</span></h2>
-            <ul class="checks">
-              <li><b>春〜初夏</b>——カサゴ根では、毎年5〜6月にアオリイカの産卵床が置かれます</li>
-              <li><b>夏</b>——トビ根の上をネンブツダイの大群が覆います</li>
-              <li><b>夏〜秋</b>——コガネアジなど、南の海から流れてくる季節来遊魚も</li>
-              <li><b>冬〜春</b>——ボブサンウミウシやテントウウミウシなど、ウミウシの季節</li>
-            </ul>
-            <p>10月中旬〜6月中旬はドライスーツで潜っています（当店の運用・年によって前後します）。冬は透明度が上がる季節でもあります。くわしくは<a href="/winter-diving/">秋冬のダイビング</a>をご覧ください。月ごとの水温の目安は<a href="/sea-conditions/">三浦の海の水温（月別）</a>へ。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         COURSES — 潜り方と料金
-         ============================================================ -->
-    <section id="courses" class="sec" aria-labelledby="courses-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">How to dive <small>潜り方と料金</small></span>
-          <h2 id="courses-title" class="h-title">宮川湾で、<span class="nw">潜るには。</span></h2>
-          <p class="h-lead">料金はすべて税込。ガイド・タンク・ウエイト・乗船料・施設使用料まで入っています。別にかかるのはレンタル器材（フルセット1日¥5,500）だけです。</p>
-        </div>
-        <div class="tbl-wrap">
-          <table class="tbl tbl--stack tbl--rates">
-            <caption>宮川湾で潜れるプランの料金（税込）</caption>
-            <thead><tr><th scope="col">プラン</th><th scope="col" class="num">器材持参</th><th scope="col" class="num">フルセットレンタル込み</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">ボートダイビング 2本<small>宮川湾・乗船料込み</small></th><td class="num hl" data-label="器材持参">¥19,800</td><td class="num" data-label="レンタル込み">¥25,300</td></tr>
-              <tr><th scope="row">ボートダイビング 3本<small>乗船料込み</small></th><td class="num hl" data-label="器材持参">¥28,600</td><td class="num" data-label="レンタル込み">¥34,100</td></tr>
-              <tr><th scope="row">ボート2本＋ビーチ1本<small>城ヶ島のビーチと組み合わせ</small></th><td class="num hl" data-label="器材持参">¥26,400</td><td class="num" data-label="レンタル込み">¥31,900</td></tr>
-              <tr><th scope="row">ボート2本＋ビーチ2本<small>午前は宮川湾のボート、午後は城ヶ島のビーチ</small></th><td class="num hl" data-label="器材持参">¥33,000</td><td class="num" data-label="レンタル込み">¥38,500</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="reads mt-2">
-          <a class="card" href="/fun-diving/">
-            <span class="card__img"><img src="/image/sub/boat-divers-960.webp" alt="宮川湾のボートダイビングで、ロープのそばを潜っていくダイバーたち" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="tag">Cカードをお持ちの方</span>
-            <h3>ファンダイビング</h3>
-            <p>経験本数の決まりはありません。取ったばかりの方は、城ヶ島のビーチと組み合わせても。</p>
-            <span class="go">プランと料金を見る</span>
-          </a>
-          <a class="card" href="/advanced/">
-            <span class="card__img"><img src="/image/sub/aow-compass-960.webp" alt="水中コンパスでナビゲーションを練習するダイバー" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="tag">ボート2本の乗船料込み</span>
-            <h3>アドバンス講習（AOW）</h3>
-            <p>宮川湾のボート2本の乗船料込み。器材持参で¥59,800、フルレンタルで¥70,800。</p>
-            <span class="go">アドバンスを見る</span>
-          </a>
-          <a class="card" href="/specialty/">
-            <span class="card__img"><img src="/image/sub/boat-tank-960.webp" alt="城ヶ島のボートダイビングで、船の上に並ぶタンクとBCD" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="tag">ボートに慣れたい方に</span>
-            <h3>ボートダイバー・スペシャルティ</h3>
-            <p>船の上での器材の扱い方、エントリーとエキジットを身につける講習（¥36,300）。</p>
-            <span class="go">スペシャルティを見る</span>
-          </a>
-        </div>
-      </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          FAQ
          ============================================================ -->
-    <section id="faq" class="sec sec--soft" aria-labelledby="faq-title">
+    <section id="faq" class="sec" aria-labelledby="faq-title">
       <div class="h-wrap">
         <div class="sec-head h-center">
-          <span class="h-label">FAQ <small>よくある質問</small></span>
-          <h2 id="faq-title" class="h-title">宮川湾ボートダイビングの、<span class="nw">よくある質問</span></h2>
+          <h2 id="faq-title" class="h-title pen-h">宮川湾ボートダイビングの、<span class="nw">よくある質問</span></h2>
         </div>
         <div class="faq-list">
           <details class="faq-item">
@@ -300,18 +264,50 @@ META-->
             <summary>冬も宮川湾で潜れますか？</summary>
             <div class="faq-answer">潜れます。10月中旬〜6月中旬はドライスーツで潜っています（当店の運用・年によって前後します）。冬から春は、ボブサンウミウシなどウミウシの季節です。ドライスーツがはじめての方には、ドライスーツ・ダイバーSP講習（¥27,500）もあります。</div>
           </details>
+          <details class="fold faq-more"><summary>ほかの質問も見る（2）</summary>
+          <div class="fold__body">
           <details class="faq-item">
             <summary>海が荒れて中止になったら、料金はかかりますか？</summary>
-            <div class="faq-answer">悪天候・海況不良で当方が開催を中止した場合、キャンセル料はいただきません。お客さまのご都合のキャンセルは、開催日の前日17時までは無料、前日17時以降は料金の50%、当日または無連絡の不参加は100%です。日程変更は空きがあれば無料で承ります。</div>
+            <div class="faq-answer">天気や海が荒れて、こちらから中止にしたときは、キャンセル料はいただきません。お客さまのご都合のキャンセルは、開催日の前日17時までは無料、前日17時以降は料金の50%、当日または無連絡の不参加は100%です。日にちの変更は、空きがあれば無料です。</div>
           </details>
           <details class="faq-item">
             <summary>電車でも行けますか？</summary>
-            <div class="faq-answer">行けます。最寄りの京急三崎口駅までは品川から約70分、横浜から約55分です。三崎口駅から開催地までは無料で送迎しています（要予約）。集合場所と時間は、ご予約のときにご案内します。</div>
+            <div class="faq-answer">行けます。最寄りの京急三崎口駅までは品川から約70〜75分、横浜から約55分です。三崎口駅から開催地までは無料で送迎しています（要予約）。集合場所と時間は、ご予約のときにご案内します。</div>
           </details>
+          </div></details>
+        </div>
+        <ul class="linkrow mt-1">
+            <li><a href="/fun-diving/">ファンダイビングのしおり</a></li>
+            <li><a href="/diving-point/jogashima-kajinohama/">城ヶ島・梶の浜（ビーチ）</a></li>
+            <li><a href="/refresh/">久しぶりの方のリフレッシュ</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec sec--soft" aria-labelledby="next-title">
+      <div class="h-wrap">
+        <h2 id="next-title" class="h-title pen-h" style="font-size:1.4rem">この湾で、<span class="nw">できること</span></h2>
+        <div class="seas mt-2">
+          <a href="/fun-diving/"><img src="/image/sub/boat-divers-960.webp" alt="宮川湾のボートダイビングで、ロープのそばを潜っていくダイバーたち" width="960" height="720" loading="lazy" decoding="async"><b>ファンダイビング</b><span>取ったばかりの方は、城ヶ島のビーチと組み合わせても。</span></a>
+          <a href="/advanced/"><img src="/image/sub/aow-compass-960.webp" alt="水中コンパスでナビゲーションを練習するダイバー" width="960" height="720" loading="lazy" decoding="async"><b>アドバンス講習</b><span>ボート2本の船の料金も込み。¥59,800、フルレンタルで¥70,800。</span></a>
+          <a href="/specialty/"><img src="/image/sub/descent-rope-960.webp" alt="宮川湾で、ブイから伸びるロープをつたって潜降するダイバー" width="960" height="720" loading="lazy" decoding="async"><b>ボートダイバーSP</b><span>船の上の動き方を身につける講習（¥36,300）。</span></a>
         </div>
       </div>
     </section>
 
+    <section id="teacher" class="sec" aria-labelledby="teacher-title">
+      <div class="h-wrap">
+        <div class="tch">
+          <figure><img class="ph-main" src="/image/optimized/instructor.webp" alt="カメラを手に水中を泳ぐ、代表の吉田 哲司" width="800" height="800" loading="lazy" decoding="async"><figcaption>カメラを持って泳ぐ、吉田 哲司</figcaption></figure>
+          <div>
+            <h2 id="teacher-title" class="h-title pen-h">教えるのは、先生の先生。</h2>
+            <p class="mt-1">代表の吉田 哲司は、インストラクターを育てる資格を持つ<b>PADIコースディレクター</b>です。1997年にオーストラリアでプロの資格を取り、三浦の海は約14年。初心者の講習から、プロの養成まで続けてきました。</p>
+            <p class="mt-1"><a class="link-arrow" href="/instructor/">先生のことを、もう少し</a></p>
+          </div>
+        </div>
+        <p class="sec-foot"><a class="sh-btn sh-btn--form sh-btn--up" href="#hi">行ける日をえらぶ</a></p>
+      </div>
+    </section>
     <!-- 検索向けの補足（読み物として） -->
     <section class="about" aria-labelledby="about-title">
       <div class="h-wrap">

@@ -34,10 +34,13 @@
   <meta name="twitter:image" content="https://miura-diving.com/image/og-kanagawa-diving-license.jpg">
 
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="preload" as="image" href="/image/sub/kanagawa-hero-800.webp" imagesrcset="/image/sub/kanagawa-hero-800.webp 800w, /image/sub/kanagawa-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
   <link rel="stylesheet" href="/css/page.css?v=2026122001">
-
+  <link rel="preload" as="image" href="/image/sub/kanagawa-hero-800.webp" imagesrcset="/image/sub/kanagawa-hero-800.webp 800w, /image/sub/kanagawa-hero-1600.webp 1600w" imagesizes="100vw" media="(max-width: 959px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/image/sub/padi-hero-800.webp" imagesrcset="/image/sub/padi-hero-800.webp 800w, /image/sub/padi-hero-1600.webp 1600w" imagesizes="100vw" media="(min-width: 960px)" fetchpriority="high">
+  <link rel="preload" href="/css/fonts/shiori-pen.woff2?v=2026122403" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/shiori.css?v=2026122403">
+  <link rel="stylesheet" href="/css/shiori-machi.css?v=2026122501">
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +65,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/kanagawa-diving-license/#breadcrumb"
         },
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-25",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-kanagawa-diving-license.jpg"
@@ -202,7 +205,7 @@
   </script>
 </head>
 
-<body class="sub">
+<body class="sub p-shiori p-shiori--machi p-shiori--kanagawa">
   <a class="skip" href="#main">本文へスキップ</a>
 
   <!-- アイコン（Font Awesome を読み込まず、使う分だけインラインで持つ） -->
@@ -263,261 +266,206 @@
 <main id="main">
 
     <!-- ============================================================
-         HERO
+         しおり — 日にち → 中身 → 空きを聞く（js/shiori-machi.js・js/shiori.js）
+         料金・駅の時間は、ここの data- が正
          ============================================================ -->
-    <section class="ph ph--course" aria-labelledby="page-title" style="--pos: 55% 35%">
-      <picture class="ph__bg">
-        <img src="/image/sub/kanagawa-hero-1600.webp" srcset="/image/sub/kanagawa-hero-800.webp 800w, /image/sub/kanagawa-hero-1600.webp 1600w" sizes="100vw"
-          alt="宮川湾の青い海で、ブイから伸びるロープをつたって潜っていくダイバー" width="1600" height="1200" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="ph__inner">
-        <nav class="crumbs" aria-label="パンくずリスト">
-          <ol><li><a href="/">ホーム</a></li><li aria-current="page">神奈川でダイビングライセンスを取るには</li></ol>
-        </nav>
-        <p class="ph__eyebrow"><span>PADIオープンウォーター</span><span aria-hidden="true">｜</span><span>初心者向け</span></p>
-        <h1 id="page-title"><span class="ln">神奈川でダイビングライセンスを</span><br><span class="ln">取るには？</span></h1>
-        <p class="ph__lead">横浜から京急で約55分の三崎口駅へ。駅からは無料送迎（要予約）で、週末を分けて日帰りで通えます。PADIオープンウォーターの実技は最短2日。<b>2日分の器材レンタル込みで総額¥64,900</b>です。</p>
-        <div class="ph__cta">
-          <a class="btn-line" data-ask="license" href="/contact/?from=kanagawa-diving-license-hero&amp;category=OWDライセンス#form">講習日を相談する</a>
-          <a class="btn-glass" href="#check">5つのチェックを見る ↓</a>
+    <div id="shiori" class="sh" data-shiori data-mc="kanagawa" data-two="1" data-buddy="5500" data-fee="53900" data-rent="5500" data-days="2" data-cat="OWDライセンス" data-from="kanagawa"
+      data-msg="ライセンス講習（オープンウォーター）の空きを知りたいです。" data-share="三浦へ、いっしょにダイビングのライセンスを取りに行かない？ 予定と費用がここにまとまってるよ。">
+      <div class="sh__sea"><picture><source media="(min-width: 960px)" srcset="/image/sub/padi-hero-800.webp 800w, /image/sub/padi-hero-1600.webp 1600w" sizes="100vw"><img src="/image/sub/kanagawa-hero-1600.webp" srcset="/image/sub/kanagawa-hero-800.webp 800w, /image/sub/kanagawa-hero-1600.webp 1600w" sizes="100vw" alt="三浦の海の中" width="1600" height="1200" fetchpriority="high" decoding="async" style="--pos: 50% 50%; --pos-pc: 50% 50%"></picture></div>
+      <nav class="crumbs" aria-label="パンくずリスト">
+        <ol><li><a href="/">ホーム</a></li><li aria-current="page">神奈川でダイビングライセンスを取るには</li></ol>
+      </nav>
+
+      <div class="sh__book">
+        <!-- 表紙 -->
+        <section class="sh__page sh__cover" aria-labelledby="page-title">
+          <p class="sh__eyebrow">横浜から約55分、駅から無料の送迎</p>
+          <h1 id="page-title"><span class="ln">神奈川でダイビングライセンスを</span><br><span class="ln">取るには？</span></h1>
+          <ul class="sh-ok"><li><a href="#check">5つの質問</a></li><li><a href="#faq-do">土曜だけでも</a></li><li><a href="#faq-hitori">ひとりでも</a></li></ul>
+          <p class="sh__yen"><b>¥64,900</b><span>器材レンタルも入った総額（税込）</span></p>
+          <p class="sh__gist"><span class="nw">くらべる時に聞く、5つのこと。</span><span class="nw"><b>海の学校の答え</b>も、書きました。</span></p>
+          <fieldset class="sh-q" id="hi">
+            <legend>行けそうな日に、丸を。<small>空きはお返事で</small></legend>
+            <div class="sh-days" data-sh-days data-sh-kind="weekend" data-sh-lead="7" data-sh-busy="2027-01-10 2027-01-12"><p class="sh-nojs">下の「空きを聞く」から、希望の日をお送りください。</p></div>
+            <p class="sh-tip">平日がいい方は「ほかの日」から。</p>
+          </fieldset>
+          <p class="sh-made" data-sh-made hidden><b data-sh-day></b><span>の、しおりができました</span></p>
+          <a class="sh-go" href="#kiku" data-sh-go hidden>この日で、空きを聞く</a>
+          <img class="sh__art" src="/image/shiori/cover-kanagawa.webp" alt="チェックの紙を持つ女の子と、笑顔で答える先生の線画" width="720" height="547" decoding="async" fetchpriority="low">
+        </section>
+
+        <!-- なかみ -->
+        <div class="sh__page sh__in" id="nakami">
+          <div class="sh-leaf" aria-hidden="true"></div>
+          <section class="sh-box sh-box--free" id="check">
+            <h2><b>5つの質問</b> <span>どのお店にも、そのまま聞けます</span></h2>
+            <p class="mc-key"><b class="sh-red">赤い字</b>は、三浦 海の学校の答えです。</p>
+            <ol class="mc-q">
+              <li><h3>インストラクター1人に、受講生は何人？</h3>
+                <p class="mc-a"><span class="sr-only">三浦 海の学校の答え：</span>最大4名まで。<small>一人で参加される方も多いです。</small></p>
+                <p class="mc-why">人数が多いと、一人ひとりの様子まで目が届きにくくなります。</p></li>
+              <li><h3>料金は、総額で書いてある？</h3>
+                <p class="mc-a"><span class="sr-only">三浦 海の学校の答え：</span>総額¥64,900。<small>講習費¥53,900（eラーニング・ログブック・実習費・申請料も込み）と、レンタル器材2日分¥11,000。<a class="nw" href="/beginner-guide/#budget">取ったあとの費用も、計算できます</a></small></p>
+                <p class="mc-why">レンタル器材・教材・申請料が、別になっていることがあります。足した総額で比べるのがおすすめです。</p></li>
+              <li><h3>練習はどこで、海洋実習はどこの海で？</h3>
+                <p class="mc-a"><span class="sr-only">三浦 海の学校の答え：</span>午前にプール、午後は城ヶ島の海。<small>ボートは宮川湾・城ヶ島。その日の風と波を見て、合う海を選びます。</small></p>
+                <p class="mc-why">練習の場所と海が離れていると、移動や宿泊が増えることもあります。</p></li>
+              <li><h3>誰が教える？ どんな資格？</h3>
+                <p class="mc-a"><span class="sr-only">三浦 海の学校の答え：</span>PADIコースディレクター。<small>インストラクターを育てることができる、PADIのプロ資格の最高位です。1997年から講習ひとすじで、三浦の海は約14年。</small></p>
+                <p class="mc-why">世界で通用するCカードを発行する、PADIなどの指導団体の講習か。教える人の経験や資格も、ホームページで見られることが多いです。</p></li>
+              <li><h3>通える？ 駅からの送迎は？</h3>
+                <p class="mc-a"><span class="sr-only">三浦 海の学校の答え：</span>三崎口駅から、無料で送迎。<small>予約が要ります。横浜から約55分、京急久里浜から約11分。</small></p>
+                <p class="mc-why">取ったあとも潜りに行くなら、通いやすさは長く効いてきます。</p></li>
+            </ol>
+            <p class="fine"><b>もうひとつ、キャンセルの決まりも先に。</b>ここは、前日17時まで無料です。</p>
+            <p class="mc-copy"><button type="button" data-mc-copy="ダイビングのライセンス講習について、5つ教えてください。|1. インストラクター1人に、受講生は何人？|2. 料金は、総額で書いてある？|3. 練習はどこで、海洋実習はどこの海で？|4. 誰が教える？ どんな資格？|5. 通える？ 駅からの送迎は？"><span>5つの質問を、コピーする</span></button></p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>2</b></div>
+          <p class="sh__title"><small data-sh-eg>たとえば</small><span data-sh-title>講習2日間</span>の、しおり</p>
+          <p class="sh__more" data-sh-more hidden></p>
+
+          <section class="sh-box" id="access">
+            <h2><b>時間割</b> <span>海へ行く日の、1日（1日目）</span></h2>
+            <fieldset class="sh-q mc-eki"><legend>乗る駅に、丸を。</legend>
+              <div class="sh-row">
+                <label class="sh-chip"><input type="radio" name="mc-eki" value="yokohama" data-mc-eki data-name="横浜駅" data-go="7時半​ごろ" data-min="約55分" data-note="京急線で、乗り換えなし（朝は特急）の電車があります。" data-fare="電車代が、往復で約1,140円" data-say="横浜駅から、電車で行きます。"><span>横浜</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-eki" value="kamiooka" data-mc-eki data-name="上大岡駅" data-go="7時40分​ごろ" data-min="40〜50分" data-note="横浜駅にもどらず、京急線でそのまま三崎口方面へ。" data-fare="電車代が、往復で約920円" data-say="上大岡駅から、電車で行きます。"><span>上大岡</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-eki" value="bunko" data-mc-eki data-name="金沢文庫駅" data-go="7時50分​ごろ" data-min="約35分" data-note="横浜駅にもどらず、京急線でそのまま三崎口方面へ。" data-fare="電車代が、往復で約820円" data-say="金沢文庫駅から、電車で行きます。"><span>金沢文庫</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-eki" value="chuo" data-mc-eki data-name="横須賀中央駅" data-go="8時​ごろ" data-min="約25分" data-note="京急線で、乗り換えなし（朝は特急）の電車があります。" data-fare="電車代が、往復で約640円" data-say="横須賀中央駅から、電車で行きます。"><span>横須賀中央</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-eki" value="kurihama" data-mc-eki data-name="京急久里浜駅" data-go="8時10分​ごろ" data-min="約11分" data-note="京急線で、乗り換えなし（朝は特急）の電車があります。" data-fare="電車代が、往復で約460円" data-say="京急久里浜駅から、電車で行きます。"><span>京急久里浜</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-eki" value="kawasaki" data-mc-eki data-name="京急川崎駅" data-go="7時20分​ごろ" data-min="60〜65分" data-note="京急線で、乗り換えなし（朝は特急）の電車があります。" data-fare="電車代が、往復で約1,340円" data-say="京急川崎駅から、電車で行きます。"><span>京急川崎</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-eki" value="fujisawa" data-mc-eki data-name="藤沢駅" data-go="7時​ごろ" data-min="横浜まで約25分、その先 約55分" data-note="横浜駅で、京急線に乗り換えます。" data-fare="横浜駅から先の電車代が、往復で約1,140円" data-say="藤沢駅から、電車で行きます。"><span>藤沢</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-eki" value="car" data-mc-eki data-name="" data-go="" data-min="" data-note="" data-fare="駐車場代が、1日500〜600円くらい" data-say="車で行きます。"><span>車で行く</span></label>
+              </div>
+            </fieldset>
+            <ol class="mc-line">
+              <li data-mc-way="train"><time data-mc-f="go">7時半​ごろ</time><div><b data-mc-f="name">横浜駅</b><p data-mc-f="note">京急線で、乗り換えなし（朝は特急）の電車があります。</p></div></li>
+              <li class="mc-ride" data-mc-way="train"><div><img src="/image/shiori/train.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><p>電車で<br><b data-mc-f="min">約55分</b></p></div></li>
+              <li data-mc-way="train"><time>8時半</time><div><b>三崎口駅</b><p>ここからは、無料の送迎です（要予約）。</p></div></li>
+              <li data-mc-way="car" hidden><time>8時半​ごろ</time><div><b>衣笠IC</b><p>横浜横須賀道路を、ここで降ります。</p></div></li>
+              <li class="mc-ride" data-mc-way="car" hidden><div><img src="/image/shiori/van.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><p>海まで<br><b>約20〜30分</b></p></div></li>
+              <li data-mc-way="car" hidden><time>9時</time><div><b>城ヶ島の有料駐車場</b><p>くわしい場所は、ご予約のときに。</p></div></li>
+              <li><time>午前</time><div><img class="mc-pic" src="/image/shiori/pool.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>プール</b><p>呼吸の練習から。先生1人に、4名まで。</p></div></li>
+              <li><time>午後</time><div><img class="mc-pic" src="/image/shiori/diver.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>海</b><p>その日のうちに、海で1〜2回。</p></div></li>
+              <li><time>帰り</time><div><b>その日のうちに、おうちへ</b><p><span data-mc-way="train">三崎口駅まで送ります。</span>時刻は、海のようすで変わります。</p></div></li>
+            </ol>
+            <p><b>2日目は、朝から海へ。</b>2〜3回もぐって、課題を終えたら、ライセンスが取れます。</p>
+            <p class="fine">時刻は、土日の朝の目安です（2026年12月の時刻表）。平日は、10〜15分早い電車になります。8時台に着く電車は少ないので、<b><span class="nw">前の日に、</span>時刻を確かめてください。</b>あとに予定がある日は、先に教えてください。</p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>3</b></div>
+          <section class="sh-box sh-box--free" id="place">
+            <h2><b>地図</b> <span>実習で潜る、2つの海</span></h2>
+            <div class="mc-mini">
+              <a href="/diving-point/jogashima-kajinohama/"><img src="/image/sub/kajinohama-map-480.webp" alt="城ヶ島・梶の浜ビーチのポイントマップ。岩盤のあいだに砂地が広がり、左奥の階段から海へエントリーする" width="480" height="679" loading="lazy" decoding="async"><b>城ヶ島・梶の浜</b><span>講習の中心。岸から歩いて入ります。</span></a>
+              <a href="/diving-point/miyagawa-bay/"><img src="/image/sub/miyagawa-kasagone-map-480.webp" alt="宮川湾カサゴ根の水中マップ。根の上は水深約4m、周囲の砂地は水深14〜18m。ブイからガイドロープで根へ移動する" width="480" height="720" loading="lazy" decoding="async"><b>宮川湾・カサゴ根</b><span>船で約5分。最大 約18m。</span></a>
+            </div>
+            <p class="fine">海のようすによって、別の場所になることもあります。</p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>4</b></div>
+          <section class="sh-box sh-box--free" id="season">
+            <h2><b>海と服</b> <span><i data-sh-month>1月</i>は、海と陸、どっちがあたたかい？</span></h2>
+            <div class="sh-sea">
+              <div style="--t:14.5" data-sh-tsea>海の中<b><i data-sh-sea>14〜15</i><em>℃</em></b></div>
+              <div style="--t:7" data-sh-tland>陸の上<b><i data-sh-land>7</i><em>℃</em></b></div>
+              <span data-sh-dry><img src="/image/shiori/dry.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span><span data-sh-wet hidden><img src="/image/shiori/sunny.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+            </div>
+            <p class="sh-warm" data-sh-warm>海のほうが、あたたかい。</p>
+            <p data-sh-dry><b>ドライスーツで潜ります。</b>フルセットのレンタル（1日¥5,500）に入っているので、冬も総額は同じ¥64,900です。</p>
+            <p data-sh-wet hidden><b>ウェットスーツで潜ります。</b>器材を借りる方は、レンタルに入っています。</p>
+            <p class="fine"><span data-sh-seasrc>海は、当店の目安。</span>陸は、三浦の平年の気温（気象庁）。真冬の海は12℃くらいまで下がる日もあります。<a href="/sea-conditions/">月ごとの水温を見る</a></p>
+          </section>
+          <section class="sh-box" id="price">
+            <h2><b>おかね</b> <span>ダイビングライセンスの費用（税込）</span></h2>
+            <dl class="sh-yen">
+              <div><dt>講習費<small>eラーニング・プール・海の実習・申請料</small></dt><dd>¥53,900</dd></div>
+              <div><dt>レンタル器材<small data-mc-own="0">スーツもマスクも、2日分</small><small data-mc-own="1" hidden>自分の器材を使う</small></dt><dd data-sh-rent>¥11,000</dd></div>
+              <div data-mc-way="train"><dt>三崎口駅からの送迎</dt><dd>¥0</dd></div>
+              <div data-sh-buddyrow hidden><dt>バディ割<small>器材1日分</small></dt><dd>−¥5,500</dd></div>
+              <div class="sum"><dt>ひとり</dt><dd data-sh-one>¥64,900</dd></div>
+              <div class="sum2" data-sh-sum hidden><dt data-sh-n>2人分</dt><dd data-sh-total>人数しだい</dd></div>
+            </dl>
+            <p class="fine"><b>別にかかるもの：</b><span data-mc-f="fare">電車代が、往復で約1,140円</span>（来る日数分）。3日目になったときの器材 1日¥5,500（講習費は増えません）。<a class="nw" href="/license/#price">くわしい内わけ</a></p>
+          </section>
+          <section class="sh-box" id="moshimo">
+            <h2><b>もしも</b> <span>行けなくなったら、海が荒れたら</span></h2>
+            <dl class="sh-if">
+              <div><dt>海が荒れた</dt><dd>こちらから中止にします。<b class="sh-red">キャンセル料なし。</b></dd></div>
+              <div><dt>都合が悪くなった</dt><dd><b class="sh-red">前日17時まで無料。</b>空きがあれば、日にちの変更も無料。</dd></div>
+            </dl>
+            <p class="fine">キャンセル料は、前日17時以降が料金の50%、当日と無連絡が100%です。eラーニングの教材をお渡ししたあとにやめると、教材などの実費がかかります（<a href="/tokusho/">くわしい決まり</a>）。</p>
+          </section>
+          <p class="mc-next"><img src="/image/shiori/cover-license.webp" alt="" width="720" height="558" loading="lazy" decoding="async"><span>持ち物・海の温度・着る服は、<a href="/license/#nakami">ライセンスのしおり</a>に。えらんだ日は、そのまま引きつぎます。</span></p>
         </div>
-      </div>
-    </section>
 
-    <!-- 数字の帯（ヒーローの下端に重なる） -->
-    <section class="facts" aria-label="三浦 海の学校の要点">
-      <ul class="facts__card" role="list">
-        <li><span class="facts__num">最大4<em>名</em></span><span class="facts__txt">インストラクター1名あたり<br><b>一人参加も多いです</b></span></li>
-        <li><span class="facts__num"><span class="pre">総額</span>¥64,900</span><span class="facts__txt">オープンウォーター<br><b>レンタル器材まで込み</b></span></li>
-        <li><span class="facts__num">2<em>か所</em></span><span class="facts__txt">実習の海<br><b>城ヶ島・宮川湾</b></span></li>
-        <li><span class="facts__num">無料</span><span class="facts__txt">三崎口駅からの送迎<br><b>要予約</b></span></li>
-      </ul>
-    </section>
-
-    <!-- ページ内の目次（追従）。data-depth は「このページの水深」の最大値＝OWDの最大水深 -->
-    <nav class="lnav" aria-label="このページの目次" data-depth="18">
-      <div class="lnav__in">
-        <ul class="lnav__list">
-          <li><a href="#check">5つのチェック</a></li>
-          <li><a href="#place">実習の海</a></li>
-          <li><a href="#access">通い方</a></li>
-          <li><a href="#season">季節</a></li>
-          <li><a href="#voice">教える人と声</a></li>
-          <li><a href="#faq">よくある質問</a></li>
-          <li><a href="#contact">予約・相談</a></li>
-        </ul>
-        <span class="lnav__depth" aria-hidden="true">このページの水深 <b>0.0m</b></span>
-      </div>
-      <i class="lnav__bar" aria-hidden="true"></i>
-    </nav>
-
-    <!-- ============================================================
-         CHECK — スクールを選ぶ前に確かめたい5つのこと
-         ============================================================ -->
-    <section id="check" class="sec" aria-labelledby="check-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Checklist <small>5つのチェック</small></span>
-          <h2 id="check-title" class="h-title">神奈川のダイビングスクール、<span class="nw">どう選ぶ？</span></h2>
-          <p class="h-lead">料金に含まれるものと、実習で通う場所をまず確認しましょう。見積もりを取るときに使える5つの質問に、三浦 海の学校も答えました。</p>
-        </div>
-
-        <ol class="steps steps--noimg">
-          <li class="step">
-            <span class="step__no" aria-hidden="true">01</span>
-            <div class="step__body">
-              <p class="step__when">人数</p>
-              <h3>インストラクター1人に、受講生は何人？</h3>
-              <p>人数が多いと、一人ひとりの様子まで目が届きにくくなります。「1人のインストラクターが何人まで見るか」を聞いてみてください。</p>
-              <ul class="checks mt-1">
-                <li><b>三浦 海の学校では</b><br>インストラクター1名につき最大4名。一人で参加される方も多いです</li>
+        <!-- きりとり線から下：空きを聞く紙 -->
+        <section class="sh__slip" id="kiku" aria-labelledby="kiku-title">
+          <p class="sh__cut" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="6.500" r="3"/><circle cx="5.500" cy="17.500" r="3"/><path d="M8 8.300 21 18M8 15.700 21 6"/></svg>きりとり</p>
+          <div class="sh__slip2">
+            <div>
+              <h2 id="kiku-title" data-sh-slip>空きを、聞く。</h2>
+              <p><b>まだ予約ではありません。</b><span class="nw">空きを聞くだけです。</span></p>
+              <fieldset class="sh-who"><legend>何人で</legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="1名" data-sh-people><span>1名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="2名" data-sh-people><span>2名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="3名" data-sh-people><span>3名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="4名" data-sh-people><span>4名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="5名以上" data-sh-people><span>5名〜</span></label>
+                </div>
+              </fieldset>
+              <div class="sh-many" data-sh-many hidden>
+                <p data-sh-sum><b data-sh-n>2人分</b><b class="sh-many__yen" data-sh-total>人数しだい</b><small data-sh-sumnote>レンタルも入った総額</small></p>
+                <p data-sh-five hidden>5名以上でいっしょに受けられるかは、日にちごとに確かめてお返事します。</p>
+                <p class="fine">ダイバーの友だちといっしょなら、<a href="/buddy/">バディ割</a>があります。</p>
+              </div>
+              <fieldset class="sh-who sh-asks"><legend>伝えたいこと<small>なくても大丈夫</small></legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="checkbox" value="泳ぎが苦手です。" data-sh-ask><span>泳ぎが苦手</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="子どもといっしょです。" data-sh-ask data-lab="お子さんの年と、体の大きさ（わかる範囲で）" data-ph="例：10歳・身長138cm・体重32kg"><span>子どもと</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="持病や薬のことで、聞きたいことがあります。" data-sh-ask><span>持病や薬</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="メガネをかけています。" data-sh-ask><span>メガネ</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="帰りの時刻を知りたいです。" data-sh-ask><span>帰りの時刻</span></label>
+                  <label class="sh-chip"><input type="checkbox" data-sh-splitchip><span>日を分けて</span></label>
+                  <button class="sh-chip" type="button" data-sh-write aria-expanded="false" aria-controls="sh-notebox"><span>自分で書く</span></button>
+                </div>
+              </fieldset>
+              <p class="sh-note" id="sh-notebox" data-sh-notebox hidden><label for="sh-note" data-sh-notelabel>ひとこと</label><input id="sh-note" type="text" maxlength="200" autocomplete="off" placeholder="例：泳ぎに自信がありません" data-sh-note></p>
+            </div>
+            <div>
+              <p class="sh-letter" data-sh-letter aria-live="polite">こんにちは。ライセンス講習（オープンウォーター）の空きを知りたいです。</p>
+              <p class="sh-pre"><span class="nw">LINEのボタンを押すと、</span><b class="nw">この文がコピーされます。</b><span class="nw">友だち追加のあと、</span><span class="nw">トークに貼って送るだけ。</span></p>
+              <div class="sh-send">
+                <a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-sh-line><svg aria-hidden="true"><use href="#i-line"/></svg><span class="on-sp">LINEで空きを聞く</span><span class="on-pc">スマホのLINEで聞く</span></a>
+                <a class="sh-btn sh-btn--form" href="/contact/?from=kanagawa-shiori&amp;category=OWDライセンス#form" data-sh-form><svg aria-hidden="true"><use href="#i-mail"/></svg>フォームで聞く</a>
+              </div>
+              <div class="sh-done" data-sh-done tabindex="-1" role="status" hidden>
+                <p class="sf-stamp" data-sh-stamp>コピーしました</p>
+                <b data-sh-done-head>あとは、LINEに貼るだけ。</b>
+                <p class="sh-copytext" data-sh-copytext hidden></p>
+                <ol class="on-sp"><li>LINEで「追加」を押す</li><li>トークに貼りつけて、送る</li></ol>
+                <div class="sh-qr on-pc"><img src="/image/optimized/line-qr.webp" alt="三浦 海の学校 公式LINEの友だち追加QRコード" width="104" height="104" loading="lazy" decoding="async"><p>スマホのLINEなら、QRで友だち追加をして、日にちと人数を送ってください。パソコンのままなら、フォームが早いです。</p></div>
+                <a class="sh-btn sh-btn--form" href="https://line.me/R/oaMessage/%40438towqp/" data-sh-talk rel="noopener noreferrer">もう友だちの方：トークを開く</a>
+              </div>
+              <ul class="sh-safe">
+                <li>聞くだけなら、お金はかかりません</li>
+                <li><span class="nw">予約が決まったあとも、</span><span class="nw">前日17時までキャンセル無料</span><small><a href="#moshimo">教材のお渡し後は、実費がかかります</a></small></li>
+                <li>フォームのお返事は、ふつう1営業日以内</li>
+                <li data-expires="2027-01-04">12/28〜1/3はお休み。お返事は1/4からです</li>
               </ul>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step__no" aria-hidden="true">02</span>
-            <div class="step__body">
-              <p class="step__when">料金</p>
-              <h3>料金は、総額で書いてある？</h3>
-              <p>講習費のほかに、レンタル器材・教材・申請料が別になっていることがあります。受講までにかかる金額を、足した総額で比べるのがおすすめです。</p>
-              <ul class="checks mt-1">
-                <li><b>三浦 海の学校では</b><br>講習費¥53,900にeラーニング・ログブック・実習費・申請料まで込み。別にかかるのはレンタル器材2日分（¥11,000）だけで、総額¥64,900（税込）です</li>
-              </ul>
-              <p class="mt-1"><a class="link-arrow" href="/beginner-guide/#budget">ライセンス取得後も含めた年間費用を計算する</a></p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step__no" aria-hidden="true">03</span>
-            <div class="step__body">
-              <p class="step__when">海洋実習の場所</p>
-              <h3>練習はどこで、海洋実習はどこの海で？</h3>
-              <p>練習の場所と海洋実習の海が離れていると、移動や宿泊が増えることもあります。どこで練習して、どこの海で実習するのかを確かめておきましょう。</p>
-              <ul class="checks mt-1">
-                <li><b>三浦 海の学校では</b><br>1日目の午前にプールで練習して、その日の午後に城ヶ島の海で実習します。ボートは宮川湾・城ヶ島。その日の風と波を見て、合う海を選びます</li>
-              </ul>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step__no" aria-hidden="true">04</span>
-            <div class="step__body">
-              <p class="step__when">教える人</p>
-              <h3>誰が教える？ どんな資格？</h3>
-              <p>世界で通用するCカードを発行するPADIなどの指導団体の講習か。教える人の経験や資格は、ホームページで確かめられることが多いです。</p>
-              <ul class="checks mt-1">
-                <li><b>三浦 海の学校では</b><br>PADIの講習です。代表はPADIコースディレクター（インストラクターを育てることができるPADIのプロ資格の最高位）。1997年から講習ひとすじで、三浦の海は約14年</li>
-              </ul>
-            </div>
-          </li>
-          <li class="step step--goal">
-            <span class="step__no" aria-hidden="true">05</span>
-            <div class="step__body">
-              <p class="step__when">通いやすさ</p>
-              <h3>通える？ 駅からの送迎は？</h3>
-              <p>取ったあとも潜りに行くなら、通いやすさは長く効いてきます。最寄り駅、送迎があるか、車で行けるかを見ておきましょう。</p>
-              <ul class="checks mt-1">
-                <li><b>三浦 海の学校では</b><br>最寄りは京急「三崎口駅」。駅から開催地まで無料で送迎します（要予約）。横浜から約55分、京急久里浜から約11分</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-
-        <!-- もうひとつ：キャンセルの決まり -->
-        <div class="deal">
-          <p class="deal__big"><small>もうひとつ</small><b>+1</b></p>
-          <div>
-            <h3>キャンセルと日程変更の決まりも、先に。</h3>
-            <p>海のスポーツなので、天気で予定が変わることがあります。三浦 海の学校は、開催日の前日17時までキャンセル無料（前日17時以降は50%、当日・無連絡は100%）。悪天候・海況不良で当方が中止した場合はかかりません。日程変更は空きがあれば無料です。</p>
-          </div>
-        </div>
-
-        <div class="sec-foot">
-          <a class="btn-line" href="/contact/?from=kanagawa-diving-license-mid&amp;category=OWD%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9#form" data-ask="license">講習日を相談する</a>
-          <a class="btn-deep" href="/license/">講習の中身と料金を見る</a>
-          <a class="link-arrow" href="https://miura-diving.com/manga/diving-license/">まんが「Cカードって、なんですか？」</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PLACE — 実習の海（マップ）
-         ============================================================ -->
-    <section id="place" class="sec sec--soft" aria-labelledby="place-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Where we train <small>実習の海</small></span>
-          <h2 id="place-title" class="h-title">海洋実習は、<span class="nw">城ヶ島と宮川湾で。</span></h2>
-          <p class="h-lead">オープンウォーターの実習は、城ヶ島のビーチが中心です。アドバンスのボートダイビングは、港から船で約5分の宮川湾などで行います（海況によって別のポイントになることがあります）。</p>
-        </div>
-        <div class="maps">
-          <article class="map-card">
-            <figure><img src="/image/jogashima-kajinohama-map.webp" alt="城ヶ島・梶の浜ビーチのポイントマップ。岩盤のあいだに砂地が広がり、左奥の階段から海へエントリーする" width="1800" height="2548" loading="lazy" decoding="async"></figure>
-            <div class="map-card__body">
-              <h3>城ヶ島・梶の浜ビーチ</h3>
-              <span class="depth">OWDの実習の中心</span>
-              <p>岸から歩いて入り、ゆるやかに深くなる遠浅の海。はじめての方や、ブランクのある方の練習に向いています。浅場で海に慣れながら、岩場や砂地の生き物も観察できます。</p>
-              <ul class="chips"><li>遠浅</li><li><a href="/diving-point/jogashima-kajinohama/">ポイント紹介を見る →</a></li></ul>
-            </div>
-          </article>
-          <article class="map-card">
-            <figure><img src="/image/miyagawa-kasagone-map.webp" alt="宮川湾カサゴ根の水中マップ。根の上は水深約4m、周囲の砂地は水深14〜18m。ブイからガイドロープで根へ移動する" width="1024" height="1536" loading="lazy" decoding="async"></figure>
-            <div class="map-card__body">
-              <h3>宮川湾ボート（カサゴ根）</h3>
-              <span class="depth">最大水深 約18m</span>
-              <p>港から船で約5分。流れが少なく、生き物がゆたかな湾のポイントです。ブイからロープをつたって潜るので、はじめてのボートダイビングにも。</p>
-              <ul class="chips"><li>港から約5分</li><li>アドバンスのボート</li><li><a href="/diving-point/miyagawa-bay/">ポイント紹介を見る →</a></li></ul>
-            </div>
-          </article>
-        </div>
-        <p class="note mt-1">※ 城ヶ島にはボートのポイントもあり、深く落ちていく岩壁とダイナミックな地形はアドバンスのディープにも使います。</p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         ACCESS — 県内からの通い方
-         ============================================================ -->
-    <section id="access" class="sec" aria-labelledby="access-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Access <small>通い方</small></span>
-          <h2 id="access-title" class="h-title">県内から、<span class="nw">日帰りで通える三浦。</span></h2>
-          <p class="h-lead">最寄りは京急「三崎口駅」。どこから来ても、三崎口駅から開催地までは無料で送迎します（要予約）。開催場所・集合場所は、ご予約のときにご案内します。</p>
-        </div>
-        <ul class="eg" role="list">
-          <li><small>横浜から（京急線）</small><b>約55分</b><span>横浜駅から三崎口駅まで。三崎口行きの快特なら乗り換えなし。</span></li>
-          <li><small>横須賀から（京急線）</small><b>約11分</b><span>京急久里浜駅から三崎口駅まで。</span></li>
-          <li><small>車で</small><b>20〜30分</b><span>横浜横須賀道路の衣笠ICから。</span></li>
-        </ul>
-        <p class="note mt-1">※ 東京方面からは、品川から京急線で約70分です。</p>
-        <p class="note mt-2" style="font-size:.86rem">お住まいの地域ごとのご案内：</p>
-        <div class="areas mt-1">
-          <a href="/yokohama-diving-license/">横浜から取るなら</a>
-          <a href="/yokosuka-diving/">横須賀から</a>
-          <a href="/tokyo-diving-license/">東京から取るなら</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SEASON — 季節
-         ============================================================ -->
-    <section id="season" class="sec sec--soft" aria-labelledby="season-title">
-      <div class="h-wrap">
-        <div class="split">
-          <figure class="split__media">
-            <img src="/image/sub/nudi-pink-960.webp" alt="岩の上で触角を広げる、ピンクと白のウミウシ" width="960" height="720" loading="lazy" decoding="async">
-            <figcaption>三浦の海で撮影したウミウシ（2026年9月）</figcaption>
-          </figure>
-          <div class="split__body">
-            <span class="h-label">Seasons <small>季節</small></span>
-            <h2 id="season-title" class="h-title">夏が終わっても、<span class="nw">三浦の海は続く。</span></h2>
-            <p>三浦の海は10月上旬から、昼間の気温より海のほうがあたたかくなります（気象庁の平年値）。10月中旬〜6月中旬はドライスーツで潜る季節で、冬は透明度が上がります。</p>
-            <div class="kpis">
-              <div class="kpi"><b>10<em>月初め</em></b><span>ウェットスーツで<br>潜るのはこのころまで</span></div>
-              <div class="kpi"><b>10〜6<em>月</em></b><span>中旬〜中旬は<br>ドライスーツで</span></div>
-              <div class="kpi"><b>20〜25<em>m</em></b><span>冬のよく見える日の<br>透明度（当店の感覚）</span></div>
-            </div>
-            <p style="font-size:.9rem">ドライスーツの季節は、器材のフルセットレンタル（1日¥5,500）にドライスーツも入っています。オープンウォーターの総額は、冬も同じ¥64,900です。講習を受ける時期は、LINEで気軽にご相談ください。</p>
-            <div class="sec-foot">
-              <a class="link-arrow" href="/winter-diving/">秋冬のダイビングを見る</a>
             </div>
           </div>
-        </div>
+          <p class="sh-share"><button type="button" data-sh-share data-label="いっしょに行く人に、しおりを送る" hidden>いっしょに行く人に、しおりを送る</button></p>
+        </section>
       </div>
-    </section>
-
-    <!-- ============================================================
-         VOICE — 教える人と、受講した方の声
-         ============================================================ -->
-    <section id="voice" class="sec" aria-labelledby="voice-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Instructor &amp; voices <small>教える人と声</small></span>
-          <h2 id="voice-title" class="h-title">教える人と、<span class="nw">受講した方の声。</span></h2>
-        </div>
-        <a class="byline" href="/instructor/" style="text-decoration:none">
-          <img src="/image/optimized/instructor.webp" alt="三浦 海の学校 代表インストラクター 吉田哲司" width="800" height="800" loading="lazy" decoding="async">
-          <div>
-            <b>PADI COURSE DIRECTOR</b>
-            <h3>代表 吉田 哲司</h3>
-            <p>1997年にオーストラリアでプロダイバーの資格を取ってから、初心者の講習からプロの養成まで、ずっと「講習」を中心に活動してきました。泳ぎの不安も、呼吸に慣れる速さも人それぞれ。分からないまま先へは進みません。<span class="link-arrow">インストラクター紹介を読む</span></p>
-          </div>
-        </a>
-        <div class="voices mt-2">
-          <figure class="v-card"><blockquote><p>泳ぎに自信がなく、最初は水中で呼吸するのも緊張しました。急がずに何度も説明してもらえたので、最後は落ち着いて海を楽しめました。</p></blockquote><figcaption>Y.Sさん（20代女性）<small>オープンウォーター講習</small></figcaption></figure>
-          <figure class="v-card"><blockquote><p>60歳を過ぎてからの挑戦でしたが、自分のペースに合わせてもらえて楽しめました。今ではファンダイビングにも通っています。</p></blockquote><figcaption>60代男性<small>オープンウォーター講習</small></figcaption></figure>
-          <figure class="v-card"><blockquote><p>10年ぶりのダイビングでしたが、丁寧なブリーフィングで安心して潜れました。三浦の海は想像以上にきれいで、また来たいです！</p></blockquote><figcaption>T.Hさん（40代男性）<small>ファンダイビング</small></figcaption></figure>
-        </div>
-      </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          FAQ
          ============================================================ -->
-    <section id="faq" class="sec sec--soft" aria-labelledby="faq-title">
+    <section id="faq" class="sec" aria-labelledby="faq-title">
       <div class="h-wrap">
         <div class="sec-head h-center">
-          <span class="h-label">FAQ <small>よくある質問</small></span>
-          <h2 id="faq-title" class="h-title">スクール選びの、<span class="nw">よくある質問</span></h2>
+          <h2 id="faq-title" class="h-title pen-h">スクール選びの、<span class="nw">よくある質問</span></h2>
         </div>
         <div class="faq-list">
           <details class="faq-item">
@@ -528,7 +476,7 @@
             <summary>体験ダイビングとライセンス講習、どちらから始めればいいですか？</summary>
             <div class="faq-answer">ダイビングを続けたい方は、オープンウォーター（ライセンス講習）がおすすめです。まず海の中を一度見てみたい方は、<a href="/trial-diving/">体験ダイビング</a>（¥19,800・レンタル器材込み）からでも大丈夫です。迷う場合はLINEで相談できます。</div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" id="faq-do">
             <summary>土曜日だけでダイビングライセンスを取れますか？</summary>
             <div class="faq-answer">はい。たとえば土曜日に2回通う日程を組めます。学科は自宅で済ませ、最初の土曜日は午前にプール、午後に海で練習。次の土曜日は海洋実習です。予約の空きや海況で日程は変わり、進み具合によっては3日目が必要です。<a href="/license/#flow">実技2日間の流れを見る</a></div>
           </details>
@@ -544,11 +492,13 @@
             <summary>泳げなくてもライセンスは取れますか？</summary>
             <div class="faq-answer">はい。ダイビングは水泳とは違い、器材で呼吸と浮力をコントロールします。海に出る前にプールで基本から練習し、不安なスキルは繰り返し確認して、無理に先へは進めません。</div>
           </details>
+          <details class="fold faq-more"><summary>ほかの質問も見る（3）</summary>
+          <div class="fold__body">
           <details class="faq-item">
             <summary>何歳から受けられますか？ 年齢の上限はありますか？</summary>
             <div class="faq-answer">オープンウォーターは10歳から受講できます。年齢の上限はありません。受講前に健康状態の質問票に答えていただき、「はい」がつく項目がある場合は医師の同意が必要です。</div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" id="faq-hitori">
             <summary>一人で参加しても大丈夫ですか？</summary>
             <div class="faq-answer">大丈夫です。一人で参加される方が多いお店です。インストラクター1名につき最大4名なので、質問もしやすい雰囲気です。</div>
           </details>
@@ -556,38 +506,43 @@
             <summary>ほかのお店で取ったCカードでも、アドバンスを受けられますか？</summary>
             <div class="faq-answer">はい。他店・他団体でオープンウォーター（またはそれと同じレベル）を取得された方も歓迎です。アドバンスは2日・5ダイブ（3ビーチ＋2ボート・乗船料込み）で、器材持参なら¥59,800、フルレンタルなら¥70,800です。城ヶ島のボートはどちらも＋¥3,500です。</div>
           </details>
+          </div></details>
         </div>
+        <ul class="linkrow mt-1">
+            <li><a href="/license/">ライセンス講習の、くわしいしおり</a></li>
+            <li><a href="/beginner-guide/">体験とライセンス、どっちが先？</a></li>
+            <li><a href="/advanced/">つづけてアドバンスも</a></li>
+            <li><a href="https://miura-diving.com/manga/diving-license/">まんが「Cカードって、なんですか？」</a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ============================================================
-         NEXT — 次に読むページ
-         ============================================================ -->
-    <section class="sec sec--tight" aria-labelledby="next-title">
+    <section id="voice" class="sec" aria-labelledby="voice-title">
       <div class="h-wrap">
-        <h2 id="next-title" class="h-title" style="font-size:clamp(1.3rem,3vw,1.7rem)">あわせて読みたい</h2>
-        <div class="reads">
-          <a class="card" href="/license/">
-            <span class="card__img"><img src="/image/sub/license-hero-800.webp" alt="三浦の青い海の中を、並んで泳ぐ3人のダイバー" width="800" height="600" loading="lazy" decoding="async"></span>
-            <span class="tag">料金と講習の中身</span>
-            <h3>ダイビングライセンス取得</h3>
-            <p>総額の計算、取るまでの流れ、アドバンス、その先の講習まで。</p>
-            <span class="go">ライセンスのページへ</span>
-          </a>
-          <a class="card" href="/beginner-guide/">
-            <span class="card__img"><img src="/image/optimized/beginner-compare.webp" alt="体験ダイビングとライセンス取得の違いを表すイラスト" width="800" height="600" loading="lazy" decoding="async"></span>
-            <span class="tag">はじめての方へ</span>
-            <h3>ダイビング初心者ガイド</h3>
-            <p>体験とライセンスの違い、費用、持ち物、よくある不安をひとまとめに。</p>
-            <span class="go">ガイドを読む</span>
-          </a>
-          <a class="card" href="/diving-point/jogashima-kajinohama/">
-            <span class="card__img"><img src="/image/sub/surface-blue-960.webp" alt="城ヶ島・梶の浜ビーチの穏やかな水面で、笑顔でエントリーを待つダイバー" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="tag">実習の海</span>
-            <h3>城ヶ島・梶の浜ビーチ</h3>
-            <p>オープンウォーターの実習の中心になる、遠浅のビーチポイント。</p>
-            <span class="go">ポイント紹介を見る</span>
-          </a>
+        <div class="tch">
+          <figure><img class="ph-main" src="/image/optimized/instructor.webp" alt="カメラを手に水中を泳ぐ、代表の吉田 哲司" width="800" height="800" loading="lazy" decoding="async"><figcaption>カメラを持って泳ぐ、吉田 哲司</figcaption></figure>
+          <div>
+            <h2 id="voice-title" class="h-title pen-h">教えるのは、先生の先生。</h2>
+            <p class="mt-1">代表の吉田 哲司は、インストラクターを育てる資格を持つ<b>PADIコースディレクター</b>です。1997年にオーストラリアでプロの資格を取り、三浦の海は約14年。初心者の講習から、プロの養成まで続けてきました。</p>
+            <p class="mt-1"><a class="link-arrow" href="/instructor/">先生のことを、もう少し</a></p>
+          </div>
+        </div>
+        <h2 class="sr-only">受けた方の声</h2>
+        <div class="vs vs--3">
+          <figure><blockquote><p>泳ぎに自信がなく、最初は水中で呼吸するのも緊張しました。急がずに何度も説明してもらえたので、最後は落ち着いて海を楽しめました。</p></blockquote><figcaption>Y.Sさん（20代女性）オープンウォーター講習</figcaption></figure>
+          <figure><blockquote><p>60歳を過ぎてからの挑戦でしたが、自分のペースに合わせてもらえて楽しめました。今ではファンダイビングにも通っています。</p></blockquote><figcaption>60代男性　オープンウォーター講習</figcaption></figure>
+          <figure><blockquote><p>10年ぶりのダイビングでしたが、丁寧なブリーフィングで安心して潜れました。三浦の海は想像以上にきれいで、また来たいです！</p></blockquote><figcaption>T.Hさん（40代男性）ファンダイビング</figcaption></figure>
+        </div>
+        <p class="sec-foot"><a class="sh-btn sh-btn--form sh-btn--up" href="#hi">行ける日をえらぶ</a></p>
+      </div>
+    </section>
+    <section class="sec sec--tight" aria-labelledby="machi-title">
+      <div class="h-wrap">
+        <h2 id="machi-title" class="h-title pen-h" style="font-size:1.4rem">ほかの町からの、しおり</h2>
+        <div class="mc-machi">
+          <a href="/tokyo-diving-license/"><img src="/image/shiori/cover-tokyo.webp" alt="" width="720" height="309" loading="lazy" decoding="async"><span>東京から<small>品川から、日帰りで</small></span></a>
+          <a href="/yokohama-diving-license/"><img src="/image/shiori/cover-yokohama.webp" alt="" width="720" height="485" loading="lazy" decoding="async"><span>横浜から<small>京急1本で、約55分</small></span></a>
+          <a href="/yokosuka-diving/"><img src="/image/shiori/cover-yokosuka.webp" alt="" width="720" height="488" loading="lazy" decoding="async"><span>横須賀から<small>となりの海まで、約11分</small></span></a>
         </div>
       </div>
     </section>
@@ -606,9 +561,10 @@
          ============================================================ -->
     <section id="contact" class="ask" aria-labelledby="ask-title">
       <div class="h-wrap">
+        <img class="ask-art" src="/image/shiori/cover-kanagawa.webp" alt="" width="720" height="642" loading="lazy" decoding="async">
         <span class="h-label">Contact <small>予約・相談</small></span>
         <h2 id="ask-title">比べている途中でも、<span class="nw">LINEで聞いてください。</span></h2>
-        <p class="h-lead">「総額はいくら？」「1人のインストラクターが何人まで見るの？」——このページの5つのことも、そのまま質問してOKです。</p>
+        <p class="h-lead">まだ決めていなくても大丈夫です。5つの質問も、そのまま送ってください。</p>
 
         <div class="ask-grid">
           <div class="ask-card ask-card--line">
@@ -630,7 +586,7 @@
           </div>
         </div>
 
-        <p class="ask-info" data-expires="2027-01-04"><span><svg aria-hidden="true"><use href="#i-cal"/></svg>12/28(月)〜1/3(日)はお休み。お返事は1/4(月)から順に</span></p>
+        <p class="ask-info" data-expires="2027-01-04"><span><svg aria-hidden="true"><use href="#i-cal"/></svg><sh-t><sh-t>12/28(月)〜1/3(日)はお休み。</sh-t><sh-t>お返事は1/4(月)から順に</sh-t></sh-t></span></p>
         <p class="ask-info">
           <span><svg aria-hidden="true"><use href="#i-clock"/></svg>営業時間 9:00〜16:00（不定休）</span>
           <span><svg aria-hidden="true"><use href="#i-train"/></svg>京急三崎口駅から無料送迎（要予約）</span>
@@ -736,8 +692,9 @@
   <div class="toast" role="status" aria-live="polite"></div>
 
   <script src="/js/main.js?v=2026121404" defer></script>
-  <script src="/js/page.js?v=2026122001" defer></script>
-
+  <script src="/js/page.js?v=2026122402" defer></script>
+  <script src="/js/shiori-machi.js?v=2026122501" defer></script>
+  <script src="/js/shiori.js?v=2026122403" defer></script>
 </body>
 
 </html>

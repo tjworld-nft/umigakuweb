@@ -5,338 +5,243 @@
   "from": "kajinohama",
   "title": "城ヶ島・梶の浜ビーチ｜ポイントマップと生き物（神奈川・三浦）｜三浦 海の学校",
   "desc": "神奈川県三浦市・城ヶ島の梶の浜ビーチを、手描きのポイントマップで紹介。エントリー階段・岩盤・砂地・目印ブイの位置、観察できるウミウシや魚、潜る日の流れまで。遠浅で、ライセンス講習・体験ダイビング・ブランク明けの練習にも使うビーチポイントです。",
-  "modified": "2026-12-14",
+  "modified": "2026-12-25",
   "ogTitle": "遠浅の海で、はじめての講習を。城ヶ島・梶の浜ビーチ｜三浦 海の学校",
   "ogDesc": "城ヶ島・梶の浜ビーチのポイントマップ、会える生き物、潜る日の流れ。ビーチ講習・体験ダイビング・ファンダイビングで使うことがある、三浦の遠浅の海です。",
   "og": "/image/og-kajinohama.jpg",
   "ogAlt": "城ヶ島の岩場の海で、潜る準備をするダイバーたちと「遠浅の海で、はじめての講習を。」の文字",
-  "hero": {"800": "/image/sub/trial-hero-800.webp", "1600": "/image/sub/trial-hero-1600.webp"},
-  "crumbs": [["城ヶ島・梶の浜ビーチ", "/diving-point/jogashima-kajinohama/"]],
+  "crumbs": [
+    [
+      "城ヶ島・梶の浜ビーチ",
+      "/diving-point/jogashima-kajinohama/"
+    ]
+  ],
   "about": "https://miura-diving.com/diving-point/jogashima-kajinohama/#place",
   "ask": {
     "title": "梶の浜で潜る日を、<span class=\"nw\">LINEで相談。</span>",
     "lead": "海況や経験に合わせて、安全に楽しめる内容をご案内します。「泳ぎが苦手」「久しぶり」——気になることを、そのまま送ってください。",
     "msg": "城ヶ島（梶の浜ビーチ）で潜ってみたいです。空いている日を知りたいです。",
-    "cat": ""
-  }
+    "cat": "",
+    "art": "cover-kajinohama"
+  },
+  "bodyClass": "p-shiori p-shiori--umi p-shiori--kajinohama",
+  "extraHead": "  <link rel=\"preload\" as=\"image\" href=\"/image/sub/trial-hero-800.webp\" imagesrcset=\"/image/sub/trial-hero-800.webp 800w, /image/sub/trial-hero-1600.webp 1600w\" imagesizes=\"100vw\" fetchpriority=\"high\">\n  <link rel=\"preload\" href=\"/css/fonts/shiori-pen.woff2?v=2026122403\" as=\"font\" type=\"font/woff2\" crossorigin>\n  <link rel=\"stylesheet\" href=\"/css/shiori.css?v=2026122403\">\n  <link rel=\"stylesheet\" href=\"/css/shiori-machi.css?v=2026122501\">",
+  "extraScripts": "  <script src=\"/js/shiori-machi.js?v=2026122501\" defer></script>\n  <script src=\"/js/shiori.js?v=2026122403\" defer></script>"
 }
 META-->
   <main id="main">
 
     <!-- ============================================================
-         HERO
+         しおり — 日にち → 中身 → 空きを聞く（js/shiori-machi.js・js/shiori.js）
+         料金・駅の時間は、ここの data- が正
          ============================================================ -->
-    <section class="ph" aria-labelledby="page-title" style="--pos: 55% 45%">
-      <picture class="ph__bg">
-        <img src="/image/sub/trial-hero-1600.webp" srcset="/image/sub/trial-hero-800.webp 800w, /image/sub/trial-hero-1600.webp 1600w" sizes="100vw"
-          alt="城ヶ島・梶の浜ビーチの穏やかな水面で、笑顔でエントリーを待つダイバー" width="1600" height="1200" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="ph__inner">
-        <nav class="crumbs" aria-label="パンくずリスト">
-          <ol><li><a href="/">ホーム</a></li><li aria-current="page">城ヶ島・梶の浜ビーチ</li></ol>
-        </nav>
-        <p class="ph__eyebrow"><span>神奈川・三浦のビーチダイビングポイント</span><span aria-hidden="true">｜</span><span>城ヶ島</span></p>
-        <h1 id="page-title"><span class="ln">遠浅の海で、</span><span class="ln">はじめての講習を。</span><small>城ヶ島・梶の浜ビーチ ポイントガイド</small></h1>
-        <p class="ph__lead">三浦 海の学校のビーチダイビングや海洋実習で利用することがある、岩場と砂地が広がる城ヶ島の海。初心者にもイメージしやすいよう、地形・ルート・生き物をまとめました。</p>
-        <div class="ph__cta">
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="城ヶ島（梶の浜ビーチ）で潜ってみたいです。空いている日を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
-          <a class="btn-glass" href="#map">ポイントマップを見る ↓</a>
-        </div>
-      </div>
-    </section>
+    <div id="shiori" class="sh" data-shiori data-mc="kajinohama" data-days="1" data-fee="53900" data-cat="" data-from="kajinohama" data-from-yen="¥13,200〜" data-from-text="城ヶ島のビーチ"
+      data-msg="城ヶ島（梶の浜ビーチ）で潜ってみたいです。空いている日を知りたいです。" data-share="城ヶ島の海で、いっしょに潜らない？ 地図と費用がここにまとまってるよ。">
+      <div class="sh__sea"><picture><img src="/image/sub/trial-hero-1600.webp" srcset="/image/sub/trial-hero-800.webp 800w, /image/sub/trial-hero-1600.webp 1600w" sizes="100vw" alt="晴れた城ヶ島の海の水面に浮かび、潜る前の合図を待つダイバー" width="1600" height="1200" fetchpriority="high" decoding="async" style="--pos: 50% 62%; --pos-pc: 50% 0"></picture></div>
+      <nav class="crumbs" aria-label="パンくずリスト">
+        <ol><li><a href="/">ホーム</a></li><li aria-current="page">城ヶ島・梶の浜ビーチ</li></ol>
+      </nav>
 
-    <section class="facts" aria-label="梶の浜ビーチの要点">
-      <ul class="facts__card" role="list">
-        <li><span class="facts__num">城ヶ島</span><span class="facts__txt">神奈川県三浦市<br><b>ビーチダイビング</b></span></li>
-        <li><span class="facts__num">岩場<em>と</em>砂地</span><span class="facts__txt">浅場から少しずつ深くなる<br><b>遠浅の海</b></span></li>
-        <li><span class="facts__num">最大4<em>名</em></span><span class="facts__txt">インストラクター1名あたり<br><b>講習・体験・ファンダイブ</b></span></li>
-        <li><span class="facts__num">無料<em>送迎</em></span><span class="facts__txt">京急三崎口駅から<br><b>要予約</b></span></li>
-      </ul>
-    </section>
-
-    <nav class="lnav" aria-label="このページの目次" data-depth="10">
-      <div class="lnav__in">
-        <ul class="lnav__list">
-          <li><a href="#map">ポイントマップ</a></li>
-          <li><a href="#features">講習で使いやすい理由</a></li>
-          <li><a href="#species">会える生き物</a></li>
-          <li><a href="#season">季節の楽しみ方</a></li>
-          <li><a href="#flow">潜る日の流れ</a></li>
-          <li><a href="#courses">このポイントで潜るコース</a></li>
-          <li><a href="#faq">よくある質問</a></li>
-          <li><a href="#contact">予約・相談</a></li>
-        </ul>
-        <span class="lnav__depth" aria-hidden="true">このページの水深 <b>0.0m</b></span>
-      </div>
-      <i class="lnav__bar" aria-hidden="true"></i>
-    </nav>
-
-    <!-- ============================================================
-         MAP — 手描きのポイントマップ（このページの主役）
-         ============================================================ -->
-    <section id="map" class="sec" aria-labelledby="map-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Point map <small>ポイントマップ</small></span>
-          <h2 id="map-title" class="h-title">梶の浜ビーチ<span class="nw">ポイントマップ</span></h2>
-          <p class="h-lead">エントリー階段、岩盤、砂地、目印ブイ、泳ぎのルートをイメージしやすいようにまとめています。</p>
-        </div>
-
-        <div class="grid grid--2" style="gap:clamp(1.2rem,3.5vw,2.6rem);align-items:start">
-          <figure class="map-card" style="margin:0">
-            <a href="/image/jogashima-kajinohama-map.webp" target="_blank" rel="noopener" aria-label="ポイントマップを大きな画像で開く">
-              <img src="/image/sub/kajinohama-map-900.webp" srcset="/image/sub/kajinohama-map-900.webp 900w, /image/jogashima-kajinohama-map.webp 1800w" sizes="(min-width: 900px) 460px, 100vw" alt="城ヶ島 梶の浜ビーチのポイントマップ。手前の護岸の左奥にエントリー階段があり、海には大きな岩盤がいくつも並び、そのあいだに砂地・水底が広がる。外周ルートと泳ぎルート・コース①②③、目印ブイの位置を描いている。右下の堤防は立入不可でエントリー不可。" width="1800" height="2548" loading="lazy" decoding="async" style="max-height:none">
-            </a>
-            <figcaption class="map-card__body">
-              <p><b style="color:var(--ink)">水深・地形・ルートは目安です。</b>実際の潜水ルートは、潮流、波、透明度、参加者の経験、講習内容に合わせてインストラクターが判断します。立入不可の堤防側からはエントリーしません。</p>
-              <p class="mt-1"><a class="link-arrow" href="/image/jogashima-kajinohama-map.webp" target="_blank" rel="noopener">地図を大きな画像で開く</a></p>
-            </figcaption>
-          </figure>
-
-          <div>
-            <h3 class="h-title" style="font-size:clamp(1.2rem,2.8vw,1.5rem)">講習にもファンダイブにも使いやすい、<span class="nw">城ヶ島のビーチポイント</span></h3>
-            <div class="prose">
-              <p>梶の浜ビーチは、城ヶ島エリアでビーチダイビングを行う際に候補となるポイントです。エントリー口から岩場・砂地へアクセスでき、岸から少しずつ深くなる遠浅の海なので、海に慣れながら、季節ごとの生き物観察も楽しめます。</p>
-              <p>三浦 海の学校では、当日の海況、参加者の経験、講習内容を見て安全に潜れる場所を選びます。梶の浜を利用する日は、プールや陸上で確認したスキルを海で落ち着いて実践しながら、三浦らしい岩礁の海を少しずつ体験していきます。</p>
+      <div class="sh__book">
+        <!-- 表紙 -->
+        <section class="sh__page sh__cover" aria-labelledby="page-title">
+          <p class="sh__eyebrow">城ヶ島の、ビーチダイビングの海</p>
+          <h1 id="page-title"><span class="ln">遠浅の海で、</span><span class="ln">はじめての講習を。</span><small>城ヶ島・梶の浜ビーチ ポイントガイド</small></h1>
+          <ul class="sh-ok"><li><a href="#map">手描きの地図</a></li><li><a href="#flow">階段から海へ</a></li><li><a href="#species">生き物12種</a></li></ul>
+          <fieldset class="sh-q" id="course">
+            <legend>この海で、何をする？<small>税込</small></legend>
+            <div class="mc-pick">
+                <label class="sh-day"><input type="radio" name="mc-course" value="license" data-mc-course data-fee="53900" data-rent="11000" data-cat="OWDライセンス" data-say="ライセンス講習（オープンウォーター）が希望です。" data-short="ライセンス" data-row="講習費" data-rowsub="eラーニング・プール・海の実習・申請料" data-rentsub="スーツもマスクも、2日分" data-inc><span><b>ライセンスを取る</b><small>¥64,900　込み</small></span></label>
+                <label class="sh-day"><input type="radio" name="mc-course" value="fun" data-mc-course data-fee="13200" data-rent="5500" data-cat="ファンダイビング" data-say="ファンダイビングが希望です。" data-short="ファン ビーチ2本" data-row="ビーチ2本" data-rowsub="ガイド・タンク・ウエイト・施設使用料" data-rentsub="フルセット1日分" data-log="beach-2"><span><b>ファンダイビング</b><small>¥13,200〜</small></span></label>
+                <label class="sh-day"><input type="radio" name="mc-course" value="refresh" data-mc-course data-fee="19800" data-rent="5500" data-cat="リフレッシュ" data-say="リフレッシュダイビングが希望です。" data-short="リフレッシュ" data-row="リフレッシュダイビング" data-rowsub="復習つき。ガイド・タンク・ウエイトも" data-rentsub="フルセット1日分"><span><b>久しぶりに潜る</b><small>¥19,800〜</small></span></label>
+                <label class="sh-day"><input type="radio" name="mc-course" value="trial" data-mc-course data-fee="19800" data-rent="0" data-cat="体験ダイビング" data-say="体験ダイビングが希望です。" data-short="体験ダイビング" data-row="体験ダイビング" data-rowsub="器材も入った料金。半日で1ダイブ" data-rentsub=""><span><b>体験してみる</b><small>¥19,800　込み</small></span></label>
             </div>
+          </fieldset>
+          <fieldset class="sh-q" id="hi">
+            <legend>行けそうな日に、丸を。<small>空きはお返事で</small></legend>
+            <div class="sh-days" data-sh-days data-sh-kind="single" data-sh-lead="3" data-sh-busy="@@BUSY@@"><p class="sh-nojs">下の「空きを聞く」から、希望の日をお送りください。</p></div>
+            <p class="sh-tip"><span data-mc-when="license">ライセンスは、えらんだ日が1日目です。</span><span data-mc-when="fun" hidden>器材をぜんぶ借りても、¥18,700。</span><span data-mc-when="refresh" hidden>器材をぜんぶ借りても、¥25,300。</span><span data-mc-when="fun refresh trial" hidden>平日は、「ほかの日」から。</span></p>
+          </fieldset>
+          <p class="sh-made" data-sh-made hidden><b data-sh-day></b><span>の、しおりができました</span></p>
+          <a class="sh-go" href="#kiku" data-sh-go hidden>この日で、空きを聞く</a>
+          <img class="sh__art" src="/image/shiori/cover-kajinohama.webp" alt="先生と生徒が、階段をおりて海へ入っていく線画" width="720" height="552" decoding="async" fetchpriority="low">
+        </section>
 
-            <div class="card mt-2">
-              <h3>地図の見かた</h3>
-              <ul class="checks" style="margin-top:.6rem">
-                <li><b>エントリー階段</b><small>左奥の階段からエントリー。ここから海へ入ります</small></li>
-                <li><b>岩盤と、砂地・水底</b><small>大きな岩盤のあいだに砂地が広がります</small></li>
-                <li><b>外周ルート（目安）</b><small>岩盤の外側をまわる、紺色の線</small></li>
-                <li><b>泳ぎルート・コース①②③（目安）</b><small>赤い点線。その日の海と講習の内容で選びます</small></li>
-                <li><b>目印ブイ</b><small>水面に浮かぶ目印</small></li>
+        <!-- なかみ -->
+        <div class="sh__page sh__in" id="nakami">
+          <div class="sh-leaf" aria-hidden="true"></div>
+          <p class="sh__title"><small data-sh-eg>たとえば</small><span data-sh-title>梶の浜の日</span>の、しおり</p>
+          <p class="sh__more" data-sh-more hidden></p>
+
+          <section class="sh-box sh-box--free" id="map">
+            <h2><b>地図</b> <span>手描きの、梶の浜</span></h2>
+            <div class="mc-maps">
+              <figure><a href="/image/jogashima-kajinohama-map.webp" target="_blank" rel="noopener" aria-label="梶の浜ビーチの地図を、大きな絵でひらく"><img src="/image/sub/kajinohama-map-900.webp" alt="城ヶ島 梶の浜ビーチのポイントマップ。手前の護岸の左奥にエントリー階段があり、海には大きな岩盤がいくつも並び、そのあいだに砂地・水底が広がる。外周ルートと泳ぎルート・コース①②③、目印ブイの位置を描いている。右下の堤防は立入不可でエントリー不可。" width="1800" height="2548" loading="lazy" decoding="async"></a>
+                <figcaption><b>梶の浜ビーチ<small>階段から入る海</small></b>岩場と砂地が、両方あります。地図を押すと、大きな絵でひらきます。</figcaption></figure>
+            </div>
+            <dl class="mc-mikata">
+              <div><dt>入口の階段</dt><dd>左の奥。ここから海へ入ります</dd></div>
+              <div><dt>岩と砂地</dt><dd>大きな岩のあいだに、砂地が広がります</dd></div>
+              <div><dt>紺色の線</dt><dd>岩の外側をまわる道</dd></div>
+              <div><dt>赤い点線 ①②③</dt><dd>泳ぐコース。その日の海と、講習の内容でえらびます</dd></div>
+              <div><dt>目印ブイ</dt><dd>水面に浮かぶ目印</dd></div>
+              <div><dt>立入不可の堤防</dt><dd>こちら側からは、海に入りません</dd></div>
+            </dl>
+            <p class="fine"><b>水深・地形・ルートは目安です。</b>どの海に潜るかは、その日の風と波、経験を見て決めます（梶の浜でない日もあります）。</p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>2</b></div>
+          <section class="sh-box" id="flow">
+            <h2><b>時間割</b> <span>潜る日の、流れ</span></h2>
+            <ol class="mc-line">
+              <li><time>まず</time><div><img class="mc-pic" src="/image/shiori/sn-form.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>集合と準備</b><p>体調の確認と、器材の準備。その日の海の話をします。</p></div></li>
+              <li data-mc-when="license"><time>午前</time><div><b>プールで練習</b><p>ライセンス講習の1日目は、プールから。</p></div></li>
+              <li><time>そして</time><div><img class="mc-pic" src="/image/shiori/diver.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>階段から海へ</b><p>足元と波を見ながら、あわてずに入ります。</p></div></li>
+              <li><time>海の中</time><div><img class="mc-pic" src="/image/shiori/sp-fish.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>岩と砂地へ</b><p>講習の内容や経験に合わせて、道をえらびます。</p></div></li>
+              <li><time>おわり</time><div><img class="mc-pic" src="/image/shiori/sp-log.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>ノートに書く</b><p>見た生き物と、練習したことをふり返ります。</p></div></li>
+            </ol>
+            <p class="fine">先生1人に、最大4名です。集まる時刻と場所は、ご予約のときにご案内します。三崎口駅からは無料で送迎します（要予約）。</p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>3</b></div>
+          <section class="sh-box sh-box--free" id="features">
+            <h2><b>この海</b> <span>講習にも、生き物さがしにも</span></h2>
+            <dl class="sh-if" id="features-dl">
+              <div><dt>少しずつ深くなる</dt><dd>プールで覚えた呼吸や浮力を、ひとつずつ確かめやすい海です。</dd></div>
+              <div><dt>岩と砂地の両方</dt><dd>岩のすきまにウツボやコケギンポ、岩の肌にウミウシ、砂地にエイやハゼの仲間。</dd></div>
+              <div><dt>取ったあとも</dt><dd>ファンダイビングや、久しぶりの方のリフレッシュにも。</dd></div>
+            </dl>
+          </section>
+          <section class="sh-box sh-box--free" id="species">
+            <h2><b>生き物</b> <span>三浦のビーチの顔ぶれ。会いたい子に、丸を（4つまで）</span></h2>
+            <div class="mc-fishes">
+              <label class="sh-fish"><input type="checkbox" value="アオウミウシ" data-mc-fish><span><img src="/image/fish/thumbs/ao-umiushi.webp" alt="三浦の岩場で見られるアオウミウシ" width="480" height="360" loading="lazy" decoding="async"><b>アオウミウシ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="シロウミウシ" data-mc-fish><span><img src="/image/fish/thumbs/shiro-umiushi.webp" alt="白い体に黒い斑点があるシロウミウシ" width="480" height="360" loading="lazy" decoding="async"><b>シロウミウシ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="サラサウミウシ" data-mc-fish><span><img src="/image/fish/thumbs/sarasa-umiushi.webp" alt="更紗模様が美しいサラサウミウシ" width="480" height="360" loading="lazy" decoding="async"><b>サラサウミウシ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="ネコザメ" data-mc-fish><span><img src="/image/fish/thumbs/nekozame.webp" alt="岩陰で休むネコザメ" width="480" height="360" loading="lazy" decoding="async"><b>ネコザメ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="カエルアンコウ" data-mc-fish><span><img src="/image/fish/thumbs/kaeruankou.webp" alt="砂地に擬態するカエルアンコウ" width="480" height="360" loading="lazy" decoding="async"><b>カエルアンコウ</b><small>秋〜春</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="タツノイトコ" data-mc-fish><span><img src="/image/fish/thumbs/tatunoitoko.webp" alt="海藻に擬態するタツノイトコ" width="480" height="360" loading="lazy" decoding="async"><b>タツノイトコ</b><small>春〜秋</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="ヒラタエイ" data-mc-fish><span><img src="/image/fish/thumbs/hirataei.webp" alt="砂地にいるヒラタエイ" width="480" height="360" loading="lazy" decoding="async"><b>ヒラタエイ</b><small>春〜秋</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="ホウボウ" data-mc-fish><span><img src="/image/fish/thumbs/houbou.webp" alt="胸びれが美しいホウボウ" width="480" height="360" loading="lazy" decoding="async"><b>ホウボウ</b><small>秋〜春</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="ウツボ" data-mc-fish><span><img src="/image/fish/thumbs/utsubo.webp" alt="岩の隙間から顔を出すウツボ" width="480" height="360" loading="lazy" decoding="async"><b>ウツボ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="コケギンポ" data-mc-fish><span><img src="/image/fish/thumbs/kokeginpo.webp" alt="巣穴から顔を出すコケギンポ" width="480" height="360" loading="lazy" decoding="async"><b>コケギンポ</b><small>通年</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="アオリイカの卵" data-mc-fish><span><img src="/image/fish/thumbs/ikanoegg.webp" alt="白い房状のアオリイカの卵" width="480" height="360" loading="lazy" decoding="async"><b>アオリイカの卵</b><small>春〜夏</small></span></label>
+              <label class="sh-fish"><input type="checkbox" value="ミツボシクロスズメダイ幼魚" data-mc-fish><span><img src="/image/fish/thumbs/mituboshikurosuzumedaiyg.webp" alt="イソギンチャク周りにいるミツボシクロスズメダイの幼魚" width="480" height="360" loading="lazy" decoding="async"><b>ミツボシ&#8203;クロスズメダイ&#8203;幼魚</b><small>夏〜秋</small></span></label>
+            </div>
+            <details class="mc-more"><summary>どんな生き物？（12）</summary>
+              <dl>
+                <div><dt><a href="/sea-life/ao-umiushi/">アオウミウシ</a><small>通年｜ウミウシ</small></dt><dd>青い体と黄色いラインが目立つ、ウミウシ観察の入門種。岩肌をゆっくり探す楽しさを教えてくれます。</dd></div>
+                <div><dt><a href="/sea-life/shiro-umiushi/">シロウミウシ</a><small>通年｜ウミウシ</small></dt><dd>白地に黒い斑点、黄色い縁取りが特徴。アオウミウシと並んで、初心者にも見分けやすい種類です。</dd></div>
+                <div><dt><a href="/sea-life/sarasa-umiushi/">サラサウミウシ</a><small>通年｜ウミウシ</small></dt><dd>赤い網目模様が名前の由来。岩のくぼみや壁面をじっくり見ると出会えることがあります。</dd></div>
+                <div><dt><a href="/sea-life/nekozame/">ネコザメ</a><small>人気者｜岩陰</small></dt><dd>岩陰で休んでいる姿に出会えるとうれしい三浦の人気者。見つけても近づきすぎず、そっと観察します。</dd></div>
+                <div><dt><a href="/sea-life/kaeruankou/">カエルアンコウ</a><small>秋〜春｜擬態</small></dt><dd>海藻や岩にそっくりな姿でじっとしています。見つけるには、ガイドの目と少しの根気が頼りです。</dd></div>
+                <div><dt><a href="/sea-life/tatunoitoko/">タツノイトコ</a><small>春〜秋｜海藻周り</small></dt><dd>海藻にまぎれて暮らす小さな魚。体を絡ませてじっとしているので、ゆっくり探す観察向きの生き物です。</dd></div>
+                <div><dt><a href="/sea-life/hirataei/">ヒラタエイ</a><small>春〜秋｜砂地</small></dt><dd>砂地でじっとしていることがあります。砂を巻き上げない泳ぎ方を覚えると、観察の幅が広がります。</dd></div>
+                <div><dt><a href="/sea-life/houbou/">ホウボウ</a><small>秋〜春｜砂地</small></dt><dd>美しい胸びれを広げて砂地を歩くように移動します。出会えるとログに残したくなる印象的な魚です。</dd></div>
+                <div><dt><a href="/sea-life/utsubo/">ウツボ</a><small>通年｜岩の隙間</small></dt><dd>迫力ある見た目ですが、自分から近づいてくることはほとんどありません。岩の奥をのぞくと見られることがあります。</dd></div>
+                <div><dt><a href="/sea-life/kokeginpo/">コケギンポ</a><small>通年｜浅場</small></dt><dd>小さな穴から顔だけ出している姿が人気。安全停止中や浅場の観察でも楽しめる、かわいい被写体です。</dd></div>
+                <div><dt><a href="/sea-life/aoriika-tamago/">アオリイカの卵</a><small>春〜夏｜産卵期</small></dt><dd>春から初夏にかけて見られることがある季節の風物詩。白い房の中に、次の世代が育っています。</dd></div>
+                <div><dt><a href="/sea-life/mitsuboshikurosuzumedai/">ミツボシ&#8203;クロスズメダイ&#8203;幼魚</a><small>夏〜秋｜季節来遊魚</small></dt><dd>黒い体に白い点が入る小さな魚。夏から秋は、南方系の幼魚に出会える楽しみもあります。</dd></div>
+              </dl>
+            </details>
+            <p class="fine">季節と海で変わります。毎回会えるとは限りません。<a class="nw" href="/sea-life/">海の生き物図鑑を見る</a></p>
+          </section>
+          <section class="sh-box sh-box--free" id="season">
+            <h2><b>季節</b> <span>同じ海でも、見どころが変わります</span></h2>
+            <dl class="sh-if mc-kisetsu">
+              <div><dt>冬〜春</dt><dd>水が澄みやすい時期。ウミウシ、春は<a href="/sea-life/amefurashi/">アメフラシ</a>や卵も</dd></div>
+              <div><dt>夏</dt><dd>水温が上がって、浅い所の魚も元気に</dd></div>
+              <div><dt>秋</dt><dd>南から来る魚、カエルアンコウ、砂地の生き物</dd></div>
+            </dl>
+            <p class="fine">ウェットスーツは10月初めごろまで。10月中旬〜6月中旬は、ドライスーツです（年によって前後します）。<a href="/sea-conditions/#jogashima">城ヶ島の水温</a>・<a href="/winter-diving/">秋冬のダイビング</a></p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>4</b></div>
+          <section class="sh-box" id="courses">
+            <h2><b>おかね</b> <span><span data-mc-c="short">ライセンス</span>（税込）</span></h2>
+            <fieldset class="sh-who sh-asks" data-mc-when="fun refresh" hidden><legend>器材は</legend>
+              <div class="sh-row">
+                <label class="sh-chip"><input type="radio" name="mc-gear" value="own" data-mc-gear data-say="自分の器材を使います。"><span>持っている</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-gear" value="rent" data-mc-gear data-say="器材はぜんぶ借りたいです。"><span>ぜんぶ借りる</span></label>
+                <label class="sh-chip"><input type="radio" name="mc-gear" value="some" data-mc-gear data-say="器材は、一部だけ借りたいです。"><span>足りない物だけ</span></label>
+              </div>
+              <p class="fine">レンタル器材は別です。ぜんぶ借りると <span class="nw">＋¥5,500で、</span><b class="nw" data-mc-with>¥18,700</b>。</p>
+            </fieldset>
+            <dl class="sh-yen">
+              <div><dt><span data-mc-c="row">講習費</span><small data-mc-c="rowsub">eラーニング・プール・海の実習・申請料</small></dt><dd data-mc-c="fee">¥53,900</dd></div>
+              <div data-mc-rentrow><dt>レンタル器材<small data-mc-c="rentsub">スーツもマスクも、2日分</small></dt><dd data-mc-c="rent">¥11,000</dd></div>
+              <div data-mc-somerow hidden><dt>足りない物<small>何が要るか、いっしょに書いてください</small></dt><dd>お返事で</dd></div>
+              <div data-mc-way="train"><dt>三崎口駅からの送迎</dt><dd>¥0</dd></div>
+              <div class="sum"><dt>ひとり</dt><dd data-sh-one>¥64,900</dd></div>
+              <div class="sum2" data-sh-sum hidden><dt data-sh-n>2人分</dt><dd data-sh-total>人数しだい</dd></div>
+            </dl>
+            <p class="fine" data-mc-when="license">講習は2日間です。<a href="/license/">ライセンスのしおり</a></p>
+            <p class="fine" data-mc-when="fun" hidden>城ヶ島のビーチを2本。<a href="/fun-diving/">ファンのしおり</a></p>
+            <p class="fine" data-mc-when="refresh" hidden>しばらく潜っていない方の、復習つきの日です。<a href="/refresh/">リフレッシュのしおり</a></p>
+            <p class="fine" data-mc-when="trial" hidden>10歳から。足の着く浅い所で、息の練習をしてから行きます。<a href="/trial-diving/">体験のしおり</a></p>
+          </section>
+          <section class="sh-box" id="moshimo">
+            <h2><b>もしも</b> <span>行けなくなったら、海が荒れたら</span></h2>
+            <dl class="sh-if">
+              <div><dt>海が荒れた</dt><dd>こちらから中止にします。<b class="sh-red">キャンセル料なし。</b></dd></div>
+              <div><dt>都合が悪くなった</dt><dd><b class="sh-red">前日17時まで無料。</b>空きがあれば、日にちの変更も無料。</dd></div>
+            </dl>
+            <p class="fine">キャンセル料は、前日17時以降が料金の50%、当日と無連絡が100%です。</p>
+          </section>
+        </div>
+
+        <!-- きりとり線から下：空きを聞く紙 -->
+        <section class="sh__slip" id="kiku" aria-labelledby="kiku-title">
+          <p class="sh__cut" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="6.500" r="3"/><circle cx="5.500" cy="17.500" r="3"/><path d="M8 8.300 21 18M8 15.700 21 6"/></svg>きりとり</p>
+          <div class="sh__slip2">
+            <div>
+              <h2 id="kiku-title" data-sh-slip>空きを、聞く。</h2>
+              <p><b>まだ予約ではありません。</b><span class="nw">空きを聞くだけです。</span></p>
+              <fieldset class="sh-who"><legend>何人で</legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="1名" data-sh-people><span>1名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="2名" data-sh-people><span>2名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="3名" data-sh-people><span>3名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="4名" data-sh-people><span>4名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="5名以上" data-sh-people><span>5名〜</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="sh-who sh-asks"><legend>伝えたいこと<small>なくても大丈夫</small></legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="checkbox" value="泳ぎが苦手です。" data-sh-ask><span>泳ぎが苦手</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="子どもといっしょです。" data-sh-ask data-lab="お子さんの年と、体の大きさ（わかる範囲で）" data-ph="例：10歳・身長138cm・体重32kg"><span>子どもと</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="持病や薬のことで、聞きたいことがあります。" data-sh-ask><span>持病や薬</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="メガネをかけています。" data-sh-ask><span>メガネ</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="帰りの時刻を知りたいです。" data-sh-ask><span>帰りの時刻</span></label>
+                  <button class="sh-chip" type="button" data-sh-write aria-expanded="false" aria-controls="sh-notebox"><span>自分で書く</span></button>
+                </div>
+              </fieldset>
+              <p class="sh-note" id="sh-notebox" data-sh-notebox hidden><label for="sh-note" data-sh-notelabel>ひとこと</label><input id="sh-note" type="text" maxlength="200" autocomplete="off" placeholder="例：去年ライセンスを取りました" data-sh-note></p>
+            </div>
+            <div>
+              <p class="sh-letter" data-sh-letter aria-live="polite">こんにちは。城ヶ島（梶の浜ビーチ）で潜ってみたいです。空いている日を知りたいです。</p>
+              <p class="sh-pre"><span class="nw">LINEのボタンを押すと、</span><b class="nw">この文がコピーされます。</b><span class="nw">友だち追加のあと、</span><span class="nw">トークに貼って送るだけ。</span></p>
+              <div class="sh-send">
+                <a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-sh-line><svg aria-hidden="true"><use href="#i-line"/></svg><span class="on-sp">LINEで空きを聞く</span><span class="on-pc">スマホのLINEで聞く</span></a>
+                <a class="sh-btn sh-btn--form" href="/contact/?from=kajinohama-shiori&amp;category=#form" data-sh-form><svg aria-hidden="true"><use href="#i-mail"/></svg>フォームで聞く</a>
+              </div>
+              <div class="sh-done" data-sh-done tabindex="-1" role="status" hidden>
+                <p class="sf-stamp" data-sh-stamp>コピーしました</p>
+                <b data-sh-done-head>あとは、LINEに貼るだけ。</b>
+                <p class="sh-copytext" data-sh-copytext hidden></p>
+                <ol class="on-sp"><li>LINEで「追加」を押す</li><li>トークに貼りつけて、送る</li></ol>
+                <div class="sh-qr on-pc"><img src="/image/optimized/line-qr.webp" alt="三浦 海の学校 公式LINEの友だち追加QRコード" width="104" height="104" loading="lazy" decoding="async"><p>スマホのLINEなら、QRで友だち追加をして、日にちと人数を送ってください。パソコンのままなら、フォームが早いです。</p></div>
+                <a class="sh-btn sh-btn--form" href="https://line.me/R/oaMessage/%40438towqp/" data-sh-talk rel="noopener noreferrer">もう友だちの方：トークを開く</a>
+              </div>
+              <ul class="sh-safe">
+                <li>聞くだけなら、お金はかかりません</li>
+                <li><span class="nw">予約が決まったあとも、</span><span class="nw">前日17時までキャンセル無料</span></li>
+                <li>フォームのお返事は、ふつう1営業日以内</li>
+                <li data-expires="2027-01-04">12/28〜1/3はお休み。お返事は1/4からです</li>
               </ul>
-              <ul class="checks checks--plus" style="margin-top:.6rem">
-                <li><b>立入不可の堤防</b><small>堤防側からはエントリーしません</small></li>
-              </ul>
-            </div>
-
-            <div class="tbl-wrap mt-1">
-              <table class="tbl tbl--compact">
-                <caption>ポイントの概要</caption>
-                <tbody>
-                  <tr><th scope="row">エリア</th><td>神奈川県三浦市・城ヶ島</td></tr>
-                  <tr><th scope="row">スタイル</th><td>ビーチダイビング</td></tr>
-                  <tr><th scope="row">地形</th><td>岩場・砂地・浅場</td></tr>
-                  <tr><th scope="row">おすすめ</th><td>講習・リフレッシュ・マクロ観察</td></tr>
-                </tbody>
-              </table>
             </div>
           </div>
-        </div>
+          <p class="sh-share"><button type="button" data-sh-share data-label="いっしょに行く人に、しおりを送る" hidden>いっしょに行く人に、しおりを送る</button></p>
+        </section>
       </div>
-    </section>
-
-    <!-- ============================================================
-         FEATURES — 講習で使いやすい理由
-         ============================================================ -->
-    <section id="features" class="sec sec--soft" aria-labelledby="features-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Features <small>このポイントの特徴</small></span>
-          <h2 id="features-title" class="h-title">梶の浜ビーチが、<span class="nw">講習で使いやすい理由</span></h2>
-          <p class="h-lead">初めての海洋実習では、海の中だけでなく、エントリー前後の動線も安心材料になります。</p>
-        </div>
-        <div class="promises">
-          <div class="promise">
-            <span class="n">POINT 01</span>
-            <h3>浅場から段階的に慣れられる</h3>
-            <p>いきなり深い場所へ行くのではなく、足元や水面で落ち着いて準備しながら海へ入れます。ライセンス講習は、1日目の午前にプールで練習してから、午後に海へ出ます。梶の浜を使う日は、プールで覚えた呼吸や浮力を、一つずつ確かめやすい環境です。</p>
-          </div>
-          <div class="promise">
-            <span class="n">POINT 02</span>
-            <h3>岩場と砂地の両方を観察できる</h3>
-            <p>岩の隙間にはウツボやコケギンポ、岩肌にはウミウシ、砂地にはエイやハゼの仲間が見られることがあります。講習の合間にも三浦の海らしさを感じられます。</p>
-          </div>
-          <div class="promise">
-            <span class="n">POINT 03</span>
-            <h3>講習後のステップアップにもつながる</h3>
-            <p>ビーチで基本を身につけると、ファンダイビングやボートダイビングにも進みやすくなります。リフレッシュダイビングにも向いた、海への再入門ポイントです。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SPECIES — 会える生き物
-         ============================================================ -->
-    <section id="species" class="sec" aria-labelledby="species-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Marine life <small>会える生き物</small></span>
-          <h2 id="species-title" class="h-title">梶の浜で、<span class="nw">観察できそうな生き物</span></h2>
-          <p class="h-lead">季節や海況によって出会える生き物は変わります。ここでは、三浦のビーチポイントで紹介しやすい代表種をまとめました。</p>
-        </div>
-
-        <div class="grid grid--3">
-          <article class="byline">
-            <img src="/image/fish/thumbs/ao-umiushi.webp" alt="三浦の岩場で見られるアオウミウシ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜ウミウシ</b><h3><a class="link-arrow" href="/sea-life/ao-umiushi/">アオウミウシ</a></h3><p>青い体と黄色いラインが目立つ、ウミウシ観察の入門種。岩肌をゆっくり探す楽しさを教えてくれます。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/shiro-umiushi.webp" alt="白い体に黒い斑点があるシロウミウシ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜ウミウシ</b><h3><a class="link-arrow" href="/sea-life/shiro-umiushi/">シロウミウシ</a></h3><p>白地に黒い斑点、黄色い縁取りが特徴。アオウミウシと並んで、初心者にも見分けやすい種類です。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/sarasa-umiushi.webp" alt="更紗模様が美しいサラサウミウシ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜ウミウシ</b><h3><a class="link-arrow" href="/sea-life/sarasa-umiushi/">サラサウミウシ</a></h3><p>赤い網目模様が名前の由来。岩のくぼみや壁面をじっくり見ると出会えることがあります。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/nekozame.webp" alt="岩陰で休むネコザメ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>人気者｜岩陰</b><h3><a class="link-arrow" href="/sea-life/nekozame/">ネコザメ</a></h3><p>岩陰で休んでいる姿に出会えるとうれしい三浦の人気者。見つけても近づきすぎず、そっと観察します。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/kaeruankou.webp" alt="砂地に擬態するカエルアンコウ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>秋-春｜擬態</b><h3><a class="link-arrow" href="/sea-life/kaeruankou/">カエルアンコウ</a></h3><p>海藻や岩にそっくりな姿でじっとしています。見つけるには、ガイドの目と少しの根気が頼りです。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/tatunoitoko.webp" alt="海藻に擬態するタツノイトコ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>春-秋｜海藻周り</b><h3><a class="link-arrow" href="/sea-life/tatunoitoko/">タツノイトコ</a></h3><p>海藻にまぎれて暮らす小さな魚。体を絡ませてじっとしているので、ゆっくり探す観察向きの生き物です。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/hirataei.webp" alt="砂地にいるヒラタエイ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>春-秋｜砂地</b><h3><a class="link-arrow" href="/sea-life/hirataei/">ヒラタエイ</a></h3><p>砂地でじっとしていることがあります。砂を巻き上げない泳ぎ方を覚えると、観察の幅が広がります。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/houbou.webp" alt="胸びれが美しいホウボウ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>秋-春｜砂地</b><h3><a class="link-arrow" href="/sea-life/houbou/">ホウボウ</a></h3><p>美しい胸びれを広げて砂地を歩くように移動します。出会えるとログに残したくなる印象的な魚です。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/utsubo.webp" alt="岩の隙間から顔を出すウツボ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜岩の隙間</b><h3><a class="link-arrow" href="/sea-life/utsubo/">ウツボ</a></h3><p>迫力ある見た目ですが、自分から近づいてくることはほとんどありません。岩の奥をのぞくと見られることがあります。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/kokeginpo.webp" alt="巣穴から顔を出すコケギンポ" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>通年｜浅場</b><h3><a class="link-arrow" href="/sea-life/kokeginpo/">コケギンポ</a></h3><p>小さな穴から顔だけ出している姿が人気。安全停止中や浅場の観察でも楽しめる、かわいい被写体です。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/ikanoegg.webp" alt="白い房状のアオリイカの卵" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>春-夏｜産卵期</b><h3><a class="link-arrow" href="/sea-life/aoriika-tamago/">アオリイカの卵</a></h3><p>春から初夏にかけて見られることがある季節の風物詩。白い房の中に、次の世代が育っています。</p></div>
-          </article>
-          <article class="byline">
-            <img src="/image/fish/thumbs/mituboshikurosuzumedaiyg.webp" alt="イソギンチャク周りにいるミツボシクロスズメダイの幼魚" width="480" height="360" loading="lazy" decoding="async">
-            <div><b>夏-秋｜季節来遊魚</b><h3><a class="link-arrow" href="/sea-life/mitsuboshikurosuzumedai/">ミツボシクロスズメダイ幼魚</a></h3><p>黒い体に白い点が入る小さな魚。夏から秋は、南方系の幼魚に出会える楽しみもあります。</p></div>
-          </article>
-        </div>
-
-        <p class="note mt-1" style="font-size:.86rem">掲載している生き物は、三浦のビーチポイントで観察しやすい代表例です。野生生物のため、毎回会えるとは限りません。出会えた生き物は、ダイビング後に<a href="/sea-life/">三浦の海の生き物図鑑</a>でも調べられます。</p>
-        <p class="sec-foot"><a class="link-arrow" href="/sea-life/">三浦の海の生き物図鑑を見る</a></p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SEASON — 季節ごとの楽しみ方
-         ============================================================ -->
-    <section id="season" class="sec sec--soft" aria-labelledby="season-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Season <small>季節の楽しみ方</small></span>
-          <h2 id="season-title" class="h-title">同じ海でも、<span class="nw">季節で見どころが変わる。</span></h2>
-          <p class="h-lead">梶の浜を含む三浦のビーチポイントは、同じ場所でも季節によって見どころが変わります。</p>
-        </div>
-        <div class="grid grid--3">
-          <div class="card">
-            <span class="tag">Winter – Spring</span>
-            <h3>冬から春</h3>
-            <p>透明度が上がりやすく、ウミウシ探しが楽しい時期。春は<a href="/sea-life/amefurashi/">アメフラシ</a>や卵、幼生など、季節の変化を感じる観察も増えてきます。</p>
-          </div>
-          <div class="card">
-            <span class="tag">Summer</span>
-            <h3>夏</h3>
-            <p>水温が上がり、講習や体験ダイビングを始めやすい季節。浅場の魚も活発になり、アオリイカの卵などに出会えることがあります。</p>
-          </div>
-          <div class="card">
-            <span class="tag">Autumn</span>
-            <h3>秋</h3>
-            <p>水中がにぎやかになるベストシーズン。季節来遊魚、カエルアンコウ、砂地の生き物など、ファンダイビングにもおすすめです。</p>
-          </div>
-        </div>
-        <p class="note mt-1" style="font-size:.86rem">ウェットスーツで潜るのは10月初めごろまで。10月中旬〜6月中旬はドライスーツで潜ります（当店の運用・年によって前後します）。<a href="/winter-diving/">秋冬のダイビング</a>もご覧ください。月ごとの水温と透明度の目安は<a href="/sea-conditions/">三浦の海の水温（月別）</a>に、潜った日の記録は<a href="/sea-conditions/#jogashima">城ヶ島の水温</a>にまとめています。</p>
-        <div class="areas mt-2" aria-label="関連するページ">
-          <a href="/fun-diving/">城ヶ島 ダイビング</a>
-          <a href="#map">梶の浜 ビーチダイビング</a>
-          <a href="/kanagawa-diving-license/">神奈川 ダイビング講習</a>
-          <a href="/sea-life/">三浦 海の生き物（1種ずつのページ）</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         FLOW — 梶の浜で潜る日の流れ
-         ============================================================ -->
-    <section id="flow" class="sec" aria-labelledby="flow-title">
-      <div class="h-wrap h-wrap--narrow">
-        <div class="sec-head">
-          <span class="h-label">Day flow <small>潜る日の流れ</small></span>
-          <h2 id="flow-title" class="h-title">梶の浜で<span class="nw">潜る日の流れ</span></h2>
-          <p class="h-lead">初めての方でも当日の動きが分かると、海へ入る前の不安がぐっと減ります。</p>
-        </div>
-        <ol class="steps steps--noimg">
-          <li class="step">
-            <span class="step__no">1</span>
-            <div class="step__body">
-              <h3>施設で準備</h3>
-              <p>集合後、体調確認、器材準備、ブリーフィングを行います。講習の場合は、プールや陸上で必要なスキルを確認してから海へ向かります。</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step__no">2</span>
-            <div class="step__body">
-              <h3>エントリー階段から海へ</h3>
-              <p>足元や波の状況を見ながら、無理のないペースでエントリーします。最初は浅場で呼吸、耳抜き、浮力を落ち着いて確認します。</p>
-            </div>
-          </li>
-          <li class="step step--goal">
-            <span class="step__no">3</span>
-            <div class="step__body">
-              <h3>講習・観察・ログ付け</h3>
-              <p>講習内容や経験に合わせてルートを選びます。潜った後は見られた生き物や練習内容を振り返り、次のダイビングにつなげます。</p>
-            </div>
-          </li>
-        </ol>
-        <p class="note mt-1" style="font-size:.86rem">集合場所はご予約のときにご案内します。京急三崎口駅から開催地までは無料で送迎します（要予約）。</p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         COURSES — 梶の浜の海を体験する
-         ============================================================ -->
-    <section id="courses" class="sec sec--soft" aria-labelledby="courses-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Next step <small>このポイントで潜るコース</small></span>
-          <h2 id="courses-title" class="h-title">梶の浜の海を、<span class="nw">体験する。</span></h2>
-          <p class="h-lead">ライセンス講習、体験ダイビング、リフレッシュ、ファンダイビングから目的に合わせてご相談ください。</p>
-        </div>
-        <div class="grid grid--3">
-          <a class="card" href="/license/">
-            <span class="card__img"><img src="/image/sub/license-hero-800.webp" alt="三浦の青い海の中を、並んで泳ぐ3人のダイバー" width="800" height="600" loading="lazy" decoding="async"></span>
-            <span class="tag">Cカードを取る</span>
-            <h3>ダイビングライセンス講習<small>オープンウォーター 総額¥64,900（税込・レンタル器材込み）</small></h3>
-            <p>初めての方は、PADIオープンウォーターダイバーコースから。学科は自宅のeラーニング、実技は最短2日です。</p>
-            <span class="go">講習を見る</span>
-          </a>
-          <a class="card" href="/trial-diving/">
-            <span class="card__img"><img src="/image/optimized/enjoy-shallow-peace.webp" alt="城ヶ島の浅瀬で笑顔でピースする体験ダイビングの参加者" width="800" height="534" loading="lazy" decoding="async"></span>
-            <span class="tag">ライセンスがなくても</span>
-            <h3>体験ダイビング<small>¥19,800（税込・レンタル器材込み）</small></h3>
-            <p>はじめての方は、体験ダイビングから。穏やかな浅場で練習してから海へ。海に慣れるところから丁寧に進めます。</p>
-            <span class="go">体験ダイビングを見る</span>
-          </a>
-          <a class="card" href="/fun-diving/">
-            <span class="card__img"><img src="/image/sub/fun-hero-800.webp" alt="宮川湾の青い海で、ブイから伸びるロープをつたって潜っていくダイバー" width="800" height="600" loading="lazy" decoding="async"></span>
-            <span class="tag">Cカードをお持ちの方</span>
-            <h3>ビーチファンダイビング<small>ビーチ2本 ¥13,200（税込・レンタル器材別）</small></h3>
-            <p>Cカードをお持ちの方は、ビーチダイビングやリフレッシュダイビングで三浦の海を楽しめます。</p>
-            <span class="go">ファンダイビングを見る</span>
-          </a>
-        </div>
-        <p class="note mt-1">※ レンタル器材はフルセット1日¥5,500（税込）。ブランクが半年以上ある方には、基本スキルの復習つきのリフレッシュダイビング（¥19,800・税込・レンタル器材別）もあります。</p>
-      </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          FAQ
@@ -344,8 +249,7 @@ META-->
     <section id="faq" class="sec" aria-labelledby="faq-title">
       <div class="h-wrap">
         <div class="sec-head h-center">
-          <span class="h-label">FAQ <small>よくある質問</small></span>
-          <h2 id="faq-title" class="h-title">梶の浜ビーチポイントの、<span class="nw">よくある質問</span></h2>
+          <h2 id="faq-title" class="h-title pen-h">梶の浜の、<span class="nw">よくある質問</span></h2>
         </div>
         <div class="faq-list">
           <details class="faq-item">
@@ -362,16 +266,34 @@ META-->
           </details>
           <details class="faq-item">
             <summary>海況が悪い日はどうなりますか？</summary>
-            <div class="faq-answer">安全を最優先に、ポイント変更、内容変更、日程変更をご相談します。波、風、透明度などを確認し、無理に潜ることはありません。悪天候・海況不良で当方が開催を中止した場合、キャンセル料はいただきません。</div>
+            <div class="faq-answer">安全を最優先に、ポイント変更、内容変更、日程変更をご相談します。波、風、透明度などを確認し、無理に潜ることはありません。天気や海が荒れて、こちらから中止にしたときは、キャンセル料はいただきません。</div>
           </details>
           <details class="faq-item">
             <summary>集合場所はどこですか？電車でも行けますか？</summary>
-            <div class="faq-answer">開催場所・集合場所はご予約時にご案内します。最寄りは京急「三崎口駅」で、品川から約70分、横浜から約55分。三崎口駅から開催地までは無料で送迎します（要予約）。</div>
+            <div class="faq-answer">開催場所・集合場所はご予約時にご案内します。最寄りは京急「三崎口駅」で、品川から約70〜75分、横浜から約55分。三崎口駅から開催地までは無料で送迎します（要予約）。</div>
           </details>
         </div>
+        <ul class="linkrow mt-1">
+            <li><a href="/diving-point/miyagawa-bay/">宮川湾（ボート）のしおり</a></li>
+            <li><a href="/kanagawa-diving-license/">神奈川でライセンスを取るなら</a></li>
+            <li><a href="/sea-life/">三浦の海の生き物図鑑</a></li>
+        </ul>
       </div>
     </section>
 
+    <section id="teacher" class="sec" aria-labelledby="teacher-title">
+      <div class="h-wrap">
+        <div class="tch">
+          <figure><img class="ph-main" src="/image/optimized/instructor.webp" alt="カメラを手に水中を泳ぐ、代表の吉田 哲司" width="800" height="800" loading="lazy" decoding="async"><figcaption>カメラを持って泳ぐ、吉田 哲司</figcaption></figure>
+          <div>
+            <h2 id="teacher-title" class="h-title pen-h">教えるのは、先生の先生。</h2>
+            <p class="mt-1">代表の吉田 哲司は、インストラクターを育てる資格を持つ<b>PADIコースディレクター</b>です。1997年にオーストラリアでプロの資格を取り、三浦の海は約14年。初心者の講習から、プロの養成まで続けてきました。</p>
+            <p class="mt-1"><a class="link-arrow" href="/instructor/">先生のことを、もう少し</a></p>
+          </div>
+        </div>
+        <p class="sec-foot"><a class="sh-btn sh-btn--form sh-btn--up" href="#hi">行ける日をえらぶ</a></p>
+      </div>
+    </section>
     <!-- 検索向けの補足（読み物として） -->
     <section class="about" aria-labelledby="about-title">
       <div class="h-wrap">

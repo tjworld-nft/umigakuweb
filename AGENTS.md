@@ -451,6 +451,28 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
 - 旧アンカーは残してある：`refresh/` の `#worry` `#blank` `#flow` `#price` `#kaisuken` `#place` `#card` `#teacher` `#after`、`fun-diving/` の `#plans` `#kaisuken` `#more-dives` `#refresh` `#points` `#creatures` `#season` `#rental`、`advanced/` の `#price` `#why` `#dives` `#days` `#compare` `#welcome` `#place`、`specialty/` の `#choose` `#list` `#catalog` と各コースの id（`#drysuit` など12個）・`#rescue` `#msd` `#pro`、`license/` の `#price` `#flow` `#courses` `#aow` `#sp-title`、`beginner-guide/` の `#difference` など、`contact/` の `#line` `#form`。
 - 試す道具は `.agents/apply-pages-2026-12/tools/`（git外）：`flow.cjs`（動き・約230項目。`ENGINE=webkit` で Safari のしくみ）・`kakudo.cjs`（日付・読み上げ・大きな字・キー・JSなし）・`measure.cjs`（7つの幅）・`perf.cjs`（速さ）。
 
+### 町・スノーケリング・海の場所の7ページも「しおり」（2026-12-25・`css/shiori-machi.css` / `js/shiori-machi.js`）
+
+- 対象：`/tokyo-diving-license/`・`/yokohama-diving-license/`・`/kanagawa-diving-license/`・`/yokosuka-diving/`・`/marine-activity/`・`/diving-point/miyagawa-bay/`・`/diving-point/jogashima-kajinohama/`。上の「しおり」の決まりは全部同じ。`shiori-machi.js` は `shiori.js` より先に読む（`data-mc="…"` の箱で動く）。
+- 1ページに1つ、そのページだけの物がある：東京＝「プールと海」と週末のます／横浜＝平日と週末のます／神奈川＝どの店にも聞ける「5つの質問」（コピーできる）／横須賀＝コースの札と生き物／スノーケリング＝大人と子どもの人数の＋−／宮川湾＝地図2枚と「船の道」／梶の浜＝大きな地図と階段からの流れ。**4つの町を、町の名前だけ替えた同じ文にしない。**
+- **駅の時間と電車代**は駅の札（`input[data-mc-eki]` の `data-`）が正。2026年12月の土日の時刻表から（8:25 着の特急が、8時台前半に着くただ1本の直通）。朝の直通は特急なので「快特で1本」と書かない。品川からは69〜80分＝「約75分」。
+  発車の細かい時刻は書かず、「◯時◯分ごろ」と「前の日に、時刻を確かめてください」まで。京急・JRのダイヤや運賃が変わったら見直す（JRは 2027-03-13 に改正）。
+- `/yokosuka-diving/`・梶の浜で「ライセンス」に丸が付いている時は、日にちの札が「7日先からの、土日とも空いている週末」に替わる（`shiori-machi.js` の `weekends()`・`dayTiles()`。ほかのコースは1日ずつ）。
+- 料金は、コースの札（`data-mc-course`）と人数の所の `data-` が正（JSに金額を書かない）。スノーケリングの合計は、大人1人＋子ども1人ごとに親子ペアの料金にする。
+- 手書きの字体は `shiori-pen.woff2` のまま使い、足りない字だけ `shiori-pen-2.woff2`（`unicode-range` つき）に入れた。文を変えたら `.agents/apply-pages-2026-12/tools/font2.sh`（このMacだけ・git外）。
+- `shiori-machi.css`・`shiori-machi.js` を変えたら、7ページの `?v=` を上げる。
+- 旧アンカーは残してある（横須賀 `#near` `#menu` `#sea` `#teacher`／東京 `#day` `#pool` `#weekend` `#access` `#price` `#after`／横浜 `#near` `#week` `#price` `#after` `#voice`／神奈川 `#check` `#place` `#access` `#season` `#voice`／スノーケリング `#price` `#family` `#schedule` `#bring` `#diving` `#sup`／海の2つ `#map` `#features` `#species` `#season` `#courses`、梶の浜は `#flow` も）。
+
+### 読みもの・図鑑の途中の札「行けそうな日に、丸を。」（2026-12-25・`js/shiori-fuda.js` / `css/shiori-fuda.css`）
+
+- 読みもの12ページ・図鑑の一覧とまとめ2ページ・図鑑の88種・`instructor` `buddy` `tsuzukeru` `gear` `winter-diving` の途中に、1つだけ。日にちを押すと、その日に丸が付いたしおり（ライセンス・体験・リフレッシュ・ファン）が開く。日にちは sessionStorage で渡し、URL には入れない。
+- 原稿には `<!--FUDA {"to":"license","q":"…","s":"…","line":["…","…"],"more":[["…","/…/"]]} FUDA-->` と書く。`tools/fuda.py` が HTML にする（CSS・JS は、札のあるページにだけ自動で付く）。図鑑の種は `build_sealife.py` の `card_days()`。`winter-diving/index.html` だけは手書き（札は `tools/fuda.py` の `fuda()` の出力を貼ってある。文や番号を変えたら、同じ形で貼り直す）。
+- 札の下の文字リンクは、`line`（LINEで聞く）と `more` のうち、はじめの1つだけが出る。札は話の区切りの後ろに置く（1つの話の途中に割りこませない）。医療・法律・安全の注は、札より先。HTML は `<section class="fuda">`（`aside` にしない＝読み上げの目じるしが重なる）。
+- **出す日は `js/shiori-days.json`**（休み・祝日・予約の入った日）。`build.py` が `js/shiori.js` の `CLOSED`・`HOLIDAY` と `busy-days.txt` から書くので、直す所はいままでどおり2か所だけ。`tools/busy.py` を動かせば、札のページは作り直さなくてよい。
+- 図鑑の種で、いまの季節に見られない物には「いまは、ほかの生き物の季節です。」が出る（`creatures.json` の `season`）。会えると約束しない。
+- 札は小さく保つ（スマホで高さ400pxくらいまで）。日にちは1列に4つ。行き先と同じページへのリンクは `more` に書いても出ない（「◯◯のしおりへ」の1つにまとまる）。
+- 札は1ページに1つ。前からあった途中の案内（`mid-cta`・`next-step`）と入れかえた。二重に置かない。押された数は `shiori_card`（ブログの札と同じ種類。ページのパスで分かれる）。
+
 ## 下層ページ（2026-09-27 全面リニューアル・`css/page.css` / `js/page.js`）
 
 - 対象：license・fun-diving・trial-diving・marine-activity（中身はスノーケリング）・beginner-guide・instructor・contact・sea-life・
