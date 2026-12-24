@@ -46,7 +46,7 @@
   var st = S ? S.load() : { days: [], other: '', none: false, people: '', split: false, own: false };
   var qd = params.get('date') || '', qp = params.get('people') || '';
   var isIso = /^\d{4}-\d{2}-\d{2}$/;
-  if (viaAsk || qd) { st.days = isIso.test(qd) && !(S && S.closed(qd)) ? [qd] : []; st.other = ''; st.none = false; }
+  if (viaAsk || qd) { st.days = (S ? S.okDay(qd) : isIso.test(qd)) ? [qd] : []; st.other = ''; st.none = false; }
   if (viaAsk || qp) st.people = qp;
   peopleR.forEach(function (r) { r.checked = r.value === st.people; });
   if (!form.querySelector('input[name="people"]:checked')) st.people = '';
@@ -66,11 +66,12 @@
     } catch (e) { /* タブの保存領域を使えなければ定型文を生かす */ }
   }
   if (pm && !msgField.value) { msgField.value = pm; raw = true; }
-  if (viaShiori) {
+  /* しおりの「伝えたいこと」とひとこと。どこから来ても必ず消し、使うのは、しおりから来た時だけ */
+  {
     try {
       var n = JSON.parse(sessionStorage.getItem('umi-shiori-note'));
       sessionStorage.removeItem('umi-shiori-note');
-      if (n && n.t > Date.now()) {
+      if (viaShiori && n && n.t > Date.now()) {
         if (typeof n.n === 'string' && n.n && !msgField.value) msgField.value = n.n.slice(0, 320);
         if (typeof n.b === 'string') extraBase = n.b.slice(0, 120);
       }
@@ -100,7 +101,7 @@
   function talkNow() { var c = catNow(); return c === '書籍・講座' || (c === 'その他' && !base()); }
   function compose() {
     var own = msgField.value.replace(/\r\n?/g, '\n').trim(), who = id('name').value.replace(/\s+/g, ' ').trim();
-    /* 頭にお名前を入れる。手紙として自然で、同じ文の人が続いても、くり返しの送信と取りちがえられない（contact-guard.php） */
+    /* 頭にお名前を入れる（手紙として自然に読めるように） */
     if (!raw) { var a = (auto() + (own ? '\n' + own : '')).trim(); return a && who ? who + 'です。\n' + a : a; }
     /* 前のページの文をそのまま送るとき：あとで変えた所だけ足す */
     var c = catNow(), diff = [];
@@ -126,6 +127,7 @@
   }
 
   function paint() {
+    if (submitting) return;
     var c = catNow(), w = S ? S.wanted(st) : [];
     if (S) dateField.value = c === '書籍・講座' ? '' : w[0] || '';
     var book = c === '書籍・講座', talk = talkNow();
@@ -210,7 +212,7 @@
   function check(show) {
     var bad = [];
     var put = function (key, text, label) { if (show || !text) err(key, text); if (text) bad.push([key, label]); };
-    put('category', catNow() ? '' : '近いものを1つえらんでください。まだ決まっていなければ「迷っている・質問だけ」を。', '何のことですか');
+    put('category', catNow() ? '' : '近いものを1つえらんでください。まだ決まっていなければ「迷っている・質問だけ」を。', 'どのコースのことですか');
     put('name', nameF.value.trim() ? '' : 'お名前を書いてください。', 'お名前');
     var v = mailF.value = mail(mailF.value);
     put('email', !v ? 'お返事の送り先を書いてください。' : v.indexOf('@') < 1 ? '「@」が入っていません。例：hanako@example.com' : !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) || !mailF.validity.valid ? '「@」の後ろをご確認ください。例：hanako@example.com' : '', 'メールアドレス');
@@ -321,6 +323,9 @@
     submitting = true;
     button.disabled = true;
     var label = button.innerHTML;
+    var body = new FormData(form), sentCat = catNow(), when = S ? S.whenText(st, !!TWO[sentCat]) : '';
+    body.set('message', compose());                              /* 押した時の文を送る */
+    if (sentCat === '書籍・講座') body.delete('people');
     button.textContent = '送信の準備をしています…';
     errorBox.hidden = true;
     var postStarted = false;
@@ -330,9 +335,7 @@
       if (wait > 0) await new Promise(function (resolve) { setTimeout(resolve, wait); });
       button.textContent = '送信しています…';
       postStarted = true;
-      var body = new FormData(form), sentCat = catNow();
-      body.set('message', compose());
-      if (sentCat === '書籍・講座') body.delete('people');
+      body.set('csrf_token', tokenField.value);
       var controller = new AbortController();
       var timeout = setTimeout(function () { controller.abort(); }, 30000);
       var response, data;
@@ -347,7 +350,6 @@
       }
       if (response.ok && data.success === true) {
         if (window.umiTap) window.umiTap('form_sent');
-        var when = S ? S.whenText(st, !!TWO[sentCat]) : '';
         form.reset();
         showSuccess([catText(sentCat), when, body.get('people')].filter(Boolean).join('　'), sentCat);
       } else {
@@ -363,6 +365,7 @@
       submitting = false;
       button.disabled = false;
       button.innerHTML = label;
+      if (!form.hidden) paint();
     }
   });
 })();

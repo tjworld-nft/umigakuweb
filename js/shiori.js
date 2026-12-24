@@ -5,7 +5,8 @@
    下の「きりとり線」から LINE かフォームで、そのまま空きを聞ける。
    ・JSが無くても、中身は HTML に書いてあって読める。フォームへの道もある。
    ・ここに料金は書かない。料金は HTML の data 属性（data-fee・data-rent・data-days）が正。
-   ・えらんだ日と人数は、このタブの中だけに覚える（sessionStorage）。名前や文は残さない。
+   ・えらんだ日と人数は、このタブの中だけに覚える（sessionStorage）。名前・持病などの「伝えたいこと」・ひとことは残さない。
+     （フォームへ渡すときだけ、控えに入れる。フォームか、しおりを開いた時に消す）
    ・空きがあるかのように見せない。日にちは「希望」で、空きはお返事で伝える。
    ・LINE の行き先は友だち追加（lin.ee）。文が入ったトークを開く方は、もう友だちの人だけに出す。
    ========================================================================== */
@@ -15,6 +16,7 @@
   var LINE_TALK = 'https://line.me/R/oaMessage/%40438towqp/?';
   var KEY = 'umi-shiori-1';
   var WD = ['日', '月', '火', '水', '木', '金', '土'];
+  var HELLO = 'こんにちは。';                          /* LINEに貼る文の頭（フォームには付けない） */
   var PEOPLE = ['1名', '2名', '3名', '4名', '5名以上'];
   var FULL = 'えらべるのは3つまでです。どれかをもう一度押すと、外せます。';
   var MAX = 3;                                        /* 希望は第3まで */
@@ -75,13 +77,15 @@
 
   /* ---------- 札にする日 ---------- */
   function off(d) { return d.getDay() === 0 || d.getDay() === 6 || HOLIDAY[iso(d)]; }
+  /* 年末年始（12/28〜1/3）は、CLOSED に足し忘れた年でも、札には出さない */
+  function newYear(d) { var m = d.getMonth(), x = d.getDate(); return (m === 11 && x >= 28) || (m === 0 && x <= 3); }
   /* 2日の講習：土日（つづく祝日があれば3連休）を1枚に */
   function weekends(n, lead) {
     var out = [], d = add(TODAY, lead);
     d = add(d, (6 - d.getDay() + 7) % 7);
     for (var g = 0; out.length < n && g < 60; g++, d = add(d, 7)) {
       var sun = add(d, 1), mon = add(d, 2), fri = add(d, -1);
-      if (closed(iso(d)) || closed(iso(sun))) continue;
+      if (closed(iso(d)) || closed(iso(sun)) || newYear(d) || newYear(sun)) continue;
       out.push({ v: iso(d), top: md(d) + '・' + (sun.getMonth() === d.getMonth() ? sun.getDate() : md(sun)), sub: '土・日', tag: (HOLIDAY[iso(mon)] || HOLIDAY[iso(fri)]) ? '3連休' : '' });
     }
     return out;
@@ -90,7 +94,7 @@
   function singles(n, lead) {
     var out = [], d = add(TODAY, lead);
     for (var g = 0; out.length < n && g < 200; g++, d = add(d, 1)) {
-      if (!off(d) || closed(iso(d))) continue;
+      if (!off(d) || closed(iso(d)) || newYear(d)) continue;
       out.push({ v: iso(d), top: md(d), sub: WD[d.getDay()] + (HOLIDAY[iso(d)] ? '・祝' : ''), tag: '' });
     }
     return out;
@@ -182,14 +186,16 @@
     var a = st.days.slice(); if (st.other && a.indexOf(st.other) < 0) a.push(st.other);
     return a.sort();
   }
+  /* 日にちとして使ってよいか：本当にある日・きょうより後・休みでない */
+  function okDay(s) { return isDay(s) && s > iso(TODAY) && !closed(s); }
   function whenText(st, two) { return wanted(st).map(function (d) { return dayText(d, two); }).join('か、'); }
 
   function message(base, st, two, note) {
     var w = whenText(st, two), p = st.people, t = '';
     if (w && p) t = '希望日は' + w + '、人数は' + p + 'です。';
     else if (w) t = '希望日は' + w + 'です。';
-    else if (st.none && p) t = '日にちはまだ未定で、人数は' + p + 'です。';
-    else if (st.none) t = '日にちはまだ未定です。';
+    else if (st.none && p) t = '日にちはまだ決めていなくて、人数は' + p + 'です。';
+    else if (st.none) t = '日にちはまだ決めていません。';
     else if (p) t = '人数は' + p + 'です。';
     if (two && st.split) t += wanted(st).length > 1 ? '2日は、この中で分けて受けたいです。' : '2日は、日を分けて受けたいです。';
     if (two && st.own) t += '自分の器材を使います。';
@@ -207,7 +213,7 @@
     });
   }
 
-  window.UmiShiori = { paper: paper, load: load, save: save, blank: blank, buildDays: buildDays, wanted: wanted, whenText: whenText, message: message, dayText: dayText, closed: closed, dryDay: dryDay, PEOPLE: PEOPLE };
+  window.UmiShiori = { okDay: okDay, paper: paper, load: load, save: save, blank: blank, buildDays: buildDays, wanted: wanted, whenText: whenText, message: message, dayText: dayText, closed: closed, dryDay: dryDay, PEOPLE: PEOPLE };
 
   /* ==========================================================================
      しおりの本体（<div data-shiori>）
@@ -217,10 +223,11 @@
     var fee = +root.getAttribute('data-fee'), rent = +(root.getAttribute('data-rent') || 0), days = +(root.getAttribute('data-days') || 1), buddy = +(root.getAttribute('data-buddy') || 0);
     var base = root.getAttribute('data-msg'), cat = root.getAttribute('data-cat'), from = root.getAttribute('data-from');
     var st = load(), touched = false, sent = false;
+    try { sessionStorage.removeItem('umi-shiori-note'); } catch (e) {}
 
     /* 友だちから届いたしおり（?d=2027-01-09&n=2）を開く */
     var q = new URLSearchParams(location.search), gift = q.get('d');
-    if (isDay(gift) && gift >= iso(TODAY) && !closed(gift)) {
+    if (okDay(gift)) {
       st = blank(); st.days = [gift];
       if (/^[1-5]$/.test(q.get('n') || '')) st.people = PEOPLE[+q.get('n') - 1];
       save(st);
@@ -304,7 +311,7 @@
       show('go', picked || st.none);
       var set2 = w.length + 'つの' + (!two ? '日' : w.every(function (x) { return parse(x).getDay() === 6; }) ? '週末' : '日程');
       var which = w.length > 1 ? 'えらんだ' + set2 : picked ? dayText(first, two) : '';
-      set('go', picked ? which + 'の空きを聞く' : 'まだ未定のまま、聞いてみる');
+      set('go', picked ? which + 'の空きを聞く' : '日にちを決めずに、聞いてみる');
       /* おかね */
       var n = st.people ? PEOPLE.indexOf(st.people) + 1 : 1;
       var many = n > 1, pal = many && buddy && !st.own;
@@ -316,16 +323,18 @@
       show('sum', many && n < 5); set('n', n + '人分');
       /* 申し込みの紙 */
       var text = letter();
-      $$('[data-sh-letter]', root).forEach(function (e) { if (e.textContent !== text) paper(e, text); });
+      $$('[data-sh-letter]', root).forEach(function (e) { if (e.textContent !== HELLO + text) paper(e, HELLO + text); });
       set('slip', picked ? (w.length > 1 ? set2 : which) + 'の空きを、聞く。' : '空きを、聞く。');
       var go = '/contact/?from=' + encodeURIComponent(from) + '-shiori&category=' + encodeURIComponent(cat) + '#form';
       $$('[data-sh-form]', root).forEach(function (a) { a.setAttribute('href', go); });
-      $$('[data-sh-talk]', root).forEach(function (a) { a.setAttribute('href', LINE_TALK + encodeURIComponent(text)); });
-      /* いちばん下の相談の帯にも、えらんだことを入れる（何もえらんでいなければ、元の文のまま） */
+      /* 「伝えたいこと」やひとことがある時は、文を URL に入れない（コピーずみなので、貼れば送れる） */
+      var secret = st.asks.length > 0 || !!(noteField && noteField.value.trim());
+      $$('[data-sh-talk]', root).forEach(function (a) { a.setAttribute('href', secret ? LINE_TALK.replace(/\?$/, '') : LINE_TALK + encodeURIComponent(HELLO + text)); });
+      /* いちばん下の相談の帯にも、えらんだことを入れる（何もえらんでいなければ、元の文のまま）。
+         data-line-msg には入れない：ほかのボタンがそれを読んで URL に入れるので、持病などの文がアクセス記録に残ってしまう */
       if (askLine) {
         var some2 = text !== base;
-        askLine.setAttribute('data-line-msg', some2 ? text : askMsg);
-        if (askHint) askHint.textContent = some2 ? text.replace('\n', '') : askMsg;
+        if (askHint) askHint.textContent = some2 ? HELLO + text.replace('\n', '') : askMsg;
         if (askForm) askForm.setAttribute('href', some2 ? go : askHref);
       }
       /* 下の固定バー */
@@ -374,21 +383,37 @@
     /* LINE：文をコピーして、そのまま友だち追加のページを開く（リンクは止めない） */
     $$('[data-sh-line]', root).forEach(function (a) {
       a.addEventListener('click', function () {
-        var text = letter();
+        var text = HELLO + letter();
         if (window.umiTap) window.umiTap('ask_line');
         var after = function (ok) {
           sent = true; show('done', true);
-          set('done-head', ok ? '文をコピーしました。あとは貼るだけ。' : '上の「送る文」を長押しでコピーしてください。');
+          set('done-head', ok ? 'コピーしました。あとは貼るだけ。' : '上の「送る文」を長押しでコピーしてください。');
           /* LINEから戻ったときに、次にすることが見えるように、画面の中へ */
           var box = $('[data-sh-done]', root); if (box) { try { box.focus({ preventScroll: true }); box.scrollIntoView({ block: 'center' }); } catch (e) {} }
         };
         copy(text).then(function () { after(true); }, function () { after(false); });
       });
     });
+    /* 相談の帯のLINE：押した瞬間だけ、えらんだ文に入れかえる（コピーは js/page.js） */
+    if (askLine) askLine.addEventListener('click', function () {
+      var t = letter(); if (t === base) return;
+      askLine.setAttribute('data-line-msg', HELLO + t);
+      setTimeout(function () { askLine.setAttribute('data-line-msg', askMsg); }, 0);
+    });
+    /* 上の「予約・相談」とメニューのLINEは、このページの「きりとり」へ（えらんだ日や人数が、そのまま残る） */
+    if (slip) $$('.site-header .nav-cta, .mobile-nav-cta .btn-line').forEach(function (a) {
+      a.setAttribute('data-ask', 'off'); a.setAttribute('href', '#' + slip.id); a.removeAttribute('target');
+    });
+    /* ページの中へ飛ぶリンクは js/page.js が先に受けとるので、メニューが閉じない。ここで閉じる（Esc と同じ） */
+    if (slip) document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.mobile-nav a[href^="#"]');
+      if (a) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    }, true);
     /* フォーム：ひとことは URL に残さず、タブの中で一度だけ渡す（js/contact.js が受け取る） */
     $$('[data-sh-form]', root).concat(askForm ? [askForm] : []).forEach(function (a) {
-      a.addEventListener('click', function () {
+      a.addEventListener('click', function (e) {
         if (a === askForm && letter() === base) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;            /* 別のタブでは控えを読めない */
         if (window.umiTap) window.umiTap('ask_form');
         var n = noteAll();
         try { sessionStorage.setItem('umi-shiori-note', JSON.stringify({ t: Date.now() + 600000, n: n.slice(0, 320), b: base })); } catch (e) {}

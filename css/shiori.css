@@ -58,10 +58,15 @@
 .sh__eyebrow { display: inline-block; font-size: .84rem; font-weight: 700; line-height: 1.4; color: var(--paper); background: var(--ink); border-radius: 3px; padding: .18rem .6rem; }
 .sh-ok { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem .35rem; margin: 0; padding: 0; }
 .sh-ok li { font-size: max(12px, min(.8rem, 3.3vw)); font-weight: 700; line-height: 1.4; color: var(--paper); background: var(--ink); border-radius: 3px; padding: .18rem .5rem; white-space: nowrap; }
-.sh h1 { font-family: var(--pen); font-weight: 400; font-size: clamp(1.86rem, 8.3vw, 3.1rem); line-height: 1.22; letter-spacing: .01em; margin: .55rem 0 0; color: var(--ink); }
+.sh h1 { font-family: var(--pen); font-weight: 400; font-size: clamp(1.6rem, 8.2vw, 3.1rem); line-height: 1.22; letter-spacing: .01em; margin: .55rem 0 0; color: var(--ink); }
 .sh h1 .ln { display: inline-block; }
+/* 字を大きくしても、右にはみ出さない */
+.p-shiori main :is(.nw, .ln) { max-width: 100%; }
+.p-shiori main { overflow-wrap: break-word; }
+.sh-tt td, .p-shiori .tbl td { overflow-wrap: anywhere; }
+.sh-box { container-type: inline-size; }
 .sh h1 small { display: block; font-size: .5em; }
-@media (min-width: 960px) { .sh h1 { font-size: clamp(2.5rem, 3.75vw, 3.15rem); } }
+@media (min-width: 960px) { .sh h1 { font-size: clamp(2.4rem, 3.6vw, 3rem); } }
 .sh__art { display: block; width: min(100%, 420px); height: auto; margin: .5rem auto .1rem; }
 .sh__gist { font-size: .96rem; line-height: 1.75; margin: .4rem 0 0; }
 .sh__gist b { font-weight: 700; }
@@ -73,7 +78,8 @@
 .sh-q { border: 0; margin: 1rem 0 0; padding: 0; min-width: 0; }
 .sh-q > legend { padding: 0; margin: 0 0 .5rem; font-family: var(--pen); font-size: 1.28rem; line-height: 1.3; color: var(--ink); }
 .sh-q > legend small { font-family: var(--ff-body); font-size: .8rem; font-weight: 700; margin-left: .5em; }
-.sh-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+/* 札は3列。字を大きくしている人には、入る数だけ（はみ出さない） */
+.sh-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(4.6rem, calc((100% - 16px) / 3)), 1fr)); gap: 8px; }
 .sh-day { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .sh-day input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; font-size: 16px; }
 .sh-day > span {
@@ -161,7 +167,7 @@ button.sh-chip span { border-style: dashed; }
 .sh-tt td small { display: block; font-size: .8rem; line-height: 1.6; }
 .sh-tt th img { display: block; width: 62px; height: 62px; object-fit: contain; margin-top: .25rem; }
 .sh-split { margin: .8rem 0 0; }
-.sh-meet { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: .2rem .9rem; align-items: center; margin-bottom: .5rem; }
+.sh-meet { display: grid; grid-template-columns: minmax(0, 76px) minmax(0, 1fr); gap: .2rem .9rem; align-items: center; margin-bottom: .5rem; }
 .sh-meet img { width: 76px; height: 76px; object-fit: contain; }
 .sh-meet p b { font-family: var(--pen); font-weight: 400; font-size: 1.15rem; color: var(--pen-red); margin-right: .3em; white-space: nowrap; }
 .sh__more { margin: -1.2rem 0 1.5rem; font-size: .88rem; font-weight: 700; }
@@ -240,8 +246,8 @@ button.sh-chip span { border-style: dashed; }
 .sh-safe li { position: relative; padding-left: 1.55rem; }
 .sh-safe small { display: block; font-size: .78rem; font-weight: 700; line-height: 1.5; }
 .sh-safe li::before { content: ""; position: absolute; left: .1rem; top: .28em; width: 1.05rem; height: .95rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M3 12.5c2 2 3.800 4.200 5.200 6.700C11.500 12.500 15.800 7 21.500 2.800' fill='none' stroke='%23B3164F' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (min-width: 960px) { .sh-send { grid-template-columns: 1.25fr 1fr; } }
 @media (min-width: 760px) {
-  .sh-send { grid-template-columns: 1.25fr 1fr; }
   .sh__slip2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 0 2.4rem; align-items: start; }
 }
 /* パソコンは、フォームを先に（LINEを押すと、文がパソコンの中に入ってしまうため） */
@@ -261,7 +267,7 @@ button.sh-chip span { border-style: dashed; }
 /* 送ったあと（LINE） */
 .sh-done { margin: 1rem 0 0; padding: 1rem; background: #fff; border: 2px solid var(--line); border-radius: var(--box); }
 .sh-done[hidden] { display: none; }
-.sh-done > b { display: block; font-size: 1rem; line-height: 1.5; color: var(--line-hover); }
+.sh-done > b { display: block; text-wrap: balance; font-size: 1rem; line-height: 1.5; color: var(--line-hover); }
 .sh-done ol { margin: .5rem 0 0; padding-left: 1.4em; font-size: .93rem; line-height: 1.8; }
 .sh-done .sh-btn { min-height: 52px; font-size: 1rem; margin-top: .7rem; }
 .sh-done:focus { outline: none; }
@@ -331,7 +337,7 @@ button.sh-chip span { border-style: dashed; }
 .p-shiori .tbl th a { color: var(--teal-ink); }
 
 /* ---------- 初心者ガイド：2冊のしおりから、えらぶ ---------- */
-.sh-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: .9rem 0 0; }
+.sh-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(7.2rem, calc((100% - 13px) / 2)), 1fr)); gap: 13px; margin: .9rem 0 0; }
 .sh-way { position: relative; display: flex; flex-direction: column; padding: .8rem .7rem .7rem .95rem; color: var(--ink); text-decoration: none; background: #FFF0A3; border-radius: 3px 7px 7px 3px; box-shadow: 0 0 0 2px var(--ink), 5px 5px 0 -1px #fff, 5px 5px 0 1px var(--ink); transition: transform .16s; }
 .sh-way + .sh-way { background: #C9EDFA; }
 .sh-way:hover { transform: translate(-2px, -3px) rotate(-.6deg); color: var(--ink); }
@@ -354,11 +360,16 @@ button.sh-chip span { border-style: dashed; }
 .sh-vs td:nth-child(2), .sh-vs thead th:nth-child(2) { background: rgba(255, 240, 163, .75); }
 .sh-vs td:nth-child(3), .sh-vs thead th:nth-child(3) { background: rgba(201, 237, 250, .85); }
 .sh-vs td { text-wrap: balance; }
-.sh-vs td b { font-family: var(--pen); font-weight: 400; font-size: 1.25rem; }
+.sh-vs td b { font-family: var(--pen); font-weight: 400; font-size: clamp(1.02rem, 5.1vw, 1.25rem); white-space: nowrap; }
 .sh-vs td small { display: block; font-size: .77rem; line-height: 1.45; }
 .sh-vs .go td { padding: .5rem .3rem; border-top: 0; }
 .sh .sh-vs .go a, .sh .sh-vs .go a:hover { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; background: var(--ink); color: #fff; font-size: .88rem; font-weight: 700; text-decoration: none; }
 .sh-vs .go a:hover { background: var(--teal-ink); }
+@media (max-width: 340px) {
+  .sh-vs th, .sh-vs td { padding-inline: .1rem; font-size: .79rem; } .sh-vs .go td { padding-inline: .15rem; }
+  .sh-vs tbody th { font-size: .8rem; } .sh-vs tr > :first-child { width: 4.7em; } .sh .sh-vs .go a { font-size: .79rem; }
+  .p-shiori--guide .mobile-cta-bar .bar-plan b { font-size: .84rem; }
+}
 /* 順番 */
 .sh-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: .55rem; }
 .sh-steps li { counter-increment: s; position: relative; padding-left: 2.3rem; font-size: .92rem; line-height: 1.65; }
@@ -396,8 +407,8 @@ button.sh-chip span { border-style: dashed; }
 .sf-req, .sf-opt { font-style: normal; font-weight: 700; font-size: .76rem; line-height: 1.5; margin-left: .3em; vertical-align: .08em; }
 .sf-req { color: #fff; background: var(--pen-red); border-radius: 3px; padding: .08rem .4rem; }
 .sf-opt { color: #3A5462; }
-.sf-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-@media (min-width: 560px) { .sf-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sf-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(7rem, calc((100% - 8px) / 2)), 1fr)); gap: 8px; }
+@media (min-width: 560px) { .sf-cats { grid-template-columns: repeat(auto-fit, minmax(max(7rem, calc((100% - 16px) / 3)), 1fr)); } }
 .sf-cats .sh-chip span { flex-direction: column; height: 100%; min-height: 56px; padding: .4rem .3rem; text-align: center; font-size: .95rem; line-height: 1.35; }
 .sf-cats .sh-chip small { font-size: .77rem; font-weight: 700; line-height: 1.4; }
 .sf-cats .is-wide { grid-column: 1 / -1; } .sf-cats .is-wide span { min-height: 48px; }
@@ -467,3 +478,13 @@ button.sh-chip span { border-style: dashed; }
   .sh-q { margin-top: .7rem; }
 }
 @media print { .sh__sea, .sh-send, .sh-share { display: none; } }
+/* 字を2倍にした時：表と金額を、縦に積む */
+@container (max-width: 12.4rem) {
+  .sh-tt, .sh-tt tbody, .sh-tt tr, .sh-tt th, .sh-tt td { display: block; width: auto; }
+  .sh-tt td { border-top: 0; padding-top: 0; }
+  .sh-yen div { flex-wrap: wrap; } .sh-meet { grid-template-columns: minmax(0, 1fr); }
+  .sh-vs, .sh-vs thead, .sh-vs tbody { display: block; }
+  .sh-vs tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-vs thead th { white-space: normal; overflow-wrap: anywhere; }
+  .sh-vs tr > :first-child { grid-column: 1 / -1; width: auto; } .sh-vs tr > td:first-child { display: none; }
+}
