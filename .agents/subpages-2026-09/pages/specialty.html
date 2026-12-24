@@ -1,261 +1,290 @@
 <!--META
 {
   "path": "specialty/",
-  "modified": "2026-12-22",
+  "modified": "2026-12-24",
   "current": "license",
-  "extraScripts": "  <script src=\"/js/fuyu-skill.js?v=2026122101\" defer></script>",
+  "extraScripts": "  <script src=\"/js/shiori-log.js?v=2026122401\" defer></script>\n  <script src=\"/js/shiori.js?v=2026122401\" defer></script>\n  <script src=\"/js/fuyu-skill.js?v=2026122101\" defer></script>",
   "from": "specialty",
   "title": "スペシャルティ講習｜ドライスーツ・ナイト・ディープほか（神奈川・三浦）｜三浦 海の学校",
   "desc": "神奈川・三浦（城ヶ島・宮川湾）で受けられるPADIスペシャルティ講習の一覧と料金。中性浮力¥27,500、ドライスーツ¥27,500、ナイト¥44,000、ディープ¥55,000、エンリッチド・エア¥23,650など12コース。EFR・レスキュー・プロコースまで少人数で。",
   "ogTitle": "好きな海を、もっと深く。スペシャルティ講習｜三浦 海の学校",
   "ogDesc": "中性浮力・ドライスーツ・ナイト・ディープ・エンリッチド・エアなど12コース。EFR・レスキュー・プロコースまで。",
-  "og": "/image/og-specialty.jpg",
-  "ogAlt": "水中ライトのついたカメラを手に泳ぐダイバーと「スペシャルティ講習」の文字",
-  "hero": {"800": "/image/sub/specialty-hero-800.webp", "1600": "/image/sub/specialty-hero-1600.webp"},
-  "crumbs": [["ダイビングライセンス取得", "/license/"], ["スペシャルティ講習", "/specialty/"]],
+  "og": "/image/og-shiori-specialty.jpg",
+  "ogAlt": "青い三浦の海を泳ぐダイバーと「三浦で受ける スペシャルティ講習」の文字",
+  "crumbs": [
+    [
+      "ダイビングライセンス取得",
+      "/license/"
+    ],
+    [
+      "スペシャルティ講習",
+      "/specialty/"
+    ]
+  ],
   "about": "https://miura-diving.com/specialty/#catalog",
   "ask": {
-    "title": "どれから取るか、<span class=\"nw\">LINEで相談できます。</span>",
-    "lead": "「冬も潜りたい」「写真をうまく撮りたい」「空気がすぐ減る」など、やりたいことや困っていることから、合うコースを提案します。",
+    "title": "どれからでも、<span class=\"nw\">大丈夫。</span>",
+    "lead": "「冬も潜りたい」「写真をうまく撮りたい」「空気がすぐ減る」。やりたいことや困っていることから、合うコースをお伝えします。",
     "msg": "スペシャルティ講習について相談したいです。",
-    "cat": "AOWライセンス"
-  }
+    "cat": "AOWライセンス",
+    "art": "cover-sp"
+  },
+  "bodyClass": "p-shiori p-shiori--sp",
+  "extraHead": "  <link rel=\"preload\" as=\"image\" href=\"/image/sub/specialty-hero-800.webp\" imagesrcset=\"/image/sub/specialty-hero-800.webp 800w, /image/sub/specialty-hero-1600.webp 1600w\" imagesizes=\"100vw\" media=\"(max-width: 959px)\" fetchpriority=\"high\">\n  <link rel=\"preload\" as=\"image\" href=\"/image/sub/padi-hero-800.webp\" imagesrcset=\"/image/sub/padi-hero-800.webp 800w, /image/sub/padi-hero-1600.webp 1600w\" imagesizes=\"100vw\" media=\"(min-width: 960px)\" fetchpriority=\"high\">\n  <link rel=\"preload\" href=\"/css/fonts/shiori-pen.woff2?v=20261224\" as=\"font\" type=\"font/woff2\" crossorigin>\n  <link rel=\"stylesheet\" href=\"/css/shiori.css?v=2026122401\">\n  <link rel=\"stylesheet\" href=\"/css/shiori-log.css?v=2026122401\">"
 }
 META-->
   <main id="main">
 
     <!-- ============================================================
-         HERO
+         しおり — やりたいことに丸 → 中身・日にち・合計 → 空きを聞く（js/shiori-log.js・js/shiori.js）
+         料金・条件は、札（data-log-pick）の data 属性が正。data-fee は、まだえらんでいない時の例
          ============================================================ -->
-    <section class="ph" aria-labelledby="page-title" style="--pos: 55% 45%">
-      <picture class="ph__bg">
-        <img src="/image/sub/specialty-hero-1600.webp" srcset="/image/sub/specialty-hero-800.webp 800w, /image/sub/specialty-hero-1600.webp 1600w" sizes="100vw"
-          alt="水中ライトのついたカメラを手に、青い三浦の海を泳ぐダイバー" width="1600" height="1200" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="ph__inner">
-        <nav class="crumbs" aria-label="パンくずリスト">
-          <ol><li><a href="/">ホーム</a></li><li><a href="/license/">ダイビングライセンス取得</a></li><li aria-current="page">スペシャルティ講習</li></ol>
-        </nav>
-        <p class="ph__eyebrow"><span>PADIスペシャルティ・コース</span><span aria-hidden="true">｜</span><span>城ヶ島・宮川湾</span></p>
-        <h1 id="page-title"><span class="ln">好きな海を、</span><span class="ln">もっと深く。</span><small>スペシャルティ講習・レスキュー・プロコース</small></h1>
-        <p class="ph__lead">浮力をきわめる、冬も潜る、夜の海をのぞく、写真を撮る。スペシャルティは、興味のある分野をひとつずつ深めていく講習です。三浦の海で受けられる12コースと、その先のレスキュー・プロコースまで、料金と中身をまとめました。</p>
-        <div class="ph__cta">
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="スペシャルティ講習について相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで相談する</a>
-          <a class="btn-glass" href="#list">コースと料金 ↓</a>
+    <div id="shiori" class="sh" data-shiori data-log="sp" data-fee="27500" data-rent="5500" data-from-yen="¥27,500〜" data-days="1" data-cat="AOWライセンス" data-from="specialty"
+      data-msg="スペシャルティ講習の空きを知りたいです。" data-share="スペシャルティ、いっしょに受けない？ 中身と費用がここにまとまってるよ。">
+      <div class="sh__sea"><picture><source media="(min-width: 960px)" srcset="/image/sub/padi-hero-800.webp 800w, /image/sub/padi-hero-1600.webp 1600w" sizes="100vw"><img src="/image/sub/specialty-hero-1600.webp" srcset="/image/sub/specialty-hero-800.webp 800w, /image/sub/specialty-hero-1600.webp 1600w" sizes="100vw" alt="三浦の青い海の中を泳ぐダイバー" width="1600" height="1200" fetchpriority="high" decoding="async" style="--pos: 50% 40%; --pos-pc: 50% 100%"></picture></div>
+      <nav class="crumbs" aria-label="パンくずリスト">
+        <ol><li><a href="/">ホーム</a></li><li><a href="/license/">ダイビングライセンス取得</a></li><li aria-current="page">スペシャルティ講習</li></ol>
+      </nav>
+
+      <div class="sh__book">
+        <!-- 表紙 -->
+        <section class="sh__page sh__cover" aria-labelledby="page-title">
+          <p class="sh__eyebrow">神奈川・三浦の、PADIスペシャルティ</p>
+          <h1 id="page-title"><span class="ln">三浦で受ける</span><br><span class="ln">スペシャルティ講習</span></h1>
+          <p class="sh__yen"><b>¥27,500〜</b><span>海で潜る講習（税込・教材も船も込み）</span></p>
+          <p class="sh__gist"><span class="nw">多くは、オープンウォーターから。</span><span class="nw"><b>ひとりでも、1つからでも。</b></span></p>
+          <fieldset class="sh-q" id="erabu">
+            <legend>やってみたいことに、丸を。<small>3つまで</small></legend>
+            <div class="sp-wall" id="choose">
+              <label class="sp-tile"><input type="checkbox" value="ppb" data-log-pick data-id="ppb" data-name="中性浮力" data-icon="sp-hover" data-fee="27500" data-dives="海で2本" data-age="10歳から" data-cond="オープンウォーターから" data-say="止まりたい深さで、止まる。空気も長もちします。" data-day="1日で受けられます"><span><img src="/image/shiori/sp-hover.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>ぴたっと止まる</b><small>中性浮力</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="drysuit" data-log-pick data-id="drysuit" data-name="ドライスーツ" data-icon="dry" data-fee="27500" data-dives="限定水域で1回、海で2本" data-age="10歳から" data-cond="オープンウォーターから" data-say="空気の入れ方と抜き方。冬の海が、続けられます。" data-day="1日で受けられます"><span><img src="/image/shiori/dry.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>冬も潜る</b><small>ドライスーツ</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="boat" data-log-pick data-id="boat" data-name="ボート" data-icon="sp-boat" data-fee="36300" data-dives="海で2本" data-age="10歳から" data-cond="オープンウォーターから" data-say="船の上での動き方。船でしか行けない海へ。"><span><img src="/image/shiori/sp-boat.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>船で行く</b><small>ボート</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="deep" data-log-pick data-id="deep" data-name="ディープ" data-icon="sp-deep" data-fee="55000" data-dives="海で4本" data-age="15歳から" data-cond="アドバンス（またはアドベンチャー・ダイバー）以上" data-say="18mより深い海の、計画と空気の管理。最大40mまで。" data-need="先に、アドバンスなどの認定が要ります。" data-need-url="/advanced/" data-need-go="アドバンスの5本を見る"><span><img src="/image/shiori/sp-deep.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>深い海へ</b><small>ディープ</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="navigation" data-log-pick data-id="navigation" data-name="水中ナビゲーション" data-icon="sp-compass" data-fee="36300" data-dives="海で3本" data-age="10歳から" data-cond="オープンウォーターから" data-say="コンパスと地形で、行って、帰ってくる。"><span><img src="/image/shiori/sp-compass.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>迷わず帰る</b><small>水中ナビ</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="night" data-log-pick data-id="night" data-name="ナイト" data-icon="sp-light" data-fee="44000" data-dives="海で3本" data-age="12歳から" data-cond="オープンウォーターから" data-say="日が沈んでから、20時ごろまで。ライトの海へ。"><span><img src="/image/shiori/sp-light.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>夜の海へ</b><small>ナイト</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="fish-id" data-log-pick data-id="fish-id" data-name="魚の見分け方" data-icon="sp-fish" data-fee="27500" data-dives="海で2本" data-age="10歳から" data-cond="オープンウォーターから" data-say="形と模様から、見分ける。ログ付けが楽しくなります。" data-day="1日で受けられます"><span><img src="/image/shiori/sp-fish.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>魚の名前</b><small>魚の<wbr>見分け方</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="naturalist" data-log-pick data-id="naturalist" data-name="水中ナチュラリスト" data-icon="sp-nature" data-fee="27500" data-dives="海で2本" data-age="10歳から" data-cond="オープンウォーターから" data-say="さわらずに、よく見る。生き物の暮らしが見えてきます。" data-day="1日で受けられます"><span><img src="/image/shiori/sp-nature.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>生き物と海</b><small>ナチュラリスト</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="photo" data-log-pick data-id="photo" data-name="デジタルフォト" data-icon="sp-camera" data-fee="33000" data-dives="海で2本" data-age="10歳から" data-cond="オープンウォーターから・カメラはご相談" data-say="光と色、近づき方。中性浮力と合わせると、撮りやすくなります。カメラの用意はご相談ください。" data-day="1日で受けられます"><span><img src="/image/shiori/sp-camera.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>写真を撮る</b><small>デジタル<wbr>フォト</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="search-recovery" data-log-pick data-id="search-recovery" data-name="サーチ＆リカバリー" data-icon="sp-search" data-fee="44000" data-dives="海で4本" data-age="12歳から" data-cond="アドバンス、またはオープンウォーター＋水中ナビの認定" data-say="落とし物を、決まった形で探して、引き上げる。" data-need="オープンウォーターの方は、水中ナビの認定も要ります。"><span><img src="/image/shiori/sp-search.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>海の探しもの</b><small>サーチ＆<wbr>リカバリー</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="drift" data-log-pick data-id="drift" data-name="ドリフト" data-icon="sp-drift" data-fee="36300" data-dives="" data-age="" data-cond="" data-say="流れに乗って進む。年齢と本数は、お返事で。"><span><img src="/image/shiori/sp-drift.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>流れに乗る</b><small>ドリフト</small></span></label>
+              <label class="sp-tile"><input type="checkbox" value="nitrox" data-log-pick data-id="nitrox" data-name="エンリッチド・エア" data-icon="sp-tank" data-fee="23650" data-dives="学科のみ（海で潜らない形）" data-age="12歳から" data-cond="オープンウォーターから" data-say="酸素の多い空気で、水中の時間に余裕を。" data-fee2="45100" data-dives2="海で2本"><span><img src="/image/shiori/sp-tank.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>長くゆったり</b><small>エンリッチド<br>エア</small></span></label>
+            </div>
+            <p class="sh-closed" data-log-full role="status" hidden></p>
+            <p class="sh-tip">決まった順番はありません。迷ったら「ぴたっと止まる」（中性浮力）から。</p>
+            <p class="sp-jump"><a href="#rescue">レスキュー</a><a href="#msd">マスター</a><a href="#pro">プロコース</a><a href="#list">料金表</a></p>
+          </fieldset>
+          <p class="sh-made" data-log-picked hidden><b data-log-made></b><span>の、しおりができました</span></p>
+          <a class="sh-go" href="#naka" data-log-picked hidden><span data-log-goto>この講習の中身と、日にちへ</span></a>
+          <img class="sh__art" src="/image/shiori/cover-sp.webp" alt="ログブックを開いて、カメラや魚や船を思いうかべる生徒の線画" width="720" height="621" decoding="async" fetchpriority="low">
+        </section>
+
+        <!-- なかみ -->
+        <div class="sh__page sh__in" id="nakami">
+          <div class="sh-leaf" aria-hidden="true"></div>
+          <p class="sh__title"><small data-sh-eg>たとえば</small><span data-sh-title>その日</span>の、しおり</p>
+          <p class="sh__more" data-sh-more hidden></p>
+
+          <section class="sh-box sh-box--free" id="naka">
+            <h2><b>中身</b> <span>えらんだ講習で、すること</span></h2>
+            <p class="sh-tip" data-log-nopick>まだ丸がないので、たとえばの1つです。<a href="#erabu">12コースからえらぶ</a></p>
+            <ul class="sp-cards" role="list" data-log-cards>
+              <li class="sp-card">
+                <img src="/image/shiori/sp-hover.webp" alt="" width="200" height="200" decoding="async" data-c-img>
+                <div class="sp-card__t"><b data-c-name>中性浮力</b><i data-c-fee>¥27,500</i></div>
+                <p data-c-say>止まりたい深さで、止まる。空気も長もちします。</p>
+                <p class="sp-card__m" data-c-meta><span>海で2本</span> <span>10歳から</span> <span>1日で受けられます</span></p>
+                <p class="sp-card__m" data-c-cond>オープンウォーターから</p>
+                <p class="sp-card__n" data-c-need hidden></p>
+                <label class="sh-toggle" data-c-sea hidden><input type="checkbox"><span>海で2本潜る分も付ける</span></label>
+                <a href="#ppb" data-c-more>くわしく</a>
+              </li>
+            </ul>
+            <p class="sh-tip" data-log-divesum hidden></p>
+            <template data-log-card><li class="sp-card">
+                <img src="/image/shiori/sp-hover.webp" alt="" width="200" height="200" decoding="async" data-c-img>
+                <div class="sp-card__t"><b data-c-name>中性浮力</b><i data-c-fee>¥27,500</i></div>
+                <p data-c-say>止まりたい深さで、止まる。空気も長もちします。</p>
+                <p class="sp-card__m" data-c-meta><span>海で2本</span> <span>10歳から</span> <span>1日で受けられます</span></p>
+                <p class="sp-card__m" data-c-cond>オープンウォーターから</p>
+                <p class="sp-card__n" data-c-need hidden></p>
+                <label class="sh-toggle" data-c-sea hidden><input type="checkbox"><span>海で2本潜る分も付ける</span></label>
+                <a href="#ppb" data-c-more>くわしく</a>
+              </li></template>
+          </section>
+
+          <fieldset class="sh-q sp-hi" id="hi">
+            <legend>行けそうな日に、丸を。<small>空きはお返事で</small></legend>
+            <div class="sh-days" data-sh-days data-sh-kind="single" data-sh-lead="4" data-sh-busy="@@BUSY@@"><p class="sh-nojs">下の「空きを聞く」から、希望の日をお送りください。</p></div>
+            <p class="sh-tip">インストラクター1名に、最大4名。1名から受けられます。平日は「ほかの日」から。</p>
+          </fieldset>
+          <p class="sh-made" data-sh-made hidden><b data-sh-day></b><span>の、しおりができました</span></p>
+          <a class="sh-go" href="#kiku" data-sh-go hidden>この日で、空きを聞く</a>
+          <div class="sh-leaf" aria-hidden="true"><b>2</b></div>
+
+          <section class="sh-box sh-box--free" id="umi">
+            <h2><b>海と服</b> <span><i data-sh-month>1月</i>は、海と陸、どっちがあたたかい？</span></h2>
+            <div class="sh-sea">
+              <div style="--t:14.5" data-sh-tsea>海の中<b><i data-sh-sea>14〜15</i><em>℃</em></b></div>
+              <div style="--t:7" data-sh-tland>陸の上<b><i data-sh-land>7</i><em>℃</em></b></div>
+              <span data-sh-dry><img src="/image/shiori/dry.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span><span data-sh-wet hidden><img src="/image/shiori/sunny.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+            </div>
+            <p class="sh-warm" data-sh-warm>海のほうが、あたたかい。</p>
+            <p data-sh-dry><b>ドライスーツで潜ります。</b>ドライスーツは、レンタル（フルセット1日¥5,500）に入っています。着るのが初めての方は、ドライスーツの講習からがおすすめです。</p>
+            <p data-sh-wet hidden><b>ウェットスーツで潜ります。</b>器材を借りる方は、レンタルに入っています。</p>
+            <p class="fine"><span data-sh-seasrc>海は、当店の目安。</span>陸は、三浦の平年の気温（気象庁）。真冬の海は12℃くらいまで下がる日もあります。<a href="/sea-conditions/">月ごとの水温を見る</a></p>
+          </section>
+
+          <section class="sh-box sh-box--free" id="bring">
+            <h2><b>持ち物</b> <span>器材がない方は、ぜんぶ借りられます</span></h2>
+            <ul class="sh-items sh-items--6">
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/sp-card.webp" alt="" width="200" height="200" loading="lazy" decoding="async">Cカード</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/sp-log.webp" alt="" width="200" height="200" loading="lazy" decoding="async">ログブック</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/swim.webp" alt="" width="200" height="200" loading="lazy" decoding="async">水着</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/towel.webp" alt="" width="200" height="200" loading="lazy" decoding="async">タオル</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/clothes.webp" alt="" width="200" height="200" loading="lazy" decoding="async">着替え</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/bottle.webp" alt="" width="200" height="200" loading="lazy" decoding="async">昼食と飲み物</span></label></li>
+            </ul>
+            <p class="sh-tip">そろったら、チェックを。</p>
+            <p class="fine">更衣室・シャワー・トイレがあります。女性サイズの器材もあります。集合の時刻と場所は、<span class="nw">日にちが</span>決まったらお伝えします。京急三崎口駅からは、無料で送迎します（要予約）。</p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>3</b></div>
+
+          <section class="sh-box" id="price">
+            <h2><b>おかね</b> <span>講習料の合計（税込）</span></h2>
+            <dl class="sh-yen">
+              <div><dt><span data-log-sumlabel>講習料</span><small data-log-sumname>たとえば、中性浮力</small></dt><dd data-log-sum>¥27,500</dd></div>
+              <div><dt>教材・乗船料・申請料・タンク</dt><dd>込み</dd></div>
+              <div><dt>三崎口駅からの送迎</dt><dd>¥0</dd></div>
+              <div data-log-rentrow hidden><dt>レンタル器材<small data-log-rentnote>フルセット・1日</small></dt><dd data-log-rentsum>＋1日¥5,500</dd></div>
+              <div data-log-somerow hidden><dt>借りる分<small>レギュレーター・BCD 各¥2,750、ウエットスーツ¥1,100、ドライスーツ¥5,500、マスクなど各¥550（1日）</small></dt><dd>お返事で</dd></div>
+              <div class="sum"><dt>ひとり</dt><dd data-sh-one>¥27,500</dd></div>
+              <div class="sum2" data-sh-sum hidden><dt data-sh-n>2人分</dt><dd data-sh-total>人数しだい</dd></div>
+            </dl>
+            <fieldset class="sh-who sh-asks sp-gear"><legend>器材は</legend>
+              <div class="sh-row">
+                  <label class="sh-chip"><input type="radio" name="log-gear" value="own" data-log-gear><span>ぜんぶ自分の</span></label>
+                  <label class="sh-chip"><input type="radio" name="log-gear" value="rent" data-log-gear><span>ぜんぶ借りる</span></label>
+                  <label class="sh-chip"><input type="radio" name="log-gear" value="some" data-log-gear><span>一部だけ借りる</span></label>
+              </div>
+            </fieldset>
+            <p class="fine"><b>別にかかるもの：</b>器材を借りる方は、フルセット1日¥5,500（ドライスーツの季節は、ドライスーツも入っています）。城ヶ島のボートで潜る日は、1日につき＋¥3,500。三崎口駅までの交通費（車の方は駐車場代）。</p>
+          </section>
+
+          <section class="sh-box" id="moshimo">
+            <h2><b>もしも</b> <span>行けなくなったら、海が荒れたら</span></h2>
+            <dl class="sh-if">
+              <div><dt>海が荒れた</dt><dd>こちらから中止にします。<b class="sh-red">キャンセル料なし。</b></dd></div>
+              <div><dt>都合が悪くなった</dt><dd><b class="sh-red">前日17時まで無料。</b>空きがあれば、日にちの変更も無料。</dd></div>
+            </dl>
+            <p class="fine">キャンセル料は、前日17時以降が料金の50%、当日と無連絡が100%です。</p>
+          </section>
         </div>
+
+        <!-- きりとり線から下：空きを聞く紙 -->
+        <section class="sh__slip" id="kiku" aria-labelledby="kiku-title">
+          <p class="sh__cut" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="6.500" r="3"/><circle cx="5.500" cy="17.500" r="3"/><path d="M8 8.300 21 18M8 15.700 21 6"/></svg>きりとり</p>
+          <div class="sh__slip2">
+            <div>
+              <h2 id="kiku-title" data-sh-slip>空きを、聞く。</h2>
+              <p><b>まだ予約ではありません。</b><span class="nw">空きを聞くだけです。</span></p>
+              <fieldset class="sh-who"><legend>何人で</legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="1名" data-sh-people><span>1名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="2名" data-sh-people><span>2名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="3名" data-sh-people><span>3名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="4名" data-sh-people><span>4名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="5名以上" data-sh-people><span>5名〜</span></label>
+                </div>
+              </fieldset>
+              <div class="sh-many" data-sh-many hidden>
+                <p data-sh-sum><b data-sh-n>2人分</b><b class="sh-many__yen" data-sh-total>人数しだい</b><small data-sh-sumnote>講習料の合計</small></p>
+                <p data-sh-five hidden>5名以上でいっしょに受けられるかは、日にちごとに確かめてお返事します。</p>
+              </div>
+              <fieldset class="sh-who sh-asks"><legend>いまのカードは</legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="radio" name="log-card" value="owd" data-log-card><span>オープンウォーター</span></label>
+                  <label class="sh-chip"><input type="radio" name="log-card" value="aow" data-log-card><span>アドバンス</span></label>
+                  <label class="sh-chip"><input type="radio" name="log-card" value="res" data-log-card><span>レスキュー以上</span></label>
+                </div>
+              </fieldset>
+              <p class="sp-needsay" data-log-needsay role="status" hidden></p>
+              <fieldset class="sh-who sh-asks"><legend>伝えたいこと<small>なくても大丈夫</small></legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="checkbox" value="カメラを持っていません。" data-sh-ask><span>カメラがない</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="空気がすぐ減ります。" data-sh-ask><span>空気がすぐ減る</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="しばらく潜っていません。" data-sh-ask><span>ブランクがある</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="メガネをかけています。" data-sh-ask><span>メガネ</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="持病や薬のことで、聞きたいことがあります。" data-sh-ask><span>持病や薬</span></label>
+                  <button class="sh-chip" type="button" data-sh-write aria-expanded="false" aria-controls="sh-notebox"><span>自分で書く</span></button>
+                </div>
+              </fieldset>
+              <p class="sh-note" id="sh-notebox" data-sh-notebox hidden><label for="sh-note" data-sh-notelabel>ひとこと</label><input id="sh-note" type="text" maxlength="200" autocomplete="off" placeholder="例：カメラを持っていません" data-sh-note></p>
+            </div>
+            <div>
+              <p class="sh-letter" data-sh-letter aria-live="polite">こんにちは。スペシャルティ講習の空きを知りたいです。</p>
+              <p class="sh-pre"><span class="nw">LINEのボタンを押すと、<b>この文がコピーされます。</b></span><span class="nw">友だち追加のあと、トークに貼って送るだけ。</span></p>
+              <div class="sh-send">
+                <a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-sh-line><svg aria-hidden="true"><use href="#i-line"/></svg><span class="on-sp">LINEで空きを聞く</span><span class="on-pc">スマホのLINEで聞く</span></a>
+                <a class="sh-btn sh-btn--form" href="/contact/?from=specialty-shiori&amp;category=AOWライセンス#form" data-sh-form><svg aria-hidden="true"><use href="#i-mail"/></svg>フォームで聞く</a>
+              </div>
+              <div class="sh-done" data-sh-done tabindex="-1" role="status" hidden>
+                <p class="sf-stamp" data-sh-stamp>コピーしました</p>
+                <b data-sh-done-head>あとは、LINEに貼るだけ。</b>
+                <p class="sh-copytext" data-sh-copytext hidden></p>
+                <ol class="on-sp"><li>LINEで「追加」を押す</li><li>トークに貼りつけて、送る</li></ol>
+                <div class="sh-qr on-pc"><img src="/image/optimized/line-qr.webp" alt="三浦 海の学校 公式LINEの友だち追加QRコード" width="104" height="104" loading="lazy" decoding="async"><p>スマホのLINEなら、QRで友だち追加をして、日にちと人数を送ってください。パソコンのままなら、フォームが早いです。</p></div>
+                <a class="sh-btn sh-btn--form" href="https://line.me/R/oaMessage/%40438towqp/" data-sh-talk rel="noopener noreferrer">もう友だちの方：トークを開く</a>
+              </div>
+              <ul class="sh-safe">
+                <li>聞くだけなら、お金はかかりません</li>
+                <li><span class="nw">予約が決まったあとも、</span><span class="nw">前日17時までキャンセル無料</span><small><a href="/tokusho/">教材のお渡し後は、実費がかかります</a></small></li>
+                <li>フォームのお返事は、ふつう1営業日以内</li>
+                <li data-expires="2027-01-04">12/28〜1/3はお休み。お返事は1/4からです</li>
+              </ul>
+            </div>
+          </div>
+          <p class="sh-share"><button type="button" data-sh-share data-label="いっしょに行く人に、しおりを送る" hidden>いっしょに行く人に、しおりを送る</button></p>
+        </section>
       </div>
-    </section>
-
-    <section class="facts" aria-label="スペシャルティ講習の要点">
-      <ul class="facts__card" role="list">
-        <li><span class="facts__num">12<em>コース</em></span><span class="facts__txt">三浦の海で<br><b>受けられるスペシャルティ</b></span></li>
-        <li><span class="facts__num"><span class="pre">料金</span>¥27,500<em>〜</em></span><span class="facts__txt">海で潜る講習（税込）<br><b>学科のみのナイトロックス¥23,650</b></span></li>
-        <li><span class="facts__num">OWD<em>から</em></span><span class="facts__txt">多くのコースは<br><b>オープンウォーターから</b></span></li>
-        <li><span class="facts__num">最大4<em>名</em></span><span class="facts__txt">インストラクター1名あたり<br><b>コースディレクターの店</b></span></li>
-      </ul>
-    </section>
-
-    <!-- 冬スキル割の受付状況と対象条件は専用ページで案内。2027/1/1にJSが外す。
-         日程はリクエスト制（決まった開催日は出さない） -->
-    <div class="camp" data-expires="2027-01-01">
-      <a class="camp__in" href="/fuyu-skill/">
-        <span class="camp__flag">冬スキル割</span>
-        <span class="camp__txt"><strong data-fuyu-status>新規受付は12月27日（日）までです</strong>。<br>2026年11月から、ドリフトを除く11コースのうち5つの認定を受けると、<b>6つ目の講習料から最大¥27,500引き</b>（税込・¥27,500のコースは無料・レンタル器材は別）。アドバンス講習は数えません。お支払いは1コースずつです。参加中の方は認定期限もご確認ください。</span>
-        <span class="camp__go">受付状況と対象条件を見る</span>
-      </a>
     </div>
 
-    <nav class="lnav" aria-label="このページの目次" data-depth="40">
-      <div class="lnav__in">
-        <ul class="lnav__list">
-          <li><a href="#choose">目的から選ぶ</a></li>
-          <li><a href="#list">12コースと料金</a></li>
-          <li><a href="#notes">受ける前に</a></li>
-          <li><a href="#rescue">救急法・レスキュー</a></li>
-          <li><a href="#msd">マスター・スクーバ</a></li>
-          <li><a href="#pro">プロコース</a></li>
-          <li><a href="#faq">よくある質問</a></li>
-          <li><a href="#contact">予約・相談</a></li>
-        </ul>
-        <span class="lnav__depth" aria-hidden="true">このページの水深 <b>0.0m</b></span>
-      </div>
-      <i class="lnav__bar" aria-hidden="true"></i>
-    </nav>
-
     <!-- ============================================================
-         CHOOSE — 目的から選ぶ
+         LIST — 12コースの中身と料金
          ============================================================ -->
-    <section id="choose" class="sec" aria-labelledby="choose-title">
+    <section id="list" class="sec sec--tight" aria-labelledby="list-title">
       <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Find yours <small>目的から選ぶ</small></span>
-          <h2 id="choose-title" class="h-title">やりたいことから、<span class="nw">選んでみてください。</span></h2>
-          <p class="h-lead">スペシャルティに決まった順番はありません。いま困っていること、これからやってみたいことに合わせて、ひとつずつ取っていけます。</p>
-        </div>
-        <div class="grid grid--3">
-          <div class="card">
-            <span class="tag">もっと上手に</span>
-            <h3><a href="#ppb">中性浮力</a>・<a href="#navigation">水中ナビゲーション</a></h3>
-            <p>「すぐ空気が減る」「砂を巻き上げてしまう」「どこにいるか分からなくなる」。ダイビングの基本をもう一段上げたい方に。</p>
-          </div>
-          <div class="card">
-            <span class="tag">季節と場所を広げる</span>
-            <h3><a href="#drysuit">ドライスーツ</a>・<a href="#boat">ボート</a>・<a href="#deep">ディープ</a>・<a href="#drift">ドリフト</a></h3>
-            <p>冬も潜りたい、船でしか行けない海へ行きたい、深い根や流れのある海も楽しみたい方に。三浦は10月中旬〜6月中旬がドライスーツの季節です。</p>
-          </div>
-          <div class="card">
-            <span class="tag">生き物と写真</span>
-            <h3><a href="#fish-id">魚の見分け方</a>・<a href="#naturalist">ナチュラリスト</a>・<a href="#photo">デジタルフォト</a>・<a href="#night">ナイト</a></h3>
-            <p>見た生き物の名前を知りたい、写真に残したい、夜の海の生き物を見てみたい方に。</p>
-          </div>
-          <div class="card">
-            <span class="tag">長く、ゆったり</span>
-            <h3><a href="#nitrox">エンリッチド・エア</a></h3>
-            <p>酸素の割合を高めた空気（ナイトロックス）で、同じ深さでも水中にいられる時間に余裕が出ます。</p>
-          </div>
-          <div class="card">
-            <span class="tag">いざというときに</span>
-            <h3><a href="#search-recovery">サーチ＆リカバリー</a>・<a href="#rescue">レスキュー</a></h3>
-            <p>水中で物を探して引き上げる方法、自分と仲間を助ける方法。安全に潜るための力をつけたい方に。</p>
-          </div>
-          <div class="card">
-            <span class="tag">仕事にしたい</span>
-            <h3><a href="#pro">ダイブマスター・インストラクター</a></h3>
-            <p>コースディレクターのいる店なので、プロの最初の一歩からインストラクター開発コースまで、ここで続けて学べます。</p>
-          </div>
-        </div>
-        <p class="sec-foot"><a class="link-arrow" href="/padi/">PADIのコースの順番を図で見る</a></p>
-        <div class="mgs mt-2">
-          <a class="mgs__lead" href="https://miura-diving.com/manga/fuyu-skill/">
-            <img src="/image/manga/fuyu-skill/cover.webp" alt="まんが第24話「冬は、ひとつずつ上手くなる。」の表紙" width="560" height="750" loading="lazy" decoding="async">
-            <span>
-              <span class="mgs__tag">EP.24・全12ページ</span>
-              <b>冬は、ひとつずつ上手くなる。</b>
-              <span class="t">スペシャルティはひとつのテーマを深く学ぶ講習。最初のライセンスから受けられるコース、冬に合うコース、受け方を、まんがで。</span>
-              <span class="go">まんがを読む →</span>
-            </span>
-          </a>
-          <ul class="mgs__list">
-            <li><a href="https://miura-diving.com/manga/aow/"><img src="/image/manga/aow/cover.webp" alt="" width="560" height="750" loading="lazy"><span><b>第3話 「ついて回る側」から抜ける</b><small>アドバンス講習（AOW）</small></span></a></li>
-            <li><a href="https://miura-diving.com/manga/winter-drysuit/"><img src="/image/manga/winter-drysuit/cover.webp" alt="" width="560" height="750" loading="lazy"><span><b>第14話 冬の海は、いちばん青い</b><small>冬のダイビングとドライスーツ</small></span></a></li>
-          </ul>
-        </div>
+        <div class="sec-head"><h2 id="list-title" class="h-title pen-h">12コースの、<span class="nw">中身と料金</span></h2><p class="h-lead">料金は税込で、乗船料・教材・申請料が込みです。城ヶ島のボートで潜る日は1日につき＋¥3,500。レンタル器材は、別に1日¥5,500です。</p></div>
+        <ul class="sp-list sp-list--c" id="catalog" role="list">
+          <li id="ppb"><img src="/image/shiori/sp-hover.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="ppb" data-log-pick aria-label="中性浮力を、受けたい講習に入れる"><span>これに丸</span></label><div><h3>中性浮力（PPB）<small>迷ったらこれ</small></h3><p class="sp-y"><b>¥27,500</b>税込</p><p>ウエイトの量を見直し、呼吸で浮き沈みを細かく整える練習。止まりたい深さで止まれるようになり、空気が長もちし、砂も巻き上げにくくなります。</p><p class="sp-meta"><span>海で2本</span> <span>10歳から</span> <span>オープンウォーターから</span> <span>1日で受けられます</span></p></div></li>
+          <li id="drysuit"><img src="/image/shiori/dry.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="drysuit" data-log-pick aria-label="ドライスーツを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>ドライスーツ<small>冬も潜るなら</small></h3><p class="sp-y"><b>¥27,500</b>税込</p><p>体をぬらさない、中に空気の層をもつスーツのしくみと、空気の入れ方・抜き方、浮力の管理、困ったときの対処を学びます。三浦では10月中旬〜6月中旬はドライスーツで潜っています。お持ちでない方は、レンタル（1日¥5,500）で受講できます。</p><p class="sp-meta"><span>限定水域で1回、海で2本</span> <span>10歳から</span> <span>オープンウォーターから</span> <span>1日で受けられます</span></p></div></li>
+          <li id="boat"><img src="/image/shiori/sp-boat.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="boat" data-log-pick aria-label="ボートを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>ボートダイバー<small>行ける海が広がる</small></h3><p class="sp-y"><b>¥36,300</b>税込</p><p>船の上での器材の置き方と動き方、エントリーとエキジット、船上のルール。宮川湾や城ヶ島のボートポイントへ、落ち着いて行けるようになります。</p><p class="sp-meta"><span>海で2本</span> <span>10歳から</span> <span>オープンウォーターから</span></p></div></li>
+          <li id="deep"><img src="/image/shiori/sp-deep.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="deep" data-log-pick aria-label="ディープを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>ディープダイバー<small>深い海へ</small></h3><p class="sp-y"><b>¥55,000</b>税込</p><p>18mより深い場所を潜るための計画、空気の管理、深さで起きる体の変化と安全な浮上。認定後は、最大40mまで潜れるようになります。ボートで潜ります。</p><p class="sp-meta"><span>海で4本</span> <span>15歳から</span> <span>アドバンス（またはアドベンチャー・ダイバー）以上</span></p></div></li>
+          <li id="navigation"><img src="/image/shiori/sp-compass.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="navigation" data-log-pick aria-label="水中ナビゲーションを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>水中ナビゲーション<small>自分で戻れる</small></h3><p class="sp-y"><b>¥36,300</b>税込</p><p>コンパスの使い方、キックの回数で距離をはかる方法、地形を目印にして進む方法。ガイドに頼らず、自分で方向を決めて戻ってこられるようになります。</p><p class="sp-meta"><span>海で3本</span> <span>10歳から</span> <span>オープンウォーターから</span></p></div></li>
+          <li id="night"><img src="/image/shiori/sp-light.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="night" data-log-pick aria-label="ナイトを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>ナイトダイバー<small>夜の海へ</small></h3><p class="sp-y"><b>¥44,000</b>税込</p><p>ライトの使い方と合図、暗い海での潜降・浮上、はぐれないための決めごと。夜にだけ動き出す生き物を探しに行けるようになります。日が沈んでから入り、20時ごろまでです。</p><p class="sp-meta"><span>海で3本</span> <span>12歳から</span> <span>オープンウォーターから</span></p></div></li>
+          <li id="fish-id"><img src="/image/shiori/sp-fish.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="fish-id" data-log-pick aria-label="魚の見分け方を、受けたい講習に入れる"><span>これに丸</span></label><div><h3>魚の見分け方<small>生き物の名前</small></h3><p class="sp-y"><b>¥27,500</b>税込</p><p>体の形やひれ、模様から魚のグループを見分けるコツと、図鑑の引き方。ログ付けがぐっと楽しくなります。</p><p class="sp-meta"><span>海で2本</span> <span>10歳から</span> <span>オープンウォーターから</span> <span>1日で受けられます</span></p></div></li>
+          <li id="naturalist"><img src="/image/shiori/sp-nature.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="naturalist" data-log-pick aria-label="水中ナチュラリストを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>水中ナチュラリスト<small>生き物と海</small></h3><p class="sp-y"><b>¥27,500</b>税込</p><p>海の生き物どうしのつながりと、生き物に触れずに観察するコツ。三浦の海を、生き物の暮らしから見られるようになります。</p><p class="sp-meta"><span>海で2本</span> <span>10歳から</span> <span>オープンウォーターから</span> <span>1日で受けられます</span></p></div></li>
+          <li id="photo"><img src="/image/shiori/sp-camera.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="photo" data-log-pick aria-label="デジタルフォトを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>デジタルフォト<small>写真に残す</small></h3><p class="sp-y"><b>¥33,000</b>税込</p><p>水中での光と色、カメラの設定、生き物に近づいて撮るコツ。カメラの用意は、ご予約のときにご相談ください。</p><p class="sp-meta"><span>海で2本</span> <span>10歳から</span> <span>オープンウォーターから・カメラはご相談</span> <span>1日で受けられます</span></p></div></li>
+          <li id="search-recovery"><img src="/image/shiori/sp-search.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="search-recovery" data-log-pick aria-label="サーチ＆リカバリーを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>サーチ＆リカバリー<small>落とし物を探す</small></h3><p class="sp-y"><b>¥44,000</b>税込</p><p>決まった形で水中を探す方法と、見つけた物を安全に引き上げるコツ。チームで動く計画の立て方も身につきます。</p><p class="sp-meta"><span>海で4本</span> <span>12歳から</span> <span>アドバンス、またはオープンウォーター＋水中ナビの認定</span></p></div></li>
+          <li id="drift"><img src="/image/shiori/sp-drift.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="drift" data-log-pick aria-label="ドリフトを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>ドリフトダイバー<small>流れに乗る</small></h3><p class="sp-y"><b>¥36,300</b>税込</p><p>流れのある海で、流れに乗って潜るための計画と合図、浮上のしかた、ボートとの連携を学びます。</p><p class="sp-meta"><span>年齢と本数は、お返事で</span></p></div></li>
+          <li id="nitrox"><img src="/image/shiori/sp-tank.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="nitrox" data-log-pick aria-label="エンリッチド・エアを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>エンリッチド・エア（ナイトロックス）<small>時間に余裕を</small></h3><p class="sp-y"><b>¥23,650</b>学科のみ・税込</p><p>酸素の割合を高めた空気（ナイトロックス）のしくみ、タンクの中身の確かめ方、潜れる深さの決め方。海で2本潜る形は¥45,100です。取ったあとは、城ヶ島のビーチ・ボートで、ふつうのダイビング料金＋1本¥1,500でエンリッチド・エアのタンクを使えます。</p><p class="sp-meta"><span>学科のみ（海で潜らない形）</span> <span>12歳から</span> <span>オープンウォーターから</span></p></div></li>
+        </ul>
+        <p class="sp-fuyu" data-expires="2027-10-01"><b>冬スキル割：</b><span data-fuyu-status>新規受付は12月27日（日）までです</span>。<span data-expires="2026-12-28">2026年11月からここで受けた、ドリフトを除く11コースのうち5つの認定で、6つ目の講習料から最大¥27,500引き（税込・¥27,500のコースは無料・レンタル器材は別）。アドバンス講習は数えません。</span><a href="/fuyu-skill/">参加中の方の期限と、くわしい条件</a></p>
+        <p class="note mt-1">1日に潜るのは3本までです（PADIの決まり）。夜も潜った日のようすは、ブログの<a href="/blog/jogashima-drysuit-night-specialty-2026-11-06/">城ヶ島でドライスーツ講習、夜はナイトダイビング</a>に。</p>
       </div>
     </section>
 
-    <!-- ============================================================
-         LIST — 12コースと料金
-         ============================================================ -->
-    <section id="list" class="sec sec--soft" aria-labelledby="list-title">
+    <section id="notes" class="sec sec--tight" aria-labelledby="notes-title">
       <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">12 Specialties <small>コースと料金</small></span>
-          <h2 id="list-title" class="h-title">三浦で受けられる、<span class="nw">12のスペシャルティ。</span></h2>
-          <p class="h-lead">料金はすべて税込の講習料で、乗船料・教材・申請料が込みです。城ヶ島のボートで潜る日は、1日につき¥3,500高くなります。日数とダイブ数はコースごとに違います。レンタル器材が必要な方は、別に1日¥5,500かかります。</p>
-          <p class="note mt-1" data-expires="2027-01-01">ドリフトを除く11コースが対象です。<a href="/fuyu-skill/">冬スキル割の受付状況と対象条件</a>をご確認ください。</p>
-        </div>
-
-        <div class="grid grid--2">
-          <div class="card" id="ppb">
-            <span class="tag">迷ったらこれ</span>
-            <h3>中性浮力（PPB）</h3>
-            <p class="price">¥27,500<small>税込</small></p>
-            <p>ウエイトの量を見直し、呼吸で浮き沈みを細かく整える練習。止まりたい深さで止まれるようになり、空気が長もちし、砂も巻き上げにくくなります。</p>
-          </div>
-          <div class="card" id="drysuit">
-            <span class="tag">冬も潜るなら</span>
-            <h3>ドライスーツ</h3>
-            <p class="price">¥27,500<small>税込</small></p>
-            <p>体をぬらさない、中に空気の層をもつスーツの仕組みと、空気の入れ方・抜き方、浮力の管理、困ったときの対処を学びます。三浦では10月中旬〜6月中旬はドライスーツで潜っています。ドライスーツをお持ちでない方は、レンタル（1日¥5,500）で受講できます。</p>
-          </div>
-          <div class="card" id="boat">
-            <span class="tag">行ける海が広がる</span>
-            <h3>ボートダイバー</h3>
-            <p class="price">¥36,300<small>税込</small></p>
-            <p>船の上での器材の置き方と動き方、エントリーとエキジット、船上のルール。宮川湾や城ヶ島のボートポイントへ、落ち着いて行けるようになります。</p>
-          </div>
-          <div class="card" id="deep">
-            <span class="tag">深い海へ</span>
-            <h3>ディープダイバー</h3>
-            <p class="price">¥55,000<small>税込</small></p>
-            <p>18mより深い場所を潜るための計画、空気の管理、深さで起きる体の変化と安全な浮上。PADIのディープダイバーの認定後は、最大40mまで潜れるようになります。受講は15歳以上で、アドバンス（またはアドベンチャー・ダイバー）以上の方が対象です。</p>
-          </div>
-          <div class="card" id="navigation">
-            <span class="tag">自分で戻れる</span>
-            <h3>水中ナビゲーション</h3>
-            <p class="price">¥36,300<small>税込</small></p>
-            <p>コンパスの使い方、キックの回数で距離をはかる方法、地形を手がかりに進む方法。ガイドに頼らず、自分で方向を決めて戻ってこられるようになります。</p>
-          </div>
-          <div class="card" id="night">
-            <span class="tag">夜の海へ</span>
-            <h3>ナイトダイバー</h3>
-            <p class="price">¥44,000<small>税込</small></p>
-            <p>ライトの使い方と合図、暗い海での潜降・浮上、はぐれないための決めごと。夜にだけ動き出す生き物を探しに行けるようになります。</p>
-          </div>
-          <div class="card" id="fish-id">
-            <span class="tag">生き物の名前</span>
-            <h3>魚の見分け方</h3>
-            <p class="price">¥27,500<small>税込</small></p>
-            <p>体の形やひれ、模様から魚のグループを見分けるコツと、図鑑の引き方。ログ付けがぐっと楽しくなります。</p>
-          </div>
-          <div class="card" id="naturalist">
-            <span class="tag">生き物と海</span>
-            <h3>水中ナチュラリスト</h3>
-            <p class="price">¥27,500<small>税込</small></p>
-            <p>海の生き物どうしのつながりと、生き物に触れずに観察するコツ。三浦の海を、生き物の暮らしから見られるようになります。</p>
-          </div>
-          <div class="card" id="photo">
-            <span class="tag">写真に残す</span>
-            <h3>デジタルフォト</h3>
-            <p class="price">¥33,000<small>税込</small></p>
-            <p>水中での光と色、カメラの設定、生き物に近づいて撮るコツ。水中カメラの用意については、ご予約のときにご相談ください。</p>
-          </div>
-          <div class="card" id="search-recovery">
-            <span class="tag">落とし物を探す</span>
-            <h3>サーチ＆リカバリー</h3>
-            <p class="price">¥44,000<small>税込</small></p>
-            <p>決まった形で水中を探す方法と、見つけた物を安全に引き上げる方法。チームで動く計画の立て方も身につきます。</p>
-          </div>
-          <div class="card" id="drift">
-            <span class="tag">流れに乗る</span>
-            <h3>ドリフトダイバー</h3>
-            <p class="price">¥36,300<small>税込</small></p>
-            <p>流れのある海で、流れに乗って潜るための計画と合図、浮上のしかた、ボートとの連携を学びます。</p>
-          </div>
-          <div class="card" id="nitrox">
-            <span class="tag">時間に余裕を</span>
-            <h3>エンリッチド・エア（ナイトロックス）</h3>
-            <p class="price">¥23,650<small>学科のみ・税込</small></p>
-            <p>酸素の割合を高めた空気の仕組み、タンクの中身の確かめ方、潜れる深さの決め方。海洋2ダイブ付きは¥45,100です。取ったあとは、城ヶ島のビーチ・ボートで、通常のダイビング料金＋1本¥1,500でエンリッチド・エアのタンクを使えます。</p>
-          </div>
-        </div>
-
-        <div class="next-step">
-          <p>受けたいコースと、お持ちのカードを教えてください。日程と合計をお返事します。</p>
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-ask="step" data-line-msg="スペシャルティ講習の日程を相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>受けたいコースを相談する</a>
-          <a class="link-arrow" href="/contact/?from=specialty-mid&amp;category=AOWライセンス#form">フォームで相談する</a>
-        </div>
-
-        <p class="note mt-1">ドライスーツとナイトを同じ日に受けた講習の様子は、ブログの<a href="/blog/jogashima-drysuit-night-specialty-2026-11-06/">城ヶ島でドライスーツ講習、夜はナイトダイビング</a>に書いています。</p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         NOTES — 受ける前に
-         ============================================================ -->
-    <section id="notes" class="sec" aria-labelledby="notes-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Before you book <small>受ける前に</small></span>
-          <h2 id="notes-title" class="h-title">申し込む前に、<span class="nw">知っておきたいこと。</span></h2>
-        </div>
-        <ul class="checks">
-          <li><b>多くのコースはオープンウォーターから受けられます</b>。ディープなど、一部のコースには年齢や認定の条件があります。お持ちのカードを教えていただければ、受けられるコースをご案内します。</li>
-          <li><b>アドバンスの1本が、1本目に数えられることも</b>。<a href="/advanced/">アドバンス講習</a>で潜ったアドベンチャー・ダイブは、同じテーマのスペシャルティの1本目として数えられる場合があります（コースによります）。</li>
-          <li><b>レンタル器材は別料金</b>。フルセット1日¥5,500。講習料には、乗船料・教材・申請料が込みです（城ヶ島のボートで潜る日は1日につき＋¥3,500）。単品のレンタルもあります（レギュレーター¥2,750・BCD¥2,750・ウエットスーツ¥1,100・マスクなど各¥550）。</li>
-          <li><b>日程と本数はコースによって違います</b>。ほかのダイビングやコースと同じ日に組み合わせられることもあります。LINEでご相談ください。</li>
-          <li><b>健康状態の確認</b>。受講前に健康状態の質問票に答えていただきます（「はい」がつく項目がある場合は、医師の同意が必要です）。</li>
-        </ul>
+        <div class="sec-head"><h2 id="notes-title" class="h-title pen-h">申し込む前に、<span class="nw">知っておきたいこと。</span></h2></div>
+        <dl class="rn">
+          <div><dt>オープンウォーターしか持っていません。</dt><dd><b>多くのコースは、そのまま受けられます。</b>先にカードが要るのは、ディープ（アドバンスなど・15歳から）とサーチ＆リカバリーです。ドリフトの条件は、お返事でお伝えします。</dd></div>
+          <div><dt>何日かかりますか？</dt><dd><b>ドライ・中性浮力・魚・ナチュラリスト・フォトは、1日で。</b>1日に潜るのは3本までなので、海で4本潜るコースは日を分けます。ほかのコースも、日にちの組み方をお返事でお伝えします。</dd></div>
+          <div><dt>アドバンスで、同じテーマを潜りました。</dt><dd><b>1本目に、数えられることがあります。</b><a href="/advanced/">アドバンス講習</a>の1本を、同じテーマの1本目に数えられるコースがあります。カードといっしょに教えてください。</dd></div>
+          <div><dt>器材を、一部だけ持っています。</dt><dd><b>足りない物だけ、借りられます。</b>1日でレギュレーター¥2,750・BCD¥2,750・ウエットスーツ¥1,100・ドライスーツ¥5,500・マスクなど各¥550。ドライスーツも入ったフルセットが¥5,500です。</dd></div>
+          <div><dt>冬でも受けられますか？</dt><dd><b>三浦の冬は、透明度が上がる季節です。</b>10月中旬〜6月中旬は、ドライスーツで潜ります。<a href="/winter-diving/">秋冬の海のようす</a></dd></div>
+          <div><dt>子どもと受けたいです。</dt><dd><b>10歳から7コース、12歳から3コース。</b>深さは10〜11歳が12m、12〜14歳が21mまで。10〜11歳の方は1日2名までです。18歳未満の方は、保護者の同意が要ります。</dd></div>
+          <div><dt>体のことで、心配があります。</dt><dd><b>日にちを決める前に、ひとことください。</b>健康の質問票で「はい」がつく項目がある方は、医師の同意をいただいてからになります。</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -264,44 +293,34 @@ META-->
          ============================================================ -->
     <section id="rescue" class="sec sec--soft" aria-labelledby="rescue-title">
       <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Safety <small>安全を学ぶ</small></span>
-          <h2 id="rescue-title" class="h-title">自分と仲間を、<span class="nw">守れるダイバーに。</span></h2>
-        </div>
-        <div class="grid grid--2">
-          <div class="card">
-            <span class="tag">ダイバーでなくても</span>
-            <h3>EFR（救急法）<small>1日</small></h3>
-            <p class="price">¥22,000<small>税込</small></p>
-            <p>CPR・AEDなど、一次・二次救命処置を学ぶ救急法のコース。日常でも役立ちます。教材一式・実習費・申請料込み。</p>
-          </div>
-          <div class="card">
-            <span class="tag">プロの手前の大切な一歩</span>
-            <h3>レスキュー・ダイバー<small>最短2日・受講の条件：アドバンスとEFRの修了</small></h3>
-            <p class="price">¥64,800<small>税込</small></p>
-            <p>水中や水面で困っているダイバーに気づき、助けるための知識とスキル。eラーニング・実技・海洋実習・申請料込み。レンタル器材とポケットマスク（¥4,000）は別です。</p>
-          </div>
-        </div>
+        <div class="sec-head"><h2 id="rescue-title" class="h-title pen-h">自分と仲間を、<span class="nw">守れるダイバーに。</span><span class="sp-sub nw">EFRとレスキュー</span></h2></div>
+        <ul class="sp-list sp-list--c" role="list">
+          <li id="efr"><img src="/image/shiori/sp-heart.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="efr" data-log-pick data-id="efr" data-name="EFR（救急法）" data-icon="sp-heart" data-fee="22000" data-dives="" data-age="" data-cond="ダイバーでなくても受けられます" data-say="CPRやAED。ふだんの暮らしでも役に立ちます。" data-day="1日で受けられます" data-norent="1" aria-label="EFR（救急法）を、受けたい講習に入れる"><span>これに丸</span></label><div><h3>EFR（救急法）<small>ダイバーでなくても</small></h3><p class="sp-y"><b>¥22,000</b>税込</p><p>CPR・AEDなど、一次・二次救命処置を学ぶ1日のコース。ふだんの暮らしでも役立ちます。教材一式・実習費・申請料込みです。</p><p class="sp-meta"><span>1日</span></p></div></li>
+          <li id="rescue-diver"><img src="/image/shiori/sp-ring.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="rescue-diver" data-log-pick data-id="rescue-diver" data-name="レスキュー・ダイバー" data-icon="sp-ring" data-fee="64800" data-dives="最短2日" data-age="" data-cond="アドバンスとEFR（救急法）を終えた方" data-say="困っているダイバーに気づいて、助ける。" data-need="先に、アドバンスとEFR（救急法）が要ります。" aria-label="レスキュー・ダイバーを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>レスキュー・ダイバー<small>助ける側へ</small></h3><p class="sp-y"><b>¥64,800</b>税込</p><p>水中や水面で困っているダイバーに気づき、助けるための知識とスキル。eラーニング・実技・海洋実習・申請料込み。レンタル器材とポケットマスク（¥4,000）は別です。</p><p class="sp-meta"><span>最短2日</span> <span>アドバンスとEFRを終えた方</span></p></div></li>
+        </ul>
       </div>
     </section>
 
     <!-- ============================================================
-         MSD — マスター・スクーバ・ダイバー
+         MSD — はんこの台紙
          ============================================================ -->
     <section id="msd" class="sec" aria-labelledby="msd-title">
       <div class="h-wrap">
-        <div class="split">
-          <figure class="split__media">
-            <img src="/image/sub/fish-red-960.webp" alt="赤い海藻の根のまわりを群れて泳ぐ、赤い小魚たち" width="960" height="720" loading="lazy" decoding="async">
-          </figure>
-          <div class="split__body">
-            <span class="h-label">Master Scuba Diver <small>ひとつの到達点</small></span>
-            <h2 id="msd-title" class="h-title">マスター・スクーバ・<span class="nw">ダイバーを目指す。</span></h2>
-            <p>PADIでは、アドバンスとレスキュー・ダイバーを取り、PADIのスペシャルティを5つ取って、50本以上の経験を積んだ15歳以上のダイバーに「マスター・スクーバ・ダイバー」の認定があります（12〜14歳はジュニア）。プロにならないダイバーにとっての、ひとつの到達点です。</p>
-            <p>一度にそろえる必要はありません。ファンダイビングで本数を重ねながら、興味のあるスペシャルティをひとつずつ。どこまで進んでいるか分からない方は、お持ちのカードを見せていただければ一緒に整理します。</p>
-            <div class="sec-foot">
-              <a class="link-arrow" href="/fun-diving/">ファンダイビングで本数を重ねる</a>
-            </div>
+        <div class="tch tch--rev">
+          <figure><img class="ph-main" src="/image/sub/fish-red-960.webp" alt="赤い海藻の根のまわりを群れて泳ぐ、赤い小魚たち" width="960" height="720" loading="lazy" decoding="async"></figure>
+          <div>
+            <h2 id="msd-title" class="h-title pen-h">いま、どこまで？<span class="sp-sub nw">マスター・スクーバ・ダイバーへの4つ</span></h2>
+            <ul class="sp-stamps" role="list">
+              <li><label class="sp-stamp"><input type="checkbox" data-log-stamp data-name="アドバンス"><span><img src="/image/shiori/sp-compass.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>アドバンス</b><small>¥59,800〜</small></span></label></li>
+              <li><label class="sp-stamp"><input type="checkbox" data-log-stamp data-name="レスキュー"><span><img src="/image/shiori/sp-ring.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>レスキュー</b><small>救急法と¥86,800</small></span></label></li>
+              <li><label class="sp-stamp"><input type="checkbox" data-log-stamp data-name="SPを5つ"><span><img src="/image/shiori/sp-hover.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>SPを5つ</b><small>5つで¥133,650〜</small></span></label></li>
+              <li><label class="sp-stamp"><input type="checkbox" data-log-stamp data-name="50本"><span><img src="/image/shiori/sp-log.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>50本</b><small>経験の本数</small></span></label></li>
+            </ul>
+            <p class="sh-made sp-say" data-log-stampsay role="status">持っている物に、はんこを。</p>
+            <p class="sp-ask"><a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-ask="off" data-log-stampask data-line-msg="マスター・スクーバ・ダイバーをめざしています。あと何が要るか、教えてください。"><svg aria-hidden="true"><use href="#i-line"/></svg>あと何が要るか、LINEで聞く</a></p>
+            <p>4つがそろって15歳以上の方に、PADIの<b>マスター・スクーバ・ダイバー</b>の認定があります（12〜14歳はジュニア）。プロにならないダイバーの、ひとつの到達点です。一度にそろえなくて大丈夫。分からない方は、カードを見せていただければ、いっしょに整理します。</p>
+            <p class="note">金額は講習料（税込）です。レンタル器材・レスキューのポケットマスク（¥4,000）・マスターのカードの申請料は入っていません。</p>
+            <ul class="linkrow mt-1"><li><a href="/fun-diving/">ファンダイビングで本数を重ねる</a></li><li><a href="/advanced/">アドバンスの5本を組む</a></li><li><a href="/padi/">コースの順番を図で見る</a></li></ul>
           </div>
         </div>
       </div>
@@ -312,11 +331,8 @@ META-->
          ============================================================ -->
     <section id="pro" class="sec sec--soft" aria-labelledby="pro-title">
       <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Professional <small>プロコース</small></span>
-          <h2 id="pro-title" class="h-title">ダイビングを、<span class="nw">仕事にしたくなったら。</span></h2>
-          <p class="h-lead">代表はインストラクターを育てることができるPADIコースディレクター。プロの第一歩から、インストラクター開発コースまでここで学べます。</p>
-        </div>
+        <div class="sec-head"><h2 id="pro-title" class="h-title pen-h">ダイビングを、<span class="nw">仕事にしたくなったら。</span><span class="sp-sub nw">ダイブマスターから、プロコース</span></h2>
+          <p class="h-lead">プロの第一歩のダイブマスターから、インストラクター開発コースまで、ここで続けて学べます。</p></div>
         <div class="tbl-wrap">
           <table class="tbl tbl--compact tbl--stack">
             <caption>プロフェッショナル・コースの料金（税込）</caption>
@@ -331,9 +347,40 @@ META-->
             </tbody>
           </table>
         </div>
-        <p class="note mt-1">※ プロコースはご自身の器材が必要です。経験や目標に合わせて進め方をご相談ください。そろえ方は、<a href="/gear/">ダイビング器材のご案内</a>で相談できます。</p>
-        <div class="sec-foot">
-          <a class="link-arrow" href="/instructor/">教える人（PADIコースディレクター 吉田哲司）</a>
+        <p class="note mt-1">プロコースは、ご自身の器材が必要です。経験や目標に合わせて、進め方をご相談ください。そろえ方は<a href="/gear/">ダイビング器材のご案内</a>へ。</p>
+      </div>
+    </section>
+
+    <section id="teacher" class="sec" aria-labelledby="teacher-title">
+      <div class="h-wrap">
+        <div class="tch">
+          <figure><img class="ph-main" src="/image/optimized/instructor.webp" alt="カメラを手に水中を泳ぐ、代表の吉田 哲司" width="800" height="800" loading="lazy" decoding="async"></figure>
+          <div>
+            <h2 id="teacher-title" class="h-title pen-h">教えるのは、先生の先生。</h2>
+            <p class="mt-1">代表の吉田 哲司は、インストラクターを育てる資格を持つ<b>PADIコースディレクター</b>です。1997年にオーストラリアでプロの資格を取り、三浦の海は約14年。初心者の講習から、プロの養成まで続けてきました。</p>
+            <p class="mt-1"><a class="link-arrow" href="/instructor/">先生のことを、もう少し</a></p>
+          </div>
+        </div>
+        <h2 class="sr-only">受けた方の声</h2>
+        <div class="vs vs--1">
+          <figure><blockquote><p>10年ぶりのダイビングでしたが、丁寧なブリーフィングで安心して潜れました。三浦の海は想像以上にきれいで、また来たいです！</p></blockquote><figcaption>T.Hさん（40代男性）ファンダイビング</figcaption></figure>
+        </div>
+        <p class="sec-foot"><a class="sh-btn sh-btn--form sh-btn--up" href="#erabu">やりたいことから、えらぶ</a></p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         まんが
+         ============================================================ -->
+    <section class="sec sec--soft sec--tight" aria-labelledby="manga-title">
+      <div class="h-wrap">
+        <div class="two-ep">
+          <a href="https://miura-diving.com/manga/fuyu-skill/"><img src="/image/manga/fuyu-skill/cover.webp" alt="まんが第24話「冬は、ひとつずつ上手くなる。」の表紙" width="560" height="750" loading="lazy" decoding="async"><b><span class="nw">冬は、ひとつずつ</span><span class="nw">上手くなる。</span></b><span>第24話・3分</span></a>
+          <div>
+            <h2 id="manga-title" class="h-title pen-h">まんがで読む、<span class="nw">スペシャルティ</span></h2>
+            <p>ひとつのテーマを、深く学ぶ講習です。最初のライセンスから受けられるコースと、冬に合うコースを、案内役のクララが紹介します。</p>
+            <ul class="linkrow mt-1"><li><a href="https://miura-diving.com/manga/winter-drysuit/">第14話 冬の海は、いちばん青い</a></li><li><a href="https://miura-diving.com/manga/aow/">第3話 「ついて回る側」から抜ける</a></li><li><a href="/license/">はじめてのライセンス</a></li></ul>
+          </div>
         </div>
       </div>
     </section>
@@ -343,18 +390,11 @@ META-->
          ============================================================ -->
     <section id="faq" class="sec" aria-labelledby="faq-title">
       <div class="h-wrap">
-        <div class="sec-head h-center">
-          <span class="h-label">FAQ <small>よくある質問</small></span>
-          <h2 id="faq-title" class="h-title">スペシャルティ講習の、<span class="nw">よくある質問</span></h2>
-        </div>
+        <div class="sec-head h-center"><h2 id="faq-title" class="h-title pen-h">スペシャルティ講習の、<span class="nw">よくある質問</span></h2></div>
         <div class="faq-list">
           <details class="faq-item">
             <summary>スペシャルティは、どのコースから受ければいいですか？</summary>
             <div class="faq-answer">迷ったら中性浮力（PPB）がおすすめです。空気が長もちし、写真も撮りやすくなり、どの海でも役立ちます。冬も潜りたい方はドライスーツ、船で行く海が不安な方はボートが向いています。やりたいことや困っていることをLINEで教えていただければ、合うコースを提案します。</div>
-          </details>
-          <details class="faq-item">
-            <summary>オープンウォーターしか持っていませんが、受けられますか？</summary>
-            <div class="faq-answer">多くのコースは、オープンウォーターから受けられます。ディープなど一部のコースには年齢や認定の条件があり、たとえばディープは15歳以上で、アドバンス（またはアドベンチャー・ダイバー）以上の方が対象です。お持ちのカードを教えていただければ、受けられるコースをご案内します。</div>
           </details>
           <details class="faq-item">
             <summary>アドバンスとスペシャルティは、どう違いますか？</summary>
@@ -372,6 +412,8 @@ META-->
             <summary>エンリッチド・エアは、学科だけでも取れますか？</summary>
             <div class="faq-answer">取れます。学科のみは¥23,650、海洋2ダイブ付きは¥45,100（税込）です。取ったあとは、城ヶ島のビーチ・ボートダイビングで、通常のダイビング料金＋1本¥1,500でエンリッチド・エアのタンクを使えます。</div>
           </details>
+          <details class="fold faq-more"><summary>ほかの質問も見る（5）</summary>
+          <div class="fold__body">
           <details class="faq-item">
             <summary>自分の器材は必要ですか？</summary>
             <div class="faq-answer">スペシャルティはレンタル器材で受けられます（フルセット1日¥5,500）。ダイブマスターなどのプロコースは、ご自身の器材が必要です。</div>
@@ -381,9 +423,18 @@ META-->
             <div class="faq-answer">PADIでは、アドバンスとレスキュー・ダイバーの認定、PADIのスペシャルティ5つの認定、50本以上の経験があり、15歳以上であることが条件です（12〜14歳はジュニア・マスター・スクーバ・ダイバー）。どこまで進んでいるか分からない方は、お持ちのカードをLINEで見せていただければ一緒に整理します。</div>
           </details>
           <details class="faq-item">
-            <summary>キャンセル料はかかりますか？</summary>
-            <div class="faq-answer">開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。悪天候・海況不良で当方が開催を中止した場合、キャンセル料はいただきません。日程変更は空きがあれば無料で承ります。</div>
+            <summary>支払いは、いつ、どうやってしますか？</summary>
+            <div class="faq-answer">クレジットカード、銀行振込、当日の現金から選べます。カードは、お支払い用のページをメールかLINEでご案内します（ご予約のときか、当日）。銀行振込は、予約が決まってから3営業日以内です（振込手数料はご負担をお願いします）。空きを聞く段階では、お金はかかりません。</div>
           </details>
+          <details class="faq-item">
+            <summary>キャンセル料はかかりますか？</summary>
+            <div class="faq-answer">開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。天気や海が荒れて、こちらから中止にしたときは、キャンセル料はいただきません。日にちの変更は、空きがあれば無料です。</div>
+          </details>
+          <details class="faq-item">
+            <summary>オープンウォーターしか持っていませんが、受けられますか？</summary>
+            <div class="faq-answer">多くのコースは、オープンウォーターから受けられます。ディープなど一部のコースには年齢や認定の条件があり、たとえばディープは15歳以上で、アドバンス（またはアドベンチャー・ダイバー）以上の方が対象です。お持ちのカードを教えていただければ、受けられるコースをご案内します。</div>
+          </details>
+          </div></details>
         </div>
       </div>
     </section>

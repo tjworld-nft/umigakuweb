@@ -218,6 +218,8 @@ def ask(m):
     # 帯の2つの固定の文は、META の ask.lineNote / ask.cancel で、ページごとに上書きできる（HTML可。省略すれば下の既定の文）
     line_note = a.get('lineNote', '友だち追加して、ひと言送るだけ。<br>「空いている日を知りたい」などでOKです。')
     cancel = a.get('cancel', 'キャンセルは前日17時まで無料')
+    # META の ask.art … 相談の帯のいちばん上に置く線画（image/shiori/ の名前。しおりの4ページだけ）
+    art = f'<img class="ask-art" src="/image/shiori/{a["art"]}.webp" alt="" width="720" height="642" loading="lazy" decoding="async">\n        ' if a.get('art') else ''
     holiday = ''
     if datetime.date.today().isoformat() < HOLIDAY['until']:
         holiday = f'''        <p class="ask-info" data-expires="{HOLIDAY['until']}"><span><svg aria-hidden="true"><use href="#i-cal"/></svg>{HOLIDAY['text']}</span></p>
@@ -228,7 +230,7 @@ def ask(m):
          ============================================================ -->
     <section id="contact" class="ask" aria-labelledby="ask-title">
       <div class="h-wrap">
-        <span class="h-label">Contact <small>予約・相談</small></span>
+        {art}<span class="h-label">Contact <small>予約・相談</small></span>
         <h2 id="ask-title">{title}</h2>
         <p class="h-lead">{lead}</p>
 
@@ -362,11 +364,24 @@ def faq_from(body):
     return items
 
 
+def busy_days():
+    """予約が入っている日（busy-days.txt）。日付の形でない行があれば止める＝お客様の名前などを、まちがって出さないため"""
+    days = []
+    for line in open(os.path.join(os.path.dirname(PAGES), 'busy-days.txt'), encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', line):
+            raise SystemExit('busy-days.txt に、日付でない行があります')
+        days.append(line)
+    return ' '.join(sorted(set(days)))
+
+
 def build(name):
     src = open(os.path.join(PAGES, name + '.html'), encoding='utf-8').read()
     mm = re.match(r'\s*<!--META\s*(\{.*?\})\s*META-->\s*', src, flags=re.S)
     m = json.loads(mm.group(1))
-    body = src[mm.end():]
+    body = src[mm.end():].replace('@@BUSY@@', busy_days())
     url = BASE + '/' + m['path']
     graph = []
     crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'ホーム', 'item': BASE + '/'}]

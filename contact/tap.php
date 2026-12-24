@@ -25,7 +25,7 @@ function tap_done($code = 204) {
 }
 
 // 決めた種類だけ。足すときは js 側と .agents/seo/tools/tap_report.py の説明もそろえる。
-const TAP_KINDS = ['line', 'tel', 'appstore', 'form_open', 'form_sent', 'ask_open', 'ask_line', 'ask_form'];
+const TAP_KINDS = ['line', 'tel', 'appstore', 'form_open', 'form_sent', 'ask_open', 'ask_line', 'ask_form', 'shiori', 'shiori_share', 'shiori_card'];
 const TAP_MAX_BYTES = 5242880; // 1か月 5MB まで
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') tap_done(405);

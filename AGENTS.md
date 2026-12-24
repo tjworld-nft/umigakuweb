@@ -399,20 +399,63 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
 - 🔴 動きの確認に Browser pane は使えない（裏扱いで描画が進まない）。iOSシミュレータの Safari は `localhost` だと読み込みが止まる → `http://127.0.0.1:ポート` を `xcrun simctl openurl` で開く。
 - 同じ変更で、**スマホの背の低い画面でヒーロー先頭の帯（マイドライ割）が固定ヘッダーの下に潜っていたのを直した**（`.home .hero-content { padding-top: 4.3rem }`・768px以下）。
 
+## 申し込みの4ページ「しおり」（2026-12-24・`css/shiori.css` / `js/shiori.js` / `js/contact.js`）
+
+- 対象は `/license/`・`/trial-diving/`・`/beginner-guide/`・`/contact/` と、同じ日に足した `/advanced/`・`/specialty/`（下の節）。遠足のしおりの形で、**行けそうな日に丸 → その日のしおりに変わる → いちばん下の「きりとり」で空きを聞く**（LINE かフォーム）。
+  ほかの下層ページは、いままでの `page.css` の部品のまま。原稿は `.agents/subpages-2026-09/pages/<名前>.html`、`tools/build.py <名前>` → `tools/check.py <名前>`。
+- **予約が入っている日は、札に出さない**（2026-12-24 吉田さん「1月の予定がすでに入っているけど？」）。日付は `.agents/subpages-2026-09/busy-days.txt`（日付だけ。お客様の名前は書かない）。
+  直し方は `python3 .agents/subpages-2026-09/tools/busy.py 2027-01-10 …`（きょうから先の、予約のある日を全部ならべる）→ 差分を見て公開。HTML の `data-sh-busy` に入るので、公開すればすぐ効く（JS の `?v=` は上げない）。
+  土日のどちらかに予約があれば、その週末はライセンスの札から外す。「ほかの日」からはえらべて、「もう予約が入っています。…お返事でお伝えします」と出る。元の予定は吉田さんの Google カレンダー。
+- **水温は、当店が潜った日の水温が正**（`js/shiori.js` の `SEA`・2026-12-24 吉田さん「1月は14〜15度ぐらい」）。相模湾の平年値は、岸の海より1〜2℃高めに出る。2月は「12〜15」（当店の「冬は12℃くらいまで」から）、5〜7月は記録が少ないので平年値のまま（画面にもそう出る）。
+- 「空き」を見せているのではない（台帳とはつながっていない）。**札は「行けそうな日をえらぶ物」**で、「空きはお返事で」と書いてある。残席・空きありに見える言葉を足さない。
+- **料金は HTML の `data-` が正**（`data-fee`・`data-rent`・`data-days`・`data-buddy`。JS に金額を書かない）。料金を変えたら、data 属性・おかねの表・よくある質問・構造化データを一緒に直す。前の「総額シミュレーター」は無くなった。
+- 🔴 **毎年12月に足す物**（`js/shiori.js` の上のほう）：①休みの期間 `CLOSED`（`js/ask.js` の CLOSED・`contact/send_mail.php` の `$closed_periods` と同じ）②来年の祝日 `HOLIDAY`（内閣府の表・いまは2027年分まで）。
+  足し忘れても 12/28〜1/3 は札に出ないが、「休み」の知らせは出ない。
+- 冬（10月中旬〜6月中旬）の**体験**は「できる日を確かめてからお返事します」まで（`dryDay()`）。着る物・料金は書かない（吉田さんに未確認）。
+- LINE は、押すと送る文がコピーされ、友だち追加（lin.ee）が開く。コピーできないアプリの中では「長押しでコピーしてください」に変わる。もう友だちの人には、文が入ったトークを開くボタンが出る。画面に LINE の ID は出さない。
+  パソコン（幅960以上・マウスあり）は、文がパソコンの中に入ってしまうので、フォームを先に見せる。
+- えらんだ日・人数・コースは、このタブの中だけに残る（`sessionStorage`・`umi-shiori-1`）。**持病・お子さまなどの札とひとことは、残さない・URL に入れない。**
+- フォーム：必ず書くのは「どのコースのことですか・お名前・メール」だけ。「内容」は、えらんだ物から JS が文を組み立てて入れる（頭に「◯◯です。」とお名前。この1行は外さない）。
+- 🔴 **「伝えたいこと」（持病・薬など）とひとことを、URL・リンク・`data-line-msg` に入れない。** アクセスの記録に残るため。相談の帯のLINEは押した瞬間だけ文を入れ、「トークを開く」は、伝えたいことがある時は文なしで開く。フォームへは控え（sessionStorage の `umi-shiori-note`）で渡し、受けとったら消す。
+- 上の「予約・相談」とメニューの「LINEで空きを聞く」は、しおりの3ページでは相談シートを開かず、同じページの「きりとり」（`#kiku`）へ動く（えらんだ日が残るように）。
+  「迷っている・質問だけ」は、ひとことも必須。項目名と種別の value は前のまま。`send_mail.php` は触っていない。
+- 手書きの字体 `css/fonts/shiori-pen.woff2` は、Yusei Magic（SIL OFL）から**使う字だけ**を抜いた物（約27KB）。見出し・日付・金額の文を変えて字が足りないと、その字だけ別の書体になる。
+  足し方は `.agents/apply-pages-2026-12/tools/font.sh`（このMacだけ・git外）。
+- `shiori.css`・`shiori.js`・`contact.js` を変えたら、原稿の `?v=` を上げて6ページを作り直す（サーバーは7日キャッシュ）。
+- ボタンを数える種類に `shiori`（札や人数をはじめてえらんだ・1回の訪問で1つ）と `shiori_share`（しおりを送る）、`shiori_card`（ブログの記事の中の札）を足した（`contact/tap.php` の `TAP_KINDS`）。きりとりの LINE は `js/main.js` が `line` で数える（`ask_line` は送らない＝2重にしない）。フォームへは `ask_form`。
+- **見た目の決まり**：枠で囲むのは「時間割・おかね・もしも」の3つだけ。ほかは題の下に線を1本。スマホは `.sh-leaf`（紙の切れ目とページの数）で4枚に分け、パソコンは見開き。花・貝・テープ・矢印・英語の判子などの飾りを足さない。
+- **折り返し**：Safari と Firefox は `word-break:auto-phrase` が効かないので、`js/shiori.js` の `phrase()` が言葉の切れ目に `<wbr>` を入れる。包む箱は `<sh-t>`（`<span>` にすると、札の枠の決まりが中にも付いて、iPhone だけ枠が二重になる）。JS が書く文は `js/shiori-log.js` の `soft()` が、読点・「・」・「＆」の後ろに見えない切れ目を入れる（送る文には入れない）。JS で文を書きかえる所には使わない。
+- 🔴 **`text-wrap: pretty / balance / wrap` は `white-space: nowrap` を消す。** 折ってはいけない金額には、`text-wrap: nowrap` ももう一度書く。
+- 🔴 **Safari の絵を必ず目で見る。** 札の二重の枠・切れた深さの線・言葉の途中の折れは、数の試験では1つも見つからなかった（2026-12-24）。スマホの縦・横、iPad の縦の3つ。
+- iPhone は「ほかの日」のカレンダーを開いただけで今日を入れてくる。だから、今日の日付は受けとらない（札は明日から）。
+- LINE から戻って読み直された時のために、「コピーした」時刻だけを10分覚える（`umi-shiori-cut`）。文は覚えない。
+- 表紙の写真は、スマホとパソコンで別の物を出し分けている（原稿の `<picture>` と、`<head>` の先読みの両方を直す）。相談の帯の絵は META の `ask.art`。
+- **`/advanced/` と `/specialty/` も、しおりの形**（2026-12-24）。上の決まりは全部同じで、「えらぶ」部分だけ `css/shiori-log.css`・`js/shiori-log.js`（`shiori.js` より先に読む）が足している。
+  - アドバンス＝`data-log="aow"`。ナビとディープは決まり、あと3本に丸 → 深さの線の絵・時間割・送る文が変わる（`plan()`：ボートは2日目、ドライと中性浮力は1本目）。線の絵は「イメージ」で、深さの約束ではない。
+  - スペシャルティ＝`data-log="sp"`。12コースから3つまで。**料金・年齢・本数・条件は、表紙の札（`input[data-log-pick]`）の `data-` が正**（`data-fee`・`data-fee2`・`data-age`・`data-dives`・`data-cond`・`data-need`）。
+    変える時は、札・下の `#catalog` の説明・よくある質問・構造化データ・`/fuyu-skill/` の表・`llms.txt` をそろえる。下の「これに丸」は、表紙の札と同じ物。
+  - もらったしおり（`?n=2&p=boat,navigation`）の `p=` は、えらんだ講習・3本。日にちが無くても人数は受けとる。読み直した時のために、えらんだ物と器材の札をタブの中にだけ残す（`umi-shiori-pick`。伝えたいこととひとことは残さない）。
+  - 器材は「ぜんぶ自分の・ぜんぶ借りる・一部だけ借りる」で合計が変わる（1日¥5,500×日数）。マスターの「はんこ」の金額は、上の札の `data-fee` とレスキュー・救急法の料金から出している。料金を変えたら、はんこの下の字も見る。
+  - 集合の時刻と場所は書いていない（オープンウォーターの 8:30／9:00 と同じか、吉田さんに未確認）。ドリフトの年齢と本数も未確認（「お返事で」）。
+  - 冬スキル割の1行は `js/fuyu-skill.js` と `data-expires` が自動で切りかえる。友だち限定のアドバンスのレンタル無料は、ここに書かない（公式LINEだけ）。
+  - スペシャルティの表紙は、パソコンの低い画面では下のボタンがとどく高さで止まる（`--cv`）。
+- 旧アンカーは残してある：`advanced/` の `#price` `#why` `#dives` `#days` `#compare` `#welcome` `#place`、`specialty/` の `#choose` `#list` `#catalog` と各コースの id（`#drysuit` など12個）・`#rescue` `#msd` `#pro`、`license/` の `#price` `#flow` `#courses` `#aow` `#sp-title`、`beginner-guide/` の `#difference` など、`contact/` の `#line` `#form`。
+- 試す道具は `.agents/apply-pages-2026-12/tools/`（git外）：`flow.cjs`（動き・約230項目。`ENGINE=webkit` で Safari のしくみ）・`kakudo.cjs`（日付・読み上げ・大きな字・キー・JSなし）・`measure.cjs`（7つの幅）・`perf.cjs`（速さ）。
+
 ## 下層ページ（2026-09-27 全面リニューアル・`css/page.css` / `js/page.js`）
 
 - 対象：license・fun-diving・trial-diving・marine-activity（中身はスノーケリング）・beginner-guide・instructor・contact・sea-life・
   diving-point/jogashima-kajinohama・tokusho・privacy-policy・地域ページ4つ（tokyo- / yokohama- / kanagawa-diving-license・yokosuka-diving）。
   トップと同じ色・見出し・ボタン・ヘッダー・フッター・相談帯（`.ask`）・スマホ下部バー。**Font Awesome は使わない**（ページ先頭のインラインSVG `<symbol id="i-…">`）。
-- 骨組みはどのページも同じ順：`.ph`（写真のヒーロー＋パンくず）→ `.facts`（数字4つ・ヒーローに重なる）→（期間限定 `.camp`）→
+- 骨組みはどのページも同じ順（**license・trial-diving・beginner-guide・contact・advanced・specialty の6つは、2026-12-24 から上の「しおり」の形**）：`.ph`（写真のヒーロー＋パンくず）→ `.facts`（数字4つ・ヒーローに重なる）→（期間限定 `.camp`）→
   `.lnav`（ページ内の目次・追従。右端の「このページの水深」は `data-depth` の最大mまで進む）→ `.sec` の並び → FAQ → `.about`（検索向けの読み物）→ `.ask`。
 - 部品は `css/page.css` にまとめてある（`.est` 総額シミュレーター／`.tbl--stack` スマホで縦に積む表（セルに `data-label`）／`.steps` タイムライン／
   `.split` 写真＋文章／`.places` 写真カード／`.maps` 手描きマップ／`.gallery`／`.mgs` 関連まんが／`.eg` 総額の例／`.deal` 割引の一言／`.reads` 次に読むページ／
   `.cform` 予約フォーム）。**新しいページもこの部品で組む**（ページごとの `<style>` を増やさない）。`page.css` を変えたら全ページの `page.css?v=` を上げる（7日キャッシュ）。
 - `js/page.js`：`data-expires`（夏割などの自動消去）・`data-deadline`（あと◯日）・`data-line-msg`（押すと文面をコピーしてLINEを開く）・目次の追従と進み具合・
   総額シミュレーター（料金は HTML のラジオの `data-fee` / `data-days` / `data-disc`・`data-rent-per-day` が正。JSに金額を書かない）。
-- **ライセンスの総額シミュレーター**（`license/#price`）：OWD¥53,900＋レンタル2日＝¥64,900／AOW¥59,800＋2日＝¥70,800／まとめて受講 講習費¥113,700−¥5,000＋4日＝¥130,700、
-  自分の器材なら講習費のみ。**料金を変えたらラジオの data 属性・下の料金表・FAQ・構造化データ（license.ld の Course の Offer）を一緒に直す。**
+- （2026-12-24 まで。いまは「しおり」の `#price` の表と、よくある質問の後ろの料金表）**ライセンスの総額**：OWD¥53,900＋レンタル2日＝¥64,900／AOW¥59,800＋2日＝¥70,800／まとめて受講 講習費¥113,700−¥5,000＋4日＝¥130,700、
+  自分の器材なら講習費のみ。**料金を変えたら、しおりの data 属性・おかねの表・下の料金表・FAQ・構造化データ（license.ld の Course の Offer）を一緒に直す。**
 - 旧アンカーは残してある：`license/#courses`（まんが第3話のCTA・AOWの節の直前）・`license/#sp-title`・`fun-diving/#plans`・`beginner-guide/#difference` ほか。
 - 予約フォーム（`contact/`）：種別はラジオ（value は send_mail.php に渡る値。**変えない**：体験ダイビング／OWDライセンス／AOWライセンス／ファンダイビング／リフレッシュ／マリンアクティビティ／書籍・講座／その他）。
   `?from=` `?category=` `?date=` の事前入力と、成功・エラーの表示は `js/contact.js`。2026-10-13から `send_mail.php?action=token` でセッション付き使い切りトークンを取得し、JSONで送信（エラー時も入力を保持）。`csrf_token` の項目名は維持。`contact/index.php` は現在の `/contact/` へ転送。

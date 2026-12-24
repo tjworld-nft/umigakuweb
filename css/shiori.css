@@ -1,0 +1,625 @@
+@charset "UTF-8";
+/* ==========================================================================
+   三浦 海の学校 — しおり（2026-12・ライセンス／体験／初心者ガイド／フォーム）
+   css/page.css の上に重ねる。使うのは上の4ページだけ（原稿 META の extraHead で読む）。
+   --------------------------------------------------------------------------
+   考え方：学校の遠足のしおり。色の紙に、紺のインク1色で刷ってある。
+   行ける日をえらぶと、その日の時間割・持ち物・水温・おかねが赤ペンで入り、
+   いちばん下の「きりとり線」から、そのまま空きを聞ける。
+   ・紙の色は --paper（ページごとに body のクラスで替える）。インクは --ink。赤ペンは --pen-red。
+   ・動きと計算は js/shiori.js。JSが無くても、中身は読めて、フォームへ進める。
+   ========================================================================== */
+@font-face {
+  font-family: "Shiori Pen"; src: url("/css/fonts/shiori-pen.woff2?v=20261224") format("woff2");
+  font-display: swap; font-weight: 400 700;
+}
+.p-shiori {
+  --paper: #FFF0A3; --paper-2: #FFF7CF; --paper-edge: #E8D170; --ground: #FFFAE0; --pen-red: #B3164F; --pen: "Shiori Pen", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --box: 14px 6px 12px 7px / 7px 13px 6px 14px;
+}
+.p-shiori--trial { --paper: #C9EDFA; --paper-2: #E6F7FD; --paper-edge: #97CFE3; --ground: #EFF9FD; --pen-red: #A8124A; }
+.p-shiori--guide { --paper: #FFD6E0; --paper-2: #FFEAF0; --paper-edge: #EFA9BC; --ground: #FFF3F6; --pen-red: #A01046; }
+.p-shiori--form  { --paper: #D3F0BF; --paper-2: #EAF8E0; --paper-edge: #A5D489; --ground: #F2FAEC; --pen-red: #A01046; }
+
+/* 札を続けて押しても、iPhone が「2回押しで拡大」と受けとらないように */
+.sh :is(label, button, a, input, summary) { touch-action: manipulation; }
+.p-shiori main { line-break: strict; background: var(--ground); }
+.is-phrase .p-shiori main { word-break: keep-all; }                  /* 句の切れ目は js/shiori.js の phrase() が入れる */
+.is-phrase .p-shiori main :is(p, li, dd, .faq-answer) { text-wrap: wrap; }   /* Safari の pretty は、1行目だけ短く折ることがある */
+/* text-wrap は white-space: nowrap を消してしまう（page.css の pretty も同じ）。折ってはいけない金額などは、もう一度言う */
+.sub.p-shiori main :is(.sh-yen dd, .sh-ok li, .sh__cut), .is-phrase .p-shiori main :is(.sh-yen dd, .sh-ok li, .sh__cut) { text-wrap: nowrap; }
+.sh-letter .nw { display: inline; white-space: nowrap; }             /* 後ろの「、」が行の頭に来ないように */
+
+/* ---------- 海の写真の上に、しおりを置く ---------- */
+.sh { position: relative; isolation: isolate; padding: calc(var(--hdr) + 1rem) 0 clamp(2.6rem, 6vw, 4.5rem); background: var(--ground); }
+.sh__sea { position: absolute; inset: 0 0 auto; height: min(74vh, 640px); z-index: -2; overflow: hidden; background: var(--deep-3); }
+.sh__sea picture { display: contents; }
+.sh__sea img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+/* パソコンは、海を画面に止めて、しおりだけが海の上を進む */
+@media (min-width: 960px) {
+  .sh { padding-top: 0; }
+  .sh__sea { position: sticky; inset: auto; top: 0; height: 100vh; margin-bottom: -100vh; }
+  .sh__sea img { object-position: var(--pos-pc, var(--pos, 50% 50%)); }
+}
+.sh__sea::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 38, 58, .62) 0, rgba(4, 38, 58, .06) 34%, rgba(4, 38, 58, 0) 100%); }
+/* 海は、しおりの箱の中だけ。切らないと、下の節の字に写真が1画面ぶん重なる（2026-12-24 に実際に起きた） */
+@media (min-width: 960px) { .sh { overflow: clip; } @supports not (overflow: clip) { .sh__sea { position: absolute; inset: 0 0 auto; height: 100vh; margin-bottom: 0; } } }
+.sh .crumbs { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+@media (min-width: 960px) { .sh .crumbs { padding-top: calc(var(--hdr) + 1rem); } .sh .sh__book { margin-top: clamp(3rem, 7vw, 6rem); } }
+.sh .crumbs ol { margin-bottom: 1rem; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+
+.sh__book {
+  position: relative; width: min(1120px, calc(100% - 2.5rem)); margin: clamp(5rem, 12vw, 9rem) auto 0; color: var(--ink);
+  background: var(--paper); border-radius: 4px 10px 10px 4px;
+  box-shadow: 0 1px 0 var(--paper-edge), 3px 3px 0 #fff, 4px 4px 0 var(--paper-edge), 7px 7px 0 #fff, 8px 8px 0 var(--paper-edge), 0 10px 26px rgba(4, 38, 58, .3);
+}
+.sh__page { position: relative; padding: clamp(1.15rem, 3vw, 2.2rem); min-width: 0; }
+@media (min-width: 960px) {
+  .sh__book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); background: linear-gradient(90deg, transparent calc(48.08% - 30px), rgba(11, 42, 58, .08) 48.08%, transparent 48.08%), var(--paper); }
+  .sh__in { border-left: 1px solid rgba(11, 42, 58, .22); background: linear-gradient(90deg, rgba(11, 42, 58, .10), rgba(11, 42, 58, 0) 34px); }
+  .sh__slip { grid-column: 1 / -1; }
+  /* 左のページ（日にちの札）は、右のページを読む間、ついてくる */
+  /* 画面より長い時は、下の緑のボタンまで見える高さで止まる（--cv は js/shiori.js） */
+  .sh__cover { position: sticky; top: min(calc(var(--hdr) + 6px), var(--cv, 999px)); align-self: start; }
+}
+/* ホチキス */
+.sh__book::before, .sh__book::after {
+  content: ""; position: absolute; z-index: 2; left: 7px; width: 4px; height: 30px; border-radius: 3px;
+  background: linear-gradient(90deg, #8C99A1, #E8EEF1 55%, #7D8A92); box-shadow: 0 1px 1px rgba(0, 0, 0, .3);
+}
+.sh__book::before { top: 74px; } .sh__book::after { top: 330px; }
+@media (min-width: 960px) {
+  .sh__book::before, .sh__book::after { left: calc(100% * 1 / 2.08 - 2px); }
+  .sh__book::before { top: 16%; } .sh__book::after { top: 62%; }
+}
+
+/* ---------- 表紙 ---------- */
+.sh__eyebrow { margin: 0; font-size: max(12px, min(.875rem, 3.6vw)); font-weight: 700; line-height: 1.4; }
+/* 手書きのひとこと。赤ペンの下線 */
+.sh-ok { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem .65rem; margin: .45rem 0 0; padding: 0; }
+.sh-ok li { font-family: var(--pen); font-size: clamp(.86rem, 3.9vw, 1.1rem); line-height: 1.4; white-space: nowrap; background: linear-gradient(var(--pen-red), var(--pen-red)) 0 100% / 100% 2px no-repeat; }
+/* 3つのひとことは、下の答えへのリンク */
+.p-shiori .sh .sh-ok li a:not(.sh-btn, .sh-go) { display: inline-block; margin: -.8rem 0; padding: .8rem 0; color: inherit; text-decoration: none; }
+.rn > div[id] { scroll-margin-top: calc(var(--hdr) + 20px); }
+.rn > div:target { background: var(--paper-2); box-shadow: 0 0 0 .6rem var(--paper-2); border-radius: 4px; }
+.sh h1 { font-family: var(--pen); font-weight: 400; font-size: min(8.2vw, 3.1rem); line-height: 1.22; letter-spacing: .01em; margin: .1rem 0 0; color: var(--ink); }
+.sh h1 .ln { display: inline-block; }
+/* 字を大きくしても、右にはみ出さない */
+.p-shiori main :is(.nw, .ln) { max-width: 100%; }
+.p-shiori main { overflow-wrap: break-word; }
+.sh-tt td, .p-shiori .tbl td { overflow-wrap: anywhere; }
+.sh-box { container-type: inline-size; }
+.sh h1 small { display: block; font-size: .5em; }
+@media (min-width: 960px) { .sh h1 { font-size: clamp(2.4rem, 3.6vw, 3rem); } }
+.sh__art { display: block; width: min(100%, 420px); height: auto; margin: .5rem auto .1rem; }
+.sh__gist { font-size: .97rem; line-height: 1.75; margin: .4rem 0 0; }
+.sh__gist b { font-weight: 700; }
+.sh__yen { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; margin-top: .5rem; font-weight: 700; line-height: 1.5; }
+.sh__yen b { font-family: var(--pen); font-weight: 400; font-size: 2.05rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sh__yen span { font-size: .97rem; }
+
+/* ---------- 日にちの札 ---------- */
+.sh-q { border: 0; margin: 1rem 0 0; padding: 0; min-width: 0; }
+.sh-q > legend { padding: 0; margin: 0 0 .5rem; font-family: var(--pen); font-size: 1.28rem; line-height: 1.3; color: var(--ink); }
+.sh-q > legend small { font-family: var(--ff-body); font-size: .875rem; font-weight: 700; margin-left: .5em; }
+/* 札は3列。字を大きくしている人には、入る数だけ（はみ出さない） */
+.sh-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(4.6rem, calc((100% - 16px) / 3)), 1fr)); gap: 8px; }
+.sh-day { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.sh-day input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; font-size: 16px; }
+.sh-day > span {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 66px; padding: .4rem .2rem .35rem; text-align: center;
+  background: #fff; border: 2px solid var(--ink); border-radius: var(--box); color: var(--ink); line-height: 1.2; transition: background .15s, transform .15s;
+}
+.sh-day b { font-family: var(--pen); font-weight: 400; font-size: min(1.2rem, 5.6vw); line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sh-day small { font-size: max(12px, min(.76rem, 3.25vw)); letter-spacing: -.02em; font-weight: 700; line-height: 1.35; }
+.sh-day em { font-style: normal; font-size: .8125rem; font-weight: 700; line-height: 1.35; color: var(--pen-red); }
+@media (hover: hover) { .sh-day:hover > span { background: var(--paper-2); } }   /* 指でさわった後に、えらんだような色が残らないように */
+.sh-day :is(input:focus-visible, .sh-other:focus) + span { outline: 3px solid #0F6CBD; outline-offset: 3px; }
+.sh-day input:checked + span, .sh-day.is-set > span { background: var(--paper-2); border-color: rgba(11, 42, 58, .38); }
+.sh :is(.sh-day, .sh-chip, .sh-fish, .sh-item):active > span { transform: translateY(2px); }
+/* えらんだ日は、赤ペンで丸 */
+.sh-day input:checked + span::after, .sh-day.is-set > span::after, .sh-fish input:checked + span::after {
+  content: ""; position: absolute; inset: -9px -7px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84' preserveAspectRatio='none'%3E%3Cpath d='M70 6C36 1 8 17 6 42c-2 24 27 37 57 36 31-1 53-15 52-39C114 18 86 4 48 10' fill='none' stroke='%23B3164F' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  -webkit-mask: conic-gradient(from 18deg, #000 var(--sh-a), transparent 0); mask: conic-gradient(from 18deg, #000 var(--sh-a), transparent 0);
+  animation: sh-circle .42s ease-out both;
+}
+/* ぐるっと描く（対応していないブラウザでは、動かずに丸が出る） */
+@property --sh-a { syntax: "<angle>"; inherits: false; initial-value: 372deg; }
+@keyframes sh-circle { from { --sh-a: 0deg; } to { --sh-a: 372deg; } }
+/* 手で描いた丸は、1つずつちがう */
+.sh-day:nth-child(3n+2) > span::after { transform: rotate(3deg) scaleX(-1); } .sh-day:nth-child(3n) > span::after { transform: rotate(-4deg); }
+.sh-closed { margin: .55rem 0 0; font-size: .875rem; font-weight: 700; line-height: 1.6; color: var(--pen-red); }
+.sh-closed[hidden] { display: none; }
+.sh-closed { scroll-margin-bottom: 110px; }
+.sh-winter { margin: .5rem 0 0; font-size: .875rem; font-weight: 700; line-height: 1.6; }
+/* 字を2倍にした時に、横へはみ出さない（句で折っても入らない時だけ、字で折る） */
+.p-shiori :is(summary, .linkrow a, .faq-answer, .ask) { overflow-wrap: anywhere; }
+@media (max-width: 599px) { .p-shiori .tbl--stack :is(td, th) { overflow-wrap: anywhere; white-space: normal; } }
+.sh-winter[hidden] { display: none; }
+.sh-winter + .sh-letter { margin-top: .75rem; }
+.sh-tip { font-size: .875rem; line-height: 1.65; margin: .7rem 0 0; font-weight: 700; }
+
+/* えらんだら、その場で赤ペン。その下に「空きを聞く」 */
+.sh-made { margin: 1rem 0 0; font-family: var(--pen); font-size: clamp(1.06rem, 5vw, 1.3rem); line-height: 1.35; text-align: center; }
+.sh-made[hidden] { display: none; }
+.sh-made b { font-weight: 400; color: var(--pen-red); display: inline-block; } .sh-made span { display: inline-block; }
+.sh-made.is-new b, .sh-tt th b.is-new { animation: sh-write .5s ease-out both; }
+.sh-go { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: .9rem; padding: .5rem 1rem; border-radius: 12px; background: var(--line); color: #fff; font-weight: 700; font-size: 1.06rem; line-height: 1.4; text-align: center; text-decoration: none; }
+.sh-go:hover { background: var(--line-hover); color: #fff; }
+.sh-go[hidden] { display: none; }
+.sh-made:not([hidden]) + .sh-go { margin-top: .5rem; }
+
+/* ---------- なかみ ---------- */
+.sh__title { font-family: var(--pen); font-weight: 400; font-size: clamp(1.28rem, 5.6vw, 1.95rem); line-height: 1.35; margin: 0 0 1.5rem; color: var(--ink); }
+.sh__title small { display: inline-block; font-family: var(--ff-body); font-size: .875rem; font-weight: 700; color: var(--pen-red); margin-right: .4em; vertical-align: .22em; }
+.sh__title small[hidden] { display: none; }
+.sh__title [data-sh-title] { color: var(--pen-red); }
+.sh__title [data-sh-title].is-new { animation: sh-write .6s ease-out both; }
+.sh__title [data-sh-title].is-wait, .sh-tt th b.is-wait { clip-path: inset(-10% 100% -10% 0); }
+@keyframes sh-write { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
+.sh-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.sh-chip { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.sh-chip input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.sh-chip > span { display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 46px; padding: .3rem .7rem; border: 2px solid var(--ink); border-radius: var(--box); background: #fff; font-weight: 700; font-size: .97rem; line-height: 1.3; color: var(--ink); }
+button.sh-chip { font: inherit; padding: 0; border: 0; background: none; color: inherit; }
+button.sh-chip > span { border-style: dashed; }
+@media (hover: hover) { .sh-chip:hover > span { background: var(--paper-2); } }
+.sh-chip input:checked + span { background: var(--ink); color: #fff; }
+.sh-chip input:focus-visible + span { outline: 3px solid #0F6CBD; outline-offset: 3px; }
+.sh-who { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; border: 0; padding: 0; margin: 1rem 0; min-width: 0; }
+.sh-who legend { float: left; padding: 0; font-weight: 700; font-size: .97rem; }
+.sh__slip .sh-asks { display: block; margin: .7rem 0 0; }
+.sh-asks legend { float: none; margin-bottom: .4rem; }
+.sh-asks legend small { font-size: .8125rem; margin-left: .4em; }
+.sh-asks .sh-chip > span { font-size: .875rem; padding: .3rem .5rem; }
+/* 2名からの合計（とバディ割） */
+.sh-many { margin: .2rem 0 .4rem; padding: .55rem .8rem; background: rgba(255, 255, 255, .65); border-radius: var(--box); }
+.sh-many[hidden], .sh-many [hidden] { display: none; }
+.sh-many p { margin: 0; line-height: 1.6; } .sh-many small { font-size: .875rem; font-weight: 700; }
+.sh-many__yen { font-family: var(--pen); font-weight: 400; font-size: 1.45rem; line-height: 1.2; color: var(--pen-red); margin: 0 .5rem; }
+/* しおりに貼った写真 */
+.sh-photo { position: relative; z-index: 1; margin: 1rem -1.1rem -1.6rem auto; width: 88%; max-width: 24rem; padding: 7px 7px 0; background: #fff; box-shadow: 0 1px 2px rgba(11, 42, 58, .25), 0 6px 16px rgba(11, 42, 58, .14); transform: rotate(1.5deg); }
+.sh-box:has(> .sh-photo) { margin-bottom: 2.6rem; }
+.sh-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.sh-photo figcaption { padding: .45rem .3rem .55rem; font-size: .875rem; font-weight: 700; line-height: 1.55; }
+
+.sh-box { position: relative; margin: 0 0 .95rem; padding: 1.5rem .95rem .9rem; border: 2px solid var(--ink); border-radius: var(--box); background: rgba(255, 255, 255, .5); }
+.sh-box > h2 { margin: 0 0 .6rem; font-size: .875rem; font-weight: 700; line-height: 1.5; color: var(--ink); }
+.sh-box > h2 b { position: absolute; left: .7rem; top: 0; transform: translateY(-50%); font-family: var(--pen); font-weight: 400; font-size: 1.12rem; line-height: 1.3; color: #fff; background: var(--ink); border-radius: 4px 8px 5px 7px; padding: .16rem .75rem .2rem; }
+.sh-box > h2 i, .sh-sea i { font-style: normal; }
+.sh-box + .sh-box { margin-top: 1.7rem; }
+.sh-box:nth-of-type(even) { border-radius: 7px 13px 6px 15px / 12px 6px 14px 7px; }
+/* 箱に入れない所。見出しも、黒い札でなく手書きのまま（箱は、時間割・おかね・もしも の3つだけ） */
+.sh-box--free { border: 0; background: none; padding: 0; margin: 2rem 0 2.1rem; }
+.sh-box--free + .sh-box--free { margin-top: 2.4rem; } .sh-box--free + .sh-box:not(.sh-box--free) { margin-top: 2.3rem; }
+.sh-box--free > h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7rem; margin-bottom: .75rem; padding-bottom: .3rem; border-bottom: 2px solid var(--ink); }
+.sh-box--free > h2 b { position: static; transform: none; padding: 0; background: none; color: var(--ink); font-size: 1.5rem; line-height: 1.3; }
+.sh-box p { font-size: .97rem; line-height: 1.75; margin: 0; }
+.sh-box p + p { margin-top: .35rem; }
+.sh-box .fine, .sh .fine { font-size: .8125rem; line-height: 1.65; margin-top: .55rem; }
+.sh-warm { font-family: var(--pen); font-size: 1.06rem !important; color: var(--pen-red); }
+.sh-warm[hidden] { display: none; }
+.sh-box a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.sh-red { color: var(--pen-red); font-weight: 700; }
+
+/* 時間割 */
+.sh-tt { width: 100%; border-collapse: collapse; margin: 0; }
+.sh-tt th, .sh-tt td { border-top: 1.5px dashed rgba(11, 42, 58, .45); padding: .6rem 0; vertical-align: top; text-align: left; line-height: 1.55; }
+.sh-tt tr:first-child > * { border-top: 0; padding-top: .1rem; }
+.sh-tt tr:last-child > * { padding-bottom: .1rem; }
+.sh-tt th { width: 5.6em; padding-right: .6rem; font-size: .97rem; font-weight: 700; color: var(--ink); }
+.sh-tt th b { display: block; font-family: var(--pen); font-weight: 400; font-size: 1.12rem; color: var(--pen-red); white-space: nowrap; }
+.sh-tt td { font-size: .97rem; }
+.sh-tt td b { font-weight: 700; }
+.sh-tt td small { display: block; font-size: .875rem; line-height: 1.6; }
+.sh-tt th img { display: block; width: 62px; height: 62px; object-fit: contain; margin-top: .25rem; }
+.sh-split { margin: .8rem 0 0; }
+.sh-route { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .7rem; }
+.sh-route li { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 0 .9rem; align-items: center; }
+.sh-route img { width: 68px; height: 68px; object-fit: contain; }
+.sh-route b { display: block; font-family: var(--pen); font-weight: 400; font-size: 1.3rem; line-height: 1.3; color: var(--pen-red); }
+.sh-route__way { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .45rem; font-weight: 700; line-height: 1.5; }
+.sh-route__way i { flex: 1 1 5.4em; display: flex; align-items: center; gap: .35rem; font-style: normal; font-size: .8125rem; white-space: nowrap; }
+.sh-route__way i::before, .sh-route__way i::after { content: ""; flex: 1 1 .7rem; border-top: 3px dotted var(--ink); }
+.sh__more { margin: -1.2rem 0 1.5rem; font-size: .875rem; font-weight: 700; }
+@media (min-width: 960px) { .sh-leaf { display: none; } }
+.sh-nojs { grid-column: 1 / -1; font-size: .97rem; margin: 0; }
+.sh-days { min-height: 140px; align-content: start; }
+.sh-day > span { height: 100%; }
+
+/* 海と服 */
+.sh-sea { display: grid; grid-template-columns: 6.3rem 4.6rem minmax(0, 1fr); gap: .1rem .9rem; align-items: end; }
+/* 数字の下に、温度の高さの棒（1℃＝4px）。ペンで塗った線 */
+.sh-sea div::after { content: ""; display: block; width: 4.6rem; height: calc(var(--t, 10) * 4px); margin-top: .2rem; border: 2px solid currentColor; border-bottom: 0; border-radius: 5px 3px 0 0; background: repeating-linear-gradient(-52deg, currentColor 0 1.6px, transparent 1.6px 6px); transition: height .4s ease-out; }
+.sh-sea div:first-child::after { color: var(--pen-red); }
+.sh-sea + p { margin-top: .7rem; }
+.sh-sea div { line-height: 1.2; font-size: .875rem; font-weight: 700; }
+.sh-sea div b { display: block; white-space: nowrap; font-family: var(--pen); font-weight: 400; font-size: 1.95rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.sh-sea div b em { font-style: normal; font-size: .5em; margin-left: .05em; }
+.sh-sea div:first-child b { color: var(--pen-red); font-size: 1.75rem; letter-spacing: -.02em; }
+.sh-sea { border-bottom: 2px solid var(--ink); }
+.sh-sea img { display: block; margin: 0 0 .2rem auto; width: 92px; height: 104px; object-fit: contain; object-position: 50% 100%; }
+
+/* 持ち物 */
+/* 生き物：図鑑の実写。丸を付けると、送る文に入る */
+.sh-fishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem .6rem; }
+@media (min-width: 560px) { .sh-fishes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sh-fish { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.sh-fish input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.sh-fish > span { position: relative; display: block; text-align: center; }
+.sh-fish img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 4px solid #fff; border-radius: 3px; box-shadow: 0 1px 4px rgba(11, 42, 58, .28); }
+.sh-fish b { display: block; font-size: max(12px, .8rem); line-height: 1.4; margin-top: .25rem; letter-spacing: -.02em; }
+.sh-fish input:focus-visible + span { outline: 3px solid #0F6CBD; outline-offset: 3px; }
+.sh-fish input:checked + span::after { inset: 1px 3px 22px; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); }
+.sh-fish input:checked + span img { box-shadow: 0 0 0 2px var(--ink); }
+.sh-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem .4rem; }
+.sh-item { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sh-item input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sh-item > span { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .25rem 0; text-align: center; font-size: .875rem; font-weight: 700; line-height: 1.4; transition: transform .12s; }
+.sh-items img { width: 68px; height: 68px; object-fit: contain; margin: 6px 0 0 16px; }
+.sh-items + .sh-tip { margin-top: .5rem; }
+/* 左上の四角に、赤ペンのチェック */
+.sh-item > span::before { content: ""; position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 5px 3px 6px 3px; background: #fff; }
+.sh-item input:checked + span::after { content: ""; position: absolute; left: 0; top: -7px; width: 30px; height: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M3 12.5c2 2 3.800 4.200 5.200 6.700C11.500 12.500 15.800 7 21.500 2.800' fill='none' stroke='%23B3164F' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; animation: sh-write .22s ease-out both; }
+.sh-item input:focus-visible + span { outline: 3px solid #0F6CBD; outline-offset: 2px; border-radius: 8px; }
+@media (min-width: 420px) { .sh-items--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .sh-items--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* おかね */
+.sh-yen { margin: 0; display: grid; gap: .1rem; }
+.sh-yen div { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; font-size: .97rem; line-height: 1.7; }
+.sh-yen dt { min-width: 0; } .sh-yen dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sh-yen dt small { display: block; font-size: .8125rem; line-height: 1.55; font-weight: 500; }
+.sh-yen div + div { border-top: 1px solid rgba(11, 42, 58, .28); padding-top: .4rem; margin-top: .4rem; }
+.sh-yen .sum2 dt, .sh-yen .sum2 dd { font-weight: 700; }
+.sh-yen .sum2 dd { font-family: var(--pen); font-weight: 400; font-size: 1.35rem; line-height: 1.2; }
+.sh-yen div.sum { border-top: 2px solid var(--ink); padding-top: .45rem; font-weight: 700; } .sh-yen div.sum2 { border-top: 0; margin-top: 0; padding-top: 0; }
+.sh-yen .sum dd { font-family: var(--pen); font-weight: 400; font-size: 1.75rem; line-height: 1.1; color: var(--pen-red); }
+.sh-yen [hidden] { display: none; }
+.sh-toggle { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; font-size: .875rem; font-weight: 700; cursor: pointer; }
+.sh-toggle input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); flex: none; }
+
+/* もしも */
+.sh-if { margin: 0; display: grid; gap: .55rem; }
+.sh-if div { display: grid; grid-template-columns: minmax(0, 8.6em) minmax(0, 1fr); gap: .1rem .8rem; font-size: .97rem; line-height: 1.6; }
+.sh-if dt { font-weight: 700; } .sh-if dd { margin: 0; }
+@media (max-width: 479px) { .sh-if div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- きりとり線から下＝申し込みの紙 ---------- */
+.sh__slip { position: relative; padding: 1.7rem clamp(1.15rem, 3vw, 2.2rem) 1.5rem; border-top: 3px dashed var(--ink); background: var(--paper-2); border-radius: 0 0 10px 4px; transform-origin: 0 0; transition: transform .35s cubic-bezier(.3, 1.3, .5, 1), margin .35s; }
+/* LINEかフォームを押すと、紙が本当に切れる。日にちなどを変えると、元にもどる */
+.sh__slip.is-cut { transform: rotate(.4deg); margin-top: 17px; border-top-color: transparent; box-shadow: 0 -1px 5px rgba(11, 42, 58, .35), 0 6px 18px rgba(11, 42, 58, .2); }
+.sh__slip.is-cut::before { content: ""; position: absolute; left: -2px; right: -2px; top: -21px; height: 18px; background: var(--ground); box-shadow: inset 0 3px 4px rgba(11, 42, 58, .26); transform: rotate(-.4deg); }
+.sh__slip.is-cut .sh__cut { opacity: 0; }
+/* はさみは、線の左はし。ここから切る */
+.sh__cut { position: absolute; left: .7rem; top: 0; transform: translateY(-50%); display: inline-flex; align-items: center; gap: .4rem; background: var(--paper); border-radius: 999px; padding: .1rem .8rem; font-size: .875rem; font-weight: 700; line-height: 1.6; white-space: nowrap; }
+.sh__cut svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sh__slip h2 { font-family: var(--pen); font-weight: 400; font-size: clamp(1.18rem, 5.3vw, 1.95rem); line-height: 1.3; margin: 0; color: var(--ink); }
+.sh__slip h2 + p { margin: .2rem 0 0; font-size: max(13px, min(.93rem, 3.75vw)); line-height: 1.65; }
+.sh__slip .sh-who { margin: .7rem 0 .6rem; }
+.sh-letter { margin: .9rem 0 0; background: #fff; border: 2px solid var(--ink); border-radius: var(--box); padding: .6rem .85rem; font-size: .97rem; line-height: 1.68; min-height: 3.6em; white-space: pre-line; text-wrap: wrap; line-break: strict; }
+.sh-letter::before { content: "送る文"; display: block; font-size: .8125rem; font-weight: 700; line-height: 1.4; margin-bottom: .2rem; color: #3F5866; }
+.sh-note { margin: .75rem 0 0; } .sh-note[hidden] { display: none; }
+.sh-note label { display: block; font-size: .97rem; font-weight: 700; margin-bottom: .3rem; }
+.sh-note label small { font-weight: 700; font-size: .8125rem; margin-left: .4em; }
+.sh-note input { width: 100%; min-height: 48px; font: inherit; font-size: 1rem; padding: .55rem .8rem; border: 2px solid var(--ink); border-radius: var(--box); background: #fff; color: var(--ink); }
+.sh-note input:focus { outline: 3px solid #0F6CBD; outline-offset: 2px; }
+.sh-copytext { margin: .6rem 0 0; padding: .6rem .8rem; background: var(--paper-2); border-radius: 6px; -webkit-user-select: all; user-select: all; font-size: .97rem; line-height: 1.7; white-space: pre-line; } .sh-copytext[hidden] { display: none; }
+.sh-url { flex-basis: 100%; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; font-weight: 700; }
+.sh-pre { margin: .55rem 0 0; font-size: .875rem; line-height: 1.5; }
+.sh-send { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; margin: .65rem 0 0; }
+.sh-btn { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 60px; padding: .6rem 1rem; border-radius: 12px; font-weight: 700; font-size: 1.06rem; line-height: 1.35; text-decoration: none; text-align: center; border: 2px solid transparent; transition: transform .15s, background .15s; }
+.sh-btn, .sh-btn > span { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }       /* 字を2倍にした時に、はみ出さない */
+.sh-btn:active { transform: scale(.985); }
+.sh-btn svg { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: none; }
+.sh-btn--line, .sh-btn--line:hover { background: var(--line); color: #fff; }
+.sh-btn--line:hover { background: var(--line-hover); }
+.sh-btn--up { display: inline-flex; min-height: 56px; padding-inline: 1.8rem; font-size: 1rem; }
+.sh-btn--form { background: #fff; color: var(--ink); border-color: var(--ink); }
+.sh-btn--form:hover { background: var(--ink); color: #fff; }
+.sh-safe { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .25rem; font-size: .875rem; font-weight: 700; line-height: 1.6; }
+.sh-safe li { position: relative; padding-left: 1.55rem; min-width: 0; overflow-wrap: anywhere; } .sh-safe { grid-template-columns: minmax(0, 1fr); } .sh-safe .nw { max-width: 100%; }
+.sh-safe small { display: block; font-size: .8125rem; font-weight: 700; line-height: 1.5; }
+.sh-safe li::before { content: ""; position: absolute; left: .1rem; top: .28em; width: 1.05rem; height: .95rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M3 12.5c2 2 3.800 4.200 5.200 6.700C11.500 12.500 15.800 7 21.500 2.800' fill='none' stroke='%23B3164F' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (min-width: 960px) { .sh-send { grid-template-columns: 1.25fr 1fr; } }
+@media (min-width: 760px) {
+  .sh__slip2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 0 2.4rem; align-items: start; }
+}
+/* パソコンは、フォームを先に（LINEを押すと、文がパソコンの中に入ってしまうため） */
+.on-pc { display: none; }
+@media (min-width: 960px) and (hover: hover) {
+  .on-pc { display: inline; white-space: nowrap; } .on-sp { display: none; }
+  .sh-qr.on-pc { display: flex; align-items: center; gap: 1rem; margin-top: .7rem; white-space: normal; font-size: .97rem; line-height: 1.75; } .sh-qr img { border: 2px solid var(--ink); border-radius: 6px; }
+  .sh-send { grid-template-columns: 1fr 1fr; } .sh-send .sh-btn { font-size: 1rem; padding: .6rem .5rem; }
+  .sh-send .sh-btn--form { order: -1; background: var(--ink); color: #fff; }
+  .sh-send .sh-btn--form:hover { background: #17435A; }
+  .sh-send .sh-btn--line { background: #fff; color: var(--line-hover); border-color: var(--line); }
+  .sh-send .sh-btn--line:hover { background: var(--line); color: #fff; }
+}
+.sh-share { margin: 1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; font-size: .875rem; }
+.sh-share button { font: inherit; font-weight: 700; min-height: 44px; padding: .4rem .95rem; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.sh-share button:hover { background: #fff; }
+
+/* 送ったあと（LINE） */
+.sh-done { margin: 1rem 0 0; padding: 1rem; background: #fff; border: 2px solid var(--line); border-radius: var(--box); }
+.sh-done[hidden] { display: none; }
+.sh-done .sf-stamp { font-size: 1.3rem; padding: .35rem .8rem .4rem; margin: 0 0 .6rem; } .sh-done .sf-stamp[hidden] { display: none; }
+.sh-done > b { display: block; text-wrap: balance; font-size: 1rem; line-height: 1.5; color: var(--line-hover); }
+.sh-done ol { margin: .5rem 0 0; padding-left: 1.4em; font-size: .97rem; line-height: 1.8; }
+.sh-done .sh-btn { min-height: 52px; font-size: 1rem; margin-top: .7rem; }
+.sh-done:focus, .sh fieldset:focus, .sh .sh-send:focus, .p-shiori :is(section, .sh__slip)[tabindex="-1"]:focus { outline: none; }   /* 飛んだ先の箱に、枠を出さない（iPhone はオレンジの枠を出す） */
+
+/* しおりの中の文字のリンク：紙の色の上でも読める濃さに */
+.p-shiori .sh :is(p, dd, li, td) a:not(.sh-btn, .sh-go) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* 文の中のリンクは、指で押しやすく（行の高さは変えない） */
+.sh .fine a { padding-block: .6em; }
+.p-shiori .sh .sh-vs .go a { color: #fff; text-decoration: none; }
+.p-shiori .sh nav.crumbs ol li a { color: inherit; }
+.sh-share a, .p-shiori #ikimono .fine a, .p-shiori .tch .link-arrow, .p-shiori .can a, .p-shiori .can + p .link-arrow { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* キーボードで進んだ時に、押す所が下のバーの裏に入らないように */
+@media (max-width: 768px) { html:has(body.p-shiori) { scroll-padding-bottom: 90px; } }
+/* 下の固定バー：えらんだ日を出しておく */
+.sub .mobile-cta-bar.is-shiori { grid-template-columns: none; display: flex; align-items: center; gap: .7rem; }
+.sub .mobile-cta-bar[hidden] { display: none; }
+@media (min-width: 769px) { .sub .mobile-cta-bar.is-shiori { display: none; } }   /* パソコンでは、下のバーは出さない */
+.mobile-cta-bar .bar-plan { flex: 1; min-width: 0; font-size: .875rem; line-height: 1.4; font-weight: 700; color: var(--ink); }
+.mobile-cta-bar .bar-plan b { display: block; font-size: .97rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub .mobile-cta-bar .bar-go { flex: none; background: var(--line); color: #fff; box-shadow: none; border-radius: 12px; min-height: 48px; padding: .55rem 1.1rem; font-weight: 700; display: inline-flex; align-items: center; text-decoration: none; }
+
+/* ---------- 連絡帳（質問と、先生の返事） ---------- */
+.rn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.6rem; margin: 0; }
+.rn > div { padding: 1.05rem 0 1rem; border-top: 1.5px solid #C9DCE6; }
+.rn dt { position: relative; font-weight: 700; font-size: 1.06rem; line-height: 1.55; color: var(--ink); }
+.rn dd { margin: .3rem 0 0; font-size: .97rem; line-height: 1.8; color: var(--text-dark); }
+.rn dd b { color: var(--pen-red); font-weight: 700; }
+.rn dd a { padding: .35rem 0; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) { .rn { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 768px) { .rn > div:nth-child(-n+2) { border-top: 0; padding-top: 0; } }
+@media (max-width: 767px) { .rn > div:first-child { border-top: 0; padding-top: 0; } }
+
+/* ---------- しおりの後ろも、紙の上のまま ---------- */
+.p-shiori :is(.sec, .sec--soft, .about) { background: none; }
+.p-shiori .sec + .sec { border-top: 2px dashed rgba(11, 42, 58, .22); }
+.p-shiori .btn-line { border-radius: 12px; box-shadow: none; min-height: 56px; }
+/* 相談の帯は、しおりの裏表紙 */
+.p-shiori .ask { background: var(--paper); color: var(--ink); border-top: 3px solid var(--ink); padding: 2.4rem 0 3rem; }
+.p-shiori .ask::before, .p-shiori .ask .h-label { display: none; }
+.ask-art { display: block; width: min(56vw, 250px); height: auto; margin: 0 auto .9rem; }
+.p-shiori .ask h2 { font-family: var(--pen); font-weight: 400; color: var(--ink); margin-bottom: .5rem; }
+.p-shiori .ask :is(.h-lead, .ask-info, .ask-card h3, .ask-card p) { color: var(--ink); }
+.p-shiori .ask-info svg { fill: var(--ink); }
+.p-shiori .ask-grid { margin-top: 1.6rem; }
+.p-shiori .ask-card { background: #fff; border: 2px solid var(--ink); border-radius: var(--box); }
+.p-shiori .ask-form-btn { border: 2px solid var(--ink); border-radius: 12px; min-height: 56px; }
+
+/* ---------- 写真の帯（大きい1枚＋文） ---------- */
+.p-shiori .sec { padding: clamp(2.8rem, 6.5vw, 4.8rem) 0; }
+.p-shiori .sec-head { margin-bottom: 1.4rem; }
+.p-shiori .h-title { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+.pen-h { font-family: var(--pen, "Shiori Pen"); font-weight: 400 !important; }
+.tch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: center; }
+.tch figure { margin: 0; }
+/* 写真は、はった写真 */
+:is(.tch img.ph-main, .seas img) { border: 7px solid #fff; border-radius: 2px; box-shadow: 0 1px 2px rgba(11, 42, 58, .25), 0 6px 16px rgba(11, 42, 58, .14); }
+.tch img.ph-main { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.tch figure { transform: rotate(-1.2deg); } .tch--rev figure { transform: rotate(1deg); }
+.tch p { font-size: .97rem; line-height: 1.95; }
+@media (max-width: 899px) { .tch { grid-template-columns: minmax(0, 1fr); } }
+.vs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+.vs figure { margin: 0; padding: 1.1rem 1.15rem; background: #fff; box-shadow: 0 1px 2px rgba(11, 42, 58, .25), 0 5px 12px rgba(11, 42, 58, .1); }
+.vs figure:nth-child(odd) { transform: rotate(-.5deg); } .vs figure:nth-child(even) { transform: rotate(.6deg); }
+.vs p { font-size: .97rem; line-height: 1.85; margin: 0 0 .5rem; }
+.vs figcaption { font-size: .875rem; font-weight: 700; color: #3F5866; }
+@media (max-width: 899px) { .vs { grid-template-columns: minmax(0, 1fr); gap: .7rem; } }
+.tch__v .vs { margin-top: 0; grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 899px) { .tch__v { order: 2; } }
+.tch--rev figure { order: 2; }
+@media (max-width: 899px) { .tch--rev figure { order: 0; } }
+/* iPad 縦：写真を画面いっぱいにしない・時間割の写真は右のあいた所へ・チェックは絵のそばに */
+@media (min-width: 600px) and (max-width: 899px) {
+  .tch { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .tch--rev figure { order: 2; } .tch--rev { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .tch__v { order: 0; }   /* 体験だけ：写真のかわりに、声の紙を左に置く */
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  .sh-photo { width: 44%; margin-top: -4.5rem; }
+  .sh-item { width: 112px; max-width: 100%; margin-inline: auto; }
+  .sh__cover .sh__art { max-width: 320px; }
+}
+.can { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.can li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7rem; font-size: .97rem; line-height: 1.7; }
+.can b { font-family: var(--pen); font-weight: 400; font-size: 1.22rem; color: var(--ink); }
+.can a { color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
+.more-h { font-size: .97rem; color: var(--ink); margin: 1.4rem 0 .1rem; }
+/* 海の写真を横にならべる（スマホは指で横に） */
+.seas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.seas > * { display: block; color: var(--ink); text-decoration: none; }
+.seas img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.seas > :nth-child(odd) img { transform: rotate(-1deg); } .seas > :nth-child(even) img { transform: rotate(.9deg); }
+.seas b { display: block; font-size: 1.06rem; line-height: 1.5; margin-top: .55rem; }
+.seas span { display: block; font-size: .875rem; line-height: 1.7; color: var(--text-sub); }
+.seas a:hover b { color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  .seas { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -1.25rem; padding: .5rem 1.25rem .6rem; scrollbar-width: none; }
+  .seas::-webkit-scrollbar { display: none; }
+  .seas > * { scroll-snap-align: center; }
+}
+/* 細い文字のリンクの並び */
+.linkrow { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; margin: 0; padding: 0; list-style: none; font-size: .97rem; font-weight: 700; }
+.linkrow a { display: inline-flex; align-items: center; min-height: 44px; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 4px; }
+.linkrow a:hover { color: var(--coral-ink); }
+.p-shiori .tbl th a { color: var(--teal-ink); }
+
+/* ---------- 初心者ガイド：2冊のしおりから、えらぶ ---------- */
+.sh-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(7.2rem, calc((100% - 13px) / 2)), 1fr)); gap: 13px; margin: .9rem 0 0; }
+.sh-way { position: relative; display: flex; flex-direction: column; padding: .8rem .7rem .7rem .95rem; color: var(--ink); text-decoration: none; background: #FFF0A3; border-radius: 3px 7px 7px 3px; box-shadow: 0 0 0 2px var(--ink), 5px 5px 0 -1px #fff, 5px 5px 0 1px var(--ink); transition: transform .16s; }
+.sh-way + .sh-way { background: #C9EDFA; }
+.sh-way:hover { transform: translate(-2px, -3px) rotate(-.6deg); color: var(--ink); }
+.sh-way:focus-visible { outline: 3px solid #0F6CBD; outline-offset: 5px; }
+.sh-way::before { content: ""; position: absolute; left: 4px; top: 22%; width: 3px; height: 56%; background: linear-gradient(#7D8A92 0 22px, transparent 22px calc(100% - 22px), #7D8A92 calc(100% - 22px)); }
+.sh-way small { font-size: max(12px, min(.8rem, 3.4vw)); letter-spacing: -.02em; font-weight: 700; line-height: 1.45; }
+.sh-way b { font-family: var(--pen); font-weight: 400; font-size: clamp(1.2rem, 5.3vw, 1.6rem); line-height: 1.25; margin-top: .1rem; }
+.sh-way img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; margin: .3rem 0 .2rem; }
+.sh-way i { font-style: normal; font-family: var(--pen); font-size: 1.5rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.sh-way span { font-size: .875rem; font-weight: 700; line-height: 1.5; }
+.sh-way span { margin-bottom: .55rem; }
+.sh-way em { font-style: normal; display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: auto; border-radius: 8px; background: var(--ink); color: #fff; font-size: .97rem; font-weight: 700; }
+/* くらべる表 */
+.sh-box--vs { padding: .3rem .8rem .8rem; }
+.sh-vs { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0; }
+.sh-vs th, .sh-vs td { padding: .55rem .3rem; text-align: center; vertical-align: middle; font-size: clamp(.82rem, 3.7vw, .92rem); line-height: 1.5; border-top: 1.5px dashed rgba(11, 42, 58, .45); color: var(--ink); }
+.sh-vs thead > tr > * { border-top: 0; }
+.sh-vs thead th { font-family: var(--pen); font-weight: 400; font-size: clamp(.92rem, 4.4vw, 1.15rem); white-space: nowrap; }
+.sh-vs tbody th { width: 5.4em; padding-left: 0; text-align: left; font-size: .875rem; font-weight: 700; }
+.sh-vs tr > :first-child { width: 5.2em; }
+.sh-vs td:nth-child(2), .sh-vs thead th:nth-child(2) { background: rgba(255, 240, 163, .75); }
+.sh-vs td:nth-child(3), .sh-vs thead th:nth-child(3) { background: rgba(201, 237, 250, .85); }
+.sh-vs td { text-wrap: balance; }
+.sh-vs td b { font-family: var(--pen); font-weight: 400; font-size: clamp(1.02rem, 5.1vw, 1.25rem); white-space: nowrap; }
+.sh-vs td small { display: block; font-size: .8125rem; line-height: 1.45; }
+.sh-vs .go td { padding: .5rem .3rem; border-top: 0; }
+.sh .sh-vs .go a, .sh .sh-vs .go a:hover { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; background: var(--ink); color: #fff; font-size: .875rem; font-weight: 700; text-decoration: none; }
+.sh-vs .go a:hover { background: var(--teal-ink); }
+@media (max-width: 340px) {
+  .sh-vs th, .sh-vs td { padding-inline: .1rem; font-size: .79rem; } .sh-vs .go td { padding-inline: .15rem; }
+  .sh-vs tbody th { font-size: .8rem; } .sh-vs tr > :first-child { width: 4.7em; } .sh .sh-vs .go a { font-size: .79rem; }
+  .p-shiori--guide .mobile-cta-bar .bar-plan b { font-size: .84rem; }
+}
+/* 順番 */
+.sh-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.sh-steps li { counter-increment: s; position: relative; padding-left: 2.3rem; font-size: .97rem; line-height: 1.65; }
+.sh-steps li::before { content: counter(s); position: absolute; left: 0; top: .05rem; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; font-family: var(--pen); font-size: 1.06rem; line-height: 1; color: var(--pen-red); border: 2px solid var(--pen-red); border-radius: 50% 46% 52% 48%; }
+.sh-steps b { display: block; font-size: 1rem; }
+.vs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 899px) { .vs--2 { grid-template-columns: minmax(0, 1fr); } }
+/* まんがと、体験のあと */
+.two-ep { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; }
+.two-ep > a { display: block; color: var(--ink); text-decoration: none; }
+.two-ep > a img { width: 100%; height: auto; border: 1px solid #C9DCE6; border-radius: 4px; }
+.two-ep > a b { display: block; text-wrap: balance; font-size: .97rem; line-height: 1.5; margin-top: .4rem; }
+.two-ep > a span { font-size: .875rem; color: var(--text-sub); }
+.two-ep p { font-size: .97rem; line-height: 1.95; margin: .7rem 0 0; }
+@media (max-width: 599px) { .two-ep { grid-template-columns: minmax(0, 1fr); } .two-ep > a { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 1rem; align-items: center; order: 2; } .two-ep > a img { grid-row: 1 / 3; } .two-ep > a b { align-self: end; } .two-ep > a span { align-self: start; } }
+
+/* ---------- フォーム（/contact/） ---------- */
+.sh--form .sh__cover .sh-btn--line { margin-top: 1rem; }
+.sf-or { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; margin: .5rem 0 0; font-size: .875rem; line-height: 1.6; }
+.sf-or a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 1rem; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.sf-qr { display: none; }
+@media (min-width: 960px) { .sf-qr { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; font-size: .875rem; font-weight: 700; line-height: 1.7; } .sf-qr img { background: #fff; border: 2px solid var(--ink); border-radius: 6px; } .sf-or { display: none; } }
+.sf-tel { margin: 1rem 0 0; display: grid; gap: .3rem; font-size: .97rem; }
+.sf-tel div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 1rem; align-items: baseline; }
+.sf-tel small { margin-top: -.45rem; }
+.sf-tel dt { font-weight: 700; } .sf-tel dd { margin: 0; }
+.sf-tel a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.sf-tel small { display: block; font-size: .8125rem; line-height: 1.5; }
+.sf-off { font-size: .875rem; line-height: 1.7; margin: -.8rem 0 1.1rem; }
+.sf-off b { color: var(--pen-red); margin-right: .3em; }
+.sf { margin: 0; }
+.sf-g { border: 0; margin: 0 0 1.35rem; padding: 0; min-width: 0; }
+.sf-g[hidden] { display: none; }
+.sf-g > legend, .sf-f > label { display: block; padding: 0; margin: 0 0 .45rem; font-size: 1.06rem; font-weight: 700; line-height: 1.5; color: var(--ink); }
+.sf-req, .sf-opt { font-style: normal; font-weight: 700; font-size: .8125rem; line-height: 1.5; margin-left: .3em; vertical-align: .08em; }
+.sf-req { color: #fff; background: var(--pen-red); border-radius: 3px; padding: .08rem .4rem; }
+.sf-opt { color: #3A5462; }
+.sf-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(7rem, calc((100% - 8px) / 2)), 1fr)); gap: 8px; }
+@media (min-width: 560px) { .sf-cats { grid-template-columns: repeat(auto-fit, minmax(max(7rem, calc((100% - 16px) / 3)), 1fr)); } }
+.sf-cats .sh-chip > span { flex-direction: column; height: 100%; min-height: 56px; padding: .4rem .3rem; text-align: center; font-size: .97rem; line-height: 1.35; }
+.sf-cats .sh-chip small { font-size: .8125rem; font-weight: 700; line-height: 1.4; }
+.sf-cats .is-wide { grid-column: 1 / -1; } .sf-cats .is-wide > span { min-height: 48px; }
+@media (min-width: 560px) { .sf-cats .is-wide { grid-column: span 2; } .sf-cats .is-low { grid-column: auto; } }
+.sf-cats .is-low > span { border-width: 1px; font-size: .875rem; }
+.sf-two { display: grid; gap: 1.1rem 1rem; } @media (min-width: 700px) and (max-width: 959px), (min-width: 1100px) { .sf-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sf-f { min-width: 0; }
+.sf-f input, .sf-f textarea, #dateFallback { width: 100%; min-height: 52px; font: inherit; font-size: 1.06rem; line-height: 1.6; padding: .55rem .8rem; border: 2px solid var(--ink); border-radius: var(--box); background: #fff; color: var(--ink); }
+.sf-f textarea { min-height: 6.4em; resize: vertical; display: block; }
+.sf-f ::placeholder { color: #6B7F8A; opacity: 1; }
+.sf-f :is(input, textarea):focus { outline: 3px solid #0F6CBD; outline-offset: 2px; }
+.sf-f [aria-invalid="true"] { border-color: var(--pen-red); background: #FFF5F8; }
+.sf-e { margin: .35rem 0 0; font-size: .97rem; font-weight: 700; line-height: 1.6; color: var(--pen-red); }
+.sf-tip { margin: .35rem 0 0; font-size: .875rem; line-height: 1.6; }
+.sf-tip button { font: inherit; font-weight: 700; min-height: 44px; padding: .3rem .7rem; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; overflow-wrap: anywhere; }
+.sf-e[hidden], .sf-tip[hidden] { display: none; }
+.sf-more { margin: -.35rem 0 1.1rem; }
+.sf-more summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; min-height: 44px; font-weight: 700; font-size: .97rem; cursor: pointer; list-style: none; }
+.sf-more summary > span { text-decoration: underline; text-underline-offset: 4px; }
+.sf-more summary::-webkit-details-marker { display: none; }
+.sf-more summary small { font-size: .875rem; font-weight: 500; }
+.sf-more[open] summary { margin-bottom: .5rem; }
+.sf .sh-letter { margin: 0 0 1.1rem; } .sf .sh-letter[hidden] { display: none; }
+.sh-btn--send { width: 100%; font-family: inherit; cursor: pointer; background: var(--ink); color: #fff; }
+.sh-btn--send:hover { background: var(--teal-ink); } .sh-btn--send:disabled { background: #5A7280; cursor: progress; }
+.sh-btn--send:focus-visible { outline: 3px solid #0F6CBD; outline-offset: 3px; }
+.sf-err { margin: 0 0 1.1rem; padding: .8rem .95rem; background: #fff; border: 2px solid var(--pen-red); border-radius: var(--box); color: var(--pen-red); font-weight: 700; font-size: .97rem; line-height: 1.7; white-space: pre-line; }
+.sf-err[hidden] { display: none; } .sf-err ul { margin: .2rem 0 0; padding-left: 1.2em; } .sf-err a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* しおりから来たとき：えらんだ内容の1枚 */
+.sf-sum { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .8rem; align-items: center; margin: 0 0 1.35rem; padding: .75rem .95rem; background: #FFF0A3; border: 2px solid var(--ink); border-radius: var(--box); }
+.sf-sum[hidden] { display: none; }
+.sf-sum small { grid-column: 1; font-size: .8125rem; font-weight: 700; } .sf-sum p { grid-column: 1; margin: 0; font-family: var(--ff-body); font-weight: 700; font-size: 1.06rem; line-height: 1.6; color: var(--ink); }
+.sf-sum button { grid-column: 2; grid-row: 1 / 3; font: inherit; font-weight: 700; font-size: .97rem; min-height: 44px; padding: .3rem .9rem; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+/* 送ったあと */
+.sf-ok { position: relative; scroll-margin-top: calc(var(--hdr) + 12px); outline: none; } .sf-ok[hidden] { display: none; }
+.sf-ok h2 { font-family: var(--pen); font-weight: 400; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.35; margin: .4rem 0 .5rem; }
+.sf-stamp { display: inline-block; margin: 0; padding: .5rem .9rem .55rem; font-family: var(--pen); font-size: 1.5rem; line-height: 1.2; color: var(--pen-red); border: 3px double var(--pen-red); border-radius: 10px 8px 12px 7px; transform: rotate(-5deg); animation: sf-stamp .38s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes sf-stamp { from { transform: rotate(-16deg) scale(2.1); opacity: 0; } }
+.sf-ok__sum { margin: 0 0 1rem; padding: .6rem .9rem; background: #fff; border: 2px solid var(--ink); border-radius: var(--box); font-weight: 700; line-height: 1.7; }
+.sf-ok__sum[hidden] { display: none; } .sf-ok__go { margin: 1rem 0 0; }
+.sh__in .fine a, .sf-ok a:not(.sh-btn) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 760px) { .sh-steps--row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; } }
+/* よくある質問の、のこり */
+.p-shiori .faq-list + .fold { max-width: 840px; margin-left: auto; margin-right: auto; }
+.faq-list .faq-more { margin-top: .9rem; }
+.faq-more > .fold__body { padding: 0 .7rem .7rem; }
+@media (max-width: 959px) { .sh--form .sh__art { display: none; } }
+
+@media (max-width: 959px) {
+  .sh { padding-top: calc(var(--hdr) + .2rem); padding-bottom: 1.6rem; }
+  .sh__sea { height: 300px; }
+  .sh .crumbs { padding: 0 1rem; } .sh .crumbs ol { margin-bottom: .4rem; }
+  .sh__book { width: calc(100% - 1.5rem); margin-top: 116px; margin-left: .5rem; }
+  .sh__page { padding: 1.15rem 16px 1rem 22px; }
+  .sh__slip { padding-left: 22px; padding-right: 16px; }
+  .sh__in { padding-top: 0; }
+  /* 紙の切れ目：ページごとに、別の紙。左にホチキス、下にページの数 */
+  .sh-leaf { position: relative; height: 15px; margin: 2.2rem -16px 1.9rem -22px; background: var(--ground); box-shadow: inset 0 4px 5px -3px rgba(11, 42, 58, .34), inset 0 -1px 0 var(--paper-edge); }
+  .sh__title + .sh__more { margin-top: -1.2rem; }
+  .sh__in > .sh-leaf:first-child { margin-top: 0; margin-bottom: 1.5rem; }
+  .sh-leaf b { position: absolute; left: 0; right: 0; bottom: calc(100% + 5px); text-align: center; font: 400 1rem/1 var(--pen); }
+  .sh-leaf::after { content: ""; position: absolute; left: 7px; top: 58px; width: 4px; height: 30px; border-radius: 3px; background: linear-gradient(90deg, #8C99A1, #E8EEF1 55%, #7D8A92); box-shadow: 0 1px 1px rgba(0, 0, 0, .3); }
+  .sh-box--free:has(+ .sh-leaf), .sh-box:has(+ .sh-leaf) { margin-bottom: 0; }
+  .sh__art { width: min(86%, 300px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-day input:checked + span::after, .sh-fish input:checked + span::after, .sh-item input:checked + span::after, .is-new, .sh-made.is-new b, .sf-stamp { animation: none !important; }
+  .sh__slip, .sh-sea div::after { transition: none; }
+}
+/* 背の低いスマホ（Safari の最初の画面は 390×664 くらい）：写真を少し上げて、日にちの札を画面の中へ */
+@media (max-width: 767px) and (max-height: 700px) {
+  .sh__sea { margin-top: -50px; }
+  .sh__book { margin-top: 2.8rem; }
+  .sh .sh__page { padding-top: .9rem; }
+  .sh h1 { line-height: 1.16; margin-top: .4rem; }
+  .sh-q { margin-top: .7rem; }
+}
+@media print {
+  .sh__sea, .sh-send, .sh-share { display: none; }
+  /* 赤ペンの丸（マスク）は、紙やPDFで札ごと白く抜ける。太い枠にかえる */
+  .p-shiori input:checked + span::after, .sh-day.is-set > span::after { display: none !important; }
+  .p-shiori :is(.sh-day, .sh-fish, .sp-pick, .sp-tile) input:checked + span, .sh-day.is-set > span { border: 4px solid var(--pen-red) !important; }
+}
+/* 字を2倍にした時：表と金額を、縦に積む */
+@container (max-width: 12.4rem) {
+  .sh-tt, .sh-tt tbody, .sh-tt tr, .sh-tt th, .sh-tt td { display: block; width: auto; }
+  .sh-tt td { border-top: 0; padding-top: 0; }
+  .sh-yen div { flex-wrap: wrap; } .sh-route li, .sh-sea { grid-template-columns: minmax(0, 1fr); }
+  .sh-vs, .sh-vs thead, .sh-vs tbody { display: block; }
+  .sh-vs tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-vs thead th { white-space: normal; overflow-wrap: anywhere; }
+  .sh-vs tr > :first-child { grid-column: 1 / -1; width: auto; } .sh-vs tr > td:first-child { display: none; }
+}
+/* スマホを横に持った時：写真を低くして、値段と日にちを先に見せる */
+@media (max-width: 959px) and (max-height: 480px) and (orientation: landscape) {
+  .sh__book { margin-top: 1.2rem; }
+  .sh h1 { font-size: 2.1rem; line-height: 1.2; }
+}
