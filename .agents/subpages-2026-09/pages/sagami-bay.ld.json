@@ -1,0 +1,27 @@
+[
+  {
+    "@type": "Article",
+    "@id": "https://miura-diving.com/sagami-bay/#article",
+    "headline": "相模湾はどこからどこまで？範囲の地図と深さ",
+    "description": "相模湾は、ふつう三浦半島の城ヶ島と真鶴岬を結ぶ線より北の海で、平均約480m・いちばん深い所で約1,300m。伊豆大島の南端までふくめた広い範囲では約1,900m。海底地形データ GMRT から作った地図で説明します。",
+    "inLanguage": "ja",
+    "url": "https://miura-diving.com/sagami-bay/",
+    "image": "https://miura-diving.com/image/og-sagami-bay.jpg",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "mainEntityOfPage": {"@id": "https://miura-diving.com/sagami-bay/#webpage"},
+    "author": {"@id": "https://miura-diving.com/instructor/#person"},
+    "publisher": {"@id": "https://miura-diving.com/#org"},
+    "about": [
+      {"@type": "Place", "name": "相模湾"},
+      {"@type": "Place", "name": "相模灘"}
+    ],
+    "citation": [
+      "Ryan, W. B. F., et al. (2009). Global Multi-Resolution Topography synthesis. Geochemistry, Geophysics, Geosystems. CC BY 4.0",
+      "コトバンク「相模湾」「相模灘」 https://kotobank.jp/word/%E7%9B%B8%E6%A8%A1%E6%B9%BE-68562 https://kotobank.jp/word/%E7%9B%B8%E6%A8%A1%E7%81%98-68557",
+      "本田・瀬能・和田（2024）「相模湾産魚類目録（改訂）」神奈川県立博物館研究報告（自然科学）53号 https://www.jstage.jst.go.jp/article/bkpmnh/2024/53/2024_6/_article/-char/ja",
+      "産総研 地質調査総合センター（2021） https://www.gsj.jp/data/coastal-geology/GSJ_SGMCZ_S7_2021_02_a.pdf",
+      "静岡県（駿河湾の水深） https://www.pref.shizuoka.jp/machizukuri/kowan/1040846/1025741.html"
+    ]
+  }
+]
