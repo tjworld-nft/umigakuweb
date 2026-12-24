@@ -33,11 +33,18 @@
     '2027-05-03': 1, '2027-05-04': 1, '2027-05-05': 1, '2027-07-19': 1, '2027-08-11': 1, '2027-09-20': 1, '2027-09-23': 1,
     '2027-10-11': 1, '2027-11-03': 1, '2027-11-23': 1
   };
-  /* 月ごとの平年値：海＝相模湾の海面の平均、陸＝三浦の平均気温（気象庁・1991〜2020年。/sea-conditions/ の表と同じ） */
-  var SEA = [0, [16.4, 6.6], [15.4, 7.0], [15.7, 9.9], [17.0, 14.3], [19.3, 18.4], [21.7, 21.3], [24.5, 24.8], [26.5, 26.5], [25.5, 23.6], [23.1, 18.5], [20.8, 13.7], [18.4, 9.1]];
+  /* 月ごとの [海の低いほう, 高いほう, 陸, 出どころ]。陸＝三浦の平均気温（気象庁の平年値）。
+     海は、当店が潜った日の水温（2026年・/sea-conditions/ の「潜った日の記録」と同じ）が正。相模湾の平年値は、岸の海より1〜2℃高めに出る。
+     r＝潜った日の記録／m＝当店の目安（1月 14〜15℃は 2026-12-24 吉田さん、2月は「冬は12℃くらいまで」から）／h＝記録が少ない月だけ、相模湾の平年値 */
+  var SEA = [0, [14, 15, 6.6, 'm'], [12, 15, 7.0, 'm'], [13, 15, 9.9, 'r'], [14, 15, 14.3, 'r'], [19, 19, 18.4, 'h'], [22, 22, 21.3, 'h'], [24, 25, 24.8, 'h'], [20, 27, 26.5, 'r'], [22, 24, 23.6, 'r'], [22, 23, 18.5, 'r'], [16, 22, 13.7, 'r'], [15, 17, 9.1, 'r']];
+  var SEA_SRC = { r: '海は、2026年に当店が潜った日の水温。', m: '海は、当店の目安。', h: '海は、相模湾の平均（気象庁の平年値）。岸の海は、これより低い日もあります。' };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  /* 予約が入っている日。build.py が busy-days.txt から HTML に書く（HTML はためこまれないので、直すとすぐ効く）。
+     札には出さない。カレンダーからはえらべて、「お返事で」と添える */
+  var BUSY = (($('[data-sh-busy]') || document.body).getAttribute('data-sh-busy') || '').split(' ');
+  var busy = function (d) { return BUSY.indexOf(iso(d)) >= 0; };
   var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
@@ -85,7 +92,7 @@
     d = add(d, (6 - d.getDay() + 7) % 7);
     for (var g = 0; out.length < n && g < 60; g++, d = add(d, 7)) {
       var sun = add(d, 1), mon = add(d, 2), fri = add(d, -1);
-      if (closed(iso(d)) || closed(iso(sun)) || newYear(d) || newYear(sun)) continue;
+      if (closed(iso(d)) || closed(iso(sun)) || newYear(d) || newYear(sun) || busy(d) || busy(sun)) continue;
       out.push({ v: iso(d), top: md(d) + '・' + (sun.getMonth() === d.getMonth() ? sun.getDate() : md(sun)), sub: '土・日', tag: (HOLIDAY[iso(mon)] || HOLIDAY[iso(fri)]) ? '3連休' : '' });
     }
     return out;
@@ -94,7 +101,7 @@
   function singles(n, lead) {
     var out = [], d = add(TODAY, lead);
     for (var g = 0; out.length < n && g < 200; g++, d = add(d, 1)) {
-      if (!off(d) || closed(iso(d)) || newYear(d)) continue;
+      if (!off(d) || closed(iso(d)) || newYear(d) || busy(d)) continue;
       out.push({ v: iso(d), top: md(d), sub: WD[d.getDay()] + (HOLIDAY[iso(d)] ? '・祝' : ''), tag: '' });
     }
     return out;
@@ -168,6 +175,11 @@
         if (v && st.days.length + (old ? 1 : 0) >= MAX) { t.value = st.other; say(FULL); return; }
         if (old) { st.days.push(old); other.parentNode.insertAdjacentHTML('beforebegin', tile(tileOf(old, two))); }
         if (v) again = false;
+        if (v) {
+          var bd = [parse(v)]; if (two && bd[0].getDay() === 6) bd.push(add(bd[0], 1));
+          bd = bd.filter(busy);
+          if (bd.length) say(bd.map(mdw).join('・') + 'は、もう予約が入っています。いっしょに潜れるかは、お返事でお伝えします。');
+        }
         st.other = v; if (v) st.none = false;
       } else if (t.value === 'none') {
         st.none = t.checked; if (t.checked) { st.days = []; st.other = ''; }
@@ -360,11 +372,11 @@
         /* 2日目：つづけて休みの日だけ、日付を出す（平日や、お店の休みに当たる日は書かない） */
         var nx = add(d, 1);
         write2($('[data-sh-d2]', root), st.split || closed(iso(nx)) ? '別の日' : off(d) && off(nx) ? mdw(nx) : '翌日など', pop);
-        var m = d.getMonth() + 1, s = SEA[m], dry = dryDay(first);
-        set('month', m + '月'); set('sea', String(Math.round(s[0]))); set('land', String(Math.round(s[1])));
-        $$('[data-sh-tsea]', root).forEach(function (e) { e.style.setProperty('--t', s[0]); }); $$('[data-sh-tland]', root).forEach(function (e) { e.style.setProperty('--t', s[1]); });
+        var m = d.getMonth() + 1, s = SEA[m], mid = (s[0] + s[1]) / 2, dry = dryDay(first);
+        set('month', m + '月'); set('sea', s[0] === s[1] ? String(s[0]) : s[0] + '〜' + s[1]); set('land', String(Math.round(s[2]))); set('seasrc', SEA_SRC[s[3]]);
+        $$('[data-sh-tsea]', root).forEach(function (e) { e.style.setProperty('--t', mid); }); $$('[data-sh-tland]', root).forEach(function (e) { e.style.setProperty('--t', s[2]); });
         show('dry', dry); show('wet', !dry);
-        show('warm', s[0] - s[1] >= 3);
+        show('warm', mid - s[2] >= 3);
         season(SEASON[m - 1]);
         show('winter', (picked ? w : [first]).some(dryDay));
       }

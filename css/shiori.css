@@ -220,15 +220,15 @@ button.sh-chip span { border-style: dashed; }
 .sh-day > span { height: 100%; }
 
 /* 海と服 */
-.sh-sea { display: grid; grid-template-columns: 5.6rem 5.6rem minmax(0, 1fr); gap: .1rem 1rem; align-items: end; }
+.sh-sea { display: grid; grid-template-columns: 6.3rem 4.6rem minmax(0, 1fr); gap: .1rem .9rem; align-items: end; }
 /* 数字の下に、温度の高さの棒（1℃＝4px）。ペンで塗った線 */
-.sh-sea div::after { content: ""; display: block; height: calc(var(--t, 10) * 4px); margin-top: .2rem; border: 2px solid currentColor; border-bottom: 0; border-radius: 5px 3px 0 0; background: repeating-linear-gradient(-52deg, currentColor 0 1.6px, transparent 1.6px 6px); transition: height .4s ease-out; }
+.sh-sea div::after { content: ""; display: block; width: 4.6rem; height: calc(var(--t, 10) * 4px); margin-top: .2rem; border: 2px solid currentColor; border-bottom: 0; border-radius: 5px 3px 0 0; background: repeating-linear-gradient(-52deg, currentColor 0 1.6px, transparent 1.6px 6px); transition: height .4s ease-out; }
 .sh-sea div:first-child::after { color: var(--pen-red); }
 .sh-sea + p { margin-top: .7rem; }
 .sh-sea div { line-height: 1.2; font-size: .875rem; font-weight: 700; }
-.sh-sea div b { display: block; font-family: var(--pen); font-weight: 400; font-size: 1.95rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.sh-sea div b { display: block; white-space: nowrap; font-family: var(--pen); font-weight: 400; font-size: 1.95rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .sh-sea div b em { font-style: normal; font-size: .5em; margin-left: .05em; }
-.sh-sea div:first-child b { color: var(--pen-red); }
+.sh-sea div:first-child b { color: var(--pen-red); font-size: 1.75rem; letter-spacing: -.02em; }
 .sh-sea { border-bottom: 2px solid var(--ink); }
 .sh-sea img { display: block; margin: 0 0 .2rem auto; width: 92px; height: 104px; object-fit: contain; object-position: 50% 100%; }
 

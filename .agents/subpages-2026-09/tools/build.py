@@ -364,11 +364,24 @@ def faq_from(body):
     return items
 
 
+def busy_days():
+    """予約が入っている日（busy-days.txt）。日付の形でない行があれば止める＝お客様の名前などを、まちがって出さないため"""
+    days = []
+    for line in open(os.path.join(os.path.dirname(PAGES), 'busy-days.txt'), encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', line):
+            raise SystemExit('busy-days.txt に、日付でない行があります')
+        days.append(line)
+    return ' '.join(sorted(set(days)))
+
+
 def build(name):
     src = open(os.path.join(PAGES, name + '.html'), encoding='utf-8').read()
     mm = re.match(r'\s*<!--META\s*(\{.*?\})\s*META-->\s*', src, flags=re.S)
     m = json.loads(mm.group(1))
-    body = src[mm.end():]
+    body = src[mm.end():].replace('@@BUSY@@', busy_days())
     url = BASE + '/' + m['path']
     graph = []
     crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'ホーム', 'item': BASE + '/'}]
