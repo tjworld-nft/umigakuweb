@@ -13,7 +13,7 @@ SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 BASE = 'https://miura-diving.com'
 LINE = 'https://lin.ee/kK3d5p2'
 PAGE_CSS_V = '2026122001'
-PAGE_JS_V = '2026122001'
+PAGE_JS_V = '2026122402'
 STYLE_V = '2026111501'
 MAIN_JS_V = '2026121404'  # js/main.js（全ページ共通）。直したら、ここと main.js の中の ASSET_V、手書きのページの ?v= も上げる
 # 年末年始のお知らせ（相談の帯の1行）。until になると page.js が画面から外し、その日より後の組み立てでは書き出さない
