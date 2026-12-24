@@ -10,7 +10,7 @@
    ・動きと計算は js/shiori.js。JSが無くても、中身は読めて、フォームへ進める。
    ========================================================================== */
 @font-face {
-  font-family: "Shiori Pen"; src: url("/css/fonts/shiori-pen.woff2?v=20261224") format("woff2");
+  font-family: "Shiori Pen"; src: url("/css/fonts/shiori-pen.woff2?v=2026122403") format("woff2");
   font-display: swap; font-weight: 400 700;
 }
 .p-shiori {
@@ -389,6 +389,7 @@ button.sh-chip > span { border-style: dashed; }
 .p-shiori .ask h2 { font-family: var(--pen); font-weight: 400; color: var(--ink); margin-bottom: .5rem; }
 .p-shiori .ask :is(.h-lead, .ask-info, .ask-card h3, .ask-card p) { color: var(--ink); }
 .p-shiori .ask-info svg { fill: var(--ink); }
+.p-shiori .ask-info sh-t sh-t { display: inline-block; }   /* 休みの案内は「お休み。」の後ろで折る */
 .p-shiori .ask-grid { margin-top: 1.6rem; }
 .p-shiori .ask-card { background: #fff; border: 2px solid var(--ink); border-radius: var(--box); }
 .p-shiori .ask-form-btn { border: 2px solid var(--ink); border-radius: 12px; min-height: 56px; }
@@ -399,7 +400,9 @@ button.sh-chip > span { border-style: dashed; }
 .p-shiori .h-title { font-size: clamp(1.5rem, 4vw, 2.2rem); }
 .pen-h { font-family: var(--pen, "Shiori Pen"); font-weight: 400 !important; }
 .tch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: center; }
-.tch figure { margin: 0; }
+.tch figure { margin: 0; } .tch figcaption { margin-top: .55rem; font-size: .875rem; font-weight: 700; text-align: center; }
+.sh-safe small[hidden] { display: none !important; }
+.p-shiori .faq-ask { background: #fff; }   /* 緑の字が、うすい緑の上だと少し足りない（4.4:1）ので白に */
 /* 写真は、はった写真 */
 :is(.tch img.ph-main, .seas img) { border: 7px solid #fff; border-radius: 2px; box-shadow: 0 1px 2px rgba(11, 42, 58, .25), 0 6px 16px rgba(11, 42, 58, .14); }
 .tch img.ph-main { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }

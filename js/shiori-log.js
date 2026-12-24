@@ -1,10 +1,12 @@
 /* ==========================================================================
-   三浦 海の学校 — しおりの「えらぶ」部分（/advanced/・/specialty/ だけ）
+   三浦 海の学校 — しおりの「えらぶ」部分（/advanced/・/specialty/・/refresh/・/fun-diving/）
    --------------------------------------------------------------------------
    js/shiori.js より先に読む。shiori.js が window.UmiLog(root, api) を呼び、返ってきた物を
    送る文・おかね・下のバーに入れる。日にち・人数・LINE・フォームは shiori.js の仕事。
    ・data-log="aow"：5本の組み方。ナビとディープは決まり、あと3本に丸。深さの線の絵と時間割が、赤ペンで決まる。
    ・data-log="sp" ：12コースから、受けたい物に丸（3つまで）。条件・本数・講習料の合計が出る。
+   ・data-log="ref"：何年ぶりか・忘れたところに丸。時間割に、赤ペンの書きこみが入る。
+   ・data-log="fun"：地図の海に丸 → 本数。時間割・写真・合計が、その海の物に替わる。
    ・料金と条件は、ここに書かない。HTML の data 属性が正（data-fee・data-need ほか）。
    ・えらんだ物は、このタブの中だけに覚える（sessionStorage）。
    ========================================================================== */
@@ -12,7 +14,9 @@ window.UmiLog = function (root, api) {
   'use strict';
   var kind = root.getAttribute('data-log');
   if (!kind) return null;
-  var KEY = 'umi-log-' + kind, MAX = 3;
+  var KEY = 'umi-log-' + kind, MAX = +(root.getAttribute('data-max') || 3);
+  var ONE = ['gear', 'last', 'card', 'place', 'plan'];   /* 1つだけえらぶ札 */
+  var linked = null;                                     /* 海と本数のように、つながっている札 */
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
   /* 画面に出す文には、読点や「・」の後ろに見えない切れ目を入れる。Safari では、入れないと言葉の途中で折れたり、金額が画面の外へ押し出されたりする。
@@ -30,24 +34,28 @@ window.UmiLog = function (root, api) {
   var note = $('[data-log-full]');
 
   /* ---------- えらんだこと ---------- */
-  var s = { picks: [], gear: '', last: '', card: '', sea: false };
+  var s = { picks: [], gear: '', last: '', card: '', place: '', plan: '', sea: false, more: false };
   try {
     var raw = JSON.parse(sessionStorage.getItem(KEY));
     if (raw && typeof raw === 'object') {
       s.picks = (Array.isArray(raw.picks) ? raw.picks : []).filter(function (p, n, a) { return info[p] && a.indexOf(p) === n; }).slice(0, MAX);
-      ['gear', 'last', 'card'].forEach(function (k) {
+      ONE.forEach(function (k) {
         var hit = $$('input[data-log-' + k + ']').some(function (i) { return i.value === raw[k]; });
         if (hit) s[k] = raw[k];
       });
-      s.sea = !!raw.sea;
+      s.sea = !!raw.sea; s.more = !!raw.more;
     }
+    /* ファン ⇔ リフレッシュ：となりのページでえらんだ器材と「最後に潜ったのは」を引きつぐ（同じ札がある物だけ） */
+    var near = { fun: 'ref', ref: 'fun' }[kind], other = !raw && near && JSON.parse(sessionStorage.getItem('umi-log-' + near));
+    if (other) ['gear', 'last'].forEach(function (k) { if ($$('input[data-log-' + k + ']').some(function (i) { return i.value === other[k]; })) s[k] = other[k]; });
   } catch (e) {}
   if (s.picks.indexOf('any') >= 0) s.picks = ['any'];
   /* 友だちから届いたしおり（?p=night,deep）：知っている名前だけ */
   var gift = (new URLSearchParams(location.search).get('p') || '').split(',').filter(function (p, n, a) { return info[p] && a.indexOf(p) === n; }).slice(0, MAX);
-  if (gift.length) { s = { picks: gift.indexOf('any') >= 0 ? ['any'] : gift, gear: '', last: '', card: '', sea: false }; save(); }
+  if (gift.length) { s = { picks: gift.indexOf('any') >= 0 ? ['any'] : gift, gear: '', last: '', card: '', place: '', plan: '', sea: false, more: false }; save(); }
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 
+  var yen = api.yen;
   var ANY = 'any';                                       /* AOW の「おまかせ」 */
   inputs.forEach(function (i) {
     i.addEventListener('change', function () {
@@ -92,15 +100,19 @@ window.UmiLog = function (root, api) {
       box.appendChild(document.createTextNode('しおりに入れました。')); box.appendChild(a);
     }, 30);
   }
-  ['gear', 'last', 'card'].forEach(function (k) {
+  ONE.forEach(function (k) {
     $$('input[data-log-' + k + ']').forEach(function (i) {
-      i.addEventListener('change', function () { s[k] = i.value; api.changed(i); });
+      i.addEventListener('change', function () { s[k] = i.value; if (linked) linked(k); api.changed(i); });
     });
   });
   function sync() {
     inputs.forEach(function (i) { i.checked = s.picks.indexOf(i.value) >= 0; });
-    ['gear', 'last', 'card'].forEach(function (k) { $$('input[data-log-' + k + ']').forEach(function (i) { i.checked = i.value === s[k]; }); });
+    ONE.forEach(function (k) { $$('input[data-log-' + k + ']').forEach(function (i) { i.checked = i.value === s[k]; }); });
   }
+  /* data-log-when="beach miya" のように書いた物は、当てはまる時だけ出す */
+  var when = function (v) { $$('[data-log-when]').forEach(function (e) { e.hidden = e.getAttribute('data-log-when').split(' ').indexOf(v) < 0; }); };
+  var more = $('input[data-log-more]');
+  if (more) more.addEventListener('change', function () { s.more = more.checked; api.changed(more); });
   var names = function (list) { return list.map(function (p) { return info[p].name; }).join('・'); };
   var share = function () { return s.picks.join(','); }, some = function () { return s.picks.length > 0; };
   var GEAR = { own: '器材は、自分の物を使います。', rent: '器材は、全部借ります。', some: '器材は、一部だけ借ります。' };
@@ -169,10 +181,102 @@ window.UmiLog = function (root, api) {
   }
 
   /* ==========================================================================
+     リフレッシュ：何年ぶり・忘れたところ
+     ========================================================================== */
+  if (kind === 'ref') {
+    var base = +root.getAttribute('data-fee'), day = +root.getAttribute('data-rent'), plus = +root.getAttribute('data-more');
+    var order = $$('#shiori input[data-log-pick]').map(function (i) { return i.value; });
+    var inOrder = function (l) { return l.slice().sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); }); };   /* 押した順でなく、ならんでいる順に書く */
+    var lasts = $$('input[data-log-last]'), key = function () { var h = lasts.filter(function (i) { return i.value === s.last; })[0]; return h ? h.getAttribute('data-k') : 'none'; };
+    /* 時間割の赤ペン：書きかわった時だけ、もう一度書く動き */
+    var red = function (k, t, pop) {
+      var e = $('[data-log-red="' + k + '"]'); t = soft(t); if (!e || e.textContent === t) return;
+      e.textContent = t; e.hidden = !t; e.classList.remove('is-new');
+      if (pop && t) { void e.offsetWidth; e.classList.add('is-new'); }
+    };
+    return {
+      share: function () { return ''; },                 /* 忘れたことは、友だちへ送るしおりに入れない */
+      some: some,                                        /* 「最後に潜ったのは」だけでは、下のバーを出さない（すぐ下に出る返事の言葉をかくすので） */
+      text: function () {
+        var t = s.last ? '最後に潜ったのは、' + s.last + 'です。' : '';
+        if (s.picks[0] === ANY) t += '器材の使い方から、ぜんぶ復習したいです。';
+        else if (s.picks.length) t += '復習したいのは、' + names(inOrder(s.picks)) + 'です。';
+        return t + (GEAR[s.gear] || '') + (s.more ? '同じ日に、もう1本潜りたいです。' : '');
+      },
+      money: function () {
+        var rent = s.gear === 'rent';
+        return { one: base + (rent ? day : 0) + (s.more ? plus : 0), note: rent ? 'レンタルも入った総額' : s.gear === 'some' ? 'レンタルは別。借りる分は、お返事で' : 'ガイドもタンクも入った料金', bar: rent ? 'レンタルも入った総額' : '復習と、海の1本' + (s.more ? '、もう1本' : '') };
+      },
+      render: function (pop) {
+        sync(); save(); if (more) more.checked = s.more;
+        var k = key(), any = s.picks[0] === ANY, old = /^(y4|y10|yx)$/.test(k), wet = inOrder(s.picks).filter(function (p) { return p !== 'set' && p !== ANY; });
+        when(k);
+        red('land', any || s.picks.indexOf('set') >= 0 || old ? '器材の名前から、ゆっくり。' : '', pop);
+        red('shallow', any ? 'ひとつずつ、ぜんぶ。' : wet.length ? names(wet) + 'から。' : '', pop);
+        red('sea', s.more ? 'もう1本、いっしょに。' : '', pop);
+        show('rentrow', s.gear === 'rent'); show('somerow', s.gear === 'some'); show('plus', s.gear === 'some'); show('morerow', s.more);
+      }
+    };
+  }
+
+  /* ==========================================================================
+     ファンダイビング：地図の海 → 本数
+     ========================================================================== */
+  if (kind === 'fun') {
+    var from0 = +root.getAttribute('data-fee'), rent1 = +root.getAttribute('data-rent'), P = Object.create(null), ids = [], map = $('[data-log-map]'), mapWas = null;
+    $$('input[data-log-plan]').forEach(function (i) { P[i.value] = i.dataset; ids.push(i.value); });
+    var cur = function () { return s.place === ANY ? null : P[s.plan] || null; };
+    var firstOf = function (place) { return ids.filter(function (v) { return P[v].place === place; })[0] || ''; };
+    linked = function (k) {
+      if (k === 'plan') s.place = P[s.plan].place;
+      if (k !== 'place') return;
+      /* 海だけ替えた時は、同じ本数を残す（宮川湾のボート3本 → 城ヶ島のボート3本） */
+      var had = P[s.plan], same = had && s.place !== ANY ? ids.filter(function (v) { return P[v].place === s.place && P[v].same === had.same; })[0] : '';
+      s.plan = s.place === ANY ? '' : same || firstOf(s.place);
+    };
+    if (s.place && s.place !== ANY && !cur()) linked('place');
+    /* 友だちから届いたしおり（?p=miya-2） */
+    var g = new URLSearchParams(location.search).get('p') || '';
+    if (P[g]) { s.plan = g; s.place = P[g].place; save(); }
+    var tix = $$('input[data-sh-ask]').filter(function (i) { return /回数券/.test(i.value); })[0];
+    var oneF = function () { var p = cur(); return (p ? +p.fee : from0) + (s.gear === 'rent' ? rent1 : 0); };
+    return {
+      share: function () { return s.plan; },
+      some: function () { return !!s.place; },
+      text: function () {
+        var p = cur();
+        return (p ? p.say + 'が希望です。' : s.place === ANY ? '海は、おまかせしたいです。' : '') + (GEAR[s.gear] || '') + (s.last ? '最後に潜ったのは、' + s.last + 'です。' : '');
+      },
+      money: function () {
+        var r = s.gear === 'rent', b = cur() && cur().boat;
+        return { one: oneF(), from: cur() ? '' : yen(oneF()) + '〜', note: tix && tix.checked ? '回数券を使う日の金額は、お返事で' : r ? 'レンタルも入った総額' : s.gear === 'some' ? 'レンタルは別。借りる分は、お返事で' : b ? '船もガイドもタンクも入った料金' : 'ガイドもタンクも入った料金', bar: r ? 'レンタルも入った総額' : cur() ? cur().short : 'ビーチ2本・ガイドつき' };
+      },
+      bar: function (hasDay, n, who) {
+        var p = cur(); if (!s.place) return null;
+        var o = oneF(), tail = p ? '' : '〜';
+        return { when: p ? p.short : '海は、おまかせ', sum: (n > 4 ? '1名 ' + yen(o) : (n > 1 ? who + ' ' : '') + yen(o * n)) + tail + (hasDay ? '' : '（税込）'), go: hasDay ? '空きを聞く' : '日にちをえらぶ' };
+      },
+      render: function (pop) {
+        sync(); save();
+        var p = cur(), place = s.place || 'beach', d = p || P[firstOf('beach')], n = +d.n;
+        when(place);
+        if (map && mapWas !== s.place) { map.setAttribute('data-on', s.place); mapWas = s.place; if (pop) { map.classList.remove('is-new'); void map.offsetWidth; map.classList.add('is-new'); } }
+        show('eg', !s.place); show('picked', !!s.place && s.place !== ANY);
+        set('planname', s.place === ANY ? 'ファンダイビング' : d.short);
+        set('fee', yen(+d.fee) + (s.place === ANY ? '〜' : ''));
+        set('dive2', n < 3 ? '2本目' : n === 3 ? '2・3本目' : '2〜4本目');
+        show('mix', !!(p && p.mix)); show('nomix', !(p && p.mix)); show('incboat', !!d.boat);
+        show('rentrow', s.gear === 'rent'); show('somerow', s.gear === 'some'); show('plus', s.gear === 'some');
+        show('blank', !!s.last && s.last !== '半年以内');
+        if (s.place === ANY) $$('[data-sh-one], [data-sh-total]').forEach(function (e) { if (/\d$/.test(e.textContent)) e.textContent += '〜'; });
+      }
+    };
+  }
+
+  /* ==========================================================================
      スペシャルティ：やりたいことから
      ========================================================================== */
   var cards = $('[data-log-cards]'), tpl = $('template[data-log-card]'), cardWas = '';
-  var yen = api.yen;
   /* 学科だけでも取れるコース（エンリッチド・エア）は、海の2本を付けるかをえらべる */
   var feeOf = function (k) { return +(s.sea && info[k].fee2 || info[k].fee); };
   var total = function () { return s.picks.reduce(function (a, k) { return a + feeOf(k); }, 0); };

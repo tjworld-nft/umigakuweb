@@ -39,7 +39,7 @@ async function layout(p,scope,label) {
         result.add('横はみ出し');
       const rect=el.getBoundingClientRect();
       if (rect.left < -1 || rect.right>innerWidth+1 || !rect.height) result.add('領域外');
-      for(const n of el.querySelectorAll('button, input, .btn, a[data-stripe], a[data-ticket], .refresh-pass__links a, .dpass__go')) {
+      for(const n of el.querySelectorAll('button, input, .btn, a[data-stripe], a[data-ticket], #kaisuken .linkrow a, #kaisuken .mp-tix a')) {
         const r=n.getBoundingClientRect();
         if(!r.width || n.type==='radio') continue;
         if(r.left < -1 || r.right>innerWidth+1 || n.scrollWidth>n.clientWidth+2) result.add('操作部分の欠け');
@@ -68,7 +68,7 @@ async function accessibility(p,label,selector) {
 async function storefront(browser,{origin},key) {
   const {p,errors}=await pageFor(browser,origin);
   try {
-    const selector={kaisuken:'#tickets','fun-diving':'.dpass',refresh:'.refresh-pass'}[key];
+    const selector={kaisuken:'#tickets','fun-diving':'#kaisuken',refresh:'#kaisuken'}[key];
     await p.goto(origin+'/'+key+'/?ocean=off',{waitUntil:'domcontentloaded'});
     const section=p.locator(selector);
     await layout(p,selector,key);
@@ -92,10 +92,13 @@ async function storefront(browser,{origin},key) {
       verify(await section.locator('a[href="/kaisuken/#tickets"]').isVisible(),'回数券へのリンク');
       if(key==='refresh'){
         const rates=await section.locator('dl > div').allInnerTexts();
-        verify(rates.length===2 && flat(rates[0]).includes('器材持参¥6,600') &&
-          flat(rates[1]).includes('フルレンタル¥12,100') && text.includes('回数券1回分'),'リフレッシュ差額');
+        verify(rates.length===2 && /^器材持参の日.*¥6,600$/.test(flat(rates[0])) &&
+          /^器材をぜんぶ借りる日.*¥12,100$/.test(flat(rates[1])) && text.includes('回数券1回分'),'リフレッシュ差額');
       } else {
-        verify(text.includes('ビーチの3本目が4回分無料') && text.includes('1日1枚'),'ファンの追加特典');
+        for(const [n,price] of tickets){
+          verify(flat(await section.locator('a[href="/kaisuken/#ticket-'+n+'"]').innerText()).startsWith(n+'回券¥'+price),'ファンの券種別料金');
+        }
+        verify(text.includes('ビーチの3本目が無料になる券が4枚') && text.includes('1日1枚'),'ファンの追加特典');
       }
     }
     if(key!=='fun-diving') verify(await p.locator('a[href="/kaisuken/wallet/index.php"]').first().isVisible(),'残高へのリンク');
