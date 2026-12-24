@@ -77,6 +77,18 @@
       }
     } catch (e) {}
   }
+  /* 読み直した時：えらんだ講習だけは、もう一度入れる。「伝えたいこと」は覚えていないので、そのことを知らせる */
+  var lostNote = false;
+  if (viaShiori && !extraBase) {
+    try {
+      var k = JSON.parse(sessionStorage.getItem('umi-shiori-pick'));
+      if (k && k.t > Date.now() && typeof k.b === 'string') {
+        extraBase = k.b.slice(0, 120);
+        if (typeof k.n === 'string' && k.n && !msgField.value) msgField.value = k.n.slice(0, 480);
+        lostNote = !!k.more;
+      }
+    } catch (e) {}
+  }
   var first = { date: '', people: st.people, cat: cat };
 
   /* ---------- 送る文 ---------- */
@@ -89,7 +101,8 @@
     'マリンアクティビティ': 'スノーケリングの空きを知りたいです。'
   };
   var TWO = { 'OWDライセンス': 1, 'AOWライセンス': 1 };
-  if (/^specialty/.test(from)) TWO['AOWライセンス'] = 0;   /* スペシャルティは、1日ずつえらぶ */
+  var SP = /^specialty/.test(from);
+  if (SP) TWO['AOWライセンス'] = 0;   /* スペシャルティは、1日ずつえらぶ */
   var base = function () { var c = catNow(); return (extraBase && c === cat ? extraBase : BASE[c]) || ''; };
   function auto() {
     var c = catNow(), two = !!TWO[c];
@@ -148,7 +161,7 @@
   /* ---------- えらんだ内容を1枚にまとめる（しおり・相談シートから来たとき） ---------- */
   var sum = id('sfSummary'), compact = false;
   function sumText() {
-    var c = catNow(), a = [catText(c)], t = S ? S.whenText(st, !!TWO[c]) : dateField.value;
+    var c = catNow(), a = [c === 'AOWライセンス' && viaShiori ? (SP ? 'スペシャルティ講習' : 'アドバンス講習') : catText(c)], t = S ? S.whenText(st, !!TWO[c]) : dateField.value;
     a.push(t || '日にちは未定'); if (st.people) a.push(st.people);
     id('sfSummaryText').textContent = a.join('　');
   }
@@ -168,10 +181,10 @@
     ['g-category', 'g-date', 'g-people'].forEach(function (x) { id(x).hidden = true; });
     sumText();
   }
-  if (missingNote) {
+  if (missingNote || lostNote) {
     var warning = document.createElement('p');
     warning.className = 'sf-err'; warning.setAttribute('role', 'alert');
-    warning.textContent = '前のページで書いた「ひとこと」を引き継げませんでした。お手数ですが、下の欄にもう一度お書きください。';
+    warning.textContent = lostNote ? 'ページを読み直したので、「伝えたいこと」と「ひとこと」が消えました。下の欄に、もう一度お書きください。' : '前のページで書いた「ひとこと」を引き継げませんでした。お手数ですが、下の欄にもう一度お書きください。';
     form.insertBefore(warning, form.firstChild);
   }
 
@@ -260,7 +273,7 @@
     (bad[0][0] === 'category' ? id('g-category') : f).scrollIntoView({ block: 'center' });
     f.focus({ preventScroll: true });
   }
-  var BACK = { 'OWDライセンス': ['/license/', 'ライセンスのしおりに戻る'], '体験ダイビング': ['/trial-diving/', '体験のしおりに戻る'], 'ファンダイビング': ['/fun-diving/', 'ファンダイビングを見る'], 'リフレッシュ': ['/refresh/', 'リフレッシュを見る'], 'AOWライセンス': ['/advanced/', 'アドバンス講習を見る'], 'マリンアクティビティ': ['/marine-activity/', 'スノーケリングを見る'] };
+  var BACK = { 'OWDライセンス': ['/license/', 'ライセンスのしおりに戻る'], '体験ダイビング': ['/trial-diving/', '体験のしおりに戻る'], 'ファンダイビング': ['/fun-diving/', 'ファンダイビングを見る'], 'リフレッシュ': ['/refresh/', 'リフレッシュを見る'], 'AOWライセンス': ['/advanced/', 'アドバンスのしおりに戻る'], 'マリンアクティビティ': ['/marine-activity/', 'スノーケリングを見る'] };
   function showSuccess(line, c) {
     errorBox.hidden = true;
     form.hidden = true;
@@ -268,7 +281,9 @@
     if (id('after')) id('after').hidden = true;                 /* 同じ「このあと」が2回並ばないように */
     var o = id('okSummary');
     if (line) { o.textContent = line; o.hidden = false; }
-    if (c && BACK[c]) { id('okBack').href = BACK[c][0]; id('okBack').textContent = BACK[c][1]; }
+    try { sessionStorage.removeItem('umi-shiori-pick'); } catch (e) {}
+    var bk = SP && c === 'AOWライセンス' ? ['/specialty/', 'スペシャルティのしおりに戻る'] : c && BACK[c];
+    if (bk) { id('okBack').href = bk[0]; id('okBack').textContent = bk[1]; }
     reveal(successBox);
   }
 

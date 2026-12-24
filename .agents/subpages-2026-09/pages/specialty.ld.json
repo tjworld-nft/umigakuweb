@@ -111,7 +111,7 @@
         "item": {
           "@type": "Course",
           "name": "PADI 水中ナビゲーション・スペシャルティ講習",
-          "description": "コンパスの使い方、キックの回数で距離をはかる方法、地形を手がかりに進む方法。ガイドに頼らず、自分で方向を決めて戻ってこられるようになります。",
+          "description": "コンパスの使い方、キックの回数で距離をはかる方法、地形を目印にして進む方法。ガイドに頼らず、自分で方向を決めて戻ってこられるようになります。",
           "url": "https://miura-diving.com/specialty/#navigation",
           "inLanguage": "ja",
           "provider": {
@@ -236,7 +236,7 @@
         "item": {
           "@type": "Course",
           "name": "PADI サーチ＆リカバリー・スペシャルティ講習",
-          "description": "決まった形で水中を探す方法と、見つけた物を安全に引き上げる方法。チームで動く計画の立て方も身につきます。",
+          "description": "決まった形で水中を探す方法と、見つけた物を安全に引き上げるコツ。チームで動く計画の立て方も身につきます。",
           "url": "https://miura-diving.com/specialty/#search-recovery",
           "inLanguage": "ja",
           "provider": {

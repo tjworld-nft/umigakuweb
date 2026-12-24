@@ -78,7 +78,7 @@ class TapTest(unittest.TestCase):
         self.assertTrue((self.store / f"tap-{month}.csv").exists())
 
     def test_every_kind(self):
-        kinds = ["line", "tel", "appstore", "form_open", "form_sent", "ask_open", "ask_line", "ask_form", "shiori", "shiori_share"]
+        kinds = ["line", "tel", "appstore", "form_open", "form_sent", "ask_open", "ask_line", "ask_form", "shiori", "shiori_share", "shiori_card"]
         for k in kinds:
             self.assertEqual(self.call({"k": k, "p": "/"}), 204)
         self.assertEqual([r.split(",")[1] for r in self.rows()], kinds)

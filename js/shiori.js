@@ -301,7 +301,7 @@
     /* 下の固定バー：表紙と申し込みの紙では引っこめる。ただし、日にちをえらんだのに緑のボタンが画面の外なら出す */
     function barShow() {
       if (!bar || !slip || !('IntersectionObserver' in window)) return;
-      var some = wanted(st).length > 0 || st.none;
+      var some = wanted(st).length > 0 || st.none || !!(ext && ext.some && ext.some());
       bar.hidden = seen.slip || (seen.cover && !(some && coverGo && !seen.go));
     }
     var exampleDay = (function () { var h = hosts[0], t = h ? tiles(h) : []; return t.length ? t[0].v : ''; })();
@@ -345,6 +345,12 @@
     }
     /* 「えらぶ」部分があるページ（/advanced/・/specialty/）は、js/shiori-log.js が文とおかねを足す */
     var ext = window.UmiLog ? window.UmiLog(root, { changed: function (t) { changed(t); }, yen: yen }) : null;
+    /* もらったしおりは、開いた時に1回だけ。住所に残すと、日を変えて読み直した時に元へ戻ってしまう */
+    if ((gift || q.get('p')) && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+    /* パソコン：左の紙が画面より長い時は、下までとどく高さで止める */
+    var cover0 = $('.sh__cover', root);
+    var fit = function () { cover0.style.setProperty('--cv', innerHeight - cover0.offsetHeight - 8 + 'px'); };
+    if (cover0) { fit(); window.addEventListener('resize', fit); if (window.ResizeObserver) new ResizeObserver(fit).observe(cover0); }
     function noteAll() {
       var n = noteField ? noteField.value.trim() : '';
       return (ext ? ext.text() : '') + st.asks.join('') + (fishBox && st.fish.length ? st.fish.join('、') + 'に会えたら、うれしいです。' : '') + n;
@@ -370,10 +376,12 @@
         show('more', w.length > 1); set('more', w.length > 1 ? 'ほかに ' + w.slice(1).map(function (x) { return dayText(x, two); }).join('、') + ' も' : '');
       }
       if (d) {
-        write2($('[data-sh-d1]', root), mdw(d), pop);
+        /* 同じ欄が2組あるページ（/advanced/ の線の絵と時間割）があるので、全部に書く。「まだ決まっていない」の時は、日付を消す */
+        var blankDay = !picked && st.none;
+        $$('[data-sh-d1]', root).forEach(function (e) { write2(e, blankDay ? '' : mdw(d), pop); });
         /* 2日目：つづけて休みの日だけ、日付を出す（平日や、お店の休みに当たる日は書かない） */
         var nx = add(d, 1);
-        write2($('[data-sh-d2]', root), st.split || closed(iso(nx)) ? '別の日' : off(d) && off(nx) ? mdw(nx) : '翌日など', pop);
+        $$('[data-sh-d2]', root).forEach(function (e) { write2(e, blankDay ? '' : st.split || closed(iso(nx)) ? '別の日' : off(d) && off(nx) ? mdw(nx) : '翌日など', pop); });
         var m = d.getMonth() + 1, s = SEA[m], mid = (s[0] + s[1]) / 2, dry = dryDay(first);
         set('month', m + '月'); set('sea', s[0] === s[1] ? String(s[0]) : s[0] + '〜' + s[1]); set('land', String(Math.round(s[2]))); set('seasrc', SEA_SRC[s[3]]);
         $$('[data-sh-tsea]', root).forEach(function (e) { e.style.setProperty('--t', mid); }); $$('[data-sh-tland]', root).forEach(function (e) { e.style.setProperty('--t', s[2]); });
@@ -430,10 +438,10 @@
           goA.textContent = root.getAttribute('data-bar-go'); goA.setAttribute('href', '#' + slip.id);
         } else {
         $('[data-bar-when]', bar).textContent = picked ? which : st.none ? '日にちは未定' : x && x.from || yen(one) + '（税込）';
-        $('[data-bar-sum]', bar).textContent = !some ? x ? x.bar : (st.own ? '講習費だけ（レンタルなし）' : '器材レンタルも入った総額') : (st.people || '1名') + '　' + (n < 5 ? yen(one * n) : '1名 ' + yen(one));
+        $('[data-bar-sum]', bar).textContent = !some ? x ? x.bar : (st.own ? '講習費だけ（レンタルなし）' : '器材レンタルも入った総額') : (st.people || 'ひとり') + '　' + (n < 5 ? yen(one * n) : '1名 ' + yen(one));
         goA.textContent = some ? '空きを聞く' : '日にちをえらぶ';
         goA.setAttribute('href', some ? '#' + slip.id : '#hi');
-        var eb = ext && ext.bar ? ext.bar(some) : null;
+        var eb = ext && ext.bar ? ext.bar(some, n, st.people) : null;
         if (eb) { $('[data-bar-when]', bar).textContent = eb.when; $('[data-bar-sum]', bar).textContent = picked ? which + '　' + eb.sum : eb.sum; goA.textContent = eb.go; }
         }
       }
@@ -522,7 +530,12 @@
         if (window.umiTap) window.umiTap('ask_form');
         if (slip && a !== askForm) slip.classList.add('is-cut');
         var n = noteAll();
-        try { sessionStorage.setItem('umi-shiori-note', JSON.stringify({ t: Date.now() + 600000, n: n.slice(0, 480), b: base })); } catch (e) {}
+        var plain = ext ? ext.text() : '';
+        try {
+          sessionStorage.setItem('umi-shiori-note', JSON.stringify({ t: Date.now() + 600000, n: n.slice(0, 480), b: base }));
+          /* フォームを読み直した時のための控え。えらんだ講習だけで、「伝えたいこと」とひとことは入れない（more＝ほかにも書いてあった） */
+          sessionStorage.setItem('umi-shiori-pick', JSON.stringify({ t: Date.now() + 3600000, n: plain.slice(0, 480), b: base, more: n !== plain }));
+        } catch (e) {}
       });
     });
     /* いっしょに行く人へ、しおりを送る */
@@ -532,6 +545,7 @@
         var w = wanted(st)[0], u = new URL(location.pathname, 'https://miura-diving.com');
         if (w) u.searchParams.set('d', w);
         if (st.people) u.searchParams.set('n', String(PEOPLE.indexOf(st.people) + 1));
+        if (ext && ext.share()) u.searchParams.set('p', ext.share());      /* えらんだ講習の名前だけ。器材やカード、ひとことは入れない */
         var text = (w ? dayText(w, two) + 'に、' : '') + root.getAttribute('data-share');
         if (window.umiTap) window.umiTap('shiori_share');
         var fb = function () { copy(text + '\n' + u.href).then(function () { b.textContent = 'コピーしました。貼って送れます'; setTimeout(function () { b.textContent = b.getAttribute('data-label'); }, 3600); }, function () {
