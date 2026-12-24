@@ -71,7 +71,7 @@
       var n = JSON.parse(sessionStorage.getItem('umi-shiori-note'));
       sessionStorage.removeItem('umi-shiori-note');
       if (n && n.t > Date.now()) {
-        if (typeof n.n === 'string' && n.n && !msgField.value) msgField.value = n.n.slice(0, 200);
+        if (typeof n.n === 'string' && n.n && !msgField.value) msgField.value = n.n.slice(0, 320);
         if (typeof n.b === 'string') extraBase = n.b.slice(0, 120);
       }
     } catch (e) {}
@@ -91,20 +91,23 @@
   var base = function () { var c = catNow(); return (extraBase && c === cat ? extraBase : BASE[c]) || ''; };
   function auto() {
     var c = catNow(), two = !!TWO[c];
-    var x = { days: st.days, other: st.other, none: st.none, people: st.people, split: st.split && c === 'OWDライセンス', own: st.own && c === 'OWDライセンス' };
-    if (c === '書籍・講座') x = { days: [], other: '', none: false, people: '', split: false, own: false };
+    var x = { days: st.days, other: st.other, none: st.none, people: st.people, split: st.split && c === 'OWDライセンス', own: st.own && c === 'OWDライセンス', buddy: st.buddy && c === 'OWDライセンス' };
+    if (c === '書籍・講座') x = { days: [], other: '', none: false, people: '', split: false, own: false, buddy: false };
     if (S) return S.message(base(), x, two, '');
     return base() + (dateField.value ? '希望日は' + dateField.value.replace(/-/g, '/') + 'です。' : '') + (x.people ? '人数は' + x.people + 'です。' : '');
   }
+  /* 自分で書くことが要る種別（迷っている・質問だけ／本・講座） */
+  function talkNow() { var c = catNow(); return c === '書籍・講座' || (c === 'その他' && !base()); }
   function compose() {
-    var own = msgField.value.replace(/\r\n?/g, '\n').trim();
-    if (!raw) return (auto() + (own ? '\n' + own : '')).trim();
+    var own = msgField.value.replace(/\r\n?/g, '\n').trim(), who = id('name').value.replace(/\s+/g, ' ').trim();
+    /* 頭にお名前を入れる。手紙として自然で、同じ文の人が続いても、くり返しの送信と取りちがえられない（contact-guard.php） */
+    if (!raw) { var a = (auto() + (own ? '\n' + own : '')).trim(); return a && who ? who + 'です。\n' + a : a; }
     /* 前のページの文をそのまま送るとき：あとで変えた所だけ足す */
     var c = catNow(), diff = [];
     if (dateField.value !== first.date) diff.push(dateField.value ? '希望日は' + (S ? S.whenText(st, !!TWO[c]) : dateField.value) : '希望日は未定');
     if (st.people !== first.people && st.people) diff.push('人数は' + st.people);
     if (first.cat && c !== first.cat) diff.unshift('コースは「' + catText(c) + '」');
-    return (own + (diff.length ? '\n（変えたところ：' + diff.join('、') + '）' : '')).trim();
+    return (own + (diff.length ? '\n（変えたところ：' + diff.join('、') + '）' : '') + (own && who ? '\n' + who : '')).trim();
   }
 
   /* ---------- 日にちの札 ---------- */
@@ -125,13 +128,15 @@
   function paint() {
     var c = catNow(), w = S ? S.wanted(st) : [];
     if (S) dateField.value = c === '書籍・講座' ? '' : w[0] || '';
-    var book = c === '書籍・講座', talk = book || (c === 'その他' && !base());
+    var book = c === '書籍・講座', talk = talkNow();
     if (!compact) { id('g-date').hidden = book; id('g-people').hidden = book; }
     id('msgLabel').textContent = raw ? '送る文' : '聞きたいこと';
     var must = raw || talk, mark = id('msgMark');
     mark.textContent = must ? '必須' : 'なくても大丈夫'; mark.className = must ? 'sf-req' : 'sf-opt';
     id('submitText').textContent = talk || !c ? 'この内容で送る' : 'この内容で、空きを聞く';
-    letter.textContent = compose();
+    var winter = id('winterNote');
+    if (winter) winter.hidden = !(S && c === '体験ダイビング' && w.some(S.dryDay));
+    if (S) S.paper(letter, compose()); else letter.textContent = compose();
     letter.hidden = raw && !/（変えたところ/.test(letter.textContent) || !letter.textContent;
     if (S) S.save(st);
     if (compact) sumText();
@@ -209,10 +214,10 @@
     put('name', nameF.value.trim() ? '' : 'お名前を書いてください。', 'お名前');
     var v = mailF.value = mail(mailF.value);
     put('email', !v ? 'お返事の送り先を書いてください。' : v.indexOf('@') < 1 ? '「@」が入っていません。例：hanako@example.com' : !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) || !mailF.validity.valid ? '「@」の後ろをご確認ください。例：hanako@example.com' : '', 'メールアドレス');
-    put('message', compose() ? '' : '聞きたいことを、ひとことお書きください。', '聞きたいこと');
+    put('message', (raw || talkNow() ? msgField.value.trim() : compose()) ? '' : '聞きたいことを、ひとことお書きください。', '聞きたいこと');
     return bad;
   }
-  nameF.addEventListener('input', function () { if (nameF.value.trim()) err('name', ''); });
+  nameF.addEventListener('input', function () { if (nameF.value.trim()) err('name', ''); paint(); });
   mailF.addEventListener('input', function () { err('email', ''); tip.hidden = true; });
   mailF.addEventListener('blur', function () { if (mailF.value) { mailF.value = mail(mailF.value); suggest(); } });
 
@@ -231,7 +236,8 @@
   }
   function showError(message) { errorBox.textContent = message; reveal(errorBox); }
   function showMissing(bad) {
-    open();
+    /* しおりから来た人には、足りない欄だけを出す（たたんだ札は、種別が要るときだけ開く） */
+    if (bad.some(function (b) { return b[0] === 'category'; })) open();
     errorBox.textContent = bad.length === 1 ? 'あと1か所、お願いします。' : 'あと' + bad.length + 'か所、お願いします。';
     var ul = document.createElement('ul');
     bad.forEach(function (b) {
@@ -256,6 +262,7 @@
     errorBox.hidden = true;
     form.hidden = true;
     id('form-title').hidden = true;
+    if (id('after')) id('after').hidden = true;                 /* 同じ「このあと」が2回並ばないように */
     var o = id('okSummary');
     if (line) { o.textContent = line; o.hidden = false; }
     if (c && BACK[c]) { id('okBack').href = BACK[c][0]; id('okBack').textContent = BACK[c][1]; }

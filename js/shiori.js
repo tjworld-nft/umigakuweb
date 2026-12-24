@@ -16,6 +16,7 @@
   var KEY = 'umi-shiori-1';
   var WD = ['日', '月', '火', '水', '木', '金', '土'];
   var PEOPLE = ['1名', '2名', '3名', '4名', '5名以上'];
+  var FULL = 'えらべるのは3つまでです。どれかをもう一度押すと、外せます。';
   var MAX = 3;                                        /* 希望は第3まで */
 
   /* お休み。js/ask.js の CLOSED・contact/send_mail.php の $closed_periods と同じ期間。
@@ -47,26 +48,30 @@
   function jstToday() { var n = new Date(), j = new Date(n.getTime() + n.getTimezoneOffset() * 60000 + 9 * 3600000); return new Date(j.getFullYear(), j.getMonth(), j.getDate()); }
   var TODAY = jstToday();
 
+  /* ドライスーツの季節：10月中旬〜6月中旬（年によって変わる）。体験は、この間は日ごとに確かめる */
+  function dryDay(s) { var d = parse(s), m = d.getMonth() + 1, x = d.getDate(); return m <= 5 || m >= 11 || (m === 6 && x <= 15) || (m === 10 && x >= 11); }
+
   /* 季節。生き物の写真（海の生き物図鑑の季節の印）を替える */
   var SEASON = ['冬', '冬', '春', '春', '春', '夏', '夏', '夏', '秋', '秋', '秋', '冬'];
 
   /* ---------- えらんだこと（このタブの中だけ） ---------- */
-  function blank() { return { fish: [], days: [], other: '', none: false, people: '', split: false, own: false }; }
+  function blank() { return { asks: [], fish: [], days: [], other: '', none: false, people: '', split: false, own: false, buddy: false }; }
   function load() {
     var s = blank(), raw = null;
     try { raw = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
     if (raw && typeof raw === 'object') {
       var min = iso(TODAY);
       s.days = (Array.isArray(raw.days) ? raw.days : []).filter(function (d) { return isDay(d) && d >= min && !closed(d); }).slice(0, MAX);
-      s.other = isDay(raw.other) && raw.other >= min && !closed(raw.other) ? raw.other : '';
+      s.other = s.days.length < MAX && isDay(raw.other) && raw.other >= min && !closed(raw.other) ? raw.other : '';
       s.none = !!raw.none && !s.days.length && !s.other;
       s.people = PEOPLE.indexOf(raw.people) >= 0 ? raw.people : '';
       s.fish = (Array.isArray(raw.fish) ? raw.fish : []).filter(function (f) { return /^[ァ-ヶー]{2,14}$/.test(f); }).slice(0, 4);
-      s.split = !!raw.split; s.own = !!raw.own;
+      s.split = !!raw.split; s.own = !!raw.own; s.buddy = !!raw.buddy;
     }
     return s;
   }
-  function save(s) { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  /* 「伝えたいこと」（持病・薬をふくむ）は、覚えておかない */
+  function save(s) { try { sessionStorage.setItem(KEY, JSON.stringify(Object.assign({}, s, { asks: [] }))); } catch (e) {} }
 
   /* ---------- 札にする日 ---------- */
   function off(d) { return d.getDay() === 0 || d.getDay() === 6 || HOLIDAY[iso(d)]; }
@@ -95,11 +100,16 @@
     var lead = parseInt(root.getAttribute('data-sh-lead') || '1', 10);
     return two ? weekends(4, lead) : singles(4, lead);
   }
+  /* 札に無い日（ほかのページやカレンダーでえらんだ日）も、1枚の札にする */
+  function tileOf(s, two) {
+    var d = parse(s), sun = add(d, 1), pair = two && d.getDay() === 6 && !closed(iso(sun));
+    return { v: s, top: md(d) + (pair ? '・' + (sun.getMonth() === d.getMonth() ? sun.getDate() : md(sun)) : ''), sub: pair ? '土・日' : WD[d.getDay()] + (HOLIDAY[s] ? '・祝' : ''), tag: '' };
+  }
   /* 選んだ日の言い方：2日の講習で土曜なら「1/9(土)・10(日)」 */
   function dayText(s, two) {
     var d = parse(s);
-    if (!two || d.getDay() !== 6) return mdw(d);
     var e = add(d, 1);
+    if (!two || d.getDay() !== 6 || closed(iso(e))) return mdw(d);
     return mdw(d) + '・' + (e.getMonth() === d.getMonth() ? e.getDate() + '(日)' : mdw(e));
   }
 
@@ -121,7 +131,10 @@
   /* ---------- 日にちの札を作る（しおりとフォームで共通） ---------- */
   function buildDays(host, st, changed) {
     var two = host.getAttribute('data-sh-kind') === 'weekend';
-    var list = tiles(host), uid = 'sh' + Math.random().toString(36).slice(2, 7);
+    var list = tiles(host), known = list.map(function (t) { return t.v; });
+    st.days.forEach(function (d) { if (known.indexOf(d) < 0 && d !== st.other) list.push(tileOf(d, two)); });
+    list.sort(function (a, b) { return a.v < b.v ? -1 : 1; });
+    var uid = 'sh' + Math.random().toString(36).slice(2, 7);
     var html = list.map(function (t) {
       return '<label class="sh-day"><input type="checkbox" name="' + uid + '" value="' + t.v + '" aria-label="' + dayText(t.v, two) + (t.tag ? '（' + t.tag + '）' : '') + '"><span aria-hidden="true"><b>' + t.top + '</b><small>' + t.sub + '</small>' + (t.tag ? '<em>' + t.tag + '</em>' : '') + '</span></label>';
     }).join('');
@@ -141,12 +154,13 @@
         if (c) { t.value = ''; v = ''; say(c.text); }
         if (v && v < iso(TODAY)) v = '';
         if (v && st.days.indexOf(v) >= 0) v = '';
+        if (v && st.days.length >= MAX) { v = ''; t.value = ''; say(FULL); }
         st.other = v; if (v) st.none = false;
       } else if (t.value === 'none') {
         st.none = t.checked; if (t.checked) { st.days = []; st.other = ''; }
       } else {
         if (t.checked) {
-          if (st.days.length + (st.other ? 1 : 0) >= MAX) { t.checked = false; say('えらべるのは3つまでです。どれかをもう一度押すと、外せます。'); return; }
+          if (st.days.length + (st.other ? 1 : 0) >= MAX) { t.checked = false; say(FULL); return; }
           st.days.push(t.value); st.none = false;
         } else st.days = st.days.filter(function (d) { return d !== t.value; });
       }
@@ -160,11 +174,6 @@
       $('[data-other-top]', lab).textContent = st.other ? md(parse(st.other)) : 'ほかの日';
       $('[data-other-sub]', lab).textContent = st.other ? WD[parse(st.other).getDay()] : 'カレンダー';
     };
-    /* 前にえらんだ日が、いまの札に無いとき（別のページで選んだ日など）は「ほかの日」に入れる */
-    var known = list.map(function (t) { return t.v; });
-    st.days.slice().forEach(function (d) {
-      if (known.indexOf(d) < 0) { st.days = st.days.filter(function (x) { return x !== d; }); if (!st.other) st.other = d; }
-    });
     host._sync();
   }
 
@@ -182,20 +191,30 @@
     else if (st.none && p) t = '日にちはまだ未定で、人数は' + p + 'です。';
     else if (st.none) t = '日にちはまだ未定です。';
     else if (p) t = '人数は' + p + 'です。';
-    if (two && st.split) t += '2日を分けて受けたいです。';
+    if (two && st.split) t += wanted(st).length > 1 ? '2日は、この中で分けて受けたいです。' : '2日は、日を分けて受けたいです。';
     if (two && st.own) t += '自分の器材を使います。';
+    if (two && st.buddy && !st.own && st.people && st.people !== '1名') t += 'バディ割を使いたいです。';
     note = (note || '').replace(/\s+/g, ' ').trim();
     return base + t + (note ? '\n' + note : '');
   }
 
-  window.UmiShiori = { load: load, save: save, blank: blank, buildDays: buildDays, wanted: wanted, whenText: whenText, message: message, dayText: dayText, closed: closed, PEOPLE: PEOPLE };
+  /* 送る文を出す。日付（1/9(土)・10(日)）の途中で行が変わらないようにする（コピーする文は、そのまま） */
+  function paper(el, text) {
+    el.textContent = '';
+    text.split(/(\d+\/\d+\([日月火水木金土]\)(?:・\d+(?:\/\d+)?\([日月火水木金土]\))?)/).forEach(function (t, i) {
+      if (!t) return;
+      if (i % 2) { var s = document.createElement('span'); s.className = 'nw'; s.textContent = t; el.appendChild(s); } else el.appendChild(document.createTextNode(t));
+    });
+  }
+
+  window.UmiShiori = { paper: paper, load: load, save: save, blank: blank, buildDays: buildDays, wanted: wanted, whenText: whenText, message: message, dayText: dayText, closed: closed, dryDay: dryDay, PEOPLE: PEOPLE };
 
   /* ==========================================================================
      しおりの本体（<div data-shiori>）
      ========================================================================== */
   $$('[data-shiori]').forEach(function (root) {
     var two = root.getAttribute('data-two') === '1';
-    var fee = +root.getAttribute('data-fee'), rent = +(root.getAttribute('data-rent') || 0), days = +(root.getAttribute('data-days') || 1);
+    var fee = +root.getAttribute('data-fee'), rent = +(root.getAttribute('data-rent') || 0), days = +(root.getAttribute('data-days') || 1), buddy = +(root.getAttribute('data-buddy') || 0);
     var base = root.getAttribute('data-msg'), cat = root.getAttribute('data-cat'), from = root.getAttribute('data-from');
     var st = load(), touched = false, sent = false;
 
@@ -209,6 +228,7 @@
 
     var hosts = $$('[data-sh-days]', root), noteField = $('[data-sh-note]', root);
     var peopleInputs = $$('input[data-sh-people]', root), splitInputs = $$('input[data-sh-split]', root), own = $('input[data-sh-own]', root);
+    var splitChip = $('input[data-sh-splitchip]', root), buddyIn = $('input[data-sh-buddy]', root), askIn = $$('input[data-sh-ask]', root), write = $('[data-sh-write]', root), noteBox = $('[data-sh-notebox]', root);
     var titleEl = $('[data-sh-title]', root), bar = $('.mobile-cta-bar'), slip = $('.sh__slip', root);
     var seen = { slip: false, cover: false, go: false }, coverGo = $('.sh-go', root);
     var askLine = $('.ask [data-line-msg]'), askHint = $('.ask .hint q'), askForm = $('.ask .ask-form-btn');
@@ -244,17 +264,19 @@
     }
     function noteAll() {
       var n = noteField ? noteField.value.trim() : '';
-      return (fishBox && st.fish.length ? st.fish.join('、') + 'に会えたら、うれしいです。' : '') + n;
+      return st.asks.join('') + (fishBox && st.fish.length ? st.fish.join('、') + 'に会えたら、うれしいです。' : '') + n;
     }
 
     /* 日にちの札が無いページ（初心者ガイド）では、ほかのページでえらんだ日を文に入れない */
-    function letter() { return message(base, hosts.length ? st : Object.assign(blank(), { people: st.people }), two, noteAll()); }
+    function letter() { return message(base, hosts.length ? st : Object.assign(blank(), { people: st.people, asks: st.asks }), two, noteAll()); }
 
     function render(pop) {
       hosts.forEach(function (h) { h._sync(); });
       peopleInputs.forEach(function (i) { i.checked = i.value === st.people; });
       splitInputs.forEach(function (i) { i.checked = (i.value === '1') === st.split; });
       if (own) own.checked = st.own;
+      if (splitChip) splitChip.checked = st.split;
+      askIn.forEach(function (i) { i.checked = st.asks.indexOf(i.value) >= 0; });
 
       var w = wanted(st), first = w[0] || exampleDay, d = first ? parse(first) : null, picked = w.length > 0;
       /* 題 */
@@ -269,27 +291,33 @@
       }
       if (d) {
         set('d1', mdw(d));
-        set('d2', st.split ? '別の日' : mdw(add(d, 1)));
-        var m = d.getMonth() + 1, s = SEA[m], day = d.getDate();
-        /* ドライスーツの季節：10月中旬〜6月中旬（年によって変わる） */
-        var dry = m <= 5 || m >= 11 || (m === 6 && day <= 15) || (m === 10 && day >= 11);
+        /* 2日目：つづけて休みの日だけ、日付を出す（平日や、お店の休みに当たる日は書かない） */
+        var nx = add(d, 1);
+        set('d2', st.split || closed(iso(nx)) ? '別の日' : off(d) && off(nx) ? mdw(nx) : '翌日など');
+        var m = d.getMonth() + 1, s = SEA[m], dry = dryDay(first);
         set('month', m + '月'); set('sea', String(Math.round(s[0]))); set('land', String(Math.round(s[1])));
         show('dry', dry); show('wet', !dry);
         show('warm', s[0] - s[1] >= 3);
         season(SEASON[m - 1]);
+        show('winter', (picked ? w : [first]).some(dryDay));
       }
       show('go', picked || st.none);
-      var which = w.length > 1 ? 'えらんだ' + w.length + 'つの' + (two ? '週末' : '日') : picked ? dayText(first, two) : '';
+      var set2 = w.length + 'つの' + (!two ? '日' : w.every(function (x) { return parse(x).getDay() === 6; }) ? '週末' : '日程');
+      var which = w.length > 1 ? 'えらんだ' + set2 : picked ? dayText(first, two) : '';
       set('go', picked ? which + 'の空きを聞く' : 'まだ未定のまま、聞いてみる');
       /* おかね */
       var n = st.people ? PEOPLE.indexOf(st.people) + 1 : 1;
-      var one = fee + (st.own ? 0 : rent * days);
+      var many = n > 1, pal = many && buddy && !st.own;
+      if (!pal && !st.own) st.buddy = false;
+      if (buddyIn) buddyIn.checked = !!(pal && st.buddy);
+      var less = pal && st.buddy ? buddy : 0, one = fee + (st.own ? 0 : rent * days) - less;
+      show('many', many); show('buddybox', !!pal); show('buddyrow', !!less);
       set('rent', st.own ? '¥0' : yen(rent * days)); set('one', yen(one)); set('total', yen(one * n));
-      show('sum', n > 1 && n < 5); set('n', n + '人分');
+      show('sum', many && n < 5); set('n', n + '人分');
       /* 申し込みの紙 */
       var text = letter();
-      set('letter', text);
-      set('slip', picked ? which + 'の空きを、聞く。' : '空きを、聞く。');
+      $$('[data-sh-letter]', root).forEach(function (e) { if (e.textContent !== text) paper(e, text); });
+      set('slip', picked ? (w.length > 1 ? set2 : which) + 'の空きを、聞く。' : '空きを、聞く。');
       var go = '/contact/?from=' + encodeURIComponent(from) + '-shiori&category=' + encodeURIComponent(cat) + '#form';
       $$('[data-sh-form]', root).forEach(function (a) { a.setAttribute('href', go); });
       $$('[data-sh-talk]', root).forEach(function (a) { a.setAttribute('href', LINE_TALK + encodeURIComponent(text)); });
@@ -330,6 +358,10 @@
     hosts.forEach(function (h) { buildDays(h, st, changed); });
     peopleInputs.forEach(function (i) { i.addEventListener('change', function () { st.people = i.value; changed(i); }); });
     splitInputs.forEach(function (i) { i.addEventListener('change', function () { st.split = i.value === '1'; changed(i); }); });
+    if (splitChip) splitChip.addEventListener('change', function () { st.split = splitChip.checked; changed(splitChip); });
+    if (buddyIn) buddyIn.addEventListener('change', function () { st.buddy = buddyIn.checked; changed(buddyIn); });
+    askIn.forEach(function (i) { i.addEventListener('change', function () { st.asks = askIn.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }); changed(i); }); });
+    if (write && noteBox) write.addEventListener('click', function () { noteBox.hidden = !noteBox.hidden; write.setAttribute('aria-expanded', String(!noteBox.hidden)); if (!noteBox.hidden && noteField) noteField.focus(); });
     if (own) own.addEventListener('change', function () { st.own = own.checked; changed(own); });
     if (fishBox) fishBox.addEventListener('change', function (e) {
       var v = e.target.value;
@@ -346,8 +378,9 @@
         if (window.umiTap) window.umiTap('ask_line');
         var after = function (ok) {
           sent = true; show('done', true);
-          set('done-head', ok ? '文をコピーしました。あとは貼るだけです。' : '上の「送る文」を長押しでコピーしてください。');
-          var box = $('[data-sh-done]', root); if (box) { try { box.focus({ preventScroll: true }); } catch (e) {} }
+          set('done-head', ok ? '文をコピーしました。あとは貼るだけ。' : '上の「送る文」を長押しでコピーしてください。');
+          /* LINEから戻ったときに、次にすることが見えるように、画面の中へ */
+          var box = $('[data-sh-done]', root); if (box) { try { box.focus({ preventScroll: true }); box.scrollIntoView({ block: 'center' }); } catch (e) {} }
         };
         copy(text).then(function () { after(true); }, function () { after(false); });
       });
@@ -358,7 +391,7 @@
         if (a === askForm && letter() === base) return;
         if (window.umiTap) window.umiTap('ask_form');
         var n = noteAll();
-        try { sessionStorage.setItem('umi-shiori-note', JSON.stringify({ t: Date.now() + 600000, n: n.slice(0, 200), b: base })); } catch (e) {}
+        try { sessionStorage.setItem('umi-shiori-note', JSON.stringify({ t: Date.now() + 600000, n: n.slice(0, 320), b: base })); } catch (e) {}
       });
     });
     /* いっしょに行く人へ、しおりを送る */

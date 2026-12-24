@@ -27,7 +27,7 @@
   <meta property="og:image" content="https://miura-diving.com/image/og-shiori-license.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="三浦の青い海を並んで泳ぐ3人のダイバーと「ダイビングライセンス」の文字">
+  <meta property="og:image:alt" content="三浦の青い海を並んで泳ぐダイバーと「三浦で取る ダイビングライセンス」の文字">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="神奈川・三浦で、ダイビングライセンスを取る。｜三浦 海の学校">
   <meta name="twitter:description" content="PADIオープンウォーターは総額¥64,900（レンタル器材込み）・実技は最短2日。泳げない方も一人参加も、少人数で。">
@@ -283,7 +283,7 @@
             "name": "支払いは、いつ、どうやってしますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "クレジットカード、銀行振込、当日の現金から選べます。カードは、お支払い用のページをメールかLINEでご案内します（ご予約のときか、当日）。銀行振込は、予約が決まってから3営業日以内です。空きを聞く段階では、お金はかかりません。"
+              "text": "クレジットカード、銀行振込、当日の現金から選べます。カードは、お支払い用のページをメールかLINEでご案内します（ご予約のときか、当日）。銀行振込は、予約が決まってから3営業日以内です（振込手数料はご負担をお願いします）。空きを聞く段階では、お金はかかりません。"
             }
           },
           {
@@ -291,7 +291,7 @@
             "name": "キャンセル料はかかりますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。悪天候・海況不良で当方が開催を中止した場合、キャンセル料はいただきません。日程変更は空きがあれば無料で承ります。"
+              "text": "開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。悪天候・海況不良で当方が開催を中止した場合、キャンセル料はいただきません。日程変更は空きがあれば無料で承ります。ライセンス講習は、eラーニングの教材を出したあとにやめるとき、教材などの実費をいただきます（特定商取引法に基づく表記）。"
             }
           },
           {
@@ -381,7 +381,7 @@
          しおり — 日にちをえらぶ → 中身 → 空きを聞く（js/shiori.js・css/shiori.css）
          料金は data-fee（講習費）・data-rent（レンタル1日）・data-days（日数）が正
          ============================================================ -->
-    <div id="shiori" class="sh" data-shiori data-two="1" data-fee="53900" data-rent="5500" data-days="2" data-cat="OWDライセンス" data-from="license"
+    <div id="shiori" class="sh" data-shiori data-two="1" data-buddy="5500" data-fee="53900" data-rent="5500" data-days="2" data-cat="OWDライセンス" data-from="license"
       data-msg="ライセンス講習（オープンウォーター）の空きを知りたいです。" data-share="ダイビングのライセンスをいっしょに取らない？ 予定と費用がここにまとまってるよ。">
       <div class="sh__sea"><img src="/image/sub/license-hero-1600.webp" srcset="/image/sub/license-hero-800.webp 800w, /image/sub/license-hero-1600.webp 1600w" sizes="100vw" alt="三浦の青い海の中を、並んで泳ぐ3人のダイバー" width="1600" height="1200" fetchpriority="high" decoding="async" style="--pos: 50% 40%; --pos-pc: 50% 46%"></div>
       <nav class="crumbs" aria-label="パンくずリスト">
@@ -391,12 +391,12 @@
       <div class="sh__book">
         <!-- 表紙 -->
         <section class="sh__page sh__cover" aria-labelledby="page-title">
-          <p class="sh__eyebrow">はじめてのライセンス</p>
+          <ul class="sh-ok"><li>泳ぎが苦手でも</li><li>ひとりでも</li><li>10歳から上限なし</li></ul>
           <h1 id="page-title"><span class="ln">三浦で取る</span><br><span class="ln">ダイビングライセンス</span></h1>
           <p class="sh__yen"><b>¥64,900</b><span>器材レンタルも入った総額（税込）</span></p>
           <p class="sh__gist"><span class="nw">学科は家で。</span><span class="nw">実技は<b>最短2日</b>。</span><span class="nw">週末を分けても通えます。</span></p>
           <fieldset class="sh-q" id="hi">
-            <legend>行けそうな週末に、丸を。<small>3つまで</small></legend>
+            <legend>行けそうな週末に、丸を。<small>空きはお返事で</small></legend>
             <div class="sh-days" data-sh-days data-sh-kind="weekend" data-sh-lead="7"><p class="sh-nojs">下の「空きを聞く」から、希望の日をお送りください。</p></div>
           </fieldset>
           <a class="sh-go" href="#kiku" data-sh-go hidden>この日で、空きを聞く</a>
@@ -409,14 +409,15 @@
           <p class="sh__more" data-sh-more hidden></p>
 
           <section class="sh-box" id="flow">
-            <h2><b>時間割</b><span>申し込みから認定までの流れ</span></h2>
+            <h2><b>時間割</b> <span>申し込みから認定までの流れ</span></h2>
             <table class="sh-tt">
               <tbody>
                 <tr><th scope="row">当日まで<b>家で</b><img src="/image/shiori/study.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>学科はeラーニング。</b>スマホかパソコンで、好きな時間に。<small>かかる時間は5〜10時間くらい（PADIの目安）。初日までに終えておきます。</small></td></tr>
-                <tr><th scope="row">1日目<b data-sh-d1>土曜</b><img src="/image/shiori/pool.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>午前はプール。</b>呼吸の練習から、ひとつずつ。<br><b>午後は海。</b>練習したことを、1〜2本で。</td></tr>
-                <tr><th scope="row">2日目<b data-sh-d2>日曜</b><img src="/image/shiori/diver.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>海で2〜3本。</b><span class="nw">2日で合わせて4本、</span>最大18mまで。<br><b>課題を終えたら、認定です。</b></td></tr>
+                <tr><th scope="row">1日目<b data-sh-d1>土曜</b><img src="/image/shiori/pool.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>午前はプール。</b>呼吸の練習から、ひとつずつ。<br><b>午後は海。</b>1〜2回もぐります。<small>インストラクター1名に、生徒さんは最大4名まで。</small></td></tr>
+                <tr><th scope="row">2日目<b data-sh-d2>日曜</b><img src="/image/shiori/diver.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>海で2〜3回。</b><span class="nw">2日で合わせて4回、</span>最大18mまで。<br><b>課題を終えたら、認定です。</b></td></tr>
               </tbody>
             </table>
+            <figure class="sh-photo"><img src="/image/optimized/dive.webp" alt="青い海の中でOKサインを出すダイバー" width="1200" height="900" loading="lazy" decoding="async"><figcaption>「だいじょうぶ」の合図。海の中では、手で話します。</figcaption></figure>
             <fieldset class="sh-who sh-split"><legend>2日は</legend>
               <div class="sh-row">
                 <label class="sh-chip"><input type="radio" name="sh-split" value="0" data-sh-split checked><span>つづけて</span></label>
@@ -426,17 +427,17 @@
           </section>
 
           <section class="sh-box">
-            <h2><b>集合</b><span>朝の目安</span></h2>
+            <h2><b>集合</b> <span>朝の目安</span></h2>
             <div class="sh-meet">
               <img src="/image/shiori/van.webp" alt="" width="200" height="200" loading="lazy" decoding="async">
               <div><p><b>電車なら 8時半</b>京急三崎口駅。ここから無料で送迎します（要予約）。</p>
               <p><b>車なら 9時</b>城ヶ島の有料駐車場。</p></div>
             </div>
-            <p class="fine">品川から約70分、横浜から約55分。くわしい場所はご予約のときに。帰りの時刻は海のようすで変わります。</p>
+            <p class="fine">品川から約70分、横浜から約55分。くわしい場所はご予約のときに。帰りの時刻は海のようすで変わります。<b>あとに予定がある日は、先に教えてください。</b></p>
           </section>
 
           <section class="sh-box" id="umi">
-            <h2><b>海と服</b><span><i data-sh-month>1月</i>の海は、陸とくらべると</span></h2>
+            <h2><b>海と服</b> <span><i data-sh-month>1月</i>の海は、陸とくらべると</span></h2>
             <div class="sh-sea">
               <div>海の中<b><i data-sh-sea>16</i><em>℃</em></b></div>
               <div>陸の上<b><i data-sh-land>7</i><em>℃</em></b></div>
@@ -449,7 +450,7 @@
           </section>
 
           <section class="sh-box" id="ikimono">
-            <h2><b>生き物</b><span><i data-sh-season>冬</i>の三浦の生き物。会いたいものに、丸を</span></h2>
+            <h2><b>生き物</b> <span><i data-sh-season>冬</i>の三浦の生き物。会いたいものに、丸を</span></h2>
             <div class="sh-fishes" data-sh-fishes="冬=ao-umiushi:アオウミウシ,minokasago:ミノカサゴ,utsubo:ウツボ,kaeruankou:カエルアンコウ|春=ao-umiushi:アオウミウシ,amefurashi:アメフラシ,tatunoitoko:タツノイトコ,minokasago:ミノカサゴ|夏=tunodashi:ツノダシ,murehatatatedai:ムレハタタテダイ,hirataei:ヒラタエイ,ao-umiushi:アオウミウシ|秋=tunodashi:ツノダシ,umisuzume:ウミスズメ,kaeruankou:カエルアンコウ,murehatatatedai:ムレハタタテダイ">
               <label class="sh-fish"><input type="checkbox" value="アオウミウシ" data-sh-fish><span><img src="/image/shiori/ikimono-ao-umiushi.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><b>アオウミウシ</b></span></label>
               <label class="sh-fish"><input type="checkbox" value="ミノカサゴ" data-sh-fish><span><img src="/image/shiori/ikimono-minokasago.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><b>ミノカサゴ</b></span></label>
@@ -460,7 +461,7 @@
           </section>
 
           <section class="sh-box">
-            <h2><b>持ち物</b><span>器材は、ぜんぶ借りられます</span></h2>
+            <h2><b>持ち物</b> <span>器材は、ぜんぶ借りられます</span></h2>
             <ul class="sh-items sh-items--5">
               <li><img src="/image/shiori/swim.webp" alt="" width="200" height="200" loading="lazy" decoding="async">水着</li>
               <li><img src="/image/shiori/towel.webp" alt="" width="200" height="200" loading="lazy" decoding="async">タオル</li>
@@ -468,30 +469,31 @@
               <li><img src="/image/shiori/sandal.webp" alt="" width="200" height="200" loading="lazy" decoding="async">サンダル</li>
               <li><img src="/image/shiori/bottle.webp" alt="" width="200" height="200" loading="lazy" decoding="async">昼食と飲み物</li>
             </ul>
-            <p class="fine">更衣室・シャワー・トイレがあります。女性サイズの器材もあります。書類3枚は、ご予約のあとにご案内します。</p>
+            <p class="fine">更衣室・シャワー・トイレがあります。女性サイズの器材もあります。健康と安全の書類が3点あります（ご予約のあとにご案内します）。</p>
           </section>
 
           <section class="sh-box" id="price">
-            <h2><b>おかね</b><span>ライセンス取得にかかる費用（税込）</span></h2>
+            <h2><b>おかね</b> <span>ライセンス取得にかかる費用（税込）</span></h2>
             <dl class="sh-yen" id="price-inc">
               <div><dt>講習費<small>eラーニング・ログブック・プール・海の実習・タンク・申請料</small></dt><dd>¥53,900</dd></div>
-              <div><dt>レンタル器材<small>頭から足まで一式・2日分</small></dt><dd data-sh-rent>¥11,000</dd></div>
+              <div><dt>レンタル器材<small>スーツ・マスク・フィン・呼吸する器材など、2日分</small></dt><dd data-sh-rent>¥11,000</dd></div>
               <div><dt>三崎口駅からの送迎<small>要予約</small></dt><dd>¥0</dd></div>
+              <div data-sh-buddyrow hidden><dt>バディ割<small>器材1日分</small></dt><dd>−¥5,500</dd></div>
               <div class="sum"><dt>ひとり</dt><dd data-sh-one>¥64,900</dd></div>
               <div class="sum2" data-sh-sum hidden><dt data-sh-n>2人分</dt><dd data-sh-total>人数しだい</dd></div>
             </dl>
             <label class="sh-toggle"><input type="checkbox" data-sh-own>自分の器材を使う（レンタルなし）</label>
-            <p class="fine"><b>別にかかるもの：</b>三崎口駅までの交通費。3日目になったときの器材 1日¥5,500（講習費は増えません）。</p>
+            <p class="fine"><b>別にかかるもの：</b>三崎口駅までの交通費（車の方は駐車場代。1日500〜600円が目安）。3日目になったときの器材 1日¥5,500（講習費は増えません）。</p>
           </section>
 
           <section class="sh-box">
-            <h2><b>もしも</b><span>行けなくなったら、海が荒れたら</span></h2>
+            <h2><b>もしも</b> <span>行けなくなったら、海が荒れたら</span></h2>
             <dl class="sh-if">
               <div><dt>海が荒れた</dt><dd>こちらから中止にします。<b class="sh-red">キャンセル料なし。</b></dd></div>
               <div><dt>都合が悪くなった</dt><dd><b class="sh-red">前日17時まで無料。</b>空きがあれば、日にちの変更も無料。</dd></div>
               <div><dt>うまくできない</dt><dd>できるまで、いっしょにくり返します。無理に先へは進みません。</dd></div>
             </dl>
-            <p class="fine">前日17時以降は料金の50%、当日と無連絡は100%です。</p>
+            <p class="fine">前日17時以降は料金の50%、当日と無連絡は100%です。eラーニングの教材を出したあとにやめるときは、教材などの実費をいただきます（<a href="/tokusho/">くわしい決まり</a>）。</p>
           </section>
         </div>
 
@@ -501,7 +503,7 @@
           <div class="sh__slip2">
             <div>
               <h2 id="kiku-title" data-sh-slip>空きを、聞く。</h2>
-              <p><b>まだ予約ではありません。</b>空きを確かめてお返事します。決めるのは、それからで大丈夫です。</p>
+              <p><b>まだ予約ではありません。</b><span class="nw">空きを聞くだけです。</span></p>
               <fieldset class="sh-who"><legend>何人で</legend>
                 <div class="sh-row">
                   <label class="sh-chip"><input type="radio" name="sh-people" value="1名" data-sh-people><span>1名</span></label>
@@ -511,28 +513,45 @@
                   <label class="sh-chip"><input type="radio" name="sh-people" value="5名以上" data-sh-people><span>5名〜</span></label>
                 </div>
               </fieldset>
-              <p class="sh-note"><label for="sh-note">気になること<small>なくても大丈夫</small></label><input id="sh-note" type="text" maxlength="200" autocomplete="off" placeholder="例：泳ぎに自信がありません" data-sh-note></p>
+              <div class="sh-many" data-sh-many hidden>
+                <p data-sh-sum><b data-sh-n>2人分</b><b class="sh-many__yen" data-sh-total>人数しだい</b><small>器材レンタルも入った総額</small></p>
+                <label class="sh-toggle" data-sh-buddybox><input type="checkbox" data-sh-buddy>友だちと受けるので「バディ割」を使う</label>
+                <p class="fine" data-sh-buddybox>受ける人の器材が1日分（¥5,500）無料。<a href="/buddy/">バディ割のくわしい条件</a></p>
+              </div>
+              <fieldset class="sh-who sh-asks"><legend>伝えたいこと<small>なくても大丈夫</small></legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="checkbox" value="泳ぎが苦手です。" data-sh-ask><span>泳ぎが苦手</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="子どもといっしょです。" data-sh-ask><span>子どもと</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="持病や薬のことで、聞きたいことがあります。" data-sh-ask><span>持病や薬</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="メガネをかけています。" data-sh-ask><span>メガネ</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="帰りの時刻を知りたいです。" data-sh-ask><span>帰りの時刻</span></label>
+                  <label class="sh-chip"><input type="checkbox" data-sh-splitchip><span>日を分けて</span></label>
+                  <button class="sh-chip" type="button" data-sh-write aria-expanded="false" aria-controls="sh-notebox"><span>自分で書く</span></button>
+                </div>
+              </fieldset>
+              <p class="sh-note" id="sh-notebox" data-sh-notebox hidden><label for="sh-note">ひとこと</label><input id="sh-note" type="text" maxlength="200" autocomplete="off" placeholder="例：泳ぎに自信がありません" data-sh-note></p>
             </div>
             <div>
               <p class="sh-letter" data-sh-letter aria-live="polite">ライセンス講習（オープンウォーター）の空きを知りたいです。</p>
-              <p class="sh-pre"><span class="nw">LINEは、押すと<b>この文がコピーされます。</b></span><span class="nw">開いたトークに、貼って送るだけ。</span></p>
+              <p class="sh-pre"><span class="nw">LINEは、押すと<b>この文がコピーされます。</b></span><span class="nw">友だち追加のあと、トークに貼って送るだけ。</span></p>
               <div class="sh-send">
-                <a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-sh-line><svg aria-hidden="true"><use href="#i-line"/></svg>LINEで空きを聞く</a>
+                <a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-sh-line><svg aria-hidden="true"><use href="#i-line"/></svg><span class="on-sp">LINEで空きを聞く</span><span class="on-pc">スマホのLINEで聞く</span></a>
                 <a class="sh-btn sh-btn--form" href="/contact/?from=license-shiori&amp;category=OWDライセンス#form" data-sh-form><svg aria-hidden="true"><use href="#i-mail"/></svg>フォームで聞く</a>
               </div>
               <div class="sh-done" data-sh-done tabindex="-1" role="status" hidden>
-                <b data-sh-done-head>文をコピーしました。あとは貼るだけです。</b>
+                <b data-sh-done-head>文をコピーしました。あとは貼るだけ。</b>
                 <ol><li>LINEで「追加」を押す</li><li>トークに貼りつけて、送る</li></ol>
-                <a class="sh-btn sh-btn--form" href="https://line.me/R/oaMessage/%40438towqp/" data-sh-talk rel="noopener noreferrer">もう友だちの方：文が入ったトークを開く</a>
+                <a class="sh-btn sh-btn--form" href="https://line.me/R/oaMessage/%40438towqp/" data-sh-talk rel="noopener noreferrer">もう友だちの方：文つきで開く</a>
               </div>
               <ul class="sh-safe">
                 <li>聞くだけなら、お金はかかりません</li>
+                <li><span class="nw">予約が決まったあとも、</span><span class="nw">前日17時までキャンセル無料</span><small>教材を出したあとは、教材などの実費をいただきます</small></li>
                 <li>フォームのお返事は、ふつう1営業日以内</li>
                 <li data-expires="2027-01-04">12/28〜1/3はお休み。お返事は1/4からです</li>
               </ul>
             </div>
           </div>
-          <p class="sh-share"><button type="button" data-sh-share data-label="いっしょに行く人に、しおりを送る" hidden>いっしょに行く人に、しおりを送る</button><a href="/buddy/">友だちと受けると、受ける人の器材が1日分無料</a></p>
+          <p class="sh-share"><button type="button" data-sh-share data-label="いっしょに行く人に、しおりを送る" hidden>いっしょに行く人に、しおりを送る</button></p>
         </section>
       </div>
     </div>
@@ -548,7 +567,7 @@
           <div><dt>水の中で、こわくなったら？</dt><dd><b>無理に続けることはありません。</b>こわいと感じるのは自然なこと。その日の様子に合わせて、ゆっくり進めます。<a href="/blog/oyogenai-diving-2026-04-11/">泳げない方の話</a></dd></div>
           <div><dt>ひとりで行っても浮きませんか？</dt><dd><b>ひとりの方が多いです。</b>インストラクター1名に、生徒さんは最大4名まで。</dd></div>
           <div><dt>冬は寒いですよね？</dt><dd><b>服を着たまま潜れるスーツがあります。</b>10月中旬〜6月中旬はドライスーツ。追加の料金はありません。<a href="/blog/diving-license-winter-miura-2026-10-10/">冬の講習のようす</a></dd></div>
-          <div><dt>何歳まで受けられますか？</dt><dd><b>10歳から、上限なし。</b>60代、70代で取る方もいます。持病や薬がある方は、質問票の答えによって医師の同意をいただきます。</dd></div>
+          <div><dt>何歳まで受けられますか？</dt><dd><b>10歳から、上限なし。</b>60代、70代で取る方もいます。持病や薬がある方は、日にちを決める前にひとことください。質問票の答えによって、医師の同意をいただきます。</dd></div>
           <div><dt>支払いは、どうやって？</dt><dd><b>カード・銀行振込・当日の現金。</b>空きを確かめて、日にちが決まってからです。</dd></div>
         </dl>
       </div>
@@ -561,12 +580,12 @@
       <div class="h-wrap">
         <div class="sec-head">
           <h2 id="place-title" class="h-title pen-h">潜るのは、この海。</h2>
-          <p class="h-lead">神奈川・三浦の、城ヶ島と宮川湾。その日の風と波を見て、合うほうを選びます。</p>
+          <p class="h-lead">神奈川・三浦の、城ヶ島と宮川湾。その日の風と波を見て、合うほうで講習します。</p>
         </div>
         <div class="seas" tabindex="0" role="group" aria-label="三浦の海の写真">
           <a href="/sea-life/"><img src="/image/sub/fish-school-960.webp" alt="三浦の海で群れて泳ぐ魚たち" width="960" height="720" loading="lazy" decoding="async"><b>群れの中へ</b><span>三浦で撮った生き物は、図鑑で見られます。</span></a>
-          <a href="/diving-point/jogashima-kajinohama/"><img src="/image/sub/kajinohama-card-960.webp" alt="城ヶ島・梶の浜ビーチの穏やかな水面で、笑顔でエントリーを待つダイバー" width="960" height="562" loading="lazy" decoding="async"><b>城ヶ島のビーチ</b><span>岸から歩いて入ります。講習はここが中心。</span></a>
-          <a href="/diving-point/miyagawa-bay/"><img src="/image/sub/descent-rope-960.webp" alt="宮川湾で、ブイから伸びるロープをつたって潜降するダイバー" width="960" height="720" loading="lazy" decoding="async"><b>宮川湾のボート</b><span>港から約5分。次の講習で行く海です。</span></a>
+          <a href="/diving-point/jogashima-kajinohama/"><img src="/image/sub/kajinohama-card-960.webp" alt="城ヶ島・梶の浜ビーチの穏やかな水面で、笑顔でエントリーを待つダイバー" width="960" height="562" loading="lazy" decoding="async"><b>城ヶ島のビーチ</b><span>岸から歩いて入ります。1日目の午後は、ここから。</span></a>
+          <a href="/diving-point/miyagawa-bay/"><img src="/image/sub/descent-rope-960.webp" alt="宮川湾で、ブイから伸びるロープをつたって潜降するダイバー" width="960" height="720" loading="lazy" decoding="async"><b>宮川湾のボート</b><span>港から約5分。アドバンスの講習でも潜ります。</span></a>
         </div>
       </div>
     </section>
@@ -600,7 +619,7 @@
     <section id="owd" class="sec sec--soft" aria-labelledby="owd-title">
       <div class="h-wrap" id="what">
         <div class="tch tch--rev">
-          <figure><img class="ph-main" src="/image/optimized/dive.webp" alt="青い海の中でOKサインを出すダイバー" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <figure><img class="ph-main" src="/image/sub/boat-divers-960.webp" alt="宮川湾の海で、ロープのまわりを潜っていくダイバーたち" width="960" height="720" loading="lazy" decoding="async"></figure>
           <div>
             <h2 id="owd-title" class="h-title pen-h">ダイビングライセンスとは？</h2>
             <p class="mt-1">講習を終えた人に出る<b>認定証（<a href="/c-card/">Cカード</a>）</b>のことです。ここで取るのは、<a href="/padi/">PADI</a>のオープンウォーター・ダイバー（OWD）。はじめての方が、最初に取るライセンスです。</p>
@@ -616,40 +635,9 @@
     </section>
 
     <!-- ============================================================
-         ほかの講習 — 以前の #courses / #aow / #more-courses / #sp-title をここで受ける
-         ============================================================ -->
-    <section id="more-courses" class="sec" aria-labelledby="more-title">
-      <div id="courses" aria-hidden="true"></div>
-      <div class="h-wrap">
-        <div class="sec-head">
-          <h2 id="more-title" class="h-title pen-h">もう持っている方、つづけたい方へ。</h2>
-        </div>
-        <div class="tbl-wrap" id="aow">
-          <table class="tbl tbl--stack tbl--rates">
-            <caption>ライセンス講習の料金（税込）</caption>
-            <thead><tr><th scope="col">コース</th><th scope="col" class="num">自分の器材</th><th scope="col" class="num">器材レンタル</th><th scope="col" class="num">レンタル込み</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">オープンウォーター（OWD）<small>はじめてのライセンス・実技2日・18mまで</small></th><td class="num" data-label="自分の器材">¥53,900</td><td class="num" data-label="器材レンタル">2日 ¥11,000</td><td class="num hl" data-label="レンタル込み">¥64,900</td></tr>
-              <tr><th scope="row"><a href="/advanced/">アドバンス（AOW）</a><small>2つめのライセンス・2日で5本（ボート2本の乗船料込み）・30mまで</small></th><td class="num hl" data-label="自分の器材">¥59,800</td><td class="num" data-label="器材レンタル">2日 ¥11,000</td><td class="num" data-label="レンタル込み">¥70,800</td></tr>
-              <tr class="is-sum"><th scope="row">2つをまとめて受講<small>講習費から¥5,000引き（別々に受けると¥135,700）。アドバンスは期限なしで後日に回せます</small></th><td class="num" data-label="自分の器材">¥108,700</td><td class="num" data-label="器材レンタル">4日 ¥22,000</td><td class="num hl" data-label="レンタル込み">¥130,700</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note mt-1">※ アドバンスのボートを城ヶ島で潜る日は＋¥3,500（器材持参¥63,300、フルレンタル¥74,300、まとめて受講はフルレンタルで¥134,200）。</p>
-        <ul class="linkrow mt-1" id="sp-title">
-          <li><a href="/advanced/">アドバンスの5本の中身</a></li>
-          <li><a href="/specialty/">スペシャルティ 12コース（¥27,500〜）</a></li>
-          <li><a href="/specialty/">レスキュー¥64,800・救急法（EFR）¥22,000</a></li>
-          <li><a href="/specialty/#pro">プロコース</a></li>
-          <li><a href="/refresh/">ひさしぶりの方のリフレッシュ</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============================================================
          FAQ
          ============================================================ -->
-    <section id="faq" class="sec sec--soft" aria-labelledby="faq-title">
+    <section id="faq" class="sec" aria-labelledby="faq-title">
       <div class="h-wrap">
         <div class="sec-head h-center">
           <h2 id="faq-title" class="h-title pen-h">ダイビングライセンスの、<span class="nw">よくある質問</span></h2>
@@ -679,6 +667,8 @@
             <summary>ダイビングライセンスは何歳から取れますか？ 年齢の上限はありますか？</summary>
             <div class="faq-answer">オープンウォーターは10歳から、アドバンスは12歳から受講できます。年齢の上限はありません。受講前に健康状態の質問票に答えていただき、「はい」がつく項目がある場合は医師の同意が必要です。</div>
           </details>
+          <details class="fold faq-more"><summary>ほかの質問も見る（11）</summary>
+          <div class="fold__body">
           <details class="faq-item">
             <summary>ダイビングライセンスに有効期限はありますか？</summary>
             <div class="faq-answer">PADIのCカードに有効期限はありません。しばらく潜っていない方は、<a href="/refresh/">リフレッシュダイビング</a>で基本を確かめてから潜れます。なくしたときの再発行などは<a href="/c-card/">Cカード（ダイビングライセンス）とは</a>にまとめています。</div>
@@ -709,11 +699,11 @@
           </details>
           <details class="faq-item">
             <summary>支払いは、いつ、どうやってしますか？</summary>
-            <div class="faq-answer">クレジットカード、銀行振込、当日の現金から選べます。カードは、お支払い用のページをメールかLINEでご案内します（ご予約のときか、当日）。銀行振込は、予約が決まってから3営業日以内です。空きを聞く段階では、お金はかかりません。</div>
+            <div class="faq-answer">クレジットカード、銀行振込、当日の現金から選べます。カードは、お支払い用のページをメールかLINEでご案内します（ご予約のときか、当日）。銀行振込は、予約が決まってから3営業日以内です（振込手数料はご負担をお願いします）。空きを聞く段階では、お金はかかりません。</div>
           </details>
           <details class="faq-item">
             <summary>キャンセル料はかかりますか？</summary>
-            <div class="faq-answer">開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。悪天候・海況不良で当方が開催を中止した場合、キャンセル料はいただきません。日程変更は空きがあれば無料で承ります。</div>
+            <div class="faq-answer">開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。悪天候・海況不良で当方が開催を中止した場合、キャンセル料はいただきません。日程変更は空きがあれば無料で承ります。ライセンス講習は、eラーニングの教材を出したあとにやめるとき、教材などの実費をいただきます（<a href="/tokusho/">特定商取引法に基づく表記</a>）。</div>
           </details>
           <details class="faq-item">
             <summary>東京や横浜から日帰りで通えますか？</summary>
@@ -723,6 +713,7 @@
             <summary>申し込み前にLINEで相談できますか？</summary>
             <div class="faq-answer">できます。費用、日程、持ち物、泳げない不安、一人参加、体験とライセンスの違いなど、質問だけでもお気軽にどうぞ。</div>
           </details>
+          </div></details>
         </div>
         <details class="fold" id="questions">
           <summary>もっとくわしく読む（まんが・ブログ・地域から）</summary>
@@ -750,6 +741,37 @@
           </ul>
           </div>
         </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ほかの講習 — 以前の #courses / #aow / #more-courses / #sp-title をここで受ける
+         ============================================================ -->
+    <section id="more-courses" class="sec sec--soft" aria-labelledby="more-title">
+      <div id="courses" aria-hidden="true"></div>
+      <div class="h-wrap">
+        <div class="sec-head">
+          <h2 id="more-title" class="h-title pen-h">もう持っている方、つづけたい方へ。</h2>
+        </div>
+        <div class="tbl-wrap" id="aow">
+          <table class="tbl tbl--stack tbl--rates">
+            <caption>ライセンス講習の料金（税込）</caption>
+            <thead><tr><th scope="col">コース</th><th scope="col" class="num">自分の器材</th><th scope="col" class="num">器材レンタル</th><th scope="col" class="num">レンタル込み</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">オープンウォーター（OWD）<small>はじめてのライセンス・実技2日・18mまで</small></th><td class="num" data-label="自分の器材">¥53,900</td><td class="num" data-label="器材レンタル">2日 ¥11,000</td><td class="num hl" data-label="レンタル込み">¥64,900</td></tr>
+              <tr><th scope="row"><a href="/advanced/">アドバンス（AOW）</a><small>2つめのライセンス・2日で5本（ボート2本の乗船料込み）・30mまで</small></th><td class="num hl" data-label="自分の器材">¥59,800</td><td class="num" data-label="器材レンタル">2日 ¥11,000</td><td class="num" data-label="レンタル込み">¥70,800</td></tr>
+              <tr class="is-sum"><th scope="row">2つをまとめて受講<small>講習費から¥5,000引き（別々に受けると¥135,700）。アドバンスは期限なしで後日に回せます</small></th><td class="num" data-label="自分の器材">¥108,700</td><td class="num" data-label="器材レンタル">4日 ¥22,000</td><td class="num hl" data-label="レンタル込み">¥130,700</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note mt-1">※ アドバンスのボートを城ヶ島で潜る日は＋¥3,500（器材持参¥63,300、フルレンタル¥74,300、まとめて受講はフルレンタルで¥134,200）。</p>
+        <ul class="linkrow mt-1" id="sp-title">
+          <li><a href="/advanced/">アドバンスの5本の中身</a></li>
+          <li><a href="/specialty/">スペシャルティ 12コースの中身と料金</a></li>
+          <li><a href="/specialty/">レスキュー¥64,800・救急法（EFR）¥22,000</a></li>
+          <li><a href="/specialty/#pro">プロコース</a></li>
+          <li><a href="/refresh/">ひさしぶりの方のリフレッシュ</a></li>
+        </ul>
       </div>
     </section>
 
