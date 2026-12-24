@@ -15,7 +15,10 @@ window.UmiLog = function (root, api) {
   var KEY = 'umi-log-' + kind, MAX = 3;
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
-  var set = function (k, t) { $$('[data-log-' + k + ']').forEach(function (e) { if (e.textContent !== t) e.textContent = t; }); };
+  /* 画面に出す文には、読点や「・」の後ろに見えない切れ目を入れる。Safari では、入れないと言葉の途中で折れたり、金額が画面の外へ押し出されたりする。
+     送る文（text）には入れない */
+  var soft = function (t) { return String(t).replace(/([、。・＆])(?=[^、。・」）])/g, '$1\u200B'); };
+  var set = function (k, t) { t = soft(t); $$('[data-log-' + k + ']').forEach(function (e) { if (e.textContent !== t) e.textContent = t; }); };
   var show = function (k, on) { $$('[data-log-' + k + ']').forEach(function (e) { e.hidden = !on; }); };
   var page = document.getElementById('main') || document;
 
@@ -99,8 +102,6 @@ window.UmiLog = function (root, api) {
     ['gear', 'last', 'card'].forEach(function (k) { $$('input[data-log-' + k + ']').forEach(function (i) { i.checked = i.value === s[k]; }); });
   }
   var names = function (list) { return list.map(function (p) { return info[p].name; }).join('・'); };
-  /* 画面に出す時だけ、「・」の後ろに見えない切れ目を入れる。Safari では入れないと折れず、金額が画面の外へ押し出される。送る文には使わない */
-  var shown = function (list) { return names(list).replace(/・/g, '・\u200B'); };
   var share = function () { return s.picks.join(','); }, some = function () { return s.picks.length > 0; };
   var GEAR = { own: '器材は、自分の物を使います。', rent: '器材は、全部借ります。', some: '器材は、一部だけ借ります。' };
 
@@ -157,8 +158,8 @@ window.UmiLog = function (root, api) {
           }
         });
         var one = [p[0], p[2]].filter(function (k) { return k && k !== ANY; }), two = p[4] && p[4] !== ANY ? p[4] : '';
-        set('day1', one.length ? '水中ナビと、' + shown(one) + (one.length < 2 ? '。あと1本えらべます。' : '。') : '水中ナビと、えらんだ2本。');
-        set('day2', two ? 'ディープと、' + shown([two]) + '。' : 'ディープと、えらんだ1本。');
+        set('day1', one.length ? '水中ナビと、' + names(one) + (one.length < 2 ? '。あと1本えらべます。' : '。') : '水中ナビと、えらんだ2本。');
+        set('day2', two ? 'ディープと、' + names([two]) + '。' : 'ディープと、えらんだ1本。');
         var left = s.picks[0] === ANY ? 0 : MAX - s.picks.length;
         set('left', s.picks[0] === ANY ? '3本は、相談して決めましょう。' : left === MAX ? 'あと3本、えらべます。' : left ? 'あと' + left + '本、えらべます。' : '5本、そろいました。');
         show('left', s.picks.length > 0);
@@ -242,10 +243,10 @@ window.UmiLog = function (root, api) {
       var n = s.picks.length;
       show('picked', n > 0); show('nopick', !n); show('sumrow', n > 1);
       set('n', n > 1 ? n + 'つの講習で' : '');
-      set('made', shown(s.picks));
+      set('made', names(s.picks));
       set('sum', yen(n ? total() : feeOf(order[0])));
       set('sumlabel', n > 1 ? '講習料（' + n + 'コース）' : '講習料');
-      set('sumname', n ? shown(s.picks) : 'たとえば、' + info[order[0]].name);
+      set('sumname', n ? names(s.picks) : 'たとえば、' + info[order[0]].name);
       var dv = dives(), needs = s.picks.filter(needOf);
       set('divesum', '合わせて、海で' + dv + '本。1日に3本までなので、何日かに分けます。'); show('divesum', dv > 3);
       set('needsay', needs.map(function (k) { return info[k].name + '：' + needOf(k); }).join('')); show('needsay', needs.length > 0);

@@ -244,14 +244,15 @@
     list.forEach(function (x) {
       var t = x.t, p = x.p;
       if (/flex|grid/.test(x.d)) {
-        /* じかに字が入った flex に <wbr> を入れると、字がばらばらの箱になる。字だけなら1つの span に包む */
+        /* じかに字が入った flex に <wbr> を入れると、字がばらばらの箱になる。字だけなら1つの箱に包む。
+           span にしない：「.sh-chip span」のような見た目が中の箱にも付いて、札の枠が二重になった（2026-12-24・iPhone だけ） */
         if (p.childNodes.length > 1) { p.style.wordBreak = 'normal'; return; }
-        var sp = document.createElement('span'); p.appendChild(sp); sp.appendChild(t);
+        var sp = document.createElement('sh-t'); p.appendChild(sp); sp.appendChild(t);
       }
       var before = t.previousSibling, last = before && before.nodeType === 1 && before.tagName !== 'BR' ? before.textContent.trim() : !before && x.d === 'inline' && p.previousSibling ? p.previousSibling.textContent : '';
       var f = document.createDocumentFragment(), run = '', cut = 0;
       Array.from(PHRASE.segment(t.data), function (s) { return s.segment; }).forEach(function (s) {
-        var ok = /^＋/.test(s) || (/[、。・！？」』）]$/.test(last) ? !/^[\s、。・！？」』）]/.test(s) : KANA.test(last) && !/^[おご]$|[一-龠][いえきけしちみめり]$/.test(last) && (HEAD.test(s) || (/^[はがをにもへ]$/.test(last) && /^[ぁ-ん]{2}/.test(s))));
+        var ok = /^＋/.test(s) || !/^(?:方|付け|合わせ|込み)/.test(s) && (/[、。・！？」』）]$/.test(last) ? !/^[\s、。・！？」』）]/.test(s) : KANA.test(last) && !/^[おご]$|[一-龠][いえきけしちみめり]$/.test(last) && (HEAD.test(s) || (/^[はがをにもへ]$/.test(last) && /^[ぁ-ん]{2}/.test(s))));
         if (ok) { if (run) f.appendChild(document.createTextNode(run)); run = ''; f.appendChild(document.createElement('wbr')); cut++; }
         run += s; last = s;
       });
@@ -285,10 +286,10 @@
 
     /* 友だちから届いたしおり（?d=2027-01-09&n=2）を開く */
     var q = new URLSearchParams(location.search), gift = q.get('d');
-    if (okDay(gift)) {
-      st = blank(); st.days = [gift];
-      if (/^[1-5]$/.test(q.get('n') || '')) st.people = PEOPLE[+q.get('n') - 1];
-      save(st);
+    var giftN = /^[1-5]$/.test(q.get('n') || '') ? PEOPLE[+q.get('n') - 1] : '';
+    if (okDay(gift) || giftN) {
+      st = blank(); if (okDay(gift)) st.days = [gift];
+      st.people = giftN; save(st);
     }
 
     var hosts = $$('[data-sh-days]', root), noteField = $('[data-sh-note]', root);
@@ -346,7 +347,7 @@
     /* 「えらぶ」部分があるページ（/advanced/・/specialty/）は、js/shiori-log.js が文とおかねを足す */
     var ext = window.UmiLog ? window.UmiLog(root, { changed: function (t) { changed(t); }, yen: yen }) : null;
     /* もらったしおりは、開いた時に1回だけ。住所に残すと、日を変えて読み直した時に元へ戻ってしまう */
-    if ((gift || q.get('p')) && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+    if ((gift || giftN || q.get('p')) && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
     /* パソコン：左の紙が画面より長い時は、下までとどく高さで止める */
     var cover0 = $('.sh__cover', root);
     var fit = function () { cover0.style.setProperty('--cv', innerHeight - cover0.offsetHeight - 8 + 'px'); };
