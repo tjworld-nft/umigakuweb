@@ -22,6 +22,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build as B  # noqa: E402
+import fuda  # noqa: E402
 
 from PIL import Image, ImageOps  # noqa: E402
 
@@ -259,6 +260,22 @@ def grow_section(c, all_c):
 '''
 
 
+MONTHS = {'春': [3, 4, 5], '夏': [6, 7, 8], '秋': [9, 10, 11], '冬': [12, 1, 2]}
+
+
+def card_days(c, msg):
+    """途中の「行けそうな日に、丸を。」の札（fuda.py）。季節は creatures.json の season。
+    いまの季節に見られない種は、札の中に「いまは、ほかの生き物の季節です。」が出る（js/shiori-fuda.js）"""
+    s = c['season']
+    when = '一年中' if len(s) == 4 else '・'.join(s)
+    d = {'to': 'fun', 'name': esc(c['name_ja']), 'q': f'{esc(c["name_ja"])}が見られるのは、<span class="nw">{when}。</span>',
+         's': '図鑑の記録です。会えるかは、その日の海しだい。',
+         'line': ['会えそうな日をLINEで聞く', msg], 'more': [['カードがまだの方・はじめての方', '#go']]}
+    if len(s) < 4:
+        d['months'] = [m for k in s for m in MONTHS[k]]
+    return fuda.fuda(d)
+
+
 def build_one(c, all_c, posts):
     cid = c['id']
     name = c['name_ja']
@@ -421,9 +438,7 @@ def build_one(c, all_c, posts):
             <p>{esc(c['log_point'])}</p>
           </div>
         </div>
-        <p class="sl-mid"><a class="btn-line" href="{LINE}" target="_blank" rel="noopener noreferrer" data-line-msg="{esc(msg)}"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>会えそうな日をLINEで聞く</a></p>
-        <p class="sl-trial">三浦で潜るには？　<a href="#go">初めての方・ライセンスをお持ちの方へ</a></p>
-      </div>
+{card_days(c, msg)}      </div>
     </section>
 '''
     if hits:
@@ -539,7 +554,7 @@ def build_one(c, all_c, posts):
     dst = os.path.join(SITE, path, 'index.html')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, 'w', encoding='utf-8') as f:
-        f.write(out)
+        f.write(fuda.assets(out))
     return {'id': cid, 'mentions': [{'url': h['url'], 'title': h['title'], 'date': h['date'], 'matched': h['word']} for h in hits],
             'blog': len(hits), 'photos': len(photos), 'related': len(same), 'fill': len(fill)}
 

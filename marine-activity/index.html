@@ -34,10 +34,13 @@
   <meta name="twitter:image" content="https://miura-diving.com/image/og-marine-activity.jpg">
 
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="preload" as="image" href="/image/sub/snorkel-hero-800.webp" imagesrcset="/image/sub/snorkel-hero-800.webp 800w, /image/sub/snorkel-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
   <link rel="stylesheet" href="/css/page.css?v=2026122001">
-
+  <link rel="preload" as="image" href="/image/sub/snorkel2-hero-800.webp" imagesrcset="/image/sub/snorkel2-hero-800.webp 800w, /image/sub/snorkel2-hero-1600.webp 1600w" imagesizes="100vw" media="(max-width: 959px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/image/sub/tokyo-hero-800.webp" imagesrcset="/image/sub/tokyo-hero-800.webp 800w, /image/sub/tokyo-hero-1600.webp 1600w" imagesizes="100vw" media="(min-width: 960px)" fetchpriority="high">
+  <link rel="preload" href="/css/fonts/shiori-pen.woff2?v=2026122403" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/shiori.css?v=2026122403">
+  <link rel="stylesheet" href="/css/shiori-machi.css?v=2026122501">
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +65,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/marine-activity/#breadcrumb"
         },
-        "dateModified": "2026-11-14",
+        "dateModified": "2026-12-25",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-marine-activity.jpg"
@@ -203,7 +206,7 @@
             "name": "キャンセル料はかかりますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。悪天候・海況不良で当方が開催を中止した場合、キャンセル料はいただきません。日程変更は空きがあれば無料で承ります。"
+              "text": "開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。天気や海が荒れて、こちらから中止にしたときは、キャンセル料はいただきません。日にちの変更は、空きがあれば無料です。"
             }
           },
           {
@@ -227,7 +230,7 @@
             "name": "東京や横浜から日帰りで行けますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "はい。最寄りの京急三崎口駅までは品川から約70分、横浜から約55分です。三崎口駅から開催地までは無料で送迎しています（要予約）。車の場合は横浜横須賀道路の衣笠ICから約20〜30分です。"
+              "text": "はい。最寄りの京急三崎口駅までは品川から約70〜75分、横浜から約55分です。三崎口駅から開催地までは無料で送迎しています（要予約）。車の場合は横浜横須賀道路の衣笠ICから約20〜30分です。"
             }
           }
         ]
@@ -237,7 +240,7 @@
   </script>
 </head>
 
-<body class="sub">
+<body class="sub p-shiori p-shiori--snorkel p-shiori--snorkel">
   <a class="skip" href="#main">本文へスキップ</a>
 
   <!-- アイコン（Font Awesome を読み込まず、使う分だけインラインで持つ） -->
@@ -298,266 +301,176 @@
 <main id="main">
 
     <!-- ============================================================
-         HERO
+         しおり — 日にち → 中身 → 空きを聞く（js/shiori-machi.js・js/shiori.js）
+         料金・駅の時間は、ここの data- が正
          ============================================================ -->
-    <section class="ph ph--course" aria-labelledby="page-title" style="--pos: 35% 45%">
-      <picture class="ph__bg">
-        <img src="/image/sub/snorkel-hero-1600.webp" srcset="/image/sub/snorkel-hero-800.webp 800w, /image/sub/snorkel-hero-1600.webp 1600w" sizes="100vw"
-          alt="晴れた空の下、マスクとスノーケルをつけて水面で両手の親指を立てる参加者" width="1600" height="1200" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="ph__inner">
-        <nav class="crumbs" aria-label="パンくずリスト">
-          <ol><li><a href="/">ホーム</a></li><li aria-current="page">スノーケリング</li></ol>
-        </nav>
-        <p class="ph__eyebrow"><span>ライセンス不要・初心者OK</span><span aria-hidden="true">｜</span><span>城ヶ島・三戸浜</span></p>
-        <h1 id="page-title"><span class="ln">三浦の海を、</span><span class="ln">のぞいてみよう。</span><small>スノーケリング（シュノーケリング）半日プラン</small></h1>
-        <p class="ph__lead">マスクとスノーケル、ライフジャケットをつけて、水面から海の中をのぞくだけ。浅場で練習してから海に入るので、はじめての方も、子ども連れの方も、その日の海に合わせて無理なく楽しめます。</p>
-        <div class="ph__cta">
-          <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="スノーケリングの空き日程を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>LINEで空きを聞く</a>
-          <a class="btn-glass" href="#price">料金と時間 ↓</a>
-        </div>
-      </div>
-    </section>
+    <div id="shiori" class="sh" data-shiori data-mc="snorkel" data-adult="7700" data-kid="5500" data-pair="13000" data-days="1" data-fee="7700" data-cat="マリンアクティビティ" data-from="snorkel"
+      data-msg="スノーケリングの空き日程を知りたいです。" data-share="三浦の海で、スノーケリングしない？ 予定と費用がここにまとまってるよ。">
+      <div class="sh__sea"><picture><source media="(min-width: 960px)" srcset="/image/sub/tokyo-hero-800.webp 800w, /image/sub/tokyo-hero-1600.webp 1600w" sizes="100vw"><img src="/image/sub/snorkel2-hero-1600.webp" srcset="/image/sub/snorkel2-hero-800.webp 800w, /image/sub/snorkel2-hero-1600.webp 1600w" sizes="100vw" alt="三浦の、晴れた日の青い海" width="1600" height="1200" fetchpriority="high" decoding="async" style="--pos: 50% 30%; --pos-pc: 50% 62%"></picture></div>
+      <nav class="crumbs" aria-label="パンくずリスト">
+        <ol><li><a href="/">ホーム</a></li><li aria-current="page">スノーケリング</li></ol>
+      </nav>
 
-    <!-- 数字の帯（ヒーローの下端に重なる） -->
-    <section class="facts" aria-label="スノーケリングの要点">
-      <ul class="facts__card" role="list">
-        <li><span class="facts__num"><span class="pre">大人</span>¥7,700</span><span class="facts__txt">器材・ライフジャケット<br><b>込み（税込）</b></span></li>
-        <li><span class="facts__num"><span class="pre">子ども</span>¥5,500</span><span class="facts__txt">小学生〜中学生<br><b>小学生は保護者同伴で</b></span></li>
-        <li><span class="facts__num"><span class="pre">親子ペア</span>¥13,000</span><span class="facts__txt">親子でいっしょに<br><b>同じ海をのぞく</b></span></li>
-        <li><span class="facts__num">3<em>時間</em></span><span class="facts__txt">午前 9:00〜／午後 13:00〜<br><b>最少2名から</b></span></li>
-      </ul>
-    </section>
-
-    <!-- ページ内の目次（追従）。data-depth は「このページの水深」の最大値 -->
-    <nav class="lnav" aria-label="このページの目次" data-depth="5">
-      <div class="lnav__in">
-        <ul class="lnav__list">
-          <li><a href="#price">料金</a></li>
-          <li><a href="#family">親子で</a></li>
-          <li><a href="#schedule">当日の流れ</a></li>
-          <li><a href="#place">開催場所</a></li>
-          <li><a href="#diving">ダイビングも</a></li>
-          <li><a href="#sup">SUP・カヤック</a></li>
-          <li><a href="#faq">よくある質問</a></li>
-          <li><a href="#contact">予約・相談</a></li>
-        </ul>
-        <span class="lnav__depth" aria-hidden="true">このページの水深 <b>0.0m</b></span>
-      </div>
-      <i class="lnav__bar" aria-hidden="true"></i>
-    </nav>
-
-    <!-- ============================================================
-         PRICE — 料金
-         ============================================================ -->
-    <section id="price" class="sec" aria-labelledby="price-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Price <small>料金</small></span>
-          <h2 id="price-title" class="h-title">器材とライフジャケットは、<span class="nw">料金に込み。</span></h2>
-          <p class="h-lead">スノーケリング半日プランの料金です（税込）。スノーケリングの器材とライフジャケットはこちらでご用意します。</p>
-        </div>
-
-        <div class="grid grid--3">
-          <div class="card plan">
-            <span class="tag">はじめての方も</span>
-            <h3>大人<small>半日プラン</small></h3>
-            <p class="price">¥7,700<small>税込</small></p>
-            <p>はじめての方も、浅場で練習してから海へ。水面から、三浦の海の中をのぞきます。</p>
-            <dl>
-              <div><dt>含むもの</dt><dd>スノーケリング器材・ライフジャケット</dd></div>
-              <div><dt>時間</dt><dd>午前 9:00〜12:00<br>午後 13:00〜16:00</dd></div>
-            </dl>
-            <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="スノーケリング（大人）の空き日程を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>空きを聞く</a>
-          </div>
-          <div class="card plan">
-            <span class="tag">小学生〜中学生</span>
-            <h3>子ども<small>半日プラン</small></h3>
-            <p class="price">¥5,500<small>税込</small></p>
-            <p>ライフジャケットを着けて、浅場で練習してから。海に入る時間は、その日の海況と体力に合わせます。</p>
-            <dl>
-              <div><dt>含むもの</dt><dd>スノーケリング器材・ライフジャケット</dd></div>
-              <div><dt>条件</dt><dd>小学生は保護者の同伴が必要です</dd></div>
-            </dl>
-            <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="子どものスノーケリングについて相談したいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>子どもの参加を相談</a>
-          </div>
-          <div class="card plan">
-            <span class="pick">親子で</span>
-            <span class="tag">親子でいっしょに</span>
-            <h3>親子ペア<small>半日プラン</small></h3>
-            <p class="price">¥13,000<small>税込</small></p>
-            <p>同じ海を、親子でいっしょに。浅場で一緒に練習してから、水面に並んで海の中をのぞきます。</p>
-            <dl>
-              <div><dt>含むもの</dt><dd>スノーケリング器材・ライフジャケット</dd></div>
-              <div><dt>時間</dt><dd>午前 9:00〜12:00<br>午後 13:00〜16:00</dd></div>
-            </dl>
-            <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="親子ペアでスノーケリングの空き日程を知りたいです。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>親子ペアで空きを聞く</a>
-          </div>
-        </div>
-        <p class="note mt-1">※ ウェットスーツが必要な時期は、別途レンタル代がかかります（ご予約のときにご案内します）。<br>
-          ※ 最少2名からのご予約です。お一人でのご参加はご相談ください。グループでのご参加は、割引もご相談いただけます。<br>
-          ※ 海に入る時間は、当日の海況・体力に合わせて調整します。</p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         FAMILY — 親子で・泳ぎが苦手でも
-         ============================================================ -->
-    <section id="family" class="sec sec--soft" aria-labelledby="family-title">
-      <div class="h-wrap">
-        <div class="split">
-          <figure class="split__media">
-            <img src="/image/optimized/snorkel.webp" alt="ライフジャケットとマスクをつけて、水の中からこちらに手を伸ばす子ども" width="800" height="800" loading="lazy" decoding="async" style="object-position:50% 80%">
-            <p class="split__badge"><b>¥13,000</b><span>親子ペア（器材・ライフジャケット込み）</span></p>
-          </figure>
-          <div class="split__body">
-            <span class="h-label">With kids <small>親子で・はじめてでも</small></span>
-            <h2 id="family-title" class="h-title">浮かんだまま、<span class="nw">海の中をのぞく。</span></h2>
-            <p>スノーケリングは、マスクとスノーケルをつけて水面に浮かび、海の中をのぞく遊び方です。ライフジャケットを着けるので、泳ぎが苦手な方も安心してご参加いただけます。</p>
-            <ul class="checks">
-              <li><b>浅場で練習してから</b>——器材の使い方と安全の説明のあと、浅場で慣れてから海へ</li>
-              <li><b>子ども料金は小学生〜中学生</b>——小学生は保護者の同伴が必要です</li>
-              <li><b>未就学のお子さん</b>——原則お受けしていません。気になる場合はご相談ください</li>
-              <li><b>無理はしません</b>——海に入る時間は、当日の海況と体力に合わせて調整します</li>
-            </ul>
-            <div class="sec-foot">
-              <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg="親子でスノーケリングに参加したいです。子どもの年齢は◯歳です。"><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>親子の参加をLINEで相談</a>
+      <div class="sh__book">
+        <!-- 表紙 -->
+        <section class="sh__page sh__cover" aria-labelledby="page-title">
+          <p class="sh__eyebrow">城ヶ島・三戸浜で、マスクとスノーケル</p>
+          <h1 id="page-title"><span class="ln">三浦の海を、</span><span class="ln">のぞいてみよう。</span><small>スノーケリング（シュノーケリング）半日プラン</small></h1>
+          <ul class="sh-ok"><li><a href="#family">泳げなくても</a></li><li><a href="#family">小学生から</a></li><li><a href="#price">ライセンス不要</a></li></ul>
+          <p class="sh__yen"><b>¥7,700</b><span>大人。子どもは¥5,500、器材も入った料金（税込）</span></p>
+          <fieldset class="sh-q">
+            <legend>午前と午後、どっち？</legend>
+            <div class="mc-pick">
+                <label class="sh-day"><input type="radio" name="mc-time" value="am" data-mc-time data-say="午前の部が希望です。"><span><b>午前</b><small>9:00〜12:00</small></span></label>
+                <label class="sh-day"><input type="radio" name="mc-time" value="pm" data-mc-time data-say="午後の部が希望です。"><span><b>午後</b><small>13:00〜16:00</small></span></label>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </fieldset>
+          <fieldset class="sh-q" id="hi">
+            <legend>行けそうな日に、丸を。<small>空きはお返事で</small></legend>
+            <div class="sh-days" data-sh-days data-sh-kind="single" data-sh-lead="3" data-sh-busy="2027-01-10 2027-01-12"><p class="sh-nojs">下の「空きを聞く」から、希望の日をお送りください。</p></div>
+            <p class="sh-tip">平日や夏のご予定は、「ほかの日」から。</p>
+          </fieldset>
+          <p class="sh-made" data-sh-made hidden><b data-sh-day></b><span>の、しおりができました</span></p>
+          <a class="sh-go" href="#kiku" data-sh-go hidden>この日で、空きを聞く</a>
+          <img class="sh__art" src="/image/shiori/cover-snorkel.webp" alt="親子が水面に浮かんで、マスクで海の中をのぞいている線画" width="720" height="392" decoding="async" fetchpriority="low">
+        </section>
 
-    <!-- ============================================================
-         SCHEDULE — 当日の流れ（午前・午後）
-         ============================================================ -->
-    <section id="schedule" class="sec" aria-labelledby="schedule-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Schedule <small>当日の流れ</small></span>
-          <h2 id="schedule-title" class="h-title">午前か午後の、<span class="nw">3時間。</span></h2>
-          <p class="h-lead">午前の部は9:00〜12:00、午後の部は13:00〜16:00。着替えや説明の時間も入れて、半日で終わります。</p>
-        </div>
+        <!-- なかみ -->
+        <div class="sh__page sh__in" id="nakami">
+          <div class="sh-leaf" aria-hidden="true"></div>
+          <p class="sh__title"><small data-sh-eg>たとえば</small><span data-sh-title>スノーケリングの半日</span>の、しおり</p>
+          <p class="sh__more" data-sh-more hidden></p>
 
-        <div class="grid grid--2" style="align-items:start">
-          <div class="tbl-wrap">
-            <table class="tbl tbl--compact tbl--times">
-              <caption>スノーケリング半日プランの流れ</caption>
-              <thead><tr><th scope="col">すること</th><th scope="col" class="num">午前の部</th><th scope="col" class="num">午後の部</th></tr></thead>
+          <section class="sh-box" id="schedule">
+            <h2><b>時間割</b> <span>半日、3時間です</span></h2>
+            <table class="sh-tt">
               <tbody>
-                <tr><th scope="row">集合・受付</th><td class="num" data-label="午前の部">9:00</td><td class="num" data-label="午後の部">13:00</td></tr>
-                <tr><th scope="row">申込書と体調の確認、着替え</th><td class="num" data-label="午前の部">9:10</td><td class="num" data-label="午後の部">13:10</td></tr>
-                <tr><th scope="row">器材合わせ・使い方の説明</th><td class="num" data-label="午前の部">9:30</td><td class="num" data-label="午後の部">13:30</td></tr>
-                <tr><th scope="row">安全と海況の説明、浅場で練習</th><td class="num" data-label="午前の部">9:45</td><td class="num" data-label="午後の部">13:45</td></tr>
-                <tr class="is-sum"><th scope="row">スノーケリング開始</th><td class="num hl" data-label="午前の部">10:00</td><td class="num hl" data-label="午後の部">14:00</td></tr>
-                <tr><th scope="row">海から上がる</th><td class="num" data-label="午前の部">10:45〜11:00</td><td class="num" data-label="午後の部">14:45〜15:00</td></tr>
-                <tr><th scope="row">片付け・シャワー・着替え</th><td class="num" data-label="午前の部">11:00</td><td class="num" data-label="午後の部">15:00</td></tr>
-                <tr><th scope="row">解散</th><td class="num" data-label="午前の部">11:30〜12:00</td><td class="num" data-label="午後の部">15:30〜16:00</td></tr>
+                <tr><th scope="row"><b data-mc-am="9:00" data-mc-pm="13:00">9:00</b><img src="/image/shiori/van.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>集合・受付</b><small>三崎口駅から、無料の送迎があります（要予約）。</small></td></tr>
+                <tr><th scope="row"><b data-mc-am="9:10" data-mc-pm="13:10">9:10</b><img src="/image/shiori/sn-form.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>申込書と体調の確認、着替え</b></td></tr>
+                <tr><th scope="row"><b data-mc-am="9:30" data-mc-pm="13:30">9:30</b><img src="/image/shiori/sn-mask.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>器材あわせ</b><small>マスクの着け方、息のしかた。</small></td></tr>
+                <tr><th scope="row"><b data-mc-am="9:45" data-mc-pm="13:45">9:45</b><img src="/image/shiori/sn-vest.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>浅い所で、練習</b><small>安全の話のあと、慣れるまで。</small></td></tr>
+                <tr><th scope="row"><b data-mc-am="10:00" data-mc-pm="14:00">10:00</b><img src="/image/shiori/sn-float.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>海を、のぞく</b><small>ライフジャケットで、浮かんだまま。上がるのは、<span data-mc-am="10:45〜11:00" data-mc-pm="14:45〜15:00">10:45〜11:00</span>。</small></td></tr>
+                <tr><th scope="row"><b data-mc-am="11:00" data-mc-pm="15:00">11:00</b><img src="/image/shiori/sn-shower.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>片付け・シャワー・着替え</b></td></tr>
+                <tr><th scope="row"><b data-mc-am="11:30" data-mc-pm="15:30">11:30</b><img src="/image/shiori/clothes.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></th><td><b>解散</b><small><span data-mc-am="11:30〜12:00" data-mc-pm="15:30〜16:00">11:30〜12:00</span>のあいだに。</small></td></tr>
               </tbody>
             </table>
-          </div>
-          <div class="card" id="bring">
-            <h3>参加の前に</h3>
-            <ul class="checks" style="margin-top:.6rem">
-              <li><b>持ち物は、水着・タオル・着替え</b><small>器材とライフジャケットはこちらで用意します</small></li>
-              <li><b>最少2名から</b><small>お一人でのご参加はご相談ください</small></li>
-              <li><b>小学生は保護者の同伴が必要</b><small>未就学のお子さんは原則不可、またはご相談</small></li>
-              <li><b>小雨なら開催します</b><small>荒天・強風のときは安全のため中止し、ご連絡します</small></li>
-            </ul>
-            <ul class="checks checks--plus" style="margin-top:.5rem">
-              <li><b>ウェットスーツが必要な時期は、別途レンタル代</b><small>ご予約のときにご案内します</small></li>
-            </ul>
-          </div>
-        </div>
-        <p class="note mt-1">※ 海に入る時間は、当日の海況・体力に合わせて調整します。</p>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         PLACE — 開催場所
-         ============================================================ -->
-    <section id="place" class="sec sec--soft" aria-labelledby="place-title">
-      <div class="h-wrap">
-        <div class="split split--rev">
-          <figure class="split__media">
-            <img src="/image/sub/surface-blue-960.webp" alt="城ヶ島・梶の浜の穏やかな海と、白い灯台の見える堤防" width="960" height="720" loading="lazy" decoding="async">
-            <p class="split__badge"><b>城ヶ島・三戸浜</b><span>その日の海況で、安全に楽しめる場所へ</span></p>
-          </figure>
-          <div class="split__body">
-            <span class="h-label">Location <small>開催場所</small></span>
-            <h2 id="place-title" class="h-title">城ヶ島か、<span class="nw">三戸浜で。</span></h2>
-            <p>スノーケリングは、城ヶ島または三戸浜で開催します。風・波・透明度を見て、安全に楽しめる場所を選びます。集合場所は、ご予約のあと当日の海況に合わせてご案内します。</p>
-            <div class="kpis">
-              <div class="kpi"><b>約70<em>分</em></b><span>品川から<br>三崎口駅まで</span></div>
-              <div class="kpi"><b>約55<em>分</em></b><span>横浜から<br>三崎口駅まで</span></div>
-              <div class="kpi"><b>無料<em>送迎</em></b><span>三崎口駅から<br>開催地まで（要予約）</span></div>
+            <p class="fine">海に入る時間は、その日の海と体力に合わせて変えます。</p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>2</b></div>
+          <section class="sh-box" id="price">
+            <h2><b>おかね</b> <span>何人で、のぞく？（税込）</span></h2>
+            <div class="mc-steps">
+              <div><b id="mc-l-adult">大人<small>1人 ¥7,700</small></b><span class="mc-step" role="group" aria-labelledby="mc-l-adult"><button type="button" data-mc-step="adult" data-d="-1" aria-label="大人を1人へらす">−</button><output data-mc-n="adult" aria-live="polite">0</output><button type="button" data-mc-step="adult" data-d="1" aria-label="大人を1人ふやす">＋</button></span></div>
+              <div><b id="mc-l-kid">子ども<small>小学生〜中学生 1人 ¥5,500</small></b><span class="mc-step" role="group" aria-labelledby="mc-l-kid"><button type="button" data-mc-step="kid" data-d="-1" aria-label="子どもを1人へらす">−</button><output data-mc-n="kid" aria-live="polite">0</output><button type="button" data-mc-step="kid" data-d="1" aria-label="子どもを1人ふやす">＋</button></span></div>
             </div>
-            <ul class="checks">
-              <li><b>場所と時間は海況しだい</b>——安全のため、風・波・透明度によって開催場所や海に入る時間を調整します</li>
-              <li><b>車でも</b>——横浜横須賀道路・衣笠ICから約20〜30分です</li>
+            <dl class="sh-yen">
+              <div data-mc-if="pair"><dt>親子ペア<small>大人1人と子ども1人</small></dt><dd>¥13,000</dd></div>
+              <div data-mc-if="adults" hidden><dt>大人 <span data-mc-n="a">1</span>人</dt><dd data-mc-n="ay">¥7,700</dd></div>
+              <div data-mc-if="kids" hidden><dt>子ども <span data-mc-n="k">1</span>人</dt><dd data-mc-n="ky">¥5,500</dd></div>
+              <div><dt>マスク・スノーケル・ライフジャケット</dt><dd>¥0</dd></div>
+              <div class="sum"><dt><span data-mc-if="eg">たとえば、2人で</span><span data-mc-if="some" hidden>ぜんぶで</span></dt><dd data-mc-n="total">¥13,000</dd></div>
+            </dl>
+            <p class="mc-say" data-mc-if="one" hidden>おひとりの方は、ご相談ください。</p>
+            <p class="mc-say" data-mc-if="alone" hidden>小学生は、保護者の方もいっしょにお願いします。</p>
+            <p class="mc-say" data-mc-if="mix" hidden>親子ペアの料金が使えるかは、お返事でお伝えします。</p>
+            <p class="mc-say" data-mc-if="five" hidden>グループの割引も、相談できます。</p>
+            <p class="fine">2名から。ウェットスーツが要る時期は、レンタル代が別にかかります（ご予約のときにご案内します）。</p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>3</b></div>
+          <section class="sh-box sh-box--free" id="family">
+            <h2><b>親子で</b> <span>子どもと行く前に</span></h2>
+            <dl class="sh-if">
+              <div><dt>小学生は</dt><dd><b>保護者の方といっしょに。</b>子ども料金は、小学生〜中学生です。</dd></div>
+              <div><dt>未就学のお子さん</dt><dd>原則、お受けしていません。気になる方は、先に聞いてください。</dd></div>
+              <div><dt>泳ぎが苦手</dt><dd><b>大丈夫です。</b>ライフジャケットを着けて、浅い所で練習してから行きます。</dd></div>
+            </dl>
+          </section>
+          <section class="sh-box sh-box--free" id="bring">
+            <h2><b>持ち物</b> <span>これだけで、来られます</span></h2>
+            <ul class="sh-items sh-items--3">
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/swim.webp" alt="" width="200" height="200" loading="lazy" decoding="async">水着</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/towel.webp" alt="" width="200" height="200" loading="lazy" decoding="async">タオル</span></label></li>
+              <li><label class="sh-item"><input type="checkbox"><span><img src="/image/shiori/clothes.webp" alt="" width="200" height="200" loading="lazy" decoding="async">着替え</span></label></li>
             </ul>
+            <p class="sh-tip">そろったら、チェックを。</p>
+            <p class="fine">スノーケリングの器材と、ライフジャケットは、こちらで用意します。</p>
+          </section>
+          <div class="sh-leaf" aria-hidden="true"><b>4</b></div>
+          <section class="sh-box sh-box--free" id="place">
+            <h2><b>場所</b> <span>城ヶ島か、三戸浜。その日の海で決めます</span></h2>
+            <ul class="sh-route">
+              <li><img src="/image/shiori/train.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><p><b>電車なら</b><span class="sh-route__way"><span class="nw">京急三崎口駅</span><i>無料の送迎</i><span class="nw">海へ</span></span></p></li>
+              <li><img src="/image/shiori/van.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><p><b>車なら</b><span class="sh-route__way"><span class="nw">衣笠ICから、約20〜30分</span></span></p></li>
+            </ul>
+            <p class="fine">三崎口駅まで、品川から約70〜75分、横浜から約55分。集合場所は、ご予約のあとに、海のようすを見てご案内します。</p>
+          </section>
+          <section class="sh-box" id="moshimo">
+            <h2><b>もしも</b> <span>行けなくなったら、海が荒れたら</span></h2>
+            <dl class="sh-if">
+              <div><dt>海が荒れた</dt><dd>こちらから中止にします。<b class="sh-red">キャンセル料なし。</b></dd></div>
+              <div><dt>都合が悪くなった</dt><dd><b class="sh-red">前日17時まで無料。</b>空きがあれば、日にちの変更も無料。</dd></div>
+              <div><dt>小雨</dt><dd>やります。荒天や強い風のときは、中止にしてご連絡します。</dd></div>
+            </dl>
+            <p class="fine">キャンセル料は、前日17時以降が料金の50%、当日と無連絡が100%です。</p>
+          </section>
+        </div>
+
+        <!-- きりとり線から下：空きを聞く紙 -->
+        <section class="sh__slip" id="kiku" aria-labelledby="kiku-title">
+          <p class="sh__cut" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="6.500" r="3"/><circle cx="5.500" cy="17.500" r="3"/><path d="M8 8.300 21 18M8 15.700 21 6"/></svg>きりとり</p>
+          <div class="sh__slip2">
+            <div>
+              <h2 id="kiku-title" data-sh-slip>空きを、聞く。</h2>
+              <p><b>まだ予約ではありません。</b><span class="nw">空きを聞くだけです。</span></p>
+              <p class="mc-who2"><b>何人で</b><span data-mc-if="some" data-mc-n="who" hidden></span><a href="#price"><i data-mc-if="eg">えらぶ</i><i data-mc-if="some" hidden>なおす</i></a></p>
+              <fieldset class="sh-who" hidden><legend>何人で</legend>
+                <div class="sh-row"><input type="radio" name="sh-people" value="" data-sh-people>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="1名" data-sh-people><span>1名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="2名" data-sh-people><span>2名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="3名" data-sh-people><span>3名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="4名" data-sh-people><span>4名</span></label>
+                  <label class="sh-chip"><input type="radio" name="sh-people" value="5名以上" data-sh-people><span>5名〜</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="sh-who sh-asks"><legend>伝えたいこと<small>なくても大丈夫</small></legend>
+                <div class="sh-row">
+                  <label class="sh-chip"><input type="checkbox" value="泳ぎが苦手です。" data-sh-ask><span>泳ぎが苦手</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="子どもといっしょです。" data-sh-ask data-lab="お子さんの学年" data-ph="例：小学3年生と、小学6年生"><span>子どもと</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="ひとりで参加したいです。" data-sh-ask><span>ひとりで</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="ウェットスーツが要るか、知りたいです。" data-sh-ask><span>ウェットスーツ</span></label>
+                  <label class="sh-chip"><input type="checkbox" value="帰りの時刻を知りたいです。" data-sh-ask><span>帰りの時刻</span></label>
+                  <button class="sh-chip" type="button" data-sh-write aria-expanded="false" aria-controls="sh-notebox"><span>自分で書く</span></button>
+                </div>
+              </fieldset>
+              <p class="sh-note" id="sh-notebox" data-sh-notebox hidden><label for="sh-note" data-sh-notelabel>ひとこと</label><input id="sh-note" type="text" maxlength="200" autocomplete="off" placeholder="例：小学3年生と行きます" data-sh-note></p>
+            </div>
+            <div>
+              <p class="sh-letter" data-sh-letter aria-live="polite">こんにちは。スノーケリングの空き日程を知りたいです。</p>
+              <p class="sh-pre"><span class="nw">LINEのボタンを押すと、</span><b class="nw">この文がコピーされます。</b><span class="nw">友だち追加のあと、</span><span class="nw">トークに貼って送るだけ。</span></p>
+              <div class="sh-send">
+                <a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-sh-line><svg aria-hidden="true"><use href="#i-line"/></svg><span class="on-sp">LINEで空きを聞く</span><span class="on-pc">スマホのLINEで聞く</span></a>
+                <a class="sh-btn sh-btn--form" href="/contact/?from=snorkel-shiori&amp;category=マリンアクティビティ#form" data-sh-form><svg aria-hidden="true"><use href="#i-mail"/></svg>フォームで聞く</a>
+              </div>
+              <div class="sh-done" data-sh-done tabindex="-1" role="status" hidden>
+                <p class="sf-stamp" data-sh-stamp>コピーしました</p>
+                <b data-sh-done-head>あとは、LINEに貼るだけ。</b>
+                <p class="sh-copytext" data-sh-copytext hidden></p>
+                <ol class="on-sp"><li>LINEで「追加」を押す</li><li>トークに貼りつけて、送る</li></ol>
+                <div class="sh-qr on-pc"><img src="/image/optimized/line-qr.webp" alt="三浦 海の学校 公式LINEの友だち追加QRコード" width="104" height="104" loading="lazy" decoding="async"><p>スマホのLINEなら、QRで友だち追加をして、日にちと人数を送ってください。パソコンのままなら、フォームが早いです。</p></div>
+                <a class="sh-btn sh-btn--form" href="https://line.me/R/oaMessage/%40438towqp/" data-sh-talk rel="noopener noreferrer">もう友だちの方：トークを開く</a>
+              </div>
+              <ul class="sh-safe">
+                <li>聞くだけなら、お金はかかりません</li>
+                <li><span class="nw">予約が決まったあとも、</span><span class="nw">前日17時までキャンセル無料</span></li>
+                <li>フォームのお返事は、ふつう1営業日以内</li>
+                <li data-expires="2027-01-04">12/28〜1/3はお休み。お返事は1/4からです</li>
+              </ul>
+            </div>
           </div>
-        </div>
+          <p class="sh-share"><button type="button" data-sh-share data-label="いっしょに行く人に、しおりを送る" hidden>いっしょに行く人に、しおりを送る</button></p>
+        </section>
       </div>
-    </section>
-
-    <!-- ============================================================
-         DIVING — スノーケリングの次は
-         ============================================================ -->
-    <section id="diving" class="sec" aria-labelledby="diving-title">
-      <div class="h-wrap">
-        <div class="sec-head">
-          <span class="h-label">Next step <small>ダイビングも</small></span>
-          <h2 id="diving-title" class="h-title">水面からのぞいた海に、<span class="nw">もぐってみる。</span></h2>
-          <p class="h-lead">スノーケリングで海が楽しくなったら、次は体験ダイビング。ライセンスがなくても、インストラクターと一緒に海の中へ入れます。</p>
-        </div>
-
-        <div class="deal" style="margin-top:0">
-          <p class="deal__big"><small>体験ダイビング</small><b>¥19,800</b></p>
-          <div>
-            <h3>ライセンス不要・10歳から・レンタル器材込み</h3>
-            <p>半日（約4〜5時間）で1ダイブ。城ヶ島の穏やかな浅場で呼吸の練習をしてから、インストラクターと一緒に海の中をおさんぽします。当日の追加料金はありません。<a class="link-arrow" href="/trial-diving/">体験ダイビングを見る</a></p>
-          </div>
-        </div>
-
-        <div class="reads mt-2">
-          <a class="card" href="/license/">
-            <span class="card__img"><img src="/image/optimized/dive.webp" alt="青い海の中でOKサインを出すダイバー" width="1200" height="900" loading="lazy" decoding="async"></span>
-            <span class="tag">続けて潜りたくなったら</span>
-            <h3>ダイビングライセンス 総額¥64,900</h3>
-            <p>PADIのCカード（オープンウォーター）。レンタル器材込みの総額で、学科はeラーニング、実技は最短2日です。</p>
-            <span class="go">料金と流れを見る</span>
-          </a>
-          <a class="card" href="/beginner-guide/">
-            <span class="card__img"><img src="/image/optimized/beginner-compare.webp" alt="体験ダイビングとライセンス取得の違いを表すイラスト" width="900" height="502" loading="lazy" decoding="async"></span>
-            <span class="tag">はじめての方へ</span>
-            <h3>ダイビング初心者ガイド</h3>
-            <p>体験とライセンスの違い、費用、持ち物、よくある不安をひとまとめに。</p>
-            <span class="go">ガイドを読む</span>
-          </a>
-          <a class="card" href="/sea-life/">
-            <span class="card__img"><img src="/image/sub/fish-school-960.webp" alt="三浦の海で群れて泳ぐ魚たち" width="960" height="720" loading="lazy" decoding="async"></span>
-            <span class="tag">どんな生き物がいる？</span>
-            <h3>海の生き物図鑑</h3>
-            <p>三浦の海で出会える魚やウミウシを、写真でまとめています。のぞいた海で見た生き物を探してみましょう。</p>
-            <span class="go">図鑑を見る</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SUP・シーカヤック（受け入れ一時中止中・予約導線は出さない）
-         ============================================================ -->
-    <section id="sup" class="sec sec--soft sec--tight" aria-labelledby="sup-title">
-      <div class="h-wrap h-wrap--narrow">
-        <div class="card">
-          <span class="tag">受け入れ一時中止中</span>
-          <h2 id="sup-title" class="h-title" style="font-size:clamp(1.2rem,2.8vw,1.5rem);margin-bottom:.5rem">SUP・シーカヤックについて</h2>
-          <p>SUP（スタンドアップパドル）とシーカヤックは、現在、受け入れを一時中止しています。再開の時期や、団体でのご相談は<a href="#contact" style="color:var(--teal-ink)">お問い合わせ</a>ください。</p>
-        </div>
-      </div>
-    </section>
+    </div>
 
     <!-- ============================================================
          FAQ
@@ -565,8 +478,7 @@
     <section id="faq" class="sec" aria-labelledby="faq-title">
       <div class="h-wrap">
         <div class="sec-head h-center">
-          <span class="h-label">FAQ <small>よくある質問</small></span>
-          <h2 id="faq-title" class="h-title">スノーケリングの、<span class="nw">よくある質問</span></h2>
+          <h2 id="faq-title" class="h-title pen-h">スノーケリングの、<span class="nw">よくある質問</span></h2>
         </div>
         <div class="faq-list">
           <details class="faq-item">
@@ -593,26 +505,47 @@
             <summary>雨天でも開催しますか？</summary>
             <div class="faq-answer">小雨の場合は開催します。荒天・強風の場合は、安全のため中止とさせていただくことがあります。その際はご連絡いたします。</div>
           </details>
+          <details class="fold faq-more"><summary>ほかの質問も見る（5）</summary>
+          <div class="fold__body">
           <details class="faq-item">
             <summary>どこで開催しますか？ 集合場所は？</summary>
             <div class="faq-answer">城ヶ島または三戸浜で開催します。集合場所は、ご予約のあと当日の海況に合わせてご案内します。京急三崎口駅から開催地までは無料で送迎します（要予約）。</div>
           </details>
           <details class="faq-item">
             <summary>キャンセル料はかかりますか？</summary>
-            <div class="faq-answer">開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。悪天候・海況不良で当方が開催を中止した場合、キャンセル料はいただきません。日程変更は空きがあれば無料で承ります。</div>
+            <div class="faq-answer">開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。天気や海が荒れて、こちらから中止にしたときは、キャンセル料はいただきません。日にちの変更は、空きがあれば無料です。</div>
           </details>
           <details class="faq-item">
             <summary>スノーケリングとダイビングは、何が違いますか？</summary>
             <div class="faq-answer">スノーケリングは、マスクとスノーケルをつけて水面に浮かび、海の中をのぞく遊び方です。ダイビングはタンクの空気を吸いながら、海の中へ潜ります。潜ってみたくなった方には、ライセンス不要の<a href="/trial-diving/">体験ダイビング</a>（¥19,800・10歳から・レンタル器材込み）があります。</div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" id="sup">
             <summary>SUPやシーカヤックはできますか？</summary>
             <div class="faq-answer">SUP（スタンドアップパドル）とシーカヤックは、現在、受け入れを一時中止しています。再開の時期や、団体でのご相談はお問い合わせください。</div>
           </details>
           <details class="faq-item">
             <summary>東京や横浜から日帰りで行けますか？</summary>
-            <div class="faq-answer">はい。最寄りの京急三崎口駅までは品川から約70分、横浜から約55分です。三崎口駅から開催地までは無料で送迎しています（要予約）。車の場合は横浜横須賀道路の衣笠ICから約20〜30分です。</div>
+            <div class="faq-answer">はい。最寄りの京急三崎口駅までは品川から約70〜75分、横浜から約55分です。三崎口駅から開催地までは無料で送迎しています（要予約）。車の場合は横浜横須賀道路の衣笠ICから約20〜30分です。</div>
           </details>
+          </div></details>
+        </div>
+        <ul class="linkrow mt-1">
+            <li><a href="/beginner-guide/">海がはじめての方のガイド</a></li>
+            <li><a href="/sea-life/">海の生き物図鑑</a></li>
+            <li><a href="/sea-conditions/">月ごとの海の温度</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="diving" class="sec sec--soft" aria-labelledby="diving-title">
+      <div class="h-wrap">
+        <div class="tch tch--rev">
+          <figure><img class="ph-main" src="/image/optimized/dive.webp" alt="青い海の中でOKサインを出すダイバー" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <div>
+            <h2 id="diving-title" class="h-title pen-h">のぞいた海に、<span class="nw">もぐってみる。</span></h2>
+            <p class="mt-1"><b>体験ダイビング ¥19,800。</b>ライセンスはいりません。10歳から、器材も込み。半日（約4〜5時間）で、先生といっしょに海の中へ入ります。</p>
+            <p class="mt-1"><a class="link-arrow" href="/trial-diving/">体験ダイビングのしおり</a><br><a class="link-arrow" href="/license/">ライセンスを取るなら（総額¥64,900）</a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -631,6 +564,7 @@
          ============================================================ -->
     <section id="contact" class="ask" aria-labelledby="ask-title">
       <div class="h-wrap">
+        <img class="ask-art" src="/image/shiori/cover-snorkel.webp" alt="" width="720" height="642" loading="lazy" decoding="async">
         <span class="h-label">Contact <small>予約・相談</small></span>
         <h2 id="ask-title">まずは、LINEで<span class="nw">空きを聞いてみる。</span></h2>
         <p class="h-lead">「この日は空いてる？」「子どもは何年生から？」——日程や人数、質問だけでも大丈夫です。グループでのご相談もどうぞ。</p>
@@ -655,6 +589,7 @@
           </div>
         </div>
 
+        <p class="ask-info" data-expires="2027-01-04"><span><svg aria-hidden="true"><use href="#i-cal"/></svg><sh-t><sh-t>12/28(月)〜1/3(日)はお休み。</sh-t><sh-t>お返事は1/4(月)から順に</sh-t></sh-t></span></p>
         <p class="ask-info">
           <span><svg aria-hidden="true"><use href="#i-clock"/></svg>営業時間 9:00〜16:00（不定休）</span>
           <span><svg aria-hidden="true"><use href="#i-train"/></svg>京急三崎口駅から無料送迎（要予約）</span>
@@ -760,8 +695,9 @@
   <div class="toast" role="status" aria-live="polite"></div>
 
   <script src="/js/main.js?v=2026121404" defer></script>
-  <script src="/js/page.js?v=2026122001" defer></script>
-
+  <script src="/js/page.js?v=2026122402" defer></script>
+  <script src="/js/shiori-machi.js?v=2026122501" defer></script>
+  <script src="/js/shiori.js?v=2026122403" defer></script>
 </body>
 
 </html>

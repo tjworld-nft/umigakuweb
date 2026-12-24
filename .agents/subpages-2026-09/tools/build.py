@@ -7,6 +7,9 @@ pages/<name>.html（本文の断片＋先頭のMETA JSON）と pages/<name>.ld.j
 """
 import datetime, html, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fuda  # noqa: E402  途中の「行けそうな日に、丸を。」の札
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGES = os.path.join(os.path.dirname(HERE), 'pages')
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
@@ -381,7 +384,7 @@ def build(name):
     src = open(os.path.join(PAGES, name + '.html'), encoding='utf-8').read()
     mm = re.match(r'\s*<!--META\s*(\{.*?\})\s*META-->\s*', src, flags=re.S)
     m = json.loads(mm.group(1))
-    body = src[mm.end():].replace('@@BUSY@@', busy_days())
+    body = fuda.expand(src[mm.end():].replace('@@BUSY@@', busy_days()))
     url = BASE + '/' + m['path']
     graph = []
     crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'ホーム', 'item': BASE + '/'}]
@@ -427,7 +430,7 @@ def build(name):
     out += footer(m)
     dst = os.path.join(SITE, m['path'], 'index.html')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    open(dst, 'w', encoding='utf-8').write(out)
+    open(dst, 'w', encoding='utf-8').write(fuda.assets(out))
     print('wrote', dst, len(out.encode()), 'bytes', f'faq={len(faq)}')
 
 
@@ -435,3 +438,4 @@ if __name__ == '__main__':
     names = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(PAGES) if f.endswith('.html'))
     for n in names:
         build(n)
+    fuda.days()
