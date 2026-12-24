@@ -218,6 +218,8 @@ def ask(m):
     # 帯の2つの固定の文は、META の ask.lineNote / ask.cancel で、ページごとに上書きできる（HTML可。省略すれば下の既定の文）
     line_note = a.get('lineNote', '友だち追加して、ひと言送るだけ。<br>「空いている日を知りたい」などでOKです。')
     cancel = a.get('cancel', 'キャンセルは前日17時まで無料')
+    # META の ask.art … 相談の帯のいちばん上に置く線画（image/shiori/ の名前。しおりの4ページだけ）
+    art = f'<img class="ask-art" src="/image/shiori/{a["art"]}.webp" alt="" width="720" height="642" loading="lazy" decoding="async">\n        ' if a.get('art') else ''
     holiday = ''
     if datetime.date.today().isoformat() < HOLIDAY['until']:
         holiday = f'''        <p class="ask-info" data-expires="{HOLIDAY['until']}"><span><svg aria-hidden="true"><use href="#i-cal"/></svg>{HOLIDAY['text']}</span></p>
@@ -228,7 +230,7 @@ def ask(m):
          ============================================================ -->
     <section id="contact" class="ask" aria-labelledby="ask-title">
       <div class="h-wrap">
-        <span class="h-label">Contact <small>予約・相談</small></span>
+        {art}<span class="h-label">Contact <small>予約・相談</small></span>
         <h2 id="ask-title">{title}</h2>
         <p class="h-lead">{lead}</p>
 

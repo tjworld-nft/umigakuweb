@@ -419,8 +419,13 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
   足し方は `.agents/apply-pages-2026-12/tools/font.sh`（このMacだけ・git外）。
 - `shiori.css`・`shiori.js`・`contact.js` を変えたら、原稿の `?v=` を上げて4ページを作り直す（サーバーは7日キャッシュ）。
 - ボタンを数える種類に `shiori`（きりとりの LINE）と `shiori_share`（しおりを送る）を足した（`contact/tap.php` の `TAP_KINDS`）。
+- **見た目の決まり**：枠で囲むのは「時間割・おかね・もしも」の3つだけ。ほかは題の下に線を1本。スマホは `.sh-leaf`（紙の切れ目とページの数）で4枚に分け、パソコンは見開き。花・貝・テープ・矢印・英語の判子などの飾りを足さない。
+- **折り返し**：Safari と Firefox は `word-break:auto-phrase` が効かないので、`js/shiori.js` の `phrase()` が言葉の切れ目に `<wbr>` を入れる。JS で文を書きかえる所には使わない。
+- iPhone は「ほかの日」のカレンダーを開いただけで今日を入れてくる。だから、今日の日付は受けとらない（札は明日から）。
+- LINE から戻って読み直された時のために、「コピーした」時刻だけを10分覚える（`umi-shiori-cut`）。文は覚えない。
+- 表紙の写真は、スマホとパソコンで別の物を出し分けている（原稿の `<picture>` と、`<head>` の先読みの両方を直す）。相談の帯の絵は META の `ask.art`。
 - 旧アンカーは残してある：`license/` の `#price` `#flow` `#courses` `#aow` `#sp-title`、`beginner-guide/` の `#difference` など、`contact/` の `#line` `#form`。
-- 試す道具は `.agents/apply-pages-2026-12/tools/`（git外）：`flow.cjs`（動き・約160項目。`ENGINE=webkit` で Safari のしくみ）・`kakudo.cjs`（日付・読み上げ・大きな字・キー・JSなし）・`measure.cjs`（7つの幅）・`perf.cjs`（速さ）。
+- 試す道具は `.agents/apply-pages-2026-12/tools/`（git外）：`flow.cjs`（動き・約230項目。`ENGINE=webkit` で Safari のしくみ）・`kakudo.cjs`（日付・読み上げ・大きな字・キー・JSなし）・`measure.cjs`（7つの幅）・`perf.cjs`（速さ）。
 
 ## 下層ページ（2026-09-27 全面リニューアル・`css/page.css` / `js/page.js`）
 

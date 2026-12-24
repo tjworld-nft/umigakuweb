@@ -19,6 +19,7 @@
   var HELLO = 'こんにちは。';                          /* LINEに貼る文の頭（フォームには付けない） */
   var PEOPLE = ['1名', '2名', '3名', '4名', '5名以上'];
   var FULL = 'えらべるのは3つまでです。どれかをもう一度押すと、外せます。';
+  var PC = window.matchMedia && window.matchMedia('(min-width: 960px) and (hover: hover)').matches;
   var MAX = 3;                                        /* 希望は第3まで */
 
   /* お休み。js/ask.js の CLOSED・contact/send_mail.php の $closed_periods と同じ期間。
@@ -138,9 +139,10 @@
     st.days.forEach(function (d) { if (known.indexOf(d) < 0 && d !== st.other) list.push(tileOf(d, two)); });
     list.sort(function (a, b) { return a.v < b.v ? -1 : 1; });
     var uid = 'sh' + Math.random().toString(36).slice(2, 7);
-    var html = list.map(function (t) {
+    var tile = function (t) {
       return '<label class="sh-day"><input type="checkbox" name="' + uid + '" value="' + t.v + '" aria-label="' + dayText(t.v, two) + (t.tag ? '（' + t.tag + '）' : '') + '"><span aria-hidden="true"><b>' + t.top + '</b><small>' + t.sub + '</small>' + (t.tag ? '<em>' + t.tag + '</em>' : '') + '</span></label>';
-    }).join('');
+    };
+    var html = list.map(tile).join('');
     html += '<label class="sh-day"><input type="date" class="sh-other" aria-label="ほかの日をえらぶ" min="' + iso(add(TODAY, 1)) + '"><span aria-hidden="true"><b data-other-top>ほかの日</b><small data-other-sub>カレンダー</small></span></label>';
     html += '<label class="sh-day"><input type="checkbox" name="' + uid + '" value="none" aria-label="日にちは、まだ決まっていない"><span aria-hidden="true"><b>まだ</b><small>決まっていない</small></span></label>';
     host.innerHTML = html;
@@ -148,18 +150,24 @@
     note.className = 'sh-closed'; note.hidden = true; note.setAttribute('role', 'status');
     host.parentNode.insertBefore(note, host.nextSibling);
     var other = $('.sh-other', host);
-    other.addEventListener('click', function () { try { if (other.showPicker) other.showPicker(); } catch (e) {} });
-    var say = function (t) { note.textContent = t || ''; note.hidden = !t; };
+    var again = false;                                                   /* カレンダーを開き直したか */
+    other.addEventListener('focus', function () { again = true; });
+    other.addEventListener('click', function () { again = true; try { if (other.showPicker) other.showPicker(); } catch (e) {} });
+    var say = function (t) { note.textContent = t || ''; note.hidden = !t; if (t) try { note.scrollIntoView({ block: 'nearest' }); } catch (e) {} };
     host.addEventListener('change', function (e) {
       var t = e.target; say('');
       if (t === other) {
         var v = t.value, c = v ? closed(v) : null;
         if (c) { t.value = ''; v = ''; say(c.text); }
         /* iPhone は、カレンダーを開いただけで「きょう」を入れてくる。えらんだことにしない */
-        if (v === iso(TODAY)) v = '';
+        if (v === iso(TODAY)) { t.value = st.other; return; }
         else if (v && !okDay(v)) { v = ''; say('あしたからの日を、えらんでください。'); }
         if (v && st.days.indexOf(v) >= 0) v = '';
-        if (v && st.days.length >= MAX) { v = ''; t.value = ''; say(FULL); }
+        /* 開き直して別の日をえらんだら、前の日は丸の付いた札にして残す */
+        var old = v && again && st.other && st.other !== v ? st.other : '';
+        if (v && st.days.length + (old ? 1 : 0) >= MAX) { t.value = st.other; say(FULL); return; }
+        if (old) { st.days.push(old); other.parentNode.insertAdjacentHTML('beforebegin', tile(tileOf(old, two))); }
+        if (v) again = false;
         st.other = v; if (v) st.none = false;
       } else if (t.value === 'none') {
         st.none = t.checked; if (t.checked) { st.days = []; st.other = ''; }
@@ -189,7 +197,9 @@
   }
   /* 日にちとして使ってよいか：本当にある日・きょうより後・休みでない */
   function okDay(s) { return isDay(s) && s > iso(TODAY) && !closed(s); }
-  function whenText(st, two) { return wanted(st).map(function (d) { return dayText(d, two); }).join('か、'); }
+  function whenText(st, two) {
+    return wanted(st).map(function (d) { var t = dayText(d, two); return two && !st.split && t.indexOf('・') < 0 ? t + 'からの2日' : t; }).join('か、');
+  }
 
   function message(base, st, two, note) {
     var w = whenText(st, two), p = st.people, t = '';
@@ -214,15 +224,19 @@
     var HEAD = /^(?:[一-龠々ァ-ヶA-Za-z0-9¥「『（]|[おご](?:$|[一-龠]))/, KANA = /[ぁ-ん]$/, list = [], n;
     var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
     while ((n = w.nextNode())) if (/[ぁ-んァ-ヶ一-龠]/.test(n.data)) list.push(n);
-    list.forEach(function (t) {
+    /* 先に全部しらべてから、まとめて入れる（しらべる・入れる、を交互にすると、そのたびに画面を計算し直して重い） */
+    list = list.map(function (t) {
       var p = t.parentElement;
-      if (!p || p.closest('script, style, noscript, textarea, option, svg, .nw')) return;
-      if (/flex|grid/.test(getComputedStyle(p).display)) {
+      return !p || p.closest('script, style, noscript, textarea, option, svg, .nw') ? null : { t: t, p: p, d: getComputedStyle(p).display };
+    }).filter(Boolean);
+    list.forEach(function (x) {
+      var t = x.t, p = x.p;
+      if (/flex|grid/.test(x.d)) {
         /* じかに字が入った flex に <wbr> を入れると、字がばらばらの箱になる。字だけなら1つの span に包む */
         if (p.childNodes.length > 1) { p.style.wordBreak = 'normal'; return; }
         var sp = document.createElement('span'); p.appendChild(sp); sp.appendChild(t);
       }
-      var before = t.previousSibling, last = before && before.nodeType === 1 && before.tagName !== 'BR' ? before.textContent.trim() : !before && getComputedStyle(p).display === 'inline' && p.previousSibling ? p.previousSibling.textContent : '';
+      var before = t.previousSibling, last = before && before.nodeType === 1 && before.tagName !== 'BR' ? before.textContent.trim() : !before && x.d === 'inline' && p.previousSibling ? p.previousSibling.textContent : '';
       var f = document.createDocumentFragment(), run = '', cut = 0;
       Array.from(PHRASE.segment(t.data), function (s) { return s.segment; }).forEach(function (s) {
         var ok = /^＋/.test(s) || (/[、。・！？」』）]$/.test(last) ? !/^[\s、。・！？」』）]/.test(s) : KANA.test(last) && !/^[おご]$|[一-龠][いえきけしちみめり]$/.test(last) && (HEAD.test(s) || (/^[はがをにもへ]$/.test(last) && /^[ぁ-ん]{2}/.test(s))));
@@ -238,7 +252,7 @@
   /* 送る文を出す。日付（1/9(土)・10(日)）とかっこの途中で行が変わらないようにする（コピーする文は、そのまま） */
   function paper(el, text) {
     el.textContent = '';
-    text.split(/(\d+\/\d+\([日月火水木金土]\)(?:・\d+(?:\/\d+)?\([日月火水木金土]\))?|（[^（）]{1,14}）)/).forEach(function (t, i) {
+    text.split(/(\d+\/\d+\([日月火水木金土]\)(?:・\d+(?:\/\d+)?\([日月火水木金土]\))?(?:か?、)?|（[^（）]{1,14}）)/).forEach(function (t, i) {
       if (!t) return;
       if (i % 2) { var s = document.createElement('span'); s.className = 'nw'; s.textContent = t; el.appendChild(s); } else el.appendChild(document.createTextNode(t));
     });
@@ -279,6 +293,22 @@
       bar.hidden = seen.slip || (seen.cover && !(some && coverGo && !seen.go));
     }
     var exampleDay = (function () { var h = hosts[0], t = h ? tiles(h) : []; return t.length ? t[0].v : ''; })();
+
+    /* 赤ペンで書く動きは、その字が画面に入った時に（えらんだ所からは見えないので） */
+    var pen = !REDUCE && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        pen.unobserve(e.target);
+        $$('.is-wait', e.target).forEach(function (x, i) { setTimeout(function () { x.classList.remove('is-wait'); x.classList.add('is-new'); }, i * 160); });
+      });
+    }, { rootMargin: '0px 0px -18% 0px' }) : null;
+    function write2(el, text, pop) {
+      if (!el || el.textContent === text) return;
+      el.textContent = text;
+      if (!pop || !pen) return;
+      var host = el.closest('table, p'); if (!host) return;
+      el.classList.remove('is-new'); el.classList.add('is-wait'); pen.unobserve(host); pen.observe(host);
+    }
 
     function set(sel, text) { $$('[data-sh-' + sel + ']', root).forEach(function (e) { e.textContent = text; }); }
     function show(sel, on) { $$('[data-sh-' + sel + ']', root).forEach(function (e) { e.hidden = !on; }); }
@@ -321,20 +351,18 @@
       /* 題 */
       if (titleEl) {
         var t = picked ? dayText(first, two) : st.none ? 'いつかの週末' : d ? dayText(first, two) : '';
-        if (titleEl.textContent !== t) {
-          titleEl.textContent = t;
-          if (pop && !REDUCE) { titleEl.classList.remove('is-new'); void titleEl.offsetWidth; titleEl.classList.add('is-new'); }
-        }
+        write2(titleEl, t, pop);
         show('eg', !picked && !st.none);
         show('more', w.length > 1); set('more', w.length > 1 ? 'ほかに ' + w.slice(1).map(function (x) { return dayText(x, two); }).join('、') + ' も' : '');
       }
       if (d) {
-        set('d1', mdw(d));
+        write2($('[data-sh-d1]', root), mdw(d), pop);
         /* 2日目：つづけて休みの日だけ、日付を出す（平日や、お店の休みに当たる日は書かない） */
         var nx = add(d, 1);
-        set('d2', st.split || closed(iso(nx)) ? '別の日' : off(d) && off(nx) ? mdw(nx) : '翌日など');
+        write2($('[data-sh-d2]', root), st.split || closed(iso(nx)) ? '別の日' : off(d) && off(nx) ? mdw(nx) : '翌日など', pop);
         var m = d.getMonth() + 1, s = SEA[m], dry = dryDay(first);
         set('month', m + '月'); set('sea', String(Math.round(s[0]))); set('land', String(Math.round(s[1])));
+        $$('[data-sh-tsea]', root).forEach(function (e) { e.style.setProperty('--t', s[0]); }); $$('[data-sh-tland]', root).forEach(function (e) { e.style.setProperty('--t', s[1]); });
         show('dry', dry); show('wet', !dry);
         show('warm', s[0] - s[1] >= 3);
         season(SEASON[m - 1]);
@@ -343,7 +371,14 @@
       show('go', picked || st.none);
       var set2 = w.length + 'つの' + (!two ? '日' : w.every(function (x) { return parse(x).getDay() === 6; }) ? '週末' : '日程');
       var which = w.length > 1 ? 'えらんだ' + set2 : picked ? dayText(first, two) : '';
-      set('go', picked ? which + 'の空きを聞く' : '日にちを決めずに、聞いてみる');
+      set('go', !picked ? '日にちを決めずに、聞いてみる' : w.length > 1 ? which + 'の空きを聞く' : 'この日の空きを聞く');
+      /* その場の手ごたえ：緑のボタンの上に「1/16(土)・17(日)の、しおりができました」 */
+      show('made', picked);
+      var dayEl = $('[data-sh-day]', root), made = picked ? (w.length > 1 ? w.length + 'つの日' : which) : '';
+      if (dayEl && dayEl.textContent !== made) {
+        dayEl.textContent = made;
+        if (pop) { var pp = dayEl.parentNode; pp.classList.remove('is-new'); void pp.offsetWidth; pp.classList.add('is-new'); }
+      }
       /* おかね */
       var n = st.people ? PEOPLE.indexOf(st.people) + 1 : 1;
       var many = n > 1, pal = many && buddy && !st.own;
@@ -352,7 +387,7 @@
       var less = pal && st.buddy ? buddy : 0, one = fee + (st.own ? 0 : rent * days) - less;
       show('many', many); show('buddybox', !!pal); show('buddyrow', !!less);
       set('rent', st.own ? '¥0' : yen(rent * days)); set('one', yen(one)); set('total', yen(one * n));
-      show('sum', many && n < 5); set('n', n + '人分');
+      show('sum', many && n < 5); set('n', n + '人分'); show('five', n === 5);
       /* 申し込みの紙 */
       var text = letter();
       $$('[data-sh-letter]', root).forEach(function (e) { if (e.textContent !== HELLO + text) paper(e, HELLO + text); });
@@ -390,9 +425,15 @@
       barShow();
     }
 
+    /* きりとり：LINEかフォームを押すと、紙が切れる */
+    function cut(on) {
+      if (slip) slip.classList.toggle('is-cut', !!on);
+      try { if (on) sessionStorage.setItem('umi-shiori-cut', from + ':' + Date.now()); else sessionStorage.removeItem('umi-shiori-cut'); } catch (e) {}
+    }
+
     function changed(t) {
       if (!touched) { touched = true; if (window.umiTap) window.umiTap('shiori'); }
-      if (sent) { sent = false; show('done', false); }
+      if (sent) { sent = false; show('done', false); cut(false); }
       render(true);
     }
 
@@ -401,6 +442,15 @@
     splitInputs.forEach(function (i) { i.addEventListener('change', function () { st.split = i.value === '1'; changed(i); }); });
     if (splitChip) splitChip.addEventListener('change', function () { st.split = splitChip.checked; changed(splitChip); });
     if (buddyIn) buddyIn.addEventListener('change', function () { st.buddy = buddyIn.checked; changed(buddyIn); });
+    /* 「子どもと」「旅行までに」は、聞かないと答えられないことがある。ひとこと欄を開いて、書くことの例を見せる */
+    var noteLab = $('[data-sh-notelabel]', root), ph0 = noteField ? noteField.placeholder : '';
+    askIn.forEach(function (i) {
+      if (i.hasAttribute('data-ph')) i.addEventListener('change', function () {
+        if (!noteBox || !noteField) return;
+        if (i.checked) { noteBox.hidden = false; if (write) write.setAttribute('aria-expanded', 'true'); }
+        noteLab.textContent = i.checked ? i.getAttribute('data-lab') : 'ひとこと'; noteField.placeholder = i.checked ? i.getAttribute('data-ph') : ph0;
+      });
+    });
     askIn.forEach(function (i) { i.addEventListener('change', function () { st.asks = askIn.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }); changed(i); }); });
     if (write && noteBox) write.addEventListener('click', function () { noteBox.hidden = !noteBox.hidden; write.setAttribute('aria-expanded', String(!noteBox.hidden)); if (!noteBox.hidden && noteField) noteField.focus(); });
     if (own) own.addEventListener('change', function () { st.own = own.checked; changed(own); });
@@ -417,15 +467,22 @@
       a.addEventListener('click', function () {
         var text = HELLO + letter();
         if (window.umiTap) window.umiTap('ask_line');
+        cut(true);
         var after = function (ok) {
-          sent = true; show('done', true);
-          set('done-head', ok ? 'コピーしました。あとは貼るだけ。' : '上の「送る文」を長押しでコピーしてください。');
+          sent = true; show('done', true); show('stamp', ok); show('copytext', !ok);
+          set('done-head', ok ? (PC ? 'パソコンのLINEなら、貼るだけ。' : 'あとは、LINEに貼るだけ。') : '下の文を長押しして、コピーしてください。');
+          if (!ok) set('copytext', text);
           /* LINEから戻ったときに、次にすることが見えるように、画面の中へ */
           var box = $('[data-sh-done]', root); if (box) { try { box.focus({ preventScroll: true }); box.scrollIntoView({ block: 'center' }); } catch (e) {} }
         };
         copy(text).then(function () { after(true); }, function () { after(false); });
       });
     });
+    /* アプリの中のブラウザは、LINEから戻ると、ページを読み直すことがある。10分の間は、次の手順を出し直す（文は覚えない） */
+    try {
+      var was = (sessionStorage.getItem('umi-shiori-cut') || '').split(':');
+      if (was[0] === from && Date.now() - was[1] < 600000) { sent = true; slip.classList.add('is-cut'); show('done', true); }
+    } catch (e) {}
     /* 相談の帯のLINE：押した瞬間だけ、えらんだ文に入れかえる（コピーは js/page.js） */
     if (askLine) askLine.addEventListener('click', function () {
       var t = letter(); if (t === base) return;
@@ -447,6 +504,7 @@
         if (a === askForm && letter() === base) return;
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;            /* 別のタブでは控えを読めない */
         if (window.umiTap) window.umiTap('ask_form');
+        if (slip && a !== askForm) slip.classList.add('is-cut');
         var n = noteAll();
         try { sessionStorage.setItem('umi-shiori-note', JSON.stringify({ t: Date.now() + 600000, n: n.slice(0, 320), b: base })); } catch (e) {}
       });
@@ -460,7 +518,11 @@
         if (st.people) u.searchParams.set('n', String(PEOPLE.indexOf(st.people) + 1));
         var text = (w ? dayText(w, two) + 'に、' : '') + root.getAttribute('data-share');
         if (window.umiTap) window.umiTap('shiori_share');
-        var fb = function () { copy(text + '\n' + u.href).then(function () { b.textContent = 'コピーしました。貼って送れます'; setTimeout(function () { b.textContent = b.getAttribute('data-label'); }, 3600); }, function () {}); };
+        var fb = function () { copy(text + '\n' + u.href).then(function () { b.textContent = 'コピーしました。貼って送れます'; setTimeout(function () { b.textContent = b.getAttribute('data-label'); }, 3600); }, function () {
+          /* 共有もコピーもできないアプリの中：住所を出す */
+          var u2 = $('[data-sh-url]', root) || b.parentNode.appendChild(document.createElement('span'));
+          u2.setAttribute('data-sh-url', ''); u2.className = 'sh-url'; u2.textContent = u.href;
+        }); };
         if (navigator.share && window.innerWidth < 960) navigator.share({ text: text, url: u.href }).catch(function (e) { if (!e || e.name !== 'AbortError') fb(); });
         else fb();
       });
@@ -475,7 +537,7 @@
       io.observe(slip); if (cover) io.observe(cover);
       if (coverGo) new IntersectionObserver(function (es) { seen.go = es[es.length - 1].isIntersecting; barShow(); }, { threshold: .8 }).observe(coverGo);
     }
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { st = Object.assign(st, load()); render(false); } });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { st = Object.assign(st, load()); if (!sent && slip) slip.classList.remove('is-cut'); render(false); } });
     root.classList.add('is-ready');
     render(false);
   });

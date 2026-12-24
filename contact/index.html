@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://miura-diving.com/image/og-shiori-contact.jpg">
 
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="preload" as="image" href="/image/sub/contact-hero-800.webp" imagesrcset="/image/sub/contact-hero-800.webp 800w, /image/sub/contact-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css?v=2026111501">
   <link rel="stylesheet" href="/css/page.css?v=2026122001">
+  <link rel="preload" as="image" href="/image/sub/yokosuka-hero-800.webp" imagesrcset="/image/sub/yokosuka-hero-800.webp 800w, /image/sub/yokosuka-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" href="/css/fonts/shiori-pen.woff2?v=20261224" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/shiori.css?v=2026122401">
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
@@ -206,7 +206,7 @@
          送る項目の name と、種別の value は contact/send_mail.php と同じ。変えない。
          ============================================================ -->
     <div class="sh sh--form">
-      <div class="sh__sea"><img src="/image/sub/contact-hero-1600.webp" srcset="/image/sub/contact-hero-800.webp 800w, /image/sub/contact-hero-1600.webp 1600w" sizes="100vw" alt="三浦の海の中で、両手でピースサインをするダイバー" width="1600" height="1200" fetchpriority="high" decoding="async" style="--pos: 50% 22%; --pos-pc: 50% 0"></div>
+      <div class="sh__sea"><picture><img src="/image/sub/yokosuka-hero-1600.webp" srcset="/image/sub/yokosuka-hero-800.webp 800w, /image/sub/yokosuka-hero-1600.webp 1600w" sizes="100vw" alt="三浦の明るい海の中を、群れで泳ぐ魚たち" width="1600" height="1200" fetchpriority="high" decoding="async" style="--pos: 50% 40%; --pos-pc: 50% 50%"></picture></div>
       <nav class="crumbs" aria-label="パンくずリスト">
         <ol><li><a href="/">ホーム</a></li><li aria-current="page">予約・お問い合わせ</li></ol>
       </nav>
@@ -217,7 +217,8 @@
           <h1 id="page-title"><span class="ln">予約・</span><span class="ln">お問い合わせ</span></h1>
           <p class="sh__gist"><b>質問だけでも大丈夫です。</b><span class="nw">送っても、</span><span class="nw">まだ予約にはなりません。</span><span class="nw">空きを確かめて、</span><span class="nw">お返事します。</span></p>
           <a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-line"/></svg>LINEで聞く</a>
-          <p class="sf-or"><a href="#form">フォームで書く</a><span>お名前とメールだけで送れます</span></p>
+          <p class="sh-tip"><span class="nw">「体験の空きを知りたいです」の、</span><span class="nw">ひとことで大丈夫。</span></p>
+          <p class="sf-or"><a href="#form">フォームで書く</a><span>コースをえらんで、お名前とメールだけ</span></p>
           <div class="sf-qr"><img src="/image/optimized/line-qr.webp" alt="三浦 海の学校 公式LINEの友だち追加QRコード" width="132" height="132" loading="lazy" decoding="async"><p>パソコンの方は、スマホで<br>読み取ってください。</p></div>
           <img class="sh__art" src="/image/shiori/cover-form.webp" alt="しおりを先生に手わたす女の子の線画" width="720" height="642" loading="lazy" decoding="async">
           <dl class="sf-tel">
@@ -316,7 +317,7 @@
             </div>
 
             <details class="sf-more">
-              <summary>フリガナと電話も書く<small>なくても、メールでお返事します</small></summary>
+              <summary><span>フリガナと電話も書く</span><small>なくても、メールでお返事します</small></summary>
               <div class="sf-two">
                 <div class="sf-f"><label for="kana">フリガナ</label><input type="text" id="kana" name="kana" maxlength="100" placeholder="ミウラ ハナコ"></div>
                 <div class="sf-f"><label for="phone">電話番号</label><input type="tel" id="phone" name="phone" maxlength="40" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel"></div>
