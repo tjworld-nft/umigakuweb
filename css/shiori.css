@@ -423,4 +423,12 @@
 @media (prefers-reduced-motion: reduce) {
   .sh-day input:checked + span::after, .sh-fish input:checked + span::after, .sh__title [data-sh-title].is-new, .sf-stamp { animation: none; }
 }
+/* 背の低いスマホ（Safari の最初の画面は 390×664 くらい）：写真を少し上げて、日にちの札を画面の中へ */
+@media (max-width: 767px) and (max-height: 700px) {
+  .sh__sea { margin-top: -50px; }
+  .sh__book { margin-top: 2.8rem; }
+  .sh .sh__page { padding-top: .9rem; }
+  .sh h1 { line-height: 1.16; margin-top: .4rem; }
+  .sh-q { margin-top: .7rem; }
+}
 @media print { .sh__sea, .sh-send, .sh-share { display: none; } }
