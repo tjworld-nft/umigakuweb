@@ -62,9 +62,8 @@
     var s = blank(), raw = null;
     try { raw = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
     if (raw && typeof raw === 'object') {
-      var min = iso(TODAY);
-      s.days = (Array.isArray(raw.days) ? raw.days : []).filter(function (d) { return isDay(d) && d >= min && !closed(d); }).slice(0, MAX);
-      s.other = s.days.length < MAX && isDay(raw.other) && raw.other >= min && !closed(raw.other) ? raw.other : '';
+      s.days = (Array.isArray(raw.days) ? raw.days : []).filter(okDay).slice(0, MAX);
+      s.other = s.days.length < MAX && okDay(raw.other) ? raw.other : '';
       s.none = !!raw.none && !s.days.length && !s.other;
       s.people = PEOPLE.indexOf(raw.people) >= 0 ? raw.people : '';
       s.fish = (Array.isArray(raw.fish) ? raw.fish : []).filter(function (f) { return /^[ァ-ヶー]{2,14}$/.test(f); }).slice(0, 4);
@@ -156,7 +155,9 @@
       if (t === other) {
         var v = t.value, c = v ? closed(v) : null;
         if (c) { t.value = ''; v = ''; say(c.text); }
-        if (v && v < iso(TODAY)) v = '';
+        /* iPhone は、カレンダーを開いただけで「きょう」を入れてくる。えらんだことにしない */
+        if (v === iso(TODAY)) v = '';
+        else if (v && !okDay(v)) { v = ''; say('あしたからの日を、えらんでください。'); }
         if (v && st.days.indexOf(v) >= 0) v = '';
         if (v && st.days.length >= MAX) { v = ''; t.value = ''; say(FULL); }
         st.other = v; if (v) st.none = false;
@@ -204,13 +205,44 @@
     return base + t + (note ? '\n' + note : '');
   }
 
-  /* 送る文を出す。日付（1/9(土)・10(日)）の途中で行が変わらないようにする（コピーする文は、そのまま） */
+  /* ---------- 日本語を、句の切れ目で折る ----------
+     Chrome は css/page.css の word-break: auto-phrase で折れる。Safari（iPhone）と Firefox は未対応で、
+     「送れ／ます」のように言葉の途中で折れるので、句の頭に <wbr> を入れて、そこだけで折る（文字は変わらない）。 */
+  var PHRASE = !(window.CSS && CSS.supports && CSS.supports('word-break', 'auto-phrase')) && window.Intl && Intl.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+  function phrase(box) {
+    if (!PHRASE || !box) return;
+    var HEAD = /^(?:[一-龠々ァ-ヶA-Za-z0-9¥「『（]|[おご](?:$|[一-龠]))/, KANA = /[ぁ-ん]$/, list = [], n;
+    var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    while ((n = w.nextNode())) if (/[ぁ-んァ-ヶ一-龠]/.test(n.data)) list.push(n);
+    list.forEach(function (t) {
+      var p = t.parentElement;
+      if (!p || p.closest('script, style, noscript, textarea, option, svg, .nw')) return;
+      if (/flex|grid/.test(getComputedStyle(p).display)) {
+        /* じかに字が入った flex に <wbr> を入れると、字がばらばらの箱になる。字だけなら1つの span に包む */
+        if (p.childNodes.length > 1) { p.style.wordBreak = 'normal'; return; }
+        var sp = document.createElement('span'); p.appendChild(sp); sp.appendChild(t);
+      }
+      var before = t.previousSibling, last = before && before.nodeType === 1 && before.tagName !== 'BR' ? before.textContent.trim() : !before && getComputedStyle(p).display === 'inline' && p.previousSibling ? p.previousSibling.textContent : '';
+      var f = document.createDocumentFragment(), run = '', cut = 0;
+      Array.from(PHRASE.segment(t.data), function (s) { return s.segment; }).forEach(function (s) {
+        var ok = /^＋/.test(s) || (/[、。・！？」』）]$/.test(last) ? !/^[\s、。・！？」』）]/.test(s) : KANA.test(last) && !/^[おご]$|[一-龠][いえきけしちみめり]$/.test(last) && (HEAD.test(s) || (/^[はがをにもへ]$/.test(last) && /^[ぁ-ん]{2}/.test(s))));
+        if (ok) { if (run) f.appendChild(document.createTextNode(run)); run = ''; f.appendChild(document.createElement('wbr')); cut++; }
+        run += s; last = s;
+      });
+      if (!cut) return;
+      if (run) f.appendChild(document.createTextNode(run));
+      t.parentNode.replaceChild(f, t);
+    });
+  }
+
+  /* 送る文を出す。日付（1/9(土)・10(日)）とかっこの途中で行が変わらないようにする（コピーする文は、そのまま） */
   function paper(el, text) {
     el.textContent = '';
-    text.split(/(\d+\/\d+\([日月火水木金土]\)(?:・\d+(?:\/\d+)?\([日月火水木金土]\))?)/).forEach(function (t, i) {
+    text.split(/(\d+\/\d+\([日月火水木金土]\)(?:・\d+(?:\/\d+)?\([日月火水木金土]\))?|（[^（）]{1,14}）)/).forEach(function (t, i) {
       if (!t) return;
       if (i % 2) { var s = document.createElement('span'); s.className = 'nw'; s.textContent = t; el.appendChild(s); } else el.appendChild(document.createTextNode(t));
     });
+    phrase(el);
   }
 
   window.UmiShiori = { okDay: okDay, paper: paper, load: load, save: save, blank: blank, buildDays: buildDays, wanted: wanted, whenText: whenText, message: message, dayText: dayText, closed: closed, dryDay: dryDay, PEOPLE: PEOPLE };
@@ -448,4 +480,5 @@
     render(false);
   });
 
+  if (PHRASE) { document.documentElement.classList.add('is-phrase'); phrase(document.getElementById('main')); }
 })();

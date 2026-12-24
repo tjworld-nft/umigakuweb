@@ -21,6 +21,13 @@
 .p-shiori--guide { --paper: #FFD6E0; --paper-2: #FFEAF0; --paper-edge: #EFA9BC; --pen-red: #A01046; }
 .p-shiori--form  { --paper: #D3F0BF; --paper-2: #EAF8E0; --paper-edge: #A5D489; --pen-red: #A01046; }
 
+/* 札を続けて押しても、iPhone が「2回押しで拡大」と受けとらないように */
+.sh :is(label, button, a, input, summary) { touch-action: manipulation; }
+.p-shiori main { line-break: strict; }
+.is-phrase .p-shiori main { word-break: keep-all; }                  /* 句の切れ目は js/shiori.js の phrase() が入れる */
+.is-phrase .p-shiori main :is(p, li, dd, .faq-answer) { text-wrap: wrap; }   /* Safari の pretty は、1行目だけ短く折ることがある */
+.sh-letter .nw { display: inline; white-space: nowrap; }             /* 後ろの「、」が行の頭に来ないように */
+
 /* ---------- 海の写真の上に、しおりを置く ---------- */
 .sh { position: relative; isolation: isolate; padding: calc(var(--hdr) + 1rem) 0 clamp(2.6rem, 6vw, 4.5rem); background: #fff; }
 .sh__sea { position: absolute; inset: 0 0 auto; height: min(74vh, 640px); z-index: -2; overflow: hidden; background: var(--deep-3); }
@@ -226,7 +233,7 @@ button.sh-chip span { border-style: dashed; }
 .sh__slip h2 { font-family: var(--pen); font-weight: 400; font-size: clamp(1.18rem, 5.3vw, 1.95rem); line-height: 1.3; margin: 0; color: var(--ink); }
 .sh__slip h2 + p { margin: .2rem 0 0; font-size: max(13px, min(.93rem, 3.75vw)); line-height: 1.65; }
 .sh__slip .sh-who { margin: .7rem 0 .6rem; }
-.sh-letter { margin: .9rem 0 0; background: #fff; border: 2px solid var(--ink); border-radius: var(--box); padding: .6rem .85rem; font-size: .95rem; line-height: 1.68; min-height: 3.6em; white-space: pre-line; }
+.sh-letter { margin: .9rem 0 0; background: #fff; border: 2px solid var(--ink); border-radius: var(--box); padding: .6rem .85rem; font-size: .95rem; line-height: 1.68; min-height: 3.6em; white-space: pre-line; text-wrap: wrap; line-break: strict; }
 .sh-letter::before { content: "送る文"; display: block; font-size: .76rem; font-weight: 700; line-height: 1.4; margin-bottom: .2rem; color: #3F5866; }
 .sh-note { margin: .75rem 0 0; } .sh-note[hidden] { display: none; }
 .sh-note label { display: block; font-size: .9rem; font-weight: 700; margin-bottom: .3rem; }
