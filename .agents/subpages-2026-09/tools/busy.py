@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""busy.py 2027-01-10 2027-01-12 …   予約が入っている日を入れかえて、しおりとフォームの3ページを作り直す。
+"""busy.py 2027-01-10 2027-01-12 …   予約が入っている日を入れかえて、しおりとフォームの5ページを作り直す。
 引数は「きょうから先の、予約が入っている日」全部。無い日は消える（予約が無くなれば、札にまた出る）。1日も無い時は none。
 日付だけを受けとる。お客様の名前・コース・人数は書かない（公開のリポジトリ）。"""
 import datetime
@@ -17,5 +17,5 @@ head = [x for x in old if x.startswith('#')]
 if [x for x in old if x and not x.startswith('#')] == days:
     raise SystemExit('変わりなし')
 open(F, 'w', encoding='utf-8').write('\n'.join(head + days) + '\n')
-subprocess.run([sys.executable, os.path.join(HERE, 'build.py'), 'license', 'trial-diving', 'contact'], check=True, stdout=subprocess.DEVNULL)
+subprocess.run([sys.executable, os.path.join(HERE, 'build.py'), 'license', 'trial-diving', 'advanced', 'specialty', 'contact'], check=True, stdout=subprocess.DEVNULL)
 print('入れかえた：' + (' '.join(days) or 'なし'))

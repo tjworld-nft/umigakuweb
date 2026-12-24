@@ -343,13 +343,15 @@
       });
       fishNow = k;
     }
+    /* 「えらぶ」部分があるページ（/advanced/・/specialty/）は、js/shiori-log.js が文とおかねを足す */
+    var ext = window.UmiLog ? window.UmiLog(root, { changed: function (t) { changed(t); }, yen: yen }) : null;
     function noteAll() {
       var n = noteField ? noteField.value.trim() : '';
-      return st.asks.join('') + (fishBox && st.fish.length ? st.fish.join('、') + 'に会えたら、うれしいです。' : '') + n;
+      return (ext ? ext.text() : '') + st.asks.join('') + (fishBox && st.fish.length ? st.fish.join('、') + 'に会えたら、うれしいです。' : '') + n;
     }
 
     /* 日にちの札が無いページ（初心者ガイド）では、ほかのページでえらんだ日を文に入れない */
-    function letter() { return message(base, hosts.length ? st : Object.assign(blank(), { people: st.people, asks: st.asks }), two, noteAll()); }
+    function letter() { return message(base, ext ? Object.assign({}, st, { own: false, buddy: false }) : hosts.length ? st : Object.assign(blank(), { people: st.people, asks: st.asks }), two, noteAll()); }
 
     function render(pop) {
       hosts.forEach(function (h) { h._sync(); });
@@ -396,9 +398,9 @@
       var many = n > 1, pal = n === 2 && buddy && !st.own;   /* バディ割は、2人の時だけ計算する（3人からは、お返事で） */
       if (!pal && !st.own) st.buddy = false;
       if (buddyIn) buddyIn.checked = !!(pal && st.buddy);
-      var less = pal && st.buddy ? buddy : 0, one = fee + (st.own ? 0 : rent * days) - less;
+      var less = pal && st.buddy ? buddy : 0, x = ext ? ext.money() : null, one = x ? x.one : fee + (st.own ? 0 : rent * days) - less;
       show('many', many); show('buddybox', !!pal); show('buddyrow', !!less);
-      set('sumnote', st.own ? '講習費だけ（レンタルなし）' : 'レンタルも入った総額'); set('rent', st.own ? '¥0' : yen(rent * days)); set('one', yen(one)); set('total', yen(one * n));
+      set('sumnote', x ? x.note : st.own ? '講習費だけ（レンタルなし）' : 'レンタルも入った総額'); if (!x) set('rent', st.own ? '¥0' : yen(rent * days)); set('one', yen(one)); set('total', yen(one * n));
       show('sum', many && n < 5); set('n', n + '人分'); show('five', n === 5);
       /* 申し込みの紙 */
       var text = letter();
@@ -427,12 +429,15 @@
           $('[data-bar-when]', bar).textContent = fixed; $('[data-bar-sum]', bar).textContent = root.getAttribute('data-bar-sub') || '';
           goA.textContent = root.getAttribute('data-bar-go'); goA.setAttribute('href', '#' + slip.id);
         } else {
-        $('[data-bar-when]', bar).textContent = picked ? which : st.none ? '日にちは未定' : yen(one) + '（税込）';
-        $('[data-bar-sum]', bar).textContent = !some ? (st.own ? '講習費だけ（レンタルなし）' : '器材レンタルも入った総額') : (st.people || '1名') + '　' + (n < 5 ? yen(one * n) : '1名 ' + yen(one));
+        $('[data-bar-when]', bar).textContent = picked ? which : st.none ? '日にちは未定' : x && x.from || yen(one) + '（税込）';
+        $('[data-bar-sum]', bar).textContent = !some ? x ? x.bar : (st.own ? '講習費だけ（レンタルなし）' : '器材レンタルも入った総額') : (st.people || '1名') + '　' + (n < 5 ? yen(one * n) : '1名 ' + yen(one));
         goA.textContent = some ? '空きを聞く' : '日にちをえらぶ';
         goA.setAttribute('href', some ? '#' + slip.id : '#hi');
+        var eb = ext && ext.bar ? ext.bar(some) : null;
+        if (eb) { $('[data-bar-when]', bar).textContent = eb.when; $('[data-bar-sum]', bar).textContent = picked ? which + '　' + eb.sum : eb.sum; goA.textContent = eb.go; }
         }
       }
+      if (ext) ext.render(pop);
       save(st);
       barShow();
     }
@@ -517,7 +522,7 @@
         if (window.umiTap) window.umiTap('ask_form');
         if (slip && a !== askForm) slip.classList.add('is-cut');
         var n = noteAll();
-        try { sessionStorage.setItem('umi-shiori-note', JSON.stringify({ t: Date.now() + 600000, n: n.slice(0, 320), b: base })); } catch (e) {}
+        try { sessionStorage.setItem('umi-shiori-note', JSON.stringify({ t: Date.now() + 600000, n: n.slice(0, 480), b: base })); } catch (e) {}
       });
     });
     /* いっしょに行く人へ、しおりを送る */

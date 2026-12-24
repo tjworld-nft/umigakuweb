@@ -72,7 +72,7 @@
       var n = JSON.parse(sessionStorage.getItem('umi-shiori-note'));
       sessionStorage.removeItem('umi-shiori-note');
       if (viaShiori && n && n.t > Date.now()) {
-        if (typeof n.n === 'string' && n.n && !msgField.value) msgField.value = n.n.slice(0, 320);
+        if (typeof n.n === 'string' && n.n && !msgField.value) msgField.value = n.n.slice(0, 480);
         if (typeof n.b === 'string') extraBase = n.b.slice(0, 120);
       }
     } catch (e) {}
@@ -89,10 +89,11 @@
     'マリンアクティビティ': 'スノーケリングの空きを知りたいです。'
   };
   var TWO = { 'OWDライセンス': 1, 'AOWライセンス': 1 };
+  if (/^specialty/.test(from)) TWO['AOWライセンス'] = 0;   /* スペシャルティは、1日ずつえらぶ */
   var base = function () { var c = catNow(); return (extraBase && c === cat ? extraBase : BASE[c]) || ''; };
   function auto() {
     var c = catNow(), two = !!TWO[c];
-    var x = { days: st.days, other: st.other, none: st.none, people: st.people, split: st.split && c === 'OWDライセンス', own: st.own && c === 'OWDライセンス', buddy: st.buddy && c === 'OWDライセンス' };
+    var x = { days: st.days, other: st.other, none: st.none, people: st.people, split: st.split && two, own: st.own && c === 'OWDライセンス', buddy: st.buddy && c === 'OWDライセンス' };
     if (c === '書籍・講座') x = { days: [], other: '', none: false, people: '', split: false, own: false, buddy: false };
     if (S) return S.message(base(), x, two, '');
     return base() + (dateField.value ? '希望日は' + dateField.value.replace(/-/g, '/') + 'です。' : '') + (x.people ? '人数は' + x.people + 'です。' : '');
