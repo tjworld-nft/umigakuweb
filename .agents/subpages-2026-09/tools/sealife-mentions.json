@@ -1,8 +1,14 @@
 {
  "note": "build_sealife.py が書く。種ごとにブログで名前が出てくる記事（本文は ~/Documents/海学HP.php/.agents/seo/data/sealife/blog-cache.json・git の外）。",
- "posts_checked": 86,
+ "posts_checked": 87,
  "species": {
   "ao-umiushi": [
+   {
+    "url": "https://miura-diving.com/blog/rainy-day-diving-miura-2026-12-25/",
+    "title": "雨の日のダイビングは中止になる？雨でも透明度12m以上だった12月25日の三浦",
+    "date": "2026-12-25",
+    "matched": "アオウミウシ"
+   },
    {
     "url": "https://miura-diving.com/blog/miura-beach-autumn-sealife-2026-11-06/",
     "title": "秋の三浦、ビーチダイビングの生き物｜9月末から11月、タコとイソギンチャク畑",
@@ -323,7 +329,14 @@
     "matched": "オトヒメエビ"
    }
   ],
-  "ibobekkoutamagai": [],
+  "ibobekkoutamagai": [
+   {
+    "url": "https://miura-diving.com/blog/rainy-day-diving-miura-2026-12-25/",
+    "title": "雨の日のダイビングは中止になる？雨でも透明度12m以上だった12月25日の三浦",
+    "date": "2026-12-25",
+    "matched": "イボベッコウタマガイ"
+   }
+  ],
   "minokasago": [
    {
     "url": "https://miura-diving.com/blog/miyagawa-boat-jogashima-beach-4dives-2026-11-06/",
