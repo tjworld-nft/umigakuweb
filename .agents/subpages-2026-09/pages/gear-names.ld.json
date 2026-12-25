@@ -1,0 +1,49 @@
+[
+  {
+    "@type": "Article",
+    "@id": "https://miura-diving.com/gear-names/#article",
+    "headline": "ダイビングの器材、名前と役割。絵で見る11この一覧",
+    "description": "ダイビングで使う器材11この名前・役割・部品・付く場所・ほかの呼び方を、番号つきの絵とまわして見られる絵、早見表で説明します。",
+    "inLanguage": "ja",
+    "url": "https://miura-diving.com/gear-names/",
+    "image": "https://miura-diving.com/image/og-gear-names.jpg",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "mainEntityOfPage": {
+      "@id": "https://miura-diving.com/gear-names/#webpage"
+    },
+    "author": {
+      "@id": "https://miura-diving.com/instructor/#person"
+    },
+    "publisher": {
+      "@id": "https://miura-diving.com/#org"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ダイビング器材"
+      },
+      {
+        "@type": "Thing",
+        "name": "レギュレーター"
+      },
+      {
+        "@type": "Thing",
+        "name": "オクトパス"
+      },
+      {
+        "@type": "Thing",
+        "name": "BCD"
+      },
+      {
+        "@type": "Thing",
+        "name": "残圧計"
+      }
+    ],
+    "citation": [
+      "https://dan.org/alert-diver/article/breathe-in-breathe-out/",
+      "https://dan.org/alert-diver/article/breathing-gases/",
+      "https://tusa.net/support/manual/download.html"
+    ]
+  }
+]

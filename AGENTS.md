@@ -539,6 +539,9 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
 - **種ページの「大人になると、どう変わる？」（`#grow`・2026-12-15）**：ツバメウオ・コロダイ・アオサハギ・ミツボシクロスズメダイ・イシダイの5種。文と出どころの正本は `tools/sealife-grow.json`（公の博物館・FishBase などで確かめたことだけ・色が写真と合わない時は言い切らない）。種を足すときは json に足して `build_sealife.py`、sitemap の lastmod も直す。三浦で大人に会えるかは書かない。
 - **毒のある生き物・ない生き物 `/sea-life/doku/`（2026-12-05 新設）**：図鑑の10種を「毒のとげ・触手／体に毒をためる／毒はない・弱い」で並べたまとめのページ。組み立て元は `pages/doku.html`＋`doku.ld.json`（`python3 tools/build.py doku` → `python3 tools/check.py sea-life/doku/`）、見た目は `css/sea-life-doku.css`（クラスは `dk-`）。**`creatures.json` に id `doku` を作らない**（`build_sealife.py` の `NOT_SPECIES`）。載せた種（`DOKU_IDS`）のページには `build_sealife.py` が入口の1行を出す。
   毒のある場所は json の文と、公的な資料（葉山町・海上保安庁・日本大学の博物館）に書かれていることだけ。**医療の言い切りをしない・「安全」「猛毒」と書かない**。毒やとげのある種を図鑑に足したら、このページと `DOKU_IDS` も見直す。セミホウボウは毒の有無を確かめられず載せていない。
+- **器材の名前と役割 `/gear-names/`（2026-12-26 新設）**：11この器材を、番号つきの見取り図・1つずつの絵・後ろ姿の写真・早見表で。組み立て元は `pages/gear-names.html`＋`gear-names.ld.json`、見た目は `css/gear-names.css`。
+  役割分け：`/gear/`＝選び方・価格・相談、`/glossary/`＝言葉の意味、ここ＝形と名前。**価格・メーカー名・買う順番は書かない。** フルセットにブーツ・グローブが入るかは未確認なので書いていない。
+  「まわして見る」は `js/gear-spin.js`（外の部品なし）。押したときだけ `image/gear-names/spin-*.webp`（440px×24コマ・横6×縦4・15度ずつ）を読む。絵を替えたら `?v=` を上げる。
 - **フッターの2つの行**（全ページ共通・インライン指定なので `style.css?v=` は上げなくてよい）：
   - 「エリア・ポイントから探す」（東京・横浜・神奈川・横須賀・梶の浜・宮川湾）＝ `build.py` の `FOOTER_AREA`
   - 「ダイビングの基礎知識」（`/padi/`・`/c-card/`・`/sea-conditions/`・`/glossary/`。知識のページを足したらここにも足す）＝ `build.py` の `FOOTER_KNOW`

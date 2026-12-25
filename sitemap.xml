@@ -11,7 +11,7 @@
   <!-- 体験ダイビング -->
   <url>
     <loc>https://miura-diving.com/trial-diving/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -117,6 +117,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://miura-diving.com/gear-names/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 
   <!-- お友達紹介キャンペーン -->
   <url>
@@ -141,7 +147,7 @@
   </url>
   <url>
     <loc>https://miura-diving.com/gear/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -204,7 +210,7 @@
 
   <url>
     <loc>https://miura-diving.com/glossary/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -954,7 +960,7 @@
   <!-- ダイビング初心者ガイド（ピラーページ） -->
   <url>
     <loc>https://miura-diving.com/beginner-guide/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
