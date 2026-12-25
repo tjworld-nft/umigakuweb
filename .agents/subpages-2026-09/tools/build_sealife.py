@@ -30,6 +30,8 @@ SITE = B.SITE
 BASE = B.BASE
 LINE = B.LINE
 MODIFIED = '2026-12-22'
+# 1種だけ中身を直したときの日付（全部の種の日付を動かさない。sitemap.xml の lastmod も同じ日に）
+MODIFIED_ONE = {'ibobekkoutamagai': '2026-12-26'}
 SL_CSS_V = '20261222'
 FISH = os.path.join(SITE, 'image', 'fish')
 WEB = os.path.join(FISH, 'web')
@@ -314,7 +316,7 @@ def build_one(c, all_c, posts):
     graph = [
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': desc,
          'isPartOf': {'@id': BASE + '/#website'}, 'inLanguage': 'ja', 'breadcrumb': {'@id': url + '#breadcrumb'},
-         'dateModified': max(GROW_MODIFIED, MODIFIED) if cid in GROW else MODIFIED, 'primaryImageOfPage': {'@id': url + '#photo-1'},
+         'dateModified': max(GROW_MODIFIED if cid in GROW else '', MODIFIED, MODIFIED_ONE.get(cid, '')), 'primaryImageOfPage': {'@id': url + '#photo-1'},
          'image': [{'@id': f'{url}#photo-{i}'} for i in range(1, len(photos) + 1)],
          'about': {'@type': 'Thing', 'name': name, 'alternateName': alt_names if len(alt_names) > 1 else alt_names[0]},
          'publisher': {'@id': BASE + '/#org'}},
