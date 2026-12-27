@@ -41,7 +41,7 @@ document.addEventListener('click', function (e) {
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  var ASSET_V = '2026121404';
+  var ASSET_V = '2026122701';
   var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ==========================================================================

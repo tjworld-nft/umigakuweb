@@ -113,14 +113,14 @@
   }
   /* 札に無い日（ほかのページやカレンダーでえらんだ日）も、1枚の札にする */
   function tileOf(s, two) {
-    var d = parse(s), sun = add(d, 1), pair = two && d.getDay() === 6 && !closed(iso(sun));
+    var d = parse(s), sun = add(d, 1), pair = two && d.getDay() === 6 && !closed(iso(sun)) && !busy(sun);
     return { v: s, top: md(d) + (pair ? '・' + (sun.getMonth() === d.getMonth() ? sun.getDate() : md(sun)) : ''), sub: pair ? '土・日' : WD[d.getDay()] + (HOLIDAY[s] ? '・祝' : ''), tag: '' };
   }
   /* 選んだ日の言い方：2日の講習で土曜なら「1/9(土)・10(日)」 */
   function dayText(s, two) {
     var d = parse(s);
     var e = add(d, 1);
-    if (!two || d.getDay() !== 6 || closed(iso(e))) return mdw(d);
+    if (!two || d.getDay() !== 6 || closed(iso(e)) || busy(e)) return mdw(d);      /* 日曜に予約が入っている時は、土曜だけ */
     return mdw(d) + '・' + (e.getMonth() === d.getMonth() ? e.getDate() + '(日)' : mdw(e));
   }
 
@@ -210,7 +210,7 @@
   /* 日にちとして使ってよいか：本当にある日・きょうより後・休みでない */
   function okDay(s) { return isDay(s) && s > iso(TODAY) && !closed(s); }
   function whenText(st, two) {
-    return wanted(st).map(function (d) { var t = dayText(d, two); return two && !st.split && t.indexOf('・') < 0 ? t + 'からの2日' : t; }).join('か、');
+    return wanted(st).map(function (d) { var t = dayText(d, two), e = add(parse(d), 1); return two && !st.split && t.indexOf('・') < 0 && !closed(iso(e)) && !busy(e) ? t + 'からの2日' : t; }).join('か、');
   }
 
   function message(base, st, two, note) {
@@ -382,7 +382,7 @@
         $$('[data-sh-d1]', root).forEach(function (e) { write2(e, blankDay ? '' : mdw(d), pop); });
         /* 2日目：つづけて休みの日だけ、日付を出す（平日や、お店の休みに当たる日は書かない） */
         var nx = add(d, 1);
-        $$('[data-sh-d2]', root).forEach(function (e) { write2(e, blankDay ? '' : st.split || closed(iso(nx)) ? '別の日' : off(d) && off(nx) ? mdw(nx) : '翌日など', pop); });
+        $$('[data-sh-d2]', root).forEach(function (e) { write2(e, blankDay ? '' : st.split || closed(iso(nx)) || busy(nx) ? '別の日' : off(d) && off(nx) ? mdw(nx) : '翌日など', pop); });
         var m = d.getMonth() + 1, s = SEA[m], mid = (s[0] + s[1]) / 2, dry = dryDay(first);
         set('month', m + '月'); set('sea', s[0] === s[1] ? String(s[0]) : s[0] + '〜' + s[1]); set('land', String(Math.round(s[2]))); set('seasrc', SEA_SRC[s[3]]);
         $$('[data-sh-tsea]', root).forEach(function (e) { e.style.setProperty('--t', mid); }); $$('[data-sh-tland]', root).forEach(function (e) { e.style.setProperty('--t', s[2]); });

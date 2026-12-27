@@ -63,41 +63,63 @@
       pick: 'この日はお休みです。年内は12/27(日)まで、新年は1/4(月)からえらべます。',
       tail: '（お休み中に送っています。お返事は1/4からで大丈夫です）',
       /* 休みの週末の代わりに出す、お休み明けの週末（3連休なら、そのことも） */
-      next: { iso: '2027-01-09', label: '新年さいしょの週末', sub: '1/9〜11(月・祝)', text: '1/9(土)〜11(月・祝)' },
+      next: { iso: '2027-01-09', label: '新年さいしょの週末', sub: '1/9〜11(月・祝)', text: '1/9(土)〜11(月・祝)', days: [['2027-01-09', '土'], ['2027-01-10', '日'], ['2027-01-11', '月・祝']] },
       weekday: { sub: '1/4(月)〜', text: '1/4(月)からの平日' } }
   ];
   function closedOn(s) {
     for (var i = 0; i < CLOSED.length; i++) if (s >= CLOSED[i].from && s <= CLOSED[i].to) return CLOSED[i];
     return null;
   }
-  function weekendClosed(sat) { return closedOn(iso(sat)) || closedOn(iso(addDays(sat, 1))); }
+  /* 予約が入っている日（日付だけ。js/shiori-days.json。busy-days.txt から build.py が書く）。「今週末」などの候補から外す。
+     日にちの欄で自分でえらんだ時は、止めずに知らせる（しおり・フォームと同じ）。しおりのページは、HTML に書いてある物を先に使う */
+  var BUSY = ((document.querySelector('[data-sh-busy]') || document.body).getAttribute('data-sh-busy') || '').split(' ').filter(Boolean);
+  function busyOn(s) { return BUSY.indexOf(s) >= 0; }
+  function weekendClosed(sat) { var a = iso(sat), b = iso(addDays(sat, 1)); return closedOn(a) || closedOn(b) || (busyOn(a) && busyOn(b)); }
 
   var today = jstToday();
   var dow = today.getDay();
-  var toSat = (6 - dow + 7) % 7; if (toSat === 0) toSat = 7;          /* 今日が土曜なら、次の土曜 */
-  var sat1 = addDays(today, toSat), skip1 = false, skip2 = false;
-  while (weekendClosed(sat1)) { sat1 = addDays(sat1, 7); skip1 = true; }
-  var sat2 = addDays(sat1, 7);
-  while (weekendClosed(sat2)) { sat2 = addDays(sat2, 7); skip2 = true; }
   var weekday = dow >= 1 && dow <= 5;
   /* 候補の週末が「お休み明けの週末」（CLOSED の next）なら、その呼び名と日にち（3連休ならそれも）を使う。
      休みの週末を飛ばしてきて、next が無いときは「お休み明けの週末」と呼ぶ */
   function weekendChip(k, sat, skipped, plainLabel) {
     for (var i = 0; i < CLOSED.length; i++) {
       var n = CLOSED[i].next;
-      if (n && n.iso === iso(sat)) return { k: k, label: n.label, sub: n.sub, text: n.text, iso: n.iso };
+      if (n && n.iso === iso(sat)) {
+        var left = (n.days || []).filter(function (x) { return !busyOn(x[0]); });
+        if (!n.days || !left.length || left.length === n.days.length) return { k: k, label: n.label, sub: n.sub, text: n.text, iso: n.iso };
+        var day = function (x, j, full) { var p = x[0].split('-'); return (j ? '' : +p[1] + '/') + +p[2] + (full || j === left.length - 1 ? '(' + x[1] + ')' : ''); };
+        return { k: k, label: n.label, sub: left.map(function (x, j) { return day(x, j, false); }).join('・'), text: left.map(function (x, j) { return day(x, j, true); }).join('・'), iso: left[0][0] };
+      }
     }
-    return { k: k, label: skipped ? 'お休み明けの週末' : plainLabel, sub: weekendShort(sat), text: weekendText(sat), iso: iso(sat) };
+    var sun = addDays(sat, 1), one = busyOn(iso(sat)) ? sun : busyOn(iso(sun)) ? sat : null;      /* 片方だけうまっている週末は、空いているほうだけ */
+    return { k: k, label: skipped ? 'お休み明けの週末' : plainLabel, sub: one ? mdw(one) : weekendShort(sat), text: one ? mdw(one) : weekendText(sat), iso: iso(one || sat) };
   }
   /* いまがお休みの中なら、その期間（なければ null） */
   var NOW_CLOSED = closedOn(iso(today));
-  var DATES = [
-    weekendChip('w1', sat1, skip1, weekday ? '今週末' : '次の週末'),
-    weekendChip('w2', sat2, skip2, (weekday && !skip1) ? '来週末' : 'その次の週末'),
-    (NOW_CLOSED && NOW_CLOSED.weekday)
-      ? { k: 'wd', label: '平日', sub: NOW_CLOSED.weekday.sub, text: NOW_CLOSED.weekday.text, iso: '' }
-      : { k: 'wd', label: '平日', sub: '月〜金', text: '平日', iso: '' }
-  ];
+  var DATES = [];
+  function makeDates() {
+    var toSat = (6 - dow + 7) % 7; if (toSat === 0) toSat = 7;          /* 今日が土曜なら、次の土曜 */
+    var sat1 = addDays(today, toSat), skip1 = false, skip2 = false;
+    while (weekendClosed(sat1)) { sat1 = addDays(sat1, 7); skip1 = true; }
+    var sat2 = addDays(sat1, 7);
+    while (weekendClosed(sat2)) { sat2 = addDays(sat2, 7); skip2 = true; }
+    DATES = [
+      weekendChip('w1', sat1, skip1, weekday ? '今週末' : '次の週末'),
+      weekendChip('w2', sat2, skip2, (weekday && !skip1) ? '来週末' : 'その次の週末'),
+      (NOW_CLOSED && NOW_CLOSED.weekday)
+        ? { k: 'wd', label: '平日', sub: NOW_CLOSED.weekday.sub, text: NOW_CLOSED.weekday.text, iso: '' }
+        : { k: 'wd', label: '平日', sub: '月〜金', text: '平日', iso: '' }
+    ];
+  }
+  makeDates();
+  /* 予約の日の新しい一覧（ためこまない）。もうシートがひらいていたら、候補の字もその場で直す。読めない時は、HTML にある物のまま */
+  fetch('/js/shiori-days.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !Array.isArray(d.busy)) return;
+    BUSY = d.busy; makeDates(); if (!dlg) return;
+    DATES.forEach(function (x) { var i = $('input[name="uask-date"][value="' + x.k + '"]'), s = i && i.nextElementSibling; if (s) s.innerHTML = esc(x.label) + '<small>' + esc(x.sub) + '</small>'; });
+    if (busyOn(state.day)) setDay(state.day);
+    render(false);
+  }).catch(function () {});
   /* シートの上に出す知らせ（なければ空） */
   var NOTICE = (function () {
     var t = iso(today);
@@ -383,10 +405,10 @@
         }
       }
       if (t.name === 'uask-day') {
-        var cl = t.value ? closedOn(t.value) : null, w = $('[data-uask-closed]');
-        if (cl) { w.textContent = cl.pick; w.hidden = false; t.value = ''; }
-        else { w.hidden = true; w.textContent = ''; }
+        var cl = t.value ? closedOn(t.value) : null;
         setDay(cl ? '' : t.value);
+        if (cl) dayNote(cl.pick);
+        seeNote();
         if (t.value) { var n2 = $('input[name="uask-date"][value="none"]'); if (n2) n2.checked = false; }
       }
       render(true);
@@ -502,6 +524,14 @@
       txt.textContent = '日にちを選ぶ';
       lab.classList.remove('is-set');
     }
+    dayNote(busyOn(state.day) ? txt.textContent + 'は、もう予約が入っています。いっしょに潜れるかは、お返事でお伝えします。' : '');
+  }
+  /* 日にちの下の1行：お休みの日は理由（えらべない）、予約の入った日は知らせ（えらんだまま） */
+  function dayNote(text) { var w = $('[data-uask-closed]'); w.textContent = text; w.hidden = !text; }
+  /* その1行が、下のボタンの後ろにかくれていたら、見える所まで送る（日にちをえらんだ時だけ） */
+  function seeNote() {
+    var w = $('[data-uask-closed]'), b = $('.uask__body'), d = w.hidden ? 0 : w.getBoundingClientRect().bottom + 10 - b.getBoundingClientRect().bottom;
+    if (d > 0) b.scrollTop += d;
   }
 
   function setTitle() {
@@ -638,7 +668,6 @@
     $('input[name="uask-day"]').min = iso(jstToday());
     /* 海況カードから来たときは、その日を入れておく */
     setDay(/^\d{4}-\d{2}-\d{2}$/.test(ctx.day || '') && !closedOn(ctx.day) ? ctx.day : '');
-    var cw = $('[data-uask-closed]'); if (cw) { cw.hidden = true; cw.textContent = ''; }
     if (c) { var ci = $('input[name="uask-course"][value="' + c.k + '"]'); if (ci) ci.checked = true; }
     collapseCourse(!!c);
     state.title = ctx.title || '';

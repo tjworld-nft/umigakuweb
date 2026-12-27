@@ -615,13 +615,15 @@
     var DIRS = ['N', 'NE', 'NE', 'E', 'E', 'SE', 'SE', 'S', 'S', 'SW', 'SW', 'W', 'W', 'NW', 'NW', 'N'];
     var JA = ['北', '北北東', '北東', '東北東', '東', '東南東', '南東', '南南東', '南', '南南西', '南西', '西南西', '西', '西北西', '北西', '北北西'];
 
+    /* 風の向きは、角度のまま平均しない（北よりの風 350°と 10°をたして2で割ると、180°＝南になってしまう）。
+       風を矢印（強いほど長い）にして、たし合わせた向きを使う */
     function morning(h, i) {
-      var max = 0, sum = 0, c = 0;
+      var max = 0, x = 0, y = 0;
       for (var k = i * 24 + 9; k <= i * 24 + 13; k++) {
         var ws = h.windspeed_10m[k], wd = h.winddirection_10m[k];
-        if (ws != null && wd != null) { if (ws > max) max = ws; sum += wd; c++; }
+        if (ws != null && wd != null) { if (ws > max) max = ws; x += (ws + 0.01) * Math.sin(wd * Math.PI / 180); y += (ws + 0.01) * Math.cos(wd * Math.PI / 180); }
       }
-      return { ws: max, wd: c ? Math.round(sum / c) : 0 };
+      return { ws: max, wd: (Math.round(Math.atan2(x, y) * 180 / Math.PI) + 360) % 360 };
     }
     function judge(kmh, deg) {
       var ms = kmh / 3.6, d = DIRS[Math.round(deg / 22.5) % 16];
