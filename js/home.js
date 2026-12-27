@@ -663,7 +663,7 @@
     /* 気象庁の言葉を、読みやすい形に（中身は変えない）：全角の数字とメートルは 1.5m に、「後」は「のち」に */
     function words(s) {
       return String(s || '').replace(/[\s\u3000]+/g, ' ').trim().replace(/[０-９．]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/メートル/g, 'm')
-        .replace(/(^| )後(?= )/g, '$1のち').replace(/うねり を伴う/g, '（うねりを伴う）').replace(/ と /g, 'と').replace(/ では /g, 'では ').replace(/[&<>"]/g, '');
+        .replace(/(^| )後(?= )/g, '$1のち').replace(/うねり を伴う/g, '（うねりを伴う）').replace(/ と /g, 'と').replace(/ (から|まで|では|を伴う)(?= |$)/g, '$1').replace(/[&<>"]/g, '');
     }
 
     function pick(btn) {
