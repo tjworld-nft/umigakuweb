@@ -631,25 +631,29 @@
 @media (max-width: 480px) { .more-card--app { grid-template-columns: 1fr; } }
 
 /* ================================================================
-   CONDITION — 今週のダイビングコンディション
+   CONDITION — 3日間のダイビングコンディション（気象庁の予報）
    ================================================================ */
 .cond { padding: clamp(3.5rem, 9vw, 6rem) 0; background: var(--bg-soft); }
+.cond .nw { display: inline-block; }
 .cond-cards {
-  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .6rem; margin-top: 2.2rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .9rem; max-width: 860px; margin: 2.2rem auto 0;
 }
 .cond-card {
-  font: inherit; cursor: pointer; text-align: center; background: #fff; border: 2px solid transparent;
-  border-radius: 18px; padding: .9rem .4rem .8rem; box-shadow: 0 4px 14px rgba(6, 58, 87, .06);
+  font: inherit; text-align: center; background: #fff; border: 2px solid transparent;
+  border-radius: 18px; padding: 1.1rem .8rem 1rem; box-shadow: 0 4px 14px rgba(6, 58, 87, .06);
   transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease); color: var(--ink);
+  position: relative; display: flex; flex-direction: column; align-items: center;
 }
-.cond-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(6, 58, 87, .12); }
+button.cond-card { cursor: pointer; }
+button.cond-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(6, 58, 87, .12); }
 .cond-card[aria-pressed="true"] { border-color: var(--teal-ink); box-shadow: 0 14px 30px rgba(15, 118, 110, .2); }
-.cond-card .d { display: block; font-size: .75rem; font-weight: 700; color: var(--text-sub); min-height: 1.1em; }
-.cond-card .date { display: block; font-weight: 700; font-size: .98rem; }
+.cond-card .d { display: block; font-size: .84rem; font-weight: 700; color: var(--text-sub); }
+.cond-card .date { display: block; font-weight: 700; font-size: 1.12rem; }
 .cond-card .sun { color: #C0392B; }
 .cond-card .sat { color: #1F6FB2; }
-.cond-card .ic { display: block; font-size: 1.7rem; line-height: 1.3; margin: .2rem 0; }
-.cond-card .t, .cond-card .w { display: block; font-size: .75rem; color: var(--text-sub); line-height: 1.5; }
+.cond-card .ic { display: block; font-size: 2.1rem; line-height: 1.3; margin: .3rem 0; }
+.cond-card .w { display: block; font-size: .84rem; color: var(--text-sub); line-height: 1.6; }
+.cond-card .mk { margin-top: auto; padding-top: .3rem; }
 .cond-card .rank { display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; color: #fff; font-weight: 700; margin-top: .45rem; }
 .cond-card .rl { display: block; font-size: .75rem; color: var(--text-sub); margin-top: .15rem; font-weight: 700; }
 .rank-best { background: #0F766E; } .rank-good { background: #1A7898; } .rank-caution { background: #B26A00; } .rank-ng { background: #B83A2E; }
@@ -663,9 +667,21 @@
 .cond-action .btn-line { padding: .8rem 1.3rem; font-size: .95rem; }
 .cond-action .alt { font-size: .86rem; font-weight: 700; color: var(--teal-ink); }
 .cond-note { font-size: .78rem; color: var(--text-sub); margin-top: 1rem; }
-@media (max-width: 899px) {
-  .cond-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .8rem; -webkit-overflow-scrolling: touch; }
-  .cond-card { flex: 0 0 112px; scroll-snap-align: start; }
+.cond-note a { color: var(--teal-ink); }
+/* スマホ：横に送らず、1日1行で縦にならべる（日にち｜天気｜風と波｜印） */
+@media (max-width: 767px) {
+  .cond-cards { grid-template-columns: 1fr; gap: .6rem; }
+  .cond-card { display: grid; grid-template-columns: 5.5rem 2.1rem minmax(0, 1fr) 3rem; align-items: center; column-gap: .6rem; padding: .8rem .7rem .8rem .6rem; }
+  .cond-card .date { font-size: 1.05rem; }
+  .cond-card .ic { font-size: 1.7rem; margin: 0; }
+  .cond-card .w { font-size: .8rem; text-align: left; }
+  .cond-card .mk { margin: 0; padding: 0; }
+  .cond-card .rank { margin-top: 0; }
+}
+/* とても細い画面：風と波は、下の段に */
+@media (max-width: 359px) {
+  .cond-card { grid-template-columns: 1fr 1fr 1fr; row-gap: .4rem; }
+  .cond-card .w { grid-column: 1 / -1; grid-row: 2; text-align: center; }
 }
 
 /* ================================================================

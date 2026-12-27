@@ -599,43 +599,75 @@
   })();
 
   /* ==========================================================================
-     10. 今週のダイビングコンディション（Open-Meteo）
-         判定の考え方は以前のトップと同じ（午前9〜13時の風向・風速）
+     10. 3日間のダイビングコンディション（気象庁の天気予報・神奈川県東部）
+         ・5時・11時・17時に新しくなる。11時と17時は3日分（きょう／今夜・あす・あさって）、5時の発表は「あす」まで＝夜中〜昼前は2日分
+         ・天気・風・波は、気象庁の予報の言葉のまま。印（◎○△×）だけが、当店の目安。出典の1行（index.html）を消さない
+         ・前の Open-Meteo の無料の口は「商用でない使い方だけ」なので、使わない（2026-12-27 吉田さん「気象庁に替える」）
      ========================================================================== */
   (function condition() {
     var box = $('#cond-cards');
     if (!box) return;
     var action = $('.cond-action');
-    var LAT = 35.1547, LON = 139.6128;
-    var W = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON + '&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=windspeed_10m,winddirection_10m&timezone=Asia/Tokyo&forecast_days=7';
-    var M = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + LAT + '&longitude=' + LON + '&daily=wave_height_max&timezone=Asia/Tokyo&forecast_days=7';
-    var ICON = { 0: '☀️', 1: '🌤', 2: '⛅', 3: '☁️', 45: '🌫', 48: '🌫', 51: '🌦', 53: '🌦', 55: '🌧', 56: '🌧', 57: '🌧', 61: '🌧', 63: '🌧', 65: '🌧', 66: '🌧', 67: '🌧', 71: '🌨', 73: '🌨', 75: '🌨', 77: '🌨', 80: '🌦', 81: '🌧', 82: '🌧', 85: '🌨', 86: '🌨', 95: '⛈', 96: '⛈', 99: '⛈' };
-    var WX = { 0: '快晴', 1: '晴れ', 2: '晴れ時々くもり', 3: 'くもり', 45: '霧', 48: '霧', 51: '小雨', 53: '小雨', 55: '雨', 61: '雨', 63: '雨', 65: '強い雨', 80: 'にわか雨', 81: 'にわか雨', 82: '強いにわか雨', 95: '雷雨', 96: '雷雨', 99: '雷雨' };
+    var U = 'https://www.jma.go.jp/bosai/forecast/data/forecast/140000.json', AREA = '140010';   /* 神奈川県の予報の中の「東部」（三浦半島が入る） */
     var DOW = ['日', '月', '火', '水', '木', '金', '土'];
-    var DIRS = ['N', 'NE', 'NE', 'E', 'E', 'SE', 'SE', 'S', 'S', 'SW', 'SW', 'W', 'W', 'NW', 'NW', 'N'];
-    var JA = ['北', '北北東', '北東', '東北東', '東', '東南東', '南東', '南南東', '南', '南南西', '南西', '西南西', '西', '西北西', '北西', '北北西'];
-
-    /* 風の向きは、角度のまま平均しない（北よりの風 350°と 10°をたして2で割ると、180°＝南になってしまう）。
-       風を矢印（強いほど長い）にして、たし合わせた向きを使う */
-    function morning(h, i) {
-      var max = 0, x = 0, y = 0;
-      for (var k = i * 24 + 9; k <= i * 24 + 13; k++) {
-        var ws = h.windspeed_10m[k], wd = h.winddirection_10m[k];
-        if (ws != null && wd != null) { if (ws > max) max = ws; x += (ws + 0.01) * Math.sin(wd * Math.PI / 180); y += (ws + 0.01) * Math.cos(wd * Math.PI / 180); }
-      }
-      return { ws: max, wd: (Math.round(Math.atan2(x, y) * 180 / Math.PI) + 360) % 360 };
+    var RANK = [['best', '◎', '良好'], ['good', '○', 'OK'], ['caution', '△', '注意'], ['ng', '×', '厳しい']];
+    /* 時の言葉が、潜る時間（だいたい9〜15時）にかかるか。o＝かかる・-＝ひとときだけ・x＝かからない。順に「そのまま・〜から・〜まで」（時間は気象庁の用語の決まり） */
+    var TIME = { '未明': 'xox', '明け方': 'xox', '朝': '-o-', '昼前': 'ooo', '日中': 'ooo', '昼過ぎ': '--o', '午後': '--o', '夕方': 'xxo', '夜': 'xxo', '夜のはじめ頃': 'xxo', '夜遅く': 'xxo', 'はじめ': '---', '後': '---', 'のち': '---', '朝晩': '---', '朝夕': '---' };
+    /* 予報の文（全角の空白で区切ってある）を、1語ずつ読む。f(語, 時, 所)：時＝潜る時間にかかるか（o・-・x）、所＝o ふつう・s「海上では」・空「横浜・川崎 では」など三浦でない所 */
+    function read(text, f) {
+      var t = '', from = false, at = 'o', here = 'o', buf = '';
+      String(text || '').replace(/[\s\u3000]+/g, ' ').trim().split(' ').forEach(function (w) {
+        if (TIME[w]) { at = !from ? TIME[w].charAt(0) : at === 'o' ? TIME[w].charAt(2) : at; t = w; from = false; buf = ''; }      /* 「朝 から 昼過ぎ」は、終わりのほうの「まで」で見る */
+        else if (t && (w === 'から' || w === 'まで')) { from = w === 'から'; at = TIME[t].charAt(from ? 1 : 2); }
+        else if (w === 'では') { here = /三浦|沿岸/.test(buf) ? 'o' : /海上/.test(buf) ? 's' : ''; at = 'o'; t = buf = ''; from = false; }
+        else { t = ''; from = false; buf += w; f(w, at, here); }
+      });
     }
-    /* 印は風だけで決める（天気と波の高さは、字で出すだけ）。北・東よりの風の日は◎。ただし 9m/s をこえる日は○（2026-12-27 吉田さん「強い日は○に」） */
-    function judge(kmh, deg) {
-      var ms = kmh / 3.6, d = DIRS[Math.round(deg / 22.5) % 16];
-      if (['N', 'NE', 'E', 'NW'].indexOf(d) >= 0) return ms > 9 ? ['good', '○', 'OK'] : ['best', '◎', '良好'];
-      if (d === 'W') { if (ms <= 4) return ['best', '◎', '良好']; if (ms <= 7) return ['good', '○', 'OK']; return ['ng', '×', '厳しい']; }
-      if (ms <= 4) return ['best', '◎', '良好']; if (ms <= 7) return ['good', '○', 'OK']; if (ms <= 9) return ['caution', '△', '注意'];
-      return ['ng', '×', '厳しい'];
+
+    /* 風の言葉から、印を決める（例「南西の風　後　西の風　海上　では　南西の風　やや強く」）。気象庁の「やや強く」は 10m/s 以上、「強く」は 15、「非常に強く」は 20m/s 以上
+         北・東よりの風 … ◎。「やや強く」「強く」が付けば ○（2026-12-27 吉田さん「強い日は○に」）
+         南・西よりの風 … ○。「海上では やや強く」だけなら △。海上でない「やや強く」と、「強く」は ×（それが「はじめ」か「後」だけなら △）
+         「非常に強く」「猛烈」は、どの向きでも ×
+       夜や明け方だけの風と、三浦でない所だけの風は見ない。波の高さは印に入れない。読めない文の時は、印を出さない（null）
+       △と×の分け方のもと：予報38回分（2021〜2025年）を三浦の観測とくらべた。「海上では やや強く」だけの11回は、三浦の最大がだいたい 4〜9m/s、海上でない「やや強く」の5回は 11〜14m/s */
+    function judge(text, night) {
+      var seg = [], cur = null, very = false, worst = -1;
+      read(text, function (w, at, here) {
+        var d = w.match(/^(北東|北西|南東|南西|北|南|東|西)の風$/), s;
+        if (d) seg.push(cur = { d: d[1], s: 0, at: at, here: here });
+        else if (w === '非常に') very = true;
+        else if (/強く|強い|猛烈|暴風/.test(w)) {
+          s = very || /非常に|猛烈|暴風/.test(w) ? 3 : /やや/.test(w) ? 1 : 2; very = false;
+          if (cur && (cur.at !== at || cur.here !== here)) seg.push(cur = { d: cur.d, s: 0, at: at, here: here });      /* 「南の風　後　やや強く」＝向きは同じまま、強くなる */
+          if (cur) cur.s = Math.max(cur.s, s);
+        }
+      });
+      seg.forEach(function (g) {
+        var at = night && g.at === 'x' ? '-' : g.at, sea = /南|^西/.test(g.d);      /* 今夜の予報では、夜の風も見る。sea＝海から吹く風 */
+        if (!g.here || at === 'x') return;
+        worst = Math.max(worst, g.s === 3 ? 3 : !sea ? (g.s ? 1 : 0) : !g.s ? 1 : at === '-' || (g.here === 's' && g.s === 1) ? 2 : 3);
+      });
+      return RANK[worst] || null;
+    }
+    /* 天気の絵（「所により」と、夕方からあとの天気は入れない）。今夜の晴れは月 */
+    function icon(text, night) {
+      var has = '';
+      read(String(text || '').split('所により')[0], function (w, at, here) {
+        if (here && (night || at !== 'x')) has += /晴/.test(w) ? 's' : /くもり|曇/.test(w) ? 'c' : /雪|みぞれ/.test(w) ? 'w' : /雨/.test(w) ? 'r' : '';
+      });
+      if (/w/.test(has)) return '🌨';
+      if (/r/.test(has)) return /s/.test(has) && !night ? '🌦' : '🌧';
+      if (night) return /^s/.test(has) ? '🌙' : has ? '☁️' : '';
+      return /^s+$/.test(has) ? '☀️' : /^s/.test(has) ? '🌤' : /s/.test(has) ? '⛅' : has ? '☁️' : '';
+    }
+    /* 気象庁の言葉を、読みやすい形に（中身は変えない）：全角の数字とメートルは 1.5m に、「後」は「のち」に */
+    function words(s) {
+      return String(s || '').replace(/[\s\u3000]+/g, ' ').trim().replace(/[０-９．]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/メートル/g, 'm')
+        .replace(/(^| )後(?= )/g, '$1のち').replace(/うねり を伴う/g, '（うねりを伴う）').replace(/ と /g, 'と').replace(/ では /g, 'では ').replace(/[&<>"]/g, '');
     }
 
     function pick(btn) {
-      $$('.cond-card', box).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      $$('button.cond-card', box).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
       if (!action) return;
       var label = btn.getAttribute('data-label'), iso = btn.getAttribute('data-iso');
       $('[data-cond-label]', action).textContent = label;
@@ -648,40 +680,37 @@
       action.hidden = false;
     }
 
-    function render(w, m) {
-      var today = ymd(jstNow()), html = '';
-      for (var i = 0; i < 7; i++) {
-        var iso = w.daily.time[i];
-        var dow = new Date(iso + 'T12:00:00Z').getUTCDay();
-        var mm = parseInt(iso.slice(5, 7), 10), dd = parseInt(iso.slice(8, 10), 10);
-        var code = w.daily.weathercode[i];
-        var hi = Math.round(w.daily.temperature_2m_max[i]), lo = Math.round(w.daily.temperature_2m_min[i]);
-        var mw = morning(w.hourly, i), ms = mw.ws / 3.6;
-        var wave = m && m.daily && m.daily.wave_height_max ? m.daily.wave_height_max[i] : null;
-        var j = judge(mw.ws, mw.wd);
-        var dayTxt = mm + '月' + dd + '日(' + DOW[dow] + ')';
-        var cls = dow === 0 ? 'sun' : dow === 6 ? 'sat' : '';
-        html += '<button type="button" class="cond-card" aria-pressed="false" data-iso="' + iso + '" data-day="' + dayTxt + '"' +
-          ' data-label="' + dayTxt + ' ' + j[1] + ' ' + j[2] + '（' + (WX[code] || '') + '・' + JA[Math.round(mw.wd / 22.5) % 16] + 'の風 ' + ms.toFixed(1) + 'm/s）"' +
-          ' aria-label="' + dayTxt + '、判定 ' + j[2] + '。この日の空きを聞く">' +
-          '<span class="d">' + (iso === today ? 'TODAY' : '') + '</span>' +
-          '<span class="date ' + cls + '">' + mm + '/' + dd + '(' + DOW[dow] + ')</span>' +
-          '<span class="ic" aria-hidden="true">' + (ICON[code] || '🌤') + '</span>' +
-          '<span class="t">' + hi + '° / ' + lo + '°</span>' +
-          '<span class="w">' + JA[Math.round(mw.wd / 22.5) % 16] + ' ' + ms.toFixed(1) + 'm/s' + (wave != null ? '<br>波 ' + wave.toFixed(1) + 'm' : '') + '</span>' +
-          '<span class="rank rank-' + j[0] + '" aria-hidden="true">' + j[1] + '</span>' +
-          '<span class="rl">' + j[2] + '</span></button>';
-      }
-      box.innerHTML = html;
-      $$('.cond-card', box).forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
+    /* 「やや強く」などが、言葉の途中で折れないように。「海上では」の前で行をかえる */
+    function lines(s) { return s.replace(/ (\S+では )/g, '\n$1').split('\n').map(function (l) { return '<span class="nw">' + l.split(' ').join('</span> <span class="nw">') + '</span>'; }).join('<br>'); }
+
+    function render(all) {
+      var r = all[0], ts = r.timeSeries[0], a = ts.areas.filter(function (x) { return x.area.code === AREA; })[0], today = ymd(jstNow()), cards = [];
+      ts.timeDefines.forEach(function (at, i) {
+        var iso = at.slice(0, 10), far = Math.round((Date.parse(iso) - Date.parse(today)) / 864e5);
+        if (!(far >= 0)) return;      /* 0時をすぎて、5時の予報が出るまでは、きのうの分が残っている */
+        var night = !far && +at.slice(11, 13) >= 17, dow = new Date(iso + 'T12:00:00Z').getUTCDay(), mm = +iso.slice(5, 7), dd = +iso.slice(8, 10);
+        var j = judge(a.winds[i], night), dayTxt = mm + '月' + dd + '日(' + DOW[dow] + ')', wind = words(a.winds[i]), wave = a.waves ? words(a.waves[i].split('ただし')[0]) : '', tag = night ? 'div' : 'button';
+        cards.push('<' + tag + ' class="cond-card"' + (night ? '' : ' type="button" aria-pressed="false" data-iso="' + iso + '" data-day="' + dayTxt + '" data-label="' + dayTxt + (j ? ' ' + j[1] + ' ' + j[2] : '') + '"') + '>' +
+          '<span class="day"><span class="d">' + (night ? '今夜' : ['きょう', 'あす', 'あさって'][far] || '') + '</span>' +
+          '<span class="date ' + (dow === 0 ? 'sun' : dow === 6 ? 'sat' : '') + '">' + mm + '/' + dd + '(' + DOW[dow] + ')</span></span>' +
+          '<span class="ic" role="img" aria-label="' + words(a.weathers[i]) + '">' + icon(a.weathers[i], night) + '</span>' +
+          '<span class="w">' + lines(wind) + (wave ? '<br>' + lines('波 ' + wave) : '') + '</span>' +
+          '<span class="mk">' + (j ? '<span class="rank rank-' + j[0] + '" aria-hidden="true">' + j[1] + '</span><span class="rl">' + j[2] + '</span>' : '') + '</span>' + (night ? '' : '<span class="sr-only">押すと、この日の空きを聞けます</span>') + '</' + tag + '>');
+      });
+      var n = cards.length, at = $('[data-cond-at]'), t = r.reportDatetime;
+      if (n < 2) throw new Error('予報が古い');
+      box.innerHTML = cards.join('');
+      $$('button.cond-card', box).forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
+      $$('div.cond-card', box).forEach(function (d) { d.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); });      /* 今夜の札は押せないので、水の輪（main.js）も出さない */
+      $('#cond-title .nw').textContent = n + '日間の';
+      if (at) at.textContent = '（' + +t.slice(5, 7) + '/' + +t.slice(8, 10) + ' ' + +t.slice(11, 13) + '時の発表' + (n < 3 ? '。あさっての分は、11時の発表で出ます' : '') + '）';
     }
 
     function load() {
-      Promise.all([
-        fetch(W).then(function (r) { return r.json(); }),
-        fetch(M).then(function (r) { return r.json(); }).catch(function () { return null; })
-      ]).then(function (res) { render(res[0], res[1]); })
-        .catch(function () { box.innerHTML = '<p class="cond-loading">天気データを取得できませんでした。海況はLINEでお気軽にお尋ねください。</p>'; });
+      var stop = window.AbortController ? new AbortController() : null, late = setTimeout(function () { if (stop) stop.abort(); }, 9000);      /* 返事が来ない時に「読み込み中」のまま残さない */
+      fetch(U, stop ? { signal: stop.signal } : {}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render)
+        .catch(function () { box.innerHTML = '<p class="cond-loading">天気予報を読み込めませんでした。海況はLINEでお気軽にお尋ねください。</p>'; })
+        .then(function () { clearTimeout(late); });
     }
     /* 見えそうになってから取りに行く（最初の表示を軽く） */
     if ('IntersectionObserver' in window) {

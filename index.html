@@ -38,7 +38,7 @@
   <!-- 最初の表示に要るものを先に。写真はヒーローのLCP候補 -->
   <link rel="preload" as="image" href="image/optimized/home-hero-soft-diving.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css?v=2026111501">
-  <link rel="stylesheet" href="css/home.css?v=2026122301">
+  <link rel="stylesheet" href="css/home.css?v=2026122701">
 
   <!-- オープニング「水面へ」（等速の全編を映像欄から再生。予約や料金をすぐ見られるよう自動再生はオフ）。
        ここでは「出すかどうか」を決めて、最初の描画から海の絵を敷き、動画を取りに行くだけ。本体は js/opening.js。
@@ -699,13 +699,13 @@
     </section>
 
     <!-- ============================================================
-         CONDITION — 今週のダイビングコンディション（Open-Meteoから自動判定）
+         CONDITION — 3日間のダイビングコンディション（気象庁の天気予報・神奈川県東部から自動。出典の1行を消さない）
          ============================================================ -->
     <section id="condition" class="cond" aria-labelledby="cond-title">
       <div class="h-wrap h-center">
         <span class="h-label reveal">Condition <small>海況の目安</small></span>
-        <h2 id="cond-title" class="h-title reveal"><span class="nw">今週の</span><span class="nw">ダイビング</span><span class="nw">コンディション</span></h2>
-        <p class="h-lead reveal">三浦周辺の午前中（9〜13時）の風から、潜りやすさの目安を自動で出しています。天気と波の高さも見られます。気になる日を押すと、その日の空きをすぐに聞けます。</p>
+        <h2 id="cond-title" class="h-title reveal"><span class="nw">3日間の</span><span class="nw">ダイビング</span><span class="nw">コンディション</span></h2>
+        <p class="h-lead reveal">気象庁の予報の風から、<span class="nw">潜りやすさの目安を付けています。</span><span class="nw">気になる日を押すと、</span><span class="nw">その日の空きをすぐに聞けます。</span></p>
         <div id="cond-cards" class="cond-cards" aria-live="polite">
           <p class="cond-loading">天気データを読み込み中…</p>
         </div>
@@ -714,7 +714,8 @@
           <a class="btn-line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-line-msg=""><span class="line-mark"><svg aria-hidden="true"><use href="#i-line"/></svg></span>この日の空きを聞く</a>
           <a class="alt" href="/contact/?from=home-condition#form" data-cond-form>フォームで予約相談 →</a>
         </div>
-        <p class="cond-note">※判定はあくまで目安です。実際の開催は、当日の海況をスタッフが確認して判断します。</p>
+        <p class="cond-note">天気・風・波は、<a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=140000" target="_blank" rel="noopener">気象庁ホームページの天気予報（神奈川県東部）</a>を<span class="nw">加工して作成。</span><span class="nw" data-cond-at></span></p>
+        <p class="cond-note" style="margin-top:.4rem">◎○△×は、三浦 海の学校が付けた目安です。実際の開催は、当日の海況をスタッフが確認して判断します。</p>
         <p class="cond-note" style="margin-top:.4rem">月ごとの水温・透明度・着るものの目安は、<a href="https://miura-diving.com/sea-conditions/">三浦の海は、何度？（月別の水温）</a>へ。</p>
       </div>
     </section>
@@ -1104,7 +1105,7 @@
 
   <script src="js/main.js?v=2026122701" defer></script>
   <script src="js/fuyu-skill.js?v=2026122101" defer></script>
-  <script src="js/home.js?v=2026122702" defer></script>
+  <script src="js/home.js?v=2026122703" defer></script>
   <!-- サイト全体に敷く水。端末を見て、描ける環境にだけ本体を取りに行く -->
   <!-- ⚠ js/ocean/* はサーバが7日キャッシュする（max-age=604800）。
        ocean-src を作り直したら、必ずこの ?v= を上げること。
