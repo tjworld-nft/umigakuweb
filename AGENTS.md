@@ -69,7 +69,7 @@
   2026-11-15（スマホのメニューの「×」の直し）で、**style.css だけ 2026111501**（全ページの `style.css?v=`・`build.py` の `STYLE_V`・manga-publish の `sync_episodes.py` の `STYLE_VER`）。
   main.js・ask.js は 2026111403、page.css・home.css・gear.css・glossary.css・manga.css（`CSS_VER`）は 2026111402 のまま。
   **本体で `js/ask.js` の番号（`ASSET_V`）を上げたら、ブログの `src/layouts/BaseLayout.astro` の `V` も同じ番号に**（ブログは本体の ask.js を借りている）。
-  2026-12-27（予約の日を候補から外す・海の印の風向き）で、main.js・ask.js・shiori.js・トップの home.js を **2026122701** に（まんがの25ページの `main.js?v=` も同じ番号にそろえた）。
+  2026-12-27（予約の日を候補から外す・海の印の風向き）で、main.js・ask.js・shiori.js・トップの home.js を **2026122701** に（まんがの25ページの `main.js?v=` も同じ番号にそろえた）。同じ日の夜、海の印の決まりを変えて **home.js だけ 2026122702**。
 
 ### 文字の大きさの下限（2026-11-14・同日の仕上げ）
 
@@ -350,6 +350,7 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
   まんが（`.home-manga`・manga-publish が最新3話を差し替える書式は不変）→ アプリと本 → 海況 `#condition` → FAQ `#faq` → 相談 `#contact` → SNS（縦CMをスマホ枠で再生）。
   デスクトップ（1400px以上）は右端に水深計（ページ内目次）。
 - **海の印（◎○△×）の風向きは、角度のまま平均しない**（2026-12-27 直し・`js/home.js` の `morning()`）。北よりの風は 350°と 10°をまたぐので、たして割ると南の風になる。風を矢印にして、たし合わせた向きを使う。
+  印は**風だけ**で決める（天気と波の高さは、字で出すだけ＝2026-12-27 吉田さん「波は今までどおり見ません」）。北・東よりの風の日は◎。ただし **9m/s をこえる日は、どの向きでも◎にしない**（北よりの風でも○。同日・吉田さん「強い日は○に」）。西と南よりの風は、弱ければ◎、強いほど ○→△→×。
 - **共通の `css/style.css` は触っていない**（トップ専用は `css/home.css?v=`）。Font Awesome はトップだけ外してインラインSVG（`<symbol id="i-…">`）。
   Webフォントは非同期＋`display=optional`（表示を止めない・文字がずれない）。
 - **期限つきの表示は `data-expires="YYYY-MM-DD"`**（日本時間でその日になったらJSが要素ごと外す）。仕組みは次のキャンペーン用に残してある。
