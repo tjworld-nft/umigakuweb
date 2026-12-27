@@ -625,9 +625,10 @@
       }
       return { ws: max, wd: (Math.round(Math.atan2(x, y) * 180 / Math.PI) + 360) % 360 };
     }
+    /* 印は風だけで決める（天気と波の高さは、字で出すだけ）。北・東よりの風の日は◎。ただし 9m/s をこえる日は○（2026-12-27 吉田さん「強い日は○に」） */
     function judge(kmh, deg) {
       var ms = kmh / 3.6, d = DIRS[Math.round(deg / 22.5) % 16];
-      if (['N', 'NE', 'E', 'NW'].indexOf(d) >= 0) return ['best', '◎', '良好'];
+      if (['N', 'NE', 'E', 'NW'].indexOf(d) >= 0) return ms > 9 ? ['good', '○', 'OK'] : ['best', '◎', '良好'];
       if (d === 'W') { if (ms <= 4) return ['best', '◎', '良好']; if (ms <= 7) return ['good', '○', 'OK']; return ['ng', '×', '厳しい']; }
       if (ms <= 4) return ['best', '◎', '良好']; if (ms <= 7) return ['good', '○', 'OK']; if (ms <= 9) return ['caution', '△', '注意'];
       return ['ng', '×', '厳しい'];
