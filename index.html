@@ -236,9 +236,11 @@
     ]
   }
   </script>
+  <!-- 字の後ろで波紋が動くと読みにくいので、トップの水の動きは止めている（2026-12-27）。もどす時は、body に data-ocean を付けて、下の1行を消す -->
+  <style>.tap-ring { display: none; }</style>
 </head>
 
-<body class="home" data-ocean>
+<body class="home">
 
   <!-- アイコン（Font Awesome を読み込まず、使う分だけインラインで持つ） -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
