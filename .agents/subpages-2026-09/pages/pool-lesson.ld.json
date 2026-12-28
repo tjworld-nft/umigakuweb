@@ -1,0 +1,23 @@
+[
+  {
+    "@type": "Article",
+    "@id": "https://miura-diving.com/pool-lesson/#article",
+    "headline": "ダイビングのプール講習では、何をする？海の前に練習する7つのこと",
+    "description": "ダイビングのプール講習で練習する7つのこと（器材の組み立て・水中での呼吸・レギュレーターのくわえ直し・マスクの水の出し方・耳抜き・中性浮力・空気の分け合いと浮上）と、泳力の確認の中身を絵で説明します。",
+    "inLanguage": "ja",
+    "url": "https://miura-diving.com/pool-lesson/",
+    "image": "https://miura-diving.com/image/og-pool-lesson.jpg",
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "mainEntityOfPage": {"@id": "https://miura-diving.com/pool-lesson/#webpage"},
+    "author": {"@id": "https://miura-diving.com/instructor/#person"},
+    "publisher": {"@id": "https://miura-diving.com/#org"},
+    "about": [
+      {"@type": "Thing", "name": "ダイビングのプール講習"},
+      {"@type": "Thing", "name": "限定水域"}
+    ],
+    "citation": [
+      "https://wrstc.com/downloads/03%20-%20Open%20Water%20Diver.pdf"
+    ]
+  }
+]

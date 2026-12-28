@@ -1,0 +1,58 @@
+/* /pool-lesson/ だけの見た目（page.css の部品で足りない所だけ）2026-12-29
+   クラス名は pl- で始める（.fa- は全ページ共通のアイコンの名前なので使わない） */
+
+/* 7つの練習：絵が主役のカード。1つ目だけ横長 */
+.pl-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.pl-card { background: #fff; border: 1px solid var(--border); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+.pl-card > img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.pl-card__body { padding: 1.1rem 1.25rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+.pl-card h3 { display: flex; align-items: center; gap: .65rem; font-size: 1.2rem; font-weight: 700; color: var(--ink); line-height: 1.45; margin: 0 0 .55rem; word-break: auto-phrase; }
+.pl-no { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--teal-ink); color: #fff; font-family: var(--ff-accent); font-size: 1.05rem; display: inline-flex; align-items: center; justify-content: center; }
+.pl-card__body > p { font-size: .97rem; line-height: 1.85; margin-bottom: .9rem; }
+.pl-card a { color: var(--teal-ink); }
+/* 不安な人の一言と、その答え */
+.pl-q { margin-top: auto; background: #FFF3F7; border-radius: 14px; padding: .8rem 1rem .85rem; }
+.pl-q b { display: block; color: var(--coral-ink); font-size: .97rem; line-height: 1.6; margin-bottom: .2rem; }
+.pl-q p { font-size: .93rem; line-height: 1.8; }
+@media (min-width: 760px) {
+  .pl-card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .pl-card--wide .pl-q { margin-top: 0; }
+}
+
+/* プール→海：同じ練習をもう一度 */
+.pl-twice { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.15fr); align-items: stretch; }
+.pl-twice__a, .pl-twice__b { border-radius: 22px; padding: 1.3rem 1.4rem 1.4rem; }
+.pl-twice__a { background: #E3F4F8; color: var(--ink); }
+.pl-twice__b { background: var(--deep-2); color: #fff; }
+.pl-twice__when { font-size: .9rem; font-weight: 700; line-height: 1.5; }
+.pl-twice__when b { display: block; font-size: 1.7rem; line-height: 1.35; }
+.pl-twice__say { font-weight: 700; font-size: 1.06rem; margin: .3rem 0 .8rem; }
+.pl-twice ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.pl-twice li { background: #fff; border-radius: 12px; padding: .65rem 1rem; font-weight: 700; font-size: .97rem; line-height: 1.5; }
+.pl-twice figure { margin: 0; }
+.pl-twice figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; }
+.pl-twice figcaption { font-size: .85rem; line-height: 1.6; margin-top: .5rem; }
+.pl-twice__arrow { display: flex; align-items: center; justify-content: center; margin: 0; }
+.pl-twice__arrow::before { content: ""; border: 14px solid transparent; border-left: 20px solid var(--teal-ink); border-right: 0; }
+
+/* 泳ぎの確認 */
+.pl-swim { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.8rem; }
+.pl-swim__box { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 1.1rem 1.3rem 1.2rem; }
+.pl-swim h3 { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin: 0 0 .5rem; display: flex; align-items: center; gap: .6rem; }
+.pl-swim h3 small { font-size: .82rem; color: var(--teal-ink); border: 1.5px solid var(--teal-ink); border-radius: 999px; padding: .1rem .65rem; }
+.pl-swim dl { margin: 0; }
+.pl-swim dl > div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: .6rem; align-items: center; padding: .6rem 0; }
+.pl-swim dl > div + div { border-top: 1px dashed var(--border); }
+.pl-swim dt { font-weight: 700; font-size: 1.3rem; color: var(--teal-ink); white-space: nowrap; }
+.pl-swim dd { margin: 0; font-size: .96rem; line-height: 1.7; }
+#swim .split__media img { aspect-ratio: 3 / 2; }
+
+@media (max-width: 759px) {
+  .pl-list { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .pl-twice { grid-template-columns: minmax(0, 1fr); }
+  .pl-twice ul { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .pl-twice li { padding: .45rem .8rem; font-size: .92rem; }
+  .pl-twice__arrow { height: 44px; }
+  .pl-twice__arrow::before { border: 14px solid transparent; border-top: 20px solid var(--teal-ink); border-bottom: 0; }
+  .pl-swim { grid-template-columns: minmax(0, 1fr); }
+}
