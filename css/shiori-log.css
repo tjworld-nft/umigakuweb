@@ -167,6 +167,7 @@
 .sp-toast[hidden] { display: none; }
 .sp-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; margin: .5rem 0 0 !important; font-size: .875rem; font-weight: 700; }
 .sp-jump a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 389px) { .sp-jump { gap: 0 .7rem; font-size: .8125rem; } }      /* 4つを1段に（360・375） */
 .sp-needsay { margin: .5rem 0 0; font-size: .875rem; font-weight: 700; color: var(--pen-red); }
 .sp-say { margin: .9rem 0 .6rem; text-align: left; color: var(--pen-red); }
 
