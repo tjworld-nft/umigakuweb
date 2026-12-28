@@ -39,7 +39,7 @@
   <link rel="preload" as="image" href="/image/sub/specialty-hero-800.webp" imagesrcset="/image/sub/specialty-hero-800.webp 800w, /image/sub/specialty-hero-1600.webp 1600w" imagesizes="100vw" media="(max-width: 959px)" fetchpriority="high">
   <link rel="preload" as="image" href="/image/sub/padi-hero-800.webp" imagesrcset="/image/sub/padi-hero-800.webp 800w, /image/sub/padi-hero-1600.webp 1600w" imagesizes="100vw" media="(min-width: 960px)" fetchpriority="high">
   <link rel="preload" href="/css/fonts/shiori-pen.woff2?v=2026122403" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/shiori.css?v=2026122403">
+  <link rel="stylesheet" href="/css/shiori.css?v=2026122901">
   <link rel="stylesheet" href="/css/shiori-log.css?v=2026122403">
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,7 +65,7 @@
         "breadcrumb": {
           "@id": "https://miura-diving.com/specialty/#breadcrumb"
         },
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-29",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://miura-diving.com/image/og-shiori-specialty.jpg"
@@ -571,6 +571,7 @@
         <ol><li><a href="/">ホーム</a></li><li><a href="/license/">ダイビングライセンス取得</a></li><li aria-current="page">スペシャルティ講習</li></ol>
       </nav>
 
+      <nav class="sh-tabs" aria-label="講習の種類"><ul><li><a href="/license/"><span>はじめて<b class="sr-only">のライセンス</b></span></a></li><li><a href="/advanced/"><span>アドバンス</span></a></li><li class="is-now"><a href="/specialty/" aria-current="page"><span>スペシャルティ</span></a></li><li><a href="/specialty/#rescue"><span>レスキュー</span></a></li><li><a href="/specialty/#pro"><span>ダイブ<wbr>マスター</span></a></li></ul></nav>
       <div class="sh__book">
         <!-- 表紙 -->
         <section class="sh__page sh__cover" aria-labelledby="page-title">
@@ -596,7 +597,7 @@
             </div>
             <p class="sh-closed" data-log-full role="status" hidden></p>
             <p class="sh-tip">決まった順番はありません。迷ったら「ぴたっと止まる」（中性浮力）から。</p>
-            <p class="sp-jump"><a href="#rescue">レスキュー</a><a href="#msd">マスター</a><a href="#pro">プロコース</a><a href="#list">料金表</a></p>
+            <p class="sp-jump"><a href="#rescue">レスキュー</a><a href="#msd">マスター</a><a href="#pro">ダイブマスター</a><a href="#list">料金表</a></p>
           </fieldset>
           <p class="sh-made" data-log-picked hidden><b data-log-made></b><span>の、しおりができました</span></p>
           <a class="sh-go" href="#naka" data-log-picked hidden><span data-log-goto>この講習の中身と、日にちへ</span></a>
@@ -762,7 +763,7 @@
               </div>
               <ul class="sh-safe">
                 <li>聞くだけなら、お金はかかりません</li>
-                <li><span class="nw">予約が決まったあとも、</span><span class="nw">前日17時までキャンセル無料</span><small><a href="/tokusho/">教材のお渡し後は、実費がかかります</a></small></li>
+                <li><span class="nw">予約が決まったあとも、</span><span class="nw">前日17時までキャンセル無料</span><small><a href="/tokusho/#cancel">教材のお渡し後は、実費がかかります</a></small></li>
                 <li>フォームのお返事は、ふつう1営業日以内</li>
                 <li data-expires="2027-01-04">12/28〜1/3はお休み。お返事は1/4からです</li>
               </ul>
@@ -816,12 +817,12 @@
     <!-- ============================================================
          RESCUE — EFR・レスキュー
          ============================================================ -->
-    <section id="rescue" class="sec sec--soft" aria-labelledby="rescue-title">
+    <section id="rescue" class="sec sec--soft" aria-labelledby="rescue-title" data-sh-nobar>
       <div class="h-wrap">
         <div class="sec-head"><h2 id="rescue-title" class="h-title pen-h">自分と仲間を、<span class="nw">守れるダイバーに。</span><span class="sp-sub nw">EFRとレスキュー</span></h2></div>
         <ul class="sp-list sp-list--c" role="list">
           <li id="efr"><img src="/image/shiori/sp-heart.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="efr" data-log-pick data-id="efr" data-name="EFR（救急法）" data-icon="sp-heart" data-fee="22000" data-dives="" data-age="" data-cond="ダイバーでなくても受けられます" data-say="CPRやAED。ふだんの暮らしでも役に立ちます。" data-day="1日で受けられます" data-norent="1" aria-label="EFR（救急法）を、受けたい講習に入れる"><span>これに丸</span></label><div><h3>EFR（救急法）<small>ダイバーでなくても</small></h3><p class="sp-y"><b>¥22,000</b>税込</p><p>CPR・AEDなど、一次・二次救命処置を学ぶ1日のコース。ふだんの暮らしでも役立ちます。教材一式・実習費・申請料込みです。</p><p class="sp-meta"><span>1日</span></p></div></li>
-          <li id="rescue-diver"><img src="/image/shiori/sp-ring.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="rescue-diver" data-log-pick data-id="rescue-diver" data-name="レスキュー・ダイバー" data-icon="sp-ring" data-fee="64800" data-dives="最短2日" data-age="" data-cond="アドバンスとEFR（救急法）を終えた方" data-say="困っているダイバーに気づいて、助ける。" data-need="先に、アドバンスとEFR（救急法）が要ります。" aria-label="レスキュー・ダイバーを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>レスキュー・ダイバー<small>助ける側へ</small></h3><p class="sp-y"><b>¥64,800</b>税込</p><p>水中や水面で困っているダイバーに気づき、助けるための知識とスキル。eラーニング・実技・海洋実習・申請料込み。レンタル器材とポケットマスク（¥4,000）は別です。</p><p class="sp-meta"><span>最短2日</span> <span>アドバンスとEFRを終えた方</span></p></div></li>
+          <li id="rescue-diver"><img src="/image/shiori/sp-ring.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><label class="sh-chip sp-same"><input type="checkbox" value="rescue-diver" data-log-pick data-id="rescue-diver" data-name="レスキュー・ダイバー" data-icon="sp-ring" data-fee="64800" data-dives="最短2日" data-age="" data-cond="アドバンスとEFR（救急法）を終えた方" data-say="困っているダイバーに気づいて、助ける。" data-need="先に、アドバンスとEFR（救急法）が要ります。" aria-label="レスキュー・ダイバーを、受けたい講習に入れる"><span>これに丸</span></label><div><h3>レスキュー・ダイバー<small>助ける側へ</small></h3><p class="sp-y"><b>¥64,800</b>税込</p><p>レスキューダイバー講習では、水中や水面で困っているダイバーに気づき、助けるための知識とスキルを学びます。eラーニング・実技・海洋実習・申請料込み。レンタル器材とポケットマスク（¥4,000）は別です。EFRもこれからの方は、あわせて¥86,800です。</p><p class="sp-meta"><span>最短2日</span> <span>アドバンスとEFRを終えた方</span></p></div></li>
         </ul>
       </div>
     </section>
@@ -854,7 +855,7 @@
     <!-- ============================================================
          PRO — プロコース
          ============================================================ -->
-    <section id="pro" class="sec sec--soft" aria-labelledby="pro-title">
+    <section id="pro" class="sec sec--soft" aria-labelledby="pro-title" data-sh-nobar>
       <div class="h-wrap">
         <div class="sec-head"><h2 id="pro-title" class="h-title pen-h">ダイビングを、<span class="nw">仕事にしたくなったら。</span><span class="sp-sub nw">ダイブマスターから、プロコース</span></h2>
           <p class="h-lead">プロの第一歩のダイブマスターから、インストラクター開発コースまで、ここで続けて学べます。</p></div>
@@ -872,6 +873,7 @@
             </tbody>
           </table>
         </div>
+        <p style="max-width:24rem;margin-top:1.25rem"><a class="sh-btn sh-btn--line" href="https://lin.ee/kK3d5p2" target="_blank" rel="noopener noreferrer" data-ask="off" data-line-msg="ダイブマスター（プロコース）について相談したいです。いまのカードは（　　）、潜った本数は（　　）本くらいです。"><svg aria-hidden="true"><use href="#i-line"/></svg>プロコースを、LINEで聞く</a></p>
         <p class="note mt-1">プロコースは、ご自身の器材が必要です。経験や目標に合わせて、進め方をご相談ください。そろえ方は<a href="/gear/">ダイビング器材のご案内</a>へ。</p>
       </div>
     </section>
@@ -1112,7 +1114,7 @@
   <script src="/js/main.js?v=2026122701" defer></script>
   <script src="/js/page.js?v=2026122402" defer></script>
   <script src="/js/shiori-log.js?v=2026122403" defer></script>
-  <script src="/js/shiori.js?v=2026122701" defer></script>
+  <script src="/js/shiori.js?v=2026122901" defer></script>
   <script src="/js/fuyu-skill.js?v=2026122101" defer></script>
 </body>
 

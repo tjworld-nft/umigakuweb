@@ -433,7 +433,7 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
   「迷っている・質問だけ」は、ひとことも必須。項目名と種別の value は前のまま。`send_mail.php` は触っていない。
 - 手書きの字体 `css/fonts/shiori-pen.woff2` は、Yusei Magic（SIL OFL）から**使う字だけ**を抜いた物（約27KB）。見出し・日付・金額の文を変えて字が足りないと、その字だけ別の書体になる。
   足し方は `.agents/apply-pages-2026-12/tools/font.sh`（このMacだけ・git外）。
-- `shiori.css`・`shiori.js`・`contact.js` を変えたら、原稿の `?v=` を上げて8ページを作り直す（サーバーは7日キャッシュ）。
+- `shiori.css`・`shiori.js` を変えたら、原稿の `?v=` を上げて15ページ（申し込み8＋町・スノーケリング・海の場所7）を作り直す。`contact.js` は `/contact/` だけ（サーバーは7日キャッシュ）。
 - ボタンを数える種類に `shiori`（札や人数をはじめてえらんだ・1回の訪問で1つ）と `shiori_share`（しおりを送る）、`shiori_card`（ブログの記事の中の札）を足した（`contact/tap.php` の `TAP_KINDS`）。きりとりの LINE は `js/main.js` が `line` で数える（`ask_line` は送らない＝2重にしない）。フォームへは `ask_form`。
 - **見た目の決まり**：枠で囲むのは「時間割・おかね・もしも」の3つだけ。ほかは題の下に線を1本。スマホは `.sh-leaf`（紙の切れ目とページの数）で4枚に分け、パソコンは見開き。花・貝・テープ・矢印・英語の判子などの飾りを足さない。
 - **折り返し**：Safari と Firefox は `word-break:auto-phrase` が効かないので、`js/shiori.js` の `phrase()` が言葉の切れ目に `<wbr>` を入れる。包む箱は `<sh-t>`（`<span>` にすると、札の枠の決まりが中にも付いて、iPhone だけ枠が二重になる）。JS が書く文は `js/shiori-log.js` の `soft()` が、読点・「・」・「＆」の後ろに見えない切れ目を入れる（送る文には入れない）。JS で文を書きかえる所には使わない。
@@ -462,6 +462,16 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
   - 最後に潜ったのが半年以上前なら、ファンのきりとりからリフレッシュへ案内する（日にちは引きつぐ）。もらったしおりは `?p=miya-2` の形。
 - 旧アンカーは残してある：`refresh/` の `#worry` `#blank` `#flow` `#price` `#kaisuken` `#place` `#card` `#teacher` `#after`、`fun-diving/` の `#plans` `#kaisuken` `#more-dives` `#refresh` `#points` `#creatures` `#season` `#rental`、`advanced/` の `#price` `#why` `#dives` `#days` `#compare` `#welcome` `#place`、`specialty/` の `#choose` `#list` `#catalog` と各コースの id（`#drysuit` など12個）・`#rescue` `#msd` `#pro`、`license/` の `#price` `#flow` `#courses` `#aow` `#sp-title`、`beginner-guide/` の `#difference` など、`contact/` の `#line` `#form`。
 - 試す道具は `.agents/apply-pages-2026-12/tools/`（git外）：`flow.cjs`（動き・約230項目。`ENGINE=webkit` で Safari のしくみ）・`kakudo.cjs`（日付・読み上げ・大きな字・キー・JSなし）・`measure.cjs`（7つの幅）・`perf.cjs`（速さ）。
+
+### しおりのふちの札「講習の種類」（2026-12-29・`.sh-tabs`）
+
+- `/license/`・`/advanced/`・`/specialty/` の紙の上のふちに、同じ5枚を出す：`はじめて`（黄・/license/）／`アドバンス`（橙・/advanced/）／`スペシャルティ`・`レスキュー`・`ダイブマスター`（紫・/specialty/ と `#rescue`・`#pro`）。
+  「ライセンス取得」を押した人に、上の講習もここでやっていると、最初の画面で分かるようにする物（2026-12-29 吉田さん）。前は、スマホで画面10枚より下か、どこにも無かった。
+- **名前・行き先・順番は `tools/build.py` の `TABS` だけで直す**（原稿には `@@TABS@@`）。言葉を変えたら、`css/shiori.css` の `--w`（字の幅）と、手書きの字体にその字があるかも見る。
+- 決まり：5枚まで・値段や日数や説明を書かない・見出し（h2）にしない・日にちの札を最初の画面（390×664）から押し出さない・「はじめて」を先頭から外さない（はじめての人の「わたしはここ」と、まちがえて押した人の帰り道）・この3ページのほかには置かない。
+- 押された数は `shiori_card`。この3ページの `shiori_card` は札、ブログの `shiori_card` は記事の中の札（`contact/tap.php` は変えていない）。
+- `data-sh-nobar` を付けた節（`/specialty/` の `#rescue`・`#pro`、`/license/` の `#more-courses`）を見ている間は、下の固定バーを引っこめる（バーの値段と日にちが、その講習の物ではないため。えらんだ物がある時は出す）。
+- 🔴 `html:has(body.p-shiori) { scroll-behavior: auto; }` を消さない。消すと、`/specialty/#pro` のような深い所へのリンクが、上から1万pxを1〜2秒で流れ、Safari では途中で止まることがある。
 
 ### 町・スノーケリング・海の場所の7ページも「しおり」（2026-12-25・`css/shiori-machi.css` / `js/shiori-machi.js`）
 

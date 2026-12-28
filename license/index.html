@@ -39,7 +39,7 @@
   <link rel="preload" as="image" href="/image/sub/contact-hero-800.webp" imagesrcset="/image/sub/contact-hero-800.webp 800w, /image/sub/contact-hero-1600.webp 1600w" imagesizes="100vw" media="(max-width: 959px)" fetchpriority="high">
   <link rel="preload" as="image" href="/image/sub/yokosuka-hero-800.webp" imagesrcset="/image/sub/yokosuka-hero-800.webp 800w, /image/sub/yokosuka-hero-1600.webp 1600w" imagesizes="100vw" media="(min-width: 960px)" fetchpriority="high">
   <link rel="preload" href="/css/fonts/shiori-pen.woff2?v=2026122403" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/shiori.css?v=2026122403">
+  <link rel="stylesheet" href="/css/shiori.css?v=2026122901">
   <!-- Webフォントは表示を止めない（display=optional：間に合わなければ端末の丸ゴシックで描き、文字のずれを起こさない） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,7 +236,7 @@
             "name": "ほかのお店で取ったCカードでも、アドバンスを受けられますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "はい。他店・他団体でオープンウォーター（またはそれと同じレベル）を取得された方も歓迎です。ブランクがある方は、1本目を慣らしから始められます。"
+              "text": "はい。他店・他団体でオープンウォーター（またはそれと同じレベル）を取得された方も歓迎です。ブランクがある方は、1本目を慣らしから始められます。くわしくはアドバンス講習のページに。"
             }
           },
           {
@@ -389,6 +389,7 @@
         <ol><li><a href="/">ホーム</a></li><li aria-current="page">ダイビングライセンス取得</li></ol>
       </nav>
 
+      <nav class="sh-tabs" aria-label="講習の種類"><ul><li class="is-now"><a href="/license/" aria-current="page"><span>はじめて<b class="sr-only">のライセンス</b></span></a></li><li><a href="/advanced/"><span>アドバンス</span></a></li><li><a href="/specialty/"><span>スペシャルティ</span></a></li><li><a href="/specialty/#rescue"><span>レスキュー</span></a></li><li><a href="/specialty/#pro"><span>ダイブ<wbr>マスター</span></a></li></ul></nav>
       <div class="sh__book">
         <!-- 表紙 -->
         <section class="sh__page sh__cover" aria-labelledby="page-title">
@@ -500,7 +501,7 @@
               <div><dt>都合が悪くなった</dt><dd><b class="sh-red">前日17時まで無料。</b>空きがあれば、日にちの変更も無料。</dd></div>
               <div><dt>うまくできない</dt><dd>あせらず、いっしょにくり返します。無理に先へは進みません。日を足すこともあります。</dd></div>
             </dl>
-            <p class="fine">キャンセル料は、前日17時以降が料金の50%、当日と無連絡が100%です。eラーニングの教材をお渡ししたあとにやめると、教材などの実費がかかります（<a href="/tokusho/">くわしい決まり</a>）。</p>
+            <p class="fine">キャンセル料は、前日17時以降が料金の50%、当日と無連絡が100%です。eラーニングの教材をお渡ししたあとにやめると、教材などの実費がかかります（<a href="/tokusho/#cancel">くわしい決まり</a>）。</p>
           </section>
         </div>
 
@@ -677,7 +678,7 @@
           </details>
           <details class="faq-item">
             <summary>オープンウォーターとアドバンスは、何が違いますか？</summary>
-            <div class="faq-answer">オープンウォーター（OWD）は最大18mまで潜れる、はじめてのライセンスです。アドバンス（AOW）はその次のステップで、ディープと水中ナビゲーションを含む5ダイブを行い、最大30mまで潜れるようになります（12〜14歳は21m）。</div>
+            <div class="faq-answer">オープンウォーター（OWD）は最大18mまで潜れる、はじめてのライセンスです。<a href="/advanced/">アドバンス（AOW）</a>はその次のステップで、ディープと水中ナビゲーションを含む5ダイブを行い、最大30mまで潜れるようになります（12〜14歳は21m）。</div>
           </details>
           <details class="fold faq-more"><summary>ほかの質問も見る（11）</summary>
           <div class="fold__body">
@@ -687,7 +688,7 @@
           </details>
           <details class="faq-item">
             <summary>ほかのお店で取ったCカードでも、アドバンスを受けられますか？</summary>
-            <div class="faq-answer">はい。他店・他団体でオープンウォーター（またはそれと同じレベル）を取得された方も歓迎です。ブランクがある方は、1本目を慣らしから始められます。</div>
+            <div class="faq-answer">はい。他店・他団体でオープンウォーター（またはそれと同じレベル）を取得された方も歓迎です。ブランクがある方は、1本目を慣らしから始められます。くわしくは<a href="/advanced/">アドバンス講習のページ</a>に。</div>
           </details>
           <details class="faq-item">
             <summary>講習の日は、何時にどこへ集まりますか？</summary>
@@ -703,7 +704,7 @@
           </details>
           <details class="faq-item">
             <summary>キャンセル料はかかりますか？</summary>
-            <div class="faq-answer">開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。天気や海が荒れて、こちらから中止にしたときは、キャンセル料はいただきません。日にちの変更は、空きがあれば無料です。ライセンス講習は、eラーニングの教材をお渡ししたあとにやめると、教材などの実費がかかります（<a href="/tokusho/">特定商取引法に基づく表記</a>）。</div>
+            <div class="faq-answer">開催日の前日17時までは無料です。前日17時以降は料金の50%、当日または無連絡の不参加は100%です。天気や海が荒れて、こちらから中止にしたときは、キャンセル料はいただきません。日にちの変更は、空きがあれば無料です。ライセンス講習は、eラーニングの教材をお渡ししたあとにやめると、教材などの実費がかかります（<a href="/tokusho/#cancel">特定商取引法に基づく表記</a>）。</div>
           </details>
           <details class="faq-item">
             <summary>東京や横浜から日帰りで通えますか？</summary>
@@ -759,12 +760,19 @@
     <!-- ============================================================
          ほかの講習 — 以前の #courses / #aow / #more-courses / #sp-title をここで受ける
          ============================================================ -->
-    <section id="more-courses" class="sec sec--soft" aria-labelledby="more-title">
+    <section id="more-courses" class="sec sec--soft" aria-labelledby="more-title" data-sh-nobar>
       <div id="courses" aria-hidden="true"></div>
       <div class="h-wrap">
         <div class="sec-head">
           <h2 id="more-title" class="h-title pen-h">アドバンスへ、<span class="nw">つづけたい方へ。</span></h2>
         </div>
+        <ul class="linkrow" id="sp-title" style="margin-bottom:1.5rem">
+          <li><a href="/advanced/">アドバンスの5本の中身</a></li>
+          <li><a href="/specialty/">スペシャルティ 12コースの中身と料金</a></li>
+          <li><a href="/specialty/#rescue">レスキュー・救急法（EFR）</a></li>
+          <li><a href="/specialty/#pro">ダイブマスター・プロコース</a></li>
+          <li><a href="/refresh/">ひさしぶりの方のリフレッシュ</a></li>
+        </ul>
         <div class="tbl-wrap" id="aow">
           <table class="tbl tbl--stack tbl--rates">
             <caption>ライセンス講習の料金（税込）</caption>
@@ -777,13 +785,6 @@
           </table>
         </div>
         <p class="note mt-1">※ アドバンスのボートを城ヶ島で潜る日は＋¥3,500（器材持参¥63,300、フルレンタル¥74,300、まとめて受講はフルレンタルで¥134,200）。</p>
-        <ul class="linkrow mt-1" id="sp-title">
-          <li><a href="/advanced/">アドバンスの5本の中身</a></li>
-          <li><a href="/specialty/">スペシャルティ 12コースの中身と料金</a></li>
-          <li><a href="/specialty/">レスキュー¥64,800・救急法（EFR）¥22,000</a></li>
-          <li><a href="/specialty/#pro">プロコース</a></li>
-          <li><a href="/refresh/">ひさしぶりの方のリフレッシュ</a></li>
-        </ul>
       </div>
     </section>
 
@@ -934,7 +935,7 @@
 
   <script src="/js/main.js?v=2026122701" defer></script>
   <script src="/js/page.js?v=2026122402" defer></script>
-  <script src="/js/shiori.js?v=2026122701" defer></script>
+  <script src="/js/shiori.js?v=2026122901" defer></script>
 </body>
 
 </html>
