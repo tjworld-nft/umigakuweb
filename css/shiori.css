@@ -48,6 +48,41 @@
 @media (min-width: 960px) { .sh .crumbs { padding-top: calc(var(--hdr) + 1rem); } .sh .sh__book { margin-top: clamp(3rem, 7vw, 6rem); } }
 .sh .crumbs ol { margin-bottom: 1rem; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
 
+/* ---------- 見出しの札（講習の種類） ----------
+   しおりの上のふちから出ている札。色は、行き先のしおりの紙の色（黄＝はじめて・橙＝アドバンス・紫＝スペシャルティから先）。
+   HTML は tools/build.py の tabs() が作る（原稿には @@TABS@@ とだけ書く）。
+   ・ふつうの並びに置く（重ねない）。字を大きくした人には2段になり、しおりが下がるだけで、パンくずには重ならない。
+   ・高さの分だけ、しおりの上のすき間を減らしている。だから、日にちの札の場所は、札が無い時とほぼ同じ。
+   ・--w は手書きの字の幅（em）。書体が届く前と後で、札の幅も段も変わらないように。名前を変えたら測り直す。
+     それより字が広い時（端末で字を大きくした時）は、min-width で札が広がる。span の -.35em は、届く前のふつうの書体の分のゆとり。 */
+.sh-tabs { --tab: 44px; width: calc(100% - 1.5rem); margin: calc(116px - var(--tab)) 0 0 .5rem; padding: 0 10px 0 8px; }
+.sh-tabs ul { list-style: none; display: flex; flex-wrap: wrap-reverse; align-items: flex-start; gap: 3px; margin: 0; padding: 0; }
+.sh-tabs li { --fs: clamp(12px, 3.35vw, .86rem); flex: 1 1 calc(var(--w) * 1em); min-width: max-content; font-size: var(--fs); }
+.sh-tabs li:nth-child(1) { --w: 3.8; } .sh-tabs li:nth-child(2) { --w: 4.7; } .sh-tabs li:nth-child(3) { --w: 6.4; } .sh-tabs li:nth-child(4) { --w: 4.5; } .sh-tabs li:nth-child(5) { --w: 3.8; }
+.p-shiori .sh .sh-tabs a {
+  display: flex; align-items: center; justify-content: center; min-height: var(--tab); border-radius: 9px 9px 0 0; background: #E2DAF8; color: var(--ink);
+  font-family: var(--pen); line-height: 1.25; text-align: center; white-space: nowrap; text-wrap: nowrap;
+}
+.p-shiori .sh .sh-tabs li:nth-child(1) a { background: #FFF0A3; } .p-shiori .sh .sh-tabs li:nth-child(2) a { background: #FFDCB5; }
+.sh-tabs span { margin: 0 -.35em; }
+.sh-tabs a { -webkit-text-stroke: .02em currentColor; }      /* 手書きの字は線が細いので、小さい札では少しだけ太く */
+/* いま見ているしおりの札は、すこし大きく、紙とつながる（しおりの影より手前に） */
+.sh-tabs .is-now { font-size: calc(var(--fs) * 1.1); }
+.p-shiori .sh .sh-tabs .is-now a { position: relative; z-index: 1; margin-bottom: -1px; padding-bottom: 1px; text-decoration: none; }
+.p-shiori .sh .sh-tabs + .sh__book { margin-top: 0; }
+@media (max-width: 599px) { .sh .sh-tabs li:last-child span { width: min-content; white-space: normal; word-break: keep-all; } }      /* 「ダイブ／マスター」は、スマホだけ2行 */
+@media (max-width: 359px) { .sh-tabs { padding: 0 5px 0 3px; } .sh-tabs ul { gap: 2px; } .sh-tabs .is-now { font-size: var(--fs); } }
+@media (min-width: 600px) { .sh-tabs li { --fs: 1rem; flex: 0 0 auto; width: calc(var(--w) * 1em + 1.5rem); } .sh-tabs li:nth-child(5) { --w: 6.6; } }
+@media (min-width: 768px) { .sh-tabs li { width: calc(var(--w) * 1em + 2.1rem); } }
+@media (max-width: 767px) and (max-height: 700px) { .sh-tabs { margin-top: 0; } }
+@media (max-width: 959px) and (max-height: 480px) and (orientation: landscape) { .sh-tabs { margin-top: 0; } }
+@media (min-width: 960px) {
+  .sh-tabs { --tab: 48px; width: min(1120px, calc(100% - 2.5rem)); margin: calc(clamp(3rem, 7vw, 6rem) - var(--tab)) auto 0; padding: 0 34px; }
+  .sh-tabs li { --fs: 1.1rem; width: calc(var(--w) * 1em + 3rem); }
+  .p-shiori .sh .sh-tabs .is-now a { min-height: 54px; margin-top: -6px; }
+}
+@media print { .sh-tabs { display: none; } }
+
 .sh__book {
   position: relative; width: min(1120px, calc(100% - 2.5rem)); margin: clamp(5rem, 12vw, 9rem) auto 0; color: var(--ink);
   background: var(--paper); border-radius: 4px 10px 10px 4px;
@@ -359,6 +394,9 @@ button.sh-chip > span { border-style: dashed; }
 
 /* キーボードで進んだ時に、押す所が下のバーの裏に入らないように */
 @media (max-width: 768px) { html:has(body.p-shiori) { scroll-padding-bottom: 90px; } }
+/* 「…/#pro」のような、深い所へのリンクでひらいた時は、上から流さず、すぐその場所を見せる（1万px を1〜2秒で流れて目が回る・Safari は途中で止まることがある）。
+   ページの中のリンクは js/page.js がなめらかに動かすので、変わらない */
+html:has(body.p-shiori) { scroll-behavior: auto; }
 /* 下の固定バー：えらんだ日を出しておく */
 .sub .mobile-cta-bar.is-shiori { grid-template-columns: none; display: flex; align-items: center; gap: .7rem; }
 .sub .mobile-cta-bar[hidden] { display: none; }

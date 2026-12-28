@@ -296,14 +296,14 @@
     var peopleInputs = $$('input[data-sh-people]', root), splitInputs = $$('input[data-sh-split]', root), own = $('input[data-sh-own]', root);
     var splitChip = $('input[data-sh-splitchip]', root), buddyIn = $('input[data-sh-buddy]', root), askIn = $$('input[data-sh-ask]', root), write = $('[data-sh-write]', root), noteBox = $('[data-sh-notebox]', root);
     var titleEl = $('[data-sh-title]', root), bar = $('.mobile-cta-bar'), slip = $('.sh__slip', root);
-    var seen = { slip: false, cover: false, go: false }, coverGo = $('.sh-go', root);
+    var seen = { slip: false, cover: false, go: false, nobar: false }, coverGo = $('.sh-go', root);
     var askLine = $('.ask [data-line-msg]'), askHint = $('.ask .hint q'), askForm = $('.ask .ask-form-btn');
     var askMsg = askLine ? askLine.getAttribute('data-line-msg') : '', askHref = askForm ? askForm.getAttribute('href') : '';
     /* 下の固定バー：表紙と申し込みの紙では引っこめる。ただし、日にちをえらんだのに緑のボタンが画面の外なら出す */
     function barShow() {
       if (!bar || !slip || !('IntersectionObserver' in window)) return;
       var some = wanted(st).length > 0 || st.none || !!(ext && ext.some && ext.some());
-      bar.hidden = seen.slip || (seen.cover && !(some && coverGo && !seen.go));
+      bar.hidden = seen.slip || (seen.nobar && !some) || (seen.cover && !(some && coverGo && !seen.go));
     }
     var exampleDay = (function () { var h = hosts[0], t = h ? tiles(h) : []; return t.length ? t[0].v : ''; })();
 
@@ -566,12 +566,25 @@
         es.forEach(function (e) { seen[e.target === slip ? 'slip' : 'cover'] = e.isIntersecting; }); barShow();
       }, { rootMargin: '-12% 0px -22% 0px' });
       io.observe(slip); if (cover) io.observe(cover);
+      /* 帯の値段と日にちが、その節の講習の物ではない所（レスキュー・プロコース・「アドバンスへ、つづけたい方へ。」）では、まだ何もえらんでいなければ引っこめる */
+      var nb = $$('[data-sh-nobar]'), nbIn = [];
+      var nbIo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { nbIn = nbIn.filter(function (x) { return x !== e.target; }); if (e.isIntersecting) nbIn.push(e.target); });
+        seen.nobar = nbIn.length > 0; barShow();
+      }, { rootMargin: '-40% 0px -40% 0px' });
+      nb.forEach(function (x) { nbIo.observe(x); });
       if (coverGo) new IntersectionObserver(function (es) { seen.go = es[es.length - 1].isIntersecting; barShow(); }, { threshold: .8 }).observe(coverGo);
     }
     window.addEventListener('pageshow', function (e) { if (e.persisted) { st = Object.assign(st, load()); if (!sent && slip) slip.classList.remove('is-cut'); render(false); } });
     root.classList.add('is-ready');
     render(false);
   });
+
+  /* しおりのふちの札（講習の種類・.sh-tabs）が押された数。種類の名前はブログの札と同じ shiori_card で、ページの住所で見分ける（サーバーの決まりは増やさない） */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.sh-tabs a');
+    if (a && !a.hasAttribute('aria-current') && window.umiTap) window.umiTap('shiori_card');
+  }, true);
 
   if (PHRASE) { document.documentElement.classList.add('is-phrase'); phrase(document.getElementById('main')); }
 })();

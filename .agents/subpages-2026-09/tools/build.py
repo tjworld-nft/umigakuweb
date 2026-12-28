@@ -381,11 +381,24 @@ def busy_days():
     return ' '.join(sorted(set(days)))
 
 
+# 見出しの札（しおりの上のふち・css/shiori.css の .sh-tabs）。置くページの原稿に @@TABS@@ と書く。
+# 名前・行き先・順番を変えるのは、ここだけ。名前を変えたら、CSS の --w（字の幅）と、手書きの書体に入っている字も見る
+TABS = [('/license/', 'はじめて<b class="sr-only">のライセンス</b>'), ('/advanced/', 'アドバンス'), ('/specialty/', 'スペシャルティ'), ('/specialty/#rescue', 'レスキュー'),
+        ('/specialty/#pro', 'ダイブ<wbr>マスター')]
+
+
+def tabs(path):
+    def li(u, t):
+        now = u == '/' + path
+        return '<li%s><a href="%s"%s><span>%s</span></a></li>' % (' class="is-now"' if now else '', u, ' aria-current="page"' if now else '', t)
+    return '<nav class="sh-tabs" aria-label="講習の種類"><ul>' + ''.join(li(u, t) for u, t in TABS) + '</ul></nav>'
+
+
 def build(name):
     src = open(os.path.join(PAGES, name + '.html'), encoding='utf-8').read()
     mm = re.match(r'\s*<!--META\s*(\{.*?\})\s*META-->\s*', src, flags=re.S)
     m = json.loads(mm.group(1))
-    body = fuda.expand(src[mm.end():].replace('@@BUSY@@', busy_days()))
+    body = fuda.expand(src[mm.end():].replace('@@BUSY@@', busy_days()).replace('@@TABS@@', tabs(m['path'])))
     url = BASE + '/' + m['path']
     graph = []
     crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'ホーム', 'item': BASE + '/'}]
