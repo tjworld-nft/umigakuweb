@@ -434,6 +434,7 @@ cd ocean-src && npm install && npm run build   # → ../js/ocean/ocean.min.js
 - 手書きの字体 `css/fonts/shiori-pen.woff2` は、Yusei Magic（SIL OFL）から**使う字だけ**を抜いた物（約27KB）。見出し・日付・金額の文を変えて字が足りないと、その字だけ別の書体になる。
   足し方は `.agents/apply-pages-2026-12/tools/font.sh`（このMacだけ・git外）。
 - `shiori.css`・`shiori.js` を変えたら、原稿の `?v=` を上げて15ページ（申し込み8＋町・スノーケリング・海の場所7）を作り直す。`contact.js` は `/contact/` だけ（サーバーは7日キャッシュ）。
+- **押した札は、画面の同じ場所に残す**（`js/shiori.js` の `hold()`／`release()`・2026-12-29）。人数・器材・場所・「これに丸」を押すと、上の紙がのび縮みする。Chrome は自分で直すが、iPhone の Safari は直さないので、画面が30〜500px 飛んでいた。`change` の前と後で札の高さをくらべて、その分だけもどす。日にちの札は、知らせを見せる動き（`scrollIntoView`）があるので外してある。
 - ボタンを数える種類に `shiori`（札や人数をはじめてえらんだ・1回の訪問で1つ）と `shiori_share`（しおりを送る）、`shiori_card`（ブログの記事の中の札）を足した（`contact/tap.php` の `TAP_KINDS`）。きりとりの LINE は `js/main.js` が `line` で数える（`ask_line` は送らない＝2重にしない）。フォームへは `ask_form`。
 - **見た目の決まり**：枠で囲むのは「時間割・おかね・もしも」の3つだけ。ほかは題の下に線を1本。スマホは `.sh-leaf`（紙の切れ目とページの数）で4枚に分け、パソコンは見開き。花・貝・テープ・矢印・英語の判子などの飾りを足さない。
 - **折り返し**：Safari と Firefox は `word-break:auto-phrase` が効かないので、`js/shiori.js` の `phrase()` が言葉の切れ目に `<wbr>` を入れる。包む箱は `<sh-t>`（`<span>` にすると、札の枠の決まりが中にも付いて、iPhone だけ枠が二重になる）。JS が書く文は `js/shiori-log.js` の `soft()` が、読点・「・」・「＆」の後ろに見えない切れ目を入れる（送る文には入れない）。JS で文を書きかえる所には使わない。
