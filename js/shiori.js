@@ -457,6 +457,19 @@
       try { if (on) sessionStorage.setItem('umi-shiori-cut', from + ':' + Date.now()); else sessionStorage.removeItem('umi-shiori-cut'); } catch (e) {}
     }
 
+    /* 押した札を、画面の同じ場所に残す：上の紙がのび縮みしても、画面が飛ばないように（iPhone の Safari は、自分では直さない）。
+       札は、紙の外（/specialty/ の「これに丸」）にもあるので、ページ全体で聞く。日にちの札は、知らせを見せる動きがあるので外す */
+    var heldEl = null, heldY = 0;
+    function hold(el) { heldEl = el && el.getClientRects().length ? el : null; if (heldEl) heldY = heldEl.getBoundingClientRect().top; }
+    function release() {
+      var el = heldEl, a = document.activeElement; heldEl = null;
+      if (el && !document.contains(el)) el = a && a.closest('label');      /* 作り直された札は、いまキーの場所がある方を見る */
+      var d = el && el.getClientRects().length ? el.getBoundingClientRect().top - heldY : 0;
+      if (Math.abs(d) >= 1) window.scrollBy(0, d);
+    }
+    document.addEventListener('change', function (e) { hold(e.target.closest('[data-sh-days]') ? null : e.target.closest('label') || e.target); }, true);
+    window.addEventListener('change', release);
+
     function changed(t) {
       if (!touched) { touched = true; if (window.umiTap) window.umiTap('shiori'); }
       if (sent) { sent = false; show('done', false); cut(false); }
