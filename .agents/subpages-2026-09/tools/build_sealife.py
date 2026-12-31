@@ -52,6 +52,8 @@ DOKU_IDS = ['minokasago', 'oniokoze', 'gonzui', 'akaei', 'hirataei', 'yuureikura
 # 「大人になると、どう変わる？」の節（2026-12-15）。文と出どころの正本は sealife-grow.json（公の図鑑・博物館で確かめたことだけ）
 GROW = json.load(open(os.path.join(HERE, 'sealife-grow.json'), encoding='utf-8'))
 GROW_MODIFIED = '2026-12-15'
+# 「どこにある？何日でかえる？」の節（2027-01-01）。文と出どころの正本は sealife-egg.json
+EGG = json.load(open(os.path.join(HERE, 'sealife-egg.json'), encoding='utf-8'))
 
 # 写真の順番が変わっても他の写真の代替文を使わないよう、実ファイル名で引く。
 with open(os.path.join(HERE, 'sealife-photos.json'), encoding='utf-8') as f:
@@ -262,6 +264,66 @@ def grow_section(c, all_c):
 '''
 
 
+def egg_calendar(k):
+    """産む時期・かえる時期の帯の図（SVG）。横の位置は「最初の月からの月数」（下旬の始まり＝2/3）。"""
+    n = k['last'] - k['first'] + 1
+    w = 332 / n
+
+    def x(v):
+        return round(4 + v * w, 1)
+    o = [f'<svg viewBox="0 0 340 196" role="img" aria-label="{esc(k["alt"])}" style="display:block;width:100%;height:auto;max-width:460px" font-size="17.5" fill="#23424C">']
+    for i in range(n):
+        o.append(f'<text x="{x(i + .5)}" y="16" text-anchor="middle" font-weight="700">{k["first"] + i}月</text>')
+        if i:
+            o.append(f'<path d="M{x(i)} 24V190" stroke="#D5E5EA"/>')
+    y = 42
+    for name, a, b, c, d in k['rows']:
+        o.append(f'<text x="4" y="{y}" font-weight="700">{esc(name)}</text>')
+        o.append(f'<rect x="{x(a)}" y="{y + 7}" width="{round(x(b) - x(a), 1)}" height="16" rx="8" fill="#BFE3E0"/>')
+        o.append(f'<rect x="{x(c)}" y="{y + 7}" width="{round(x(d) - x(c), 1)}" height="16" rx="8" fill="#0F766E"/>')
+        y += 54
+    o.append(f'<text x="4" y="{y}" font-weight="700">三浦で見た日</text>')
+    for label, v, side in k['dots']:
+        o.append(f'<circle cx="{x(v)}" cy="{y + 22}" r="7" fill="#D12F6A"/>')
+        o.append(f'<text x="{round(x(v) + (12 if side == "start" else -12), 1)}" y="{y + 27}" text-anchor="{side}">{esc(label)}</text>')
+    return ''.join(o) + '</svg>'
+
+
+def egg_section(c):
+    g = EGG.get(c['id'])
+    if not g:
+        return ''
+    cards = '\n'.join(f'          <div class="card sl-tip"><span class="tag">{esc(t)}</span><p>{esc(p)}</p></div>' for t, p in g['cards'])
+    k, ph = g['calendar'], g['photo']
+    src = '・'.join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>' for n, u in g['src'])
+    return f'''
+    <!-- ============================================================
+         EGG — どこにある？何日でかえる？（tools/sealife-egg.json）
+         ============================================================ -->
+    <section id="egg" class="sec sec--soft" aria-labelledby="egg-title">
+      <div class="h-wrap">
+        <div class="sec-head">
+          <span class="h-label">Eggs <small>卵のこと</small></span>
+          <h2 id="egg-title" class="h-title">{g['title_html']}</h2>
+        </div>
+        <div class="grid grid--3">
+{cards}
+        </div>
+        <div class="grid grid--2 mt-1">
+          <div class="card">
+            <h3>{esc(k['title'])}</h3>
+            {egg_calendar(k)}
+            <p class="sl-note">{esc(k['note'])}</p>
+          </div>
+          <figure class="sl-photo"><img src="{ph['src']}" alt="{esc(ph['alt'])}" width="{ph['w']}" height="{ph['h']}" loading="lazy" decoding="async"><figcaption>{esc(ph['cap'])}</figcaption></figure>
+        </div>
+        <p class="sl-grow__why">{g['after_html']}</p>
+        <p class="sl-note">出どころ：{src}（{esc(g['checked'])}に確認）</p>
+      </div>
+    </section>
+'''
+
+
 MONTHS = {'春': [3, 4, 5], '夏': [6, 7, 8], '秋': [9, 10, 11], '冬': [12, 1, 2]}
 
 
@@ -316,7 +378,7 @@ def build_one(c, all_c, posts):
     graph = [
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': desc,
          'isPartOf': {'@id': BASE + '/#website'}, 'inLanguage': 'ja', 'breadcrumb': {'@id': url + '#breadcrumb'},
-         'dateModified': max(GROW_MODIFIED if cid in GROW else '', MODIFIED, MODIFIED_ONE.get(cid, '')), 'primaryImageOfPage': {'@id': url + '#photo-1'},
+         'dateModified': max(GROW_MODIFIED if cid in GROW else '', MODIFIED, MODIFIED_ONE.get(cid, ''), EGG.get(cid, {}).get('modified', '')), 'primaryImageOfPage': {'@id': url + '#photo-1'},
          'image': [{'@id': f'{url}#photo-{i}'} for i in range(1, len(photos) + 1)],
          'about': {'@type': 'Thing', 'name': name, 'alternateName': alt_names if len(alt_names) > 1 else alt_names[0]},
          'publisher': {'@id': BASE + '/#org'}},
@@ -387,12 +449,12 @@ def build_one(c, all_c, posts):
         <div class="sl-head__text">
           <p class="sl-head__lead" style="margin-bottom:.6rem"><b>ひとことで：</b>{esc(one_line(c))}</p>
           <p class="sl-head__lead">{esc(c['description'])}</p>
-{'          <a class="sl-head__go" href="#grow">子どもと大人のちがい ↓</a>' + chr(10) if cid in GROW else ''}          <a class="sl-head__go" href="#about">図鑑の記録と見つけ方 ↓</a>
+{'          <a class="sl-head__go" href="#grow">子どもと大人のちがい ↓</a>' + chr(10) if cid in GROW else ''}{'          <a class="sl-head__go" href="#egg">' + esc(EGG[cid]['go']) + '</a>' + chr(10) if cid in EGG else ''}          <a class="sl-head__go" href="#about">図鑑の記録と見つけ方 ↓</a>
           <a class="sl-head__go" href="#go">三浦で潜るコースと料金 ↓</a>
         </div>
       </div>
     </section>
-{grow_section(c, all_c)}
+{grow_section(c, all_c)}{egg_section(c)}
     <!-- ============================================================
          FACTS — 図鑑の記録（2枚目からの写真）
          ============================================================ -->
