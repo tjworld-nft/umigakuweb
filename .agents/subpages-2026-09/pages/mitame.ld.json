@@ -1,0 +1,194 @@
+[
+  {
+    "@type": "ItemList",
+    "@id": "https://miura-diving.com/sea-life/mitame/#list",
+    "name": "三浦の海の生き物（見た目で探す）",
+    "description": "三浦 海の学校がダイビングで撮った図鑑の写真から26種を、しま模様・口の形・似ているもの・しぐさで並べた一覧。",
+    "numberOfItems": 26,
+    "itemListOrder": "https://schema.org/ItemListUnordered",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "カゴカキダイ",
+        "url": "https://miura-diving.com/sea-life/kagokakidai/",
+        "image": "https://miura-diving.com/image/fish/look/kagokakidai-1.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ゴンズイ",
+        "url": "https://miura-diving.com/sea-life/gonzui/",
+        "image": "https://miura-diving.com/image/fish/thumbs/gonzui.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "コロダイ（幼魚）",
+        "url": "https://miura-diving.com/sea-life/korodaiyg/",
+        "image": "https://miura-diving.com/image/fish/thumbs/korodaiyg.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "ツノダシ",
+        "url": "https://miura-diving.com/sea-life/tunodashi/",
+        "image": "https://miura-diving.com/image/fish/thumbs/tunodashi.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "ムレハタタテダイ",
+        "url": "https://miura-diving.com/sea-life/murehatatatedai/",
+        "image": "https://miura-diving.com/image/fish/thumbs/murehatatatedai.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "イシダイ",
+        "url": "https://miura-diving.com/sea-life/ishidai/",
+        "image": "https://miura-diving.com/image/fish/thumbs/ishidai.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "シマウシノシタ",
+        "url": "https://miura-diving.com/sea-life/shimaushinoshita/",
+        "image": "https://miura-diving.com/image/fish/thumbs/shimaushinoshita.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "ゼブラガニ",
+        "url": "https://miura-diving.com/sea-life/zebragani/",
+        "image": "https://miura-diving.com/image/fish/thumbs/zeburagani.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "オトヒメエビ",
+        "url": "https://miura-diving.com/sea-life/otohimeebi/",
+        "image": "https://miura-diving.com/image/fish/look/otohimeebi-1.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "カワハギ",
+        "url": "https://miura-diving.com/sea-life/kawahagi/",
+        "image": "https://miura-diving.com/image/fish/thumbs/kawahagi.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "name": "アオヤガラ",
+        "url": "https://miura-diving.com/sea-life/aoyagara/",
+        "image": "https://miura-diving.com/image/fish/thumbs/aoyagara.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "name": "タツノオトシゴ",
+        "url": "https://miura-diving.com/sea-life/tatsunootoshigo/",
+        "image": "https://miura-diving.com/image/fish/thumbs/tatsunootoshigo.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "キアンコウ",
+        "url": "https://miura-diving.com/sea-life/kiankou/",
+        "image": "https://miura-diving.com/image/fish/thumbs/kiankou.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "name": "ムカデミノウミウシ",
+        "url": "https://miura-diving.com/sea-life/mukademino-umiushi/",
+        "image": "https://miura-diving.com/image/fish/thumbs/mukademinoumiushi.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "name": "ユウレイクラゲ",
+        "url": "https://miura-diving.com/sea-life/yuureikurage/",
+        "image": "https://miura-diving.com/image/fish/web/yuureikurage.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "name": "カエルアンコウのなかま",
+        "url": "https://miura-diving.com/sea-life/kaeruankou/",
+        "image": "https://miura-diving.com/image/fish/thumbs/kaeruankou.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "name": "イボベッコウタマガイ",
+        "url": "https://miura-diving.com/sea-life/ibobekkoutamagai/",
+        "image": "https://miura-diving.com/image/fish/thumbs/ibobekkoutamagai2.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "name": "アメフラシ",
+        "url": "https://miura-diving.com/sea-life/amefurashi/",
+        "image": "https://miura-diving.com/image/fish/thumbs/amefurashi.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "name": "ウミスズメ",
+        "url": "https://miura-diving.com/sea-life/umisuzume/",
+        "image": "https://miura-diving.com/image/fish/thumbs/umisuzume.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 20,
+        "name": "ネコザメ",
+        "url": "https://miura-diving.com/sea-life/nekozame/",
+        "image": "https://miura-diving.com/image/fish/thumbs/nekozame2.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 21,
+        "name": "コケギンポ",
+        "url": "https://miura-diving.com/sea-life/kokeginpo/",
+        "image": "https://miura-diving.com/image/fish/thumbs/kokeginpo2.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 22,
+        "name": "カミソリウオ",
+        "url": "https://miura-diving.com/sea-life/kamisoriuo/",
+        "image": "https://miura-diving.com/image/fish/look/kamisoriuo-2.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 23,
+        "name": "ホウボウ",
+        "url": "https://miura-diving.com/sea-life/houbou/",
+        "image": "https://miura-diving.com/image/fish/thumbs/houbou.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 24,
+        "name": "セミホウボウ",
+        "url": "https://miura-diving.com/sea-life/semihoubou/",
+        "image": "https://miura-diving.com/image/fish/thumbs/semihoubou.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 25,
+        "name": "ホタテウミヘビ",
+        "url": "https://miura-diving.com/sea-life/hotateumihebi/",
+        "image": "https://miura-diving.com/image/fish/thumbs/hotateumihebi.webp"
+      },
+      {
+        "@type": "ListItem",
+        "position": 26,
+        "name": "ハナアナゴ",
+        "url": "https://miura-diving.com/sea-life/hanaanago/",
+        "image": "https://miura-diving.com/image/fish/thumbs/hanaanago2.webp"
+      }
+    ]
+  }
+]

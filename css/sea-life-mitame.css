@@ -1,0 +1,70 @@
+/* 海の生き物を、見た目で探す（/sea-life/mitame/）だけの見た目。
+   page.css と sea-life.css の部品（.sl-head・.sl-cards・.card・.tbl--stack）の上に足すだけ。クラス名は mt- で始める（.fa- は使わない）。 */
+
+/* 最初の写真：魚の群れが見えるように、少し寄せて見せる */
+.mt-photo { aspect-ratio: 16 / 9; }
+.sl-head__photo.mt-photo img { height: 100%; object-fit: cover; object-position: 50% 10%; transform: scale(1.35); transform-origin: 52% 12%; }
+
+/* 最初の答え：言い方 → 名前 */
+.mt-ans { margin: 0; display: grid; gap: .1rem; }
+.mt-ans div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; }
+.mt-ans dt { font-size: .95rem; line-height: 1.5; color: var(--ink); }
+.mt-ans dt::after { content: " →"; color: var(--teal-ink); }
+.mt-ans dd { margin: 0; }
+.mt-ans dd a { display: inline-flex; align-items: center; min-height: 34px; font-size: 1.02rem; font-weight: 700; color: var(--teal-ink); }
+.mt-ans__note { margin: .25rem 0 0; font-size: .8rem; color: var(--text-sub); }
+.mt-jump { margin: .3rem 0 0; }
+.mt-pick .mt-jump a { display: inline-flex; align-items: center; height: auto; min-height: 44px; padding: 0; border: 0; box-shadow: none; text-decoration: underline; text-underline-offset: .2em; font-size: .9rem; font-weight: 700; color: var(--teal-ink); }
+
+/* 4つの入口 */
+.mt-pick { margin-top: .9rem; }
+.mt-q { margin: 0 0 .45rem; font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.mt-pick ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.mt-pick a {
+  display: grid; align-content: center; gap: .1rem; height: 100%; min-height: 60px; padding: .5rem .85rem;
+  border: 1px solid var(--border); border-radius: 16px; background: #fff; text-decoration: none; color: var(--ink);
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.mt-pick a:hover { border-color: #BFE6E2; box-shadow: 0 8px 20px rgba(6, 58, 87, .08); }
+.mt-pick b { font-size: .98rem; line-height: 1.4; }
+.mt-pick b::after { content: " ↓"; color: var(--teal-ink); }
+.mt-pick small { font-size: .78rem; line-height: 1.45; color: var(--text-sub); word-break: auto-phrase; }
+
+/* カード：写真・札・名前・一文・大きさ */
+.mt-cards .card { overflow: hidden; }
+.mt-cards .card p { margin: .4rem 0 .6rem; font-size: .9rem; line-height: 1.7; word-break: auto-phrase; }
+.mt-cards .card h3 { line-height: 1.45; }
+.mt-size { margin-top: auto; font-size: .82rem; font-weight: 700; color: var(--text-sub); }
+.mt-size::before { content: "大きさ "; font-weight: 500; }
+.mt-cards .card__img img.mt-zoom, .mt-cards .card:hover .card__img img.mt-zoom { transform: scale(1.7); }
+.mt-cards .card__img img.mt-zoom--2, .mt-cards .card:hover .card__img img.mt-zoom--2 { transform: scale(1.95); }
+@media (min-width: 641px) { .mt-cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .mt-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+@media (max-width: 640px) {
+  .mt-photo { aspect-ratio: 2.3 / 1; }
+  .sl-head__photo.mt-photo img { object-position: 50% 25%; transform: none; }
+  .mt-cards.sl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .mt-cards .card { padding: .8rem .85rem .9rem; }
+  .mt-cards .card .card__img { margin: -.8rem -.85rem .7rem; }
+  .mt-cards .card .tag { padding: .2rem .6rem; }
+  .mt-cards .card p { font-size: .86rem; line-height: 1.65; word-break: normal; text-wrap: pretty; }
+  .mt-cards--wide1 .card:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 350px) { .mt-size::before { display: block; } }
+
+/* 早見表 */
+.mt-tbl { min-width: 0; }
+.mt-tbl td a { font-weight: 700; color: var(--teal-ink); }
+/* スマホ：見出しの行で分かるので、くり返しの項目名は出さない。名前は高さ44pxで押せる */
+@media (max-width: 640px) {
+  .mt-tbl tr { padding: .75rem 1rem; align-items: center; }
+  .mt-tbl tbody th { padding-bottom: 0; }
+  .mt-tbl td { line-height: 1.55; font-size: .9rem; }
+  .mt-tbl td::before { display: none; }
+  .mt-tbl td a { display: flex; align-items: center; min-height: 44px; }
+  .mt-sep { display: none; }
+}
+
+.mt-note { margin: 1.2rem 0 0; font-size: .88rem; line-height: 1.75; color: var(--text-sub); }
+.mt-note a { color: var(--teal-ink); }

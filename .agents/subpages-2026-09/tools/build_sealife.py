@@ -43,11 +43,13 @@ SHOW_BLOG = 3
 # 写真の同定が確かめられていない種は、吉田さんの確認までページを作らない（一覧の索引・mentions にも出さない。JS の図鑑はそのまま）
 EXCLUDE = ['murasakiisoginchaku']
 # 図鑑の中にあるが、build.py が作るまとめのページ（種ではない）。消さない・この id を creatures.json に作らない
-NOT_SPECIES = ['umiushi', 'doku']
+NOT_SPECIES = ['umiushi', 'doku', 'mitame']
 # 「ウミウシを色と形で探す」(/sea-life/umiushi/) へのリンクを出す種（分類ウミウシ＋このページに載せたアメフラシ）
 UMIUSHI_FINDER_EXTRA = ['amefurashi']
 # 「毒のある生き物・ない生き物」(/sea-life/doku/) に載せた種（そのページへのリンクを出す）
 DOKU_IDS = ['minokasago', 'oniokoze', 'gonzui', 'akaei', 'hirataei', 'yuureikurage', 'koibo-umiushi', 'hotateumihebi', 'utsubo', 'nekozame']
+# 「見た目とあだ名で探す」(/sea-life/mitame/) に載せた種（そのページへのリンクを出す）
+MITAME_IDS = ['kagokakidai', 'kawahagi', 'mukademino-umiushi', 'gonzui', 'korodaiyg', 'tunodashi', 'murehatatatedai', 'ishidai', 'shimaushinoshita', 'zebragani', 'otohimeebi', 'aoyagara', 'tatsunootoshigo', 'kiankou', 'yuureikurage', 'kaeruankou', 'ibobekkoutamagai', 'amefurashi', 'umisuzume', 'nekozame', 'kokeginpo', 'kamisoriuo', 'houbou', 'semihoubou', 'hotateumihebi', 'hanaanago']
 
 # 「大人になると、どう変わる？」の節（2026-12-15）。文と出どころの正本は sealife-grow.json（公の図鑑・博物館で確かめたことだけ）
 GROW = json.load(open(os.path.join(HERE, 'sealife-grow.json'), encoding='utf-8'))
@@ -569,6 +571,9 @@ def build_one(c, all_c, posts):
 '''
     if c['id'] in DOKU_IDS:
         body += '''        <p class="sl-back"><a class="link-arrow" href="/sea-life/doku/">三浦の海の、毒のある生き物・ない生き物</a></p>
+'''
+    if c['id'] in MITAME_IDS:
+        body += '''        <p class="sl-back"><a class="link-arrow" href="/sea-life/mitame/">名前のわからない生き物を、見た目で探す</a></p>
 '''
     body += f'''        <p class="sl-back"><a class="link-arrow" href="/sea-life/#sealife-index">図鑑の{len(all_c)}種の名前の一覧へ</a></p>
       </div>
