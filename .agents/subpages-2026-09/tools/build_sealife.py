@@ -88,8 +88,16 @@ def make_webp(file):
         return im.size
 
 
+# 縦の写真から作った小さい写真9枚は、横倒しだったのを 2027-01-03 に作り直した（サーバーが7日覚えるので番号を付ける）。
+# 小さい写真を作るときは、先に ImageOps.exif_transpose で向きを直す。
+THUMB_V = {n + '.webp': '?v=2' for n in (
+    'otohimeebi', 'kamisoriuo', 'garasuhaze', 'shirayuki-umiushi', 'torafukebori',
+    'komon-umiushi', 'kuromoumiushi', 'jibogaumiushi', 'bobusanumiushi')}
+
+
 def thumb(file):
-    return '/image/fish/thumbs/' + web_name(file)
+    w = web_name(file)
+    return '/image/fish/thumbs/' + w + THUMB_V.get(w, '')
 
 
 # ---------------------------------------------------------------- ブログの照合

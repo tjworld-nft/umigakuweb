@@ -319,7 +319,7 @@ META-->
             var badge = photoCount > 1 ? '<span style="position:absolute;top:.5rem;right:.5rem;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;padding:.15rem .45rem;border-radius:50px;">写真 ' + photoCount + '枚</span>' : '';
             div.innerHTML =
                 '<div style="position:relative;">' +
-                    '<img class="creature-card-img" src="' + thumbBase + webpName(photo) + '" alt="' + c.name_ja + '" loading="lazy" decoding="async" width="480" height="480">' +
+                    '<img class="creature-card-img" src="' + thumbBase + webpName(photo) + '?v=2" alt="' + c.name_ja + '" loading="lazy" decoding="async" width="480" height="480">' +
                     badge +
                 '</div>' +
                 '<div class="creature-card-body">' +
@@ -366,7 +366,7 @@ META-->
             if (photos.length > 1) {
                 thumbs = '<div class="modal-thumbs">' +
                     photos.map(function(p, i) {
-                        return '<img src="' + thumbBase + webpName(p.file) + '" alt="' + name + '" data-idx="' + i + '" loading="lazy" decoding="async"' +
+                        return '<img src="' + thumbBase + webpName(p.file) + '?v=2" alt="' + name + '" data-idx="' + i + '" loading="lazy" decoding="async"' +
                             (i === 0 ? ' class="active"' : '') + ' onclick="window._galleryTo(' + i + ')">';
                     }).join('') + '</div>';
             }
